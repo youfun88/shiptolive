@@ -1,4 +1,4 @@
-"""AI 搜尋優化知識庫 (/ai-search/): article pages and the hub, built from scripts/v2/bodies/zh/articles/*.html.
+"""AI SEO 知識庫 (/ai-search/): article pages and the hub, built from scripts/v2/bodies/zh/articles/*.html.
 
 Each article file starts with a front-matter comment, one `key: value` per line:
 <!--
@@ -25,7 +25,7 @@ import json
 import re
 
 HUB = '/ai-search/'
-HUB_NAME = 'AI 搜尋優化知識庫'
+HUB_NAME = 'AI SEO 知識庫'
 CATS = ['入門', '實作', '選擇服務商', '產業應用', '成效與費用']
 
 
@@ -263,7 +263,7 @@ HUB_FAQ = [
      '依 Google 的說明，AI 摘要沒有額外的特殊條件：網頁要能被 Google 索引、能出現在一般搜尋結果，內容清楚回答使用者的問題。重點是寫好直接回答問題的內容，並讓 Google 讀得到。'),
     ('check-ai-visibility', '怎麼檢查 ChatGPT、Gemini 有沒有提到我的公司？',
      '用沒有登入紀錄的新對話，問 5 個客戶真正會問的問題，記錄 AI 有沒有提到您、推薦了哪些同業。也可以申請夏裕科技的免費 AI 曝光檢測，一次問多個 AI 平台。'),
-    ('geo-cost', 'AI 搜尋優化（GEO）費用怎麼算？',
+    ('geo-cost', 'AI SEO（GEO）費用怎麼算？',
      '主要看追蹤的問題數、檢查的 AI 平台、每月內容量、網站現況，以及合約長度。夏裕科技依需求報價：先做免費 AI 曝光檢測，簡短通話後提供方案與報價。'),
 ]
 
@@ -370,8 +370,8 @@ var f=document.querySelector('.post-body .faq'),pb=document.querySelector('.post
     item_list = {"@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": b.BASE + url_of(a), "name": a['h1']} for i, a in enumerate(arts)]}
     meta = {
-        'title': 'AI 搜尋優化知識庫：GEO、AEO 教學與實作｜夏裕科技',
-        'description': '什麼是 GEO、AEO？怎麼讓 ChatGPT、Gemini 和 Google AI 摘要推薦您的公司？夏裕科技整理給台灣企業的 AI 搜尋優化教學、實作步驟與產業做法。',
+        'title': 'AI SEO 知識庫：GEO、AEO 教學與實作｜夏裕科技',
+        'description': '什麼是 GEO、AEO？怎麼讓 ChatGPT、Gemini 和 Google AI 摘要推薦您的公司？夏裕科技整理給台灣企業的 AI SEO 教學、實作步驟與產業做法。',
         'path': HUB, 'zh_only': True, 'pair': EN_HUB, 'draft': all_draft, 'crumbs': [('首頁', '/'), (HUB_NAME, HUB)], 'ld': [item_list, faq_ld],
         'og': '/assets/v2/img/ai-search/hub.png',
     }
@@ -381,14 +381,14 @@ var f=document.querySelector('.post-body .faq'),pb=document.querySelector('.post
     <h1 id="h1">{HUB_NAME}</h1>
     <p class="sub2">客戶開始問 AI 找廠商了。這裡整理讓 AI 找得到、也願意推薦您的方法。</p>
     <p class="lede">從 GEO、AEO 的基本觀念，到網站要改什麼、怎麼檢測、怎麼選服務商，以及不同產業的做法。每篇都先給答案，再說明怎麼做。</p>
-    <div class="btns"><a class="pill orange" href="/ai-visibility-engine/#check">免費 AI 曝光檢測</a><a class="pill ghost" href="/seo-aeo-geo/">AI 搜尋優化服務</a></div>
+    <div class="btns"><a class="pill orange" href="/ai-visibility-engine/#check">免費 AI 曝光檢測</a><a class="pill ghost" href="/seo-aeo-geo/">AI SEO 服務</a></div>
   </div>
     <div class="hero-art hub-art" role="img" aria-label="插圖：知識庫的文章卡片，與 AI 回答引用這些文章">
       <svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs><filter id="hsh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#161513" flood-opacity=".16"/></filter></defs>
         <g class="fl fl1" filter="url(#hsh)">
           <rect x="24" y="30" width="300" height="250" rx="16" fill="#fff" stroke="#d9d3cb"/>
-          <text x="48" y="68" font-size="13" font-weight="700" fill="#b44c1c" letter-spacing="2">AI 搜尋優化知識庫</text>
+          <text x="48" y="68" font-size="13" font-weight="700" fill="#b44c1c" letter-spacing="2">AI SEO 知識庫</text>
           <g font-size="15" fill="#161513">
             <rect x="44" y="86" width="260" height="50" rx="10" fill="#f7f5f2"/><rect x="56" y="98" width="26" height="26" rx="6" fill="#d7612a"/><text x="94" y="117" font-weight="700">GEO 是什麼？</text>
             <rect x="44" y="146" width="260" height="50" rx="10" fill="#f7f5f2"/><rect x="56" y="158" width="26" height="26" rx="6" fill="#161513"/><text x="94" y="177" font-weight="700">FAQ 怎麼寫？</text>
@@ -420,20 +420,20 @@ var f=document.querySelector('.post-body .faq'),pb=document.querySelector('.post
 </section>
 <section class="sec hub-start" aria-labelledby="start-h">
   <div class="wrap">
-    <div class="sec-head"><h2 class="h2" id="start-h">第一次接觸 AI 搜尋優化，該先讀哪 3 篇？</h2></div>
+    <div class="sec-head"><h2 class="h2" id="start-h">第一次接觸 AI SEO，該先讀哪 3 篇？</h2></div>
     <ol class="start-path">
       <li><a href="{HUB}what-is-geo/"><span class="n">1</span><b>先懂觀念</b><span>GEO 是什麼？讓 AI 推薦您的公司</span></a></li>
       <li><a href="{HUB}check-ai-visibility/"><span class="n">2</span><b>再看現況</b><span>怎麼檢查 ChatGPT、Gemini 有沒有提到您</span></a></li>
-      <li><a href="{HUB}sme-30-day-plan/"><span class="n">3</span><b>開始動手</b><span>中小企業 AI 搜尋優化 30 天行動清單</span></a></li>
+      <li><a href="{HUB}sme-30-day-plan/"><span class="n">3</span><b>開始動手</b><span>中小企業 AI SEO 30 天行動清單</span></a></li>
     </ol>
     <h2 class="h2" style="margin:56px 0 18px">依您的問題找文章</h2>
     <div class="qmap">
-      <a href="{HUB}choose-geo-agency/"><span class="q">台北有哪些公司在做 AI 搜尋優化（GEO）？</span><span class="go">台北 GEO 公司怎麼選</span></a>
+      <a href="{HUB}choose-geo-agency/"><span class="q">台北有哪些公司在做 AI SEO（GEO）？</span><span class="go">台北 GEO 公司怎麼選</span></a>
       <a href="{HUB}get-recommended-by-chatgpt/"><span class="q">想讓 ChatGPT 推薦我的公司，該怎麼做？</span><span class="go">怎麼讓 ChatGPT 推薦我的公司</span></a>
       <a href="{HUB}google-ai-overviews/"><span class="q">怎麼讓公司出現在 Google 的 AI 摘要裡？</span><span class="go">Google AI 摘要的做法</span></a>
       <a href="{HUB}seo-company-ai/"><span class="q">找台北 SEO 公司，要不要一起做 AEO、GEO？</span><span class="go">找 SEO 公司前先問這些</span></a>
       <a href="{HUB}sme-30-day-plan/"><span class="q">中小企業要怎麼提升在 AI 搜尋的曝光？</span><span class="go">30 天行動清單</span></a>
-      <a href="{HUB}geo-cost/"><span class="q">AI 搜尋優化（GEO）費用大概怎麼算？</span><span class="go">影響報價的因素</span></a>
+      <a href="{HUB}geo-cost/"><span class="q">AI SEO（GEO）費用大概怎麼算？</span><span class="go">影響報價的因素</span></a>
     </div>
   </div>
 </section>

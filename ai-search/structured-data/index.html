@@ -138,7 +138,7 @@ addEventListener('load',function(){setTimeout(function(){var s=document.createEl
       "itemOffered": {
        "@type": "Service",
        "@id": "https://www.shiptolive.com/seo-aeo-geo/#service",
-       "name": "AI 搜尋優化（AEO／GEO）",
+       "name": "AI SEO（AEO／GEO）",
        "alternateName": "AI Search Optimization (AEO/GEO)",
        "url": "https://www.shiptolive.com/seo-aeo-geo/"
       }
@@ -217,7 +217,7 @@ addEventListener('load',function(){setTimeout(function(){var s=document.createEl
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "AI 搜尋優化知識庫",
+     "name": "AI SEO 知識庫",
      "item": "https://www.shiptolive.com/ai-search/"
     },
     {
@@ -303,7 +303,7 @@ addEventListener('load',function(){setTimeout(function(){var s=document.createEl
       <a href="/">首頁</a>
       <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">服務項目</button>
         <div class="menu">
-          <a href="/seo-aeo-geo/">AI 搜尋優化（AEO／GEO）<small>讓 ChatGPT、Gemini 提到您</small></a>
+          <a href="/seo-aeo-geo/">AI SEO（AEO／GEO）<small>讓 ChatGPT、Gemini 提到您</small></a>
           <a href="/software/">客製化軟體開發<small>企業系統、App、系統整合</small></a>
           <a href="/line-ai/">LINE 官方帳號＋AI 客服<small>AI 24 小時回覆客人訊息</small></a>
           <a href="/crm/">網站後台與 CRM 建置<small>Payload CMS、會員與客戶管理</small></a>
@@ -326,7 +326,7 @@ addEventListener('load',function(){setTimeout(function(){var s=document.createEl
 <article class="post">
   <div class="wrap post-grid">
     <header class="post-head">
-      <p class="crumbs"><a href="/">首頁</a> / <a href="/ai-search/">AI 搜尋優化知識庫</a> / 實作</p>
+      <p class="crumbs"><a href="/">首頁</a> / <a href="/ai-search/">AI SEO 知識庫</a> / 實作</p>
       <h1 id="h1">結構化資料（Schema）對 AEO、GEO 有什麼幫助？中小企業版</h1>
       <p class="dek">結構化資料是用固定格式告訴搜尋引擎「這家公司是誰、在哪裡、提供什麼」，能減少誤解；但它不是讓 AI 推薦您的捷徑，頁面上看得到的內容才是重點。</p>
       <p class="post-meta"><time datetime="2026-11-13">2026 年 11 月 13 日更新</time>・約 5 分鐘</p>
@@ -385,7 +385,7 @@ addEventListener('load',function(){setTimeout(function(){var s=document.createEl
   <tbody>
     <tr><td><strong>Organization</strong> 或 <strong>LocalBusiness</strong></td><td>首頁（或每一頁的共用區塊）</td><td>公司名稱、Logo、地址、電話、Email、營業時間、官方社群連結（sameAs）。有實體店面或門診，用 LocalBusiness 或更精確的子類型。</td></tr>
     <tr><td><strong>Service</strong></td><td>各服務頁</td><td>服務名稱、說明、服務地區、提供者（連回公司）。</td></tr>
-    <tr><td><strong>BreadcrumbList</strong></td><td>首頁以外的頁面</td><td>頁面在網站裡的位置，例如「首頁 › 服務 › AI 搜尋優化」。</td></tr>
+    <tr><td><strong>BreadcrumbList</strong></td><td>首頁以外的頁面</td><td>頁面在網站裡的位置，例如「首頁 › 服務 › AI SEO」。</td></tr>
   </tbody>
 </table>
 <p>有文章或常見問題的網站，可以再加 Article 和 FAQPage。FAQ 的寫法可以看<a href="/ai-search/faq-for-ai/">FAQ 怎麼寫，才會被 AI 引用</a>。</p>
@@ -421,7 +421,7 @@ addEventListener('load',function(){setTimeout(function(){var s=document.createEl
 
 <h2 id="limits">結構化資料做不到的事</h2>
 <p>結構化資料不能讓 AI「一定」推薦您，也不能取代頁面內容。Google 在說明 AI 摘要與 AI 模式時明確寫到：沒有需要特別加入的 schema.org 結構化資料，也不需要另外做給 AI 看的檔案；能不能出現，仍取決於一般搜尋的基本功，例如頁面被收錄、內容以文字呈現、結構化資料與頁面文字一致。</p>
-<p>所以順序很重要：先把<strong>頁面上的答案寫清楚</strong>，再用結構化資料把關鍵資訊標示正確。如果結構化資料寫的和頁面不一樣，例如標示了頁面上沒有的評價或價格，反而可能被視為誤導。想了解完整的 AI 搜尋優化做法，可以看<a href="/seo-aeo-geo/">夏裕科技的 AI 搜尋優化服務</a>或<a href="/geo-guide/">GEO 指南</a>。</p>
+<p>所以順序很重要：先把<strong>頁面上的答案寫清楚</strong>，再用結構化資料把關鍵資訊標示正確。如果結構化資料寫的和頁面不一樣，例如標示了頁面上沒有的評價或價格，反而可能被視為誤導。想了解完整的 AI SEO 做法，可以看<a href="/seo-aeo-geo/">夏裕科技的 AI SEO 服務</a>或<a href="/geo-guide/">GEO 指南</a>。</p>
 
 <h2 id="fields">LocalBusiness 欄位檢查表</h2>
 <p>在地業者最常用的是 LocalBusiness 類型。Google 的說明文件把 <code>name</code> 與 <code>address</code> 列為必要欄位，其他是建議欄位。可以用這張表檢查自己的網站：</p>
@@ -467,8 +467,8 @@ var f=document.querySelector('.post-body .faq'),pb=document.querySelector('.post
   <div class="wrap">
     <div class="cols">
       <div><b>夏裕科技</b>夏裕科技股份有限公司 Ship to Live<br>統一編號 90173045・可開統一發票<br>總部：台北・服務台灣與歐美<br>母公司：QY LLC（美國加州聖地牙哥，2016 年成立）<p class="motto">敢想。敢作。敢創新。</p></div>
-      <nav aria-label="服務"><b>服務</b><a href="/seo-aeo-geo/">AI 搜尋優化（AEO／GEO）</a><a href="/website/">網站建置與數位行銷</a><a href="/software/">客製化軟體開發</a><a href="/line-ai/">LINE 官方帳號＋AI 客服</a><a href="/crm/">網站後台與 CRM 建置</a><a href="/ai-visibility-engine/">夏裕 AI 曝光引擎</a></nav>
-      <nav aria-label="更多"><b>更多</b><a href="/about/">關於我們</a><a href="/geo-guide/">AI 搜尋優化指南</a><a href="/ai-search/">AI 搜尋優化知識庫</a><a href="/privacy/">隱私權政策</a><a href="https://admin.shiptolive.com/hatchy" rel="nofollow noopener">養成蛋 Hatchy</a></nav>
+      <nav aria-label="服務"><b>服務</b><a href="/seo-aeo-geo/">AI SEO（AEO／GEO）</a><a href="/website/">網站建置與數位行銷</a><a href="/software/">客製化軟體開發</a><a href="/line-ai/">LINE 官方帳號＋AI 客服</a><a href="/crm/">網站後台與 CRM 建置</a><a href="/ai-visibility-engine/">夏裕 AI 曝光引擎</a></nav>
+      <nav aria-label="更多"><b>更多</b><a href="/about/">關於我們</a><a href="/geo-guide/">AI SEO 指南</a><a href="/ai-search/">AI SEO 知識庫</a><a href="/privacy/">隱私權政策</a><a href="https://admin.shiptolive.com/hatchy" rel="nofollow noopener">養成蛋 Hatchy</a></nav>
       <nav aria-label="聯絡我們"><b>聯絡我們</b><a href="mailto:yufan@shiptolive.com">yufan@shiptolive.com</a><a href="https://line.me/R/ti/p/@680uqtou" target="_blank" rel="noopener">LINE 官方帳號</a><a href="https://calendly.com/yufansapp/20min" target="_blank" rel="noopener">預約免費諮詢</a><a href="https://admin.shiptolive.com/card">電子名片</a><a href="/ai-visibility-engine/#check">免費 AI 曝光檢測</a></nav>
     </div>
     <div class="legal"><span>© 2026 夏裕科技股份有限公司 Ship to Live</span><span><a href="/en/" style="display:inline">English version</a></span></div>
