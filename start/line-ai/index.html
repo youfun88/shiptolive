@@ -12,37 +12,47 @@ button{font:inherit;font-size:18px;font-weight:800;color:#fff;background:#d7612a
 .done{display:none;background:#fff;border-radius:22px;padding:26px 22px;box-shadow:0 14px 40px rgba(22,21,19,.08)}.done h2{margin:0 0 8px;font-size:24px}.done ol{padding-left:20px;margin:10px 0 16px}.done a.btn{display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:14px;padding:14px;margin-top:10px}
 .btn.p{background:#d7612a;color:#fff}.btn.g{background:#06c755;color:#fff}.btn.s{background:#f7f5f2;color:#161513}
 .price{margin:0 0 18px;background:#161513;color:#fff;border-radius:18px;padding:16px 18px;font-size:15px}.price b{color:#ffb48a;font-size:22px}
-footer{margin-top:26px;font-size:12.5px;color:#6b665d;text-align:center}footer a{color:#6b665d}</style></head><body><div class="w">
+footer{margin-top:26px;font-size:12.5px;color:#6b665d;text-align:center}footer a{color:#6b665d}
+.bar{display:flex;gap:6px;margin:4px 0 18px}.bar i{flex:1;height:6px;border-radius:3px;background:#e4ded6}.bar i.on{background:#d7612a}
+.step[hidden]{display:none}.step h2{font-size:22px;line-height:1.35;margin:0 0 6px}.step .hint{color:#6b665d;font-size:14px;margin:0 0 14px}
+.opts{display:grid;gap:10px}label.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 16px;border:1.5px solid #ddd6cc;border-radius:14px;font-weight:600;font-size:16px;cursor:pointer;background:#fbfaf8}
+label.opt input{width:22px;height:22px;flex:none;margin:0;accent-color:#d7612a}label.opt:has(input:checked){border-color:#d7612a;background:#fff4ec}
+.fields{display:grid;gap:14px}.nav{display:flex;gap:10px;margin-top:18px}.nav button{flex:1}.nav #back{flex:0 0 auto;background:#f7f5f2;color:#161513;padding:16px 20px}
+.review{background:#f7f5f2;border-radius:14px;padding:14px 16px;font-size:15px;margin:0 0 12px}.review div{padding:2px 0}.review b{display:inline-block;min-width:7em;color:#6b665d;font-weight:600}
+.done .btn.c{background:#161513;color:#fff}
+</style></head><body><div class="w">
 <a class="top" href="/"><img src="/assets/img/apple-touch-icon.png" alt="">夏裕科技 Ship to Live</a>
 
-<span class="tag">LINE 官方帳號＋AI 客服</span>
+<div id="hero"><span class="tag">LINE 官方帳號＋AI 客服</span>
 <h1>半夜的 LINE 訊息，<br><em>AI 幫你秒回</em></h1>
 <p class="lede">照你自己的問答回答客人；報價、客訴、沒把握的問題，馬上轉給你。</p>
 <div class="price">年底限時：2026/12/31 前訂閱，月費 <b>NT$699</b>（未稅）、<b>免設定費</b>，按月計費，隨時可以取消。</div>
 <ul class="pts"><li>收到你的 Q&amp;A（約 10 題）後，2 天內完成設定和測試</li><li>客人用中文或英文問，AI 用同一種語言回答</li><li>沒有 LINE 官方帳號？我們幫你開</li></ul>
-<form id="f" data-topic="LINE AI 試用（廣告註冊）" novalidate>
-<label>名字<input name="name" autocomplete="name" required></label>
-<label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
-<label>店名或公司名稱<input name="biz" data-q="店名或公司" autocomplete="organization" required></label>
-<label>統一編號 <small>（確認公司或商號已登記，會開立發票）</small><input name="taxid" data-q="統一編號" inputmode="numeric" pattern="[0-9 -]*" placeholder="8 位數字" required></label>
-<label>行業<select name="industry" data-q="行業"><option value="">請選擇</option><option>餐廳、小吃、甜點</option><option>零售、網店</option><option>診所、美容</option><option>補習班、才藝</option><option>事務所（法律、會計）</option><option>B2B、製造</option><option>其他</option></select></label>
-<label>已經有 LINE 官方帳號嗎？<select name="oa" data-q="LINE 官方帳號"><option value="">請選擇</option><option>有</option><option>還沒有</option></select></label>
-<label>每天大約收到幾則 LINE 訊息？<select name="volume" data-q="每天訊息量"><option value="">請選擇</option><option>10 則以下</option><option>10–50 則</option><option>50 則以上</option></select></label>
-<label>電話或 LINE ID <small>（選填，方便我們聯絡）</small><input name="phone" data-q="電話或 LINE" autocomplete="tel"></label>
-<p class="err" id="err"></p>
-<button type="submit" data-t="預約開通 LINE AI（免設定費）">預約開通 LINE AI（免設定費）</button>
-<p class="fine">送出即表示同意我們用這些資料聯絡你。不會轉給別人。</p>
-</form>
-<div class="done" id="done"><h2>收到了，謝謝！</h2><p>接下來：</p><ol><li>我們會在 1–2 個工作天內用 Email 聯絡你。</li><li>準備約 10 題客人最常問的問題和答案。</li><li>收到 Q&amp;A 後 2 天內完成設定和測試，你確認了才上線。</li></ol>
-<a class="btn s" href="/line-ai/demo/">先試試看 AI 怎麼回答（免費體驗）</a><a class="btn g" href="https://line.me/R/ti/p/@680uqtou">加我們的 LINE，看真的 AI 客服</a></div>
+</div>
+<form id="f" data-topic="LINE AI 試用（廣告註冊）" novalidate><div class="bar" id="bar"></div><section class="step"><h2>已經有 LINE 官方帳號嗎？</h2><p class="hint">沒有也沒關係，我們幫你開。</p><div class="opts"><label class="opt">有<input type="radio" name="oa" value="有" data-q="LINE 官方帳號" required></label><label class="opt">還沒有<input type="radio" name="oa" value="還沒有" data-q="LINE 官方帳號" required></label></div></section><section class="step"><h2>你的行業是？</h2><div class="opts"><label class="opt">餐廳、小吃、甜點<input type="radio" name="industry" value="餐廳、小吃、甜點" data-q="行業" required></label><label class="opt">零售、網店<input type="radio" name="industry" value="零售、網店" data-q="行業" required></label><label class="opt">診所、美容<input type="radio" name="industry" value="診所、美容" data-q="行業" required></label><label class="opt">補習班、才藝<input type="radio" name="industry" value="補習班、才藝" data-q="行業" required></label><label class="opt">事務所（法律、會計）<input type="radio" name="industry" value="事務所（法律、會計）" data-q="行業" required></label><label class="opt">B2B、製造<input type="radio" name="industry" value="B2B、製造" data-q="行業" required></label><label class="opt">其他<input type="radio" name="industry" value="其他" data-q="行業" required></label></div></section><section class="step"><h2>每天大約收到幾則 LINE 訊息？</h2><div class="opts"><label class="opt">10 則以下<input type="radio" name="volume" value="10 則以下" data-q="每天訊息量" required></label><label class="opt">10–50 則<input type="radio" name="volume" value="10–50 則" data-q="每天訊息量" required></label><label class="opt">50 則以上<input type="radio" name="volume" value="50 則以上" data-q="每天訊息量" required></label></div></section><section class="step"><h2>店名或公司名稱</h2><div class="fields"><input name="biz" data-q="店名或公司" data-l="店名或公司名稱" placeholder="" autocomplete="organization" required></div></section><section class="step"><h2>統一編號</h2><p class="hint">確認公司已登記；報價會開立發票。</p><div class="fields"><input name="taxid" data-q="統一編號" data-l="統一編號" placeholder="8 位數字" inputmode="numeric" autocomplete="off" required></div></section><section class="step"><h2>聯絡資料</h2><p class="hint">只用來聯絡你、寄送結果，不會外流。</p><div class="fields"><label>名字<input name="name" data-l="名字" autocomplete="name" required></label><label>電話或 LINE ID <small>（選填）</small><input name="phone" data-q="電話或 LINE" data-l="電話／LINE" autocomplete="tel"></label><label>Email<input name="email" type="email" data-l="Email" autocomplete="email" inputmode="email" required></label></div></section><section class="step"><h2>確認資料</h2><div class="review"></div><p class="fine">點「送出」即表示同意夏裕科技用這些資料聯絡你、安排開通，資料不會轉給別人。詳見<a href="/privacy/">隱私權政策</a>。</p></section><p class="err" id="err"></p><div class="nav"><button type="button" id="back" hidden>‹ 上一步</button><button type="button" id="next" data-t="送出，預約開通">繼續</button></div></form>
+<div class="done" id="done"><h2>收到了，謝謝！</h2><p>接下來：</p><ol><li>我們會在 1–2 個工作天內用 Email 聯絡你。</li><li>準備約 10 題客人最常問的問題和答案。</li><li>收到 Q&amp;A 後 2 天內完成設定和測試，你確認了才上線。</li></ol><a class="btn p" href="https://calendly.com/yufansapp/20min">預約 20 分鐘免費諮詢</a><a class="btn s" href="/line-ai/demo/">先試試看 AI 怎麼回答（免費體驗）</a><a class="btn g" href="https://line.me/R/ti/p/@680uqtou">加我們的 LINE，看真的 AI 客服</a></div>
 <footer>夏裕科技 Ship to Live・台北・<a href="/privacy/">隱私權政策</a></footer></div><script>(function(){var q=new URLSearchParams(location.search);var src=[q.get('utm_source'),q.get('utm_medium'),q.get('utm_campaign'),q.get('utm_content')].filter(Boolean).join(' / ')||document.referrer||'direct';
-var f=document.getElementById('f'),e=document.getElementById('err'),b=f.querySelector('button');
-f.addEventListener('submit',function(ev){ev.preventDefault();e.style.display='none';var d=new FormData(f);var name=(d.get('name')||'').trim(),email=(d.get('email')||'').trim();
-var bad=!name?'name':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?'email':'';if(bad){var others=[].slice.call(f.querySelectorAll('[required]')).filter(function(el){return el.name!=='name'&&el.name!=='email'&&!(d.get(el.name)||'').toString().trim()}).map(function(el){return el.parentNode.firstChild.textContent.trim()});e.textContent='請填名字和正確的 Email。'+(others.length?'另外還要填：'+others.join('、')+'。':'');e.style.display='block';f.querySelector('[name='+bad+']').focus();return}
-var miss=[].slice.call(f.querySelectorAll('[required]')).filter(function(el){return !(d.get(el.name)||'').toString().trim()});if(miss.length){e.textContent='請填完必填欄位：'+miss.map(function(el){return el.parentNode.firstChild.textContent.trim()}).join('、')+'。';e.style.display='block';miss[0].focus();return}
-var tx=(d.get('taxid')||'').toString().replace(/[^0-9]/g,'');f.querySelector('[name=taxid]').value=tx;d.set('taxid',tx);if(tx&&!/^[0-9]{8}$/.test(tx)){e.textContent='統一編號是 8 位數字。';e.style.display='block';f.querySelector('[name=taxid]').focus();return}
-var lines=[];f.querySelectorAll('[data-q]').forEach(function(el){var v=(d.get(el.name)||'').toString().trim();if(v)lines.push(el.getAttribute('data-q')+'：'+v)});lines.push('來源：'+src);
-b.disabled=true;b.textContent='送出中…';
-fetch('https://admin.shiptolive.com/api/contact',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,email:email,topic:f.getAttribute('data-topic'),message:lines.join('\n'),heard:'ad: '+src,lang:'zh-Hant',page:location.pathname})})
-.then(function(r){if(!r.ok)throw 0;f.style.display='none';document.getElementById('done').style.display='block';document.getElementById('done').scrollIntoView({block:'start'});try{gtag('event','sign_up',{method:f.getAttribute('data-topic')});gtag('event','generate_lead',{form:f.getAttribute('data-topic')})}catch(x){}})
-.catch(function(){b.disabled=false;b.textContent=b.getAttribute('data-t');e.textContent='送出失敗，請再試一次，或直接加 LINE：@680uqtou';e.style.display='block'})});})();</script></body></html>
+var f=document.getElementById('f'),e=document.getElementById('err'),hero=document.getElementById('hero'),bar=document.getElementById('bar'),back=document.getElementById('back'),next=document.getElementById('next');
+var steps=[].slice.call(f.querySelectorAll('.step')),cur=0,SUBMIT=next.getAttribute('data-t');
+function val(n){var d=new FormData(f);return (d.get(n)||'').toString().trim()}
+function err(m,el){e.textContent=m;e.style.display='block';if(el&&el.focus)el.focus()}
+function show(n){cur=n;steps.forEach(function(s,k){s.hidden=k!==n});hero.hidden=n>0;
+bar.innerHTML=steps.map(function(_,k){return '<i'+(k<=n?' class="on"':'')+'></i>'}).join('');back.hidden=n===0;next.textContent=n===steps.length-1?SUBMIT:'繼續';e.style.display='none';
+var s=steps[n];if(s.hasAttribute('data-alt')){var no=val(s.getAttribute('data-alt-if'))===s.getAttribute('data-alt-val');s.querySelector('h2').textContent=no?s.getAttribute('data-alt'):s.getAttribute('data-h');var inp=s.querySelector('input,textarea');inp.placeholder=no?s.getAttribute('data-alt-ph'):s.getAttribute('data-ph')}
+if(s.querySelector('.review')){s.querySelector('.review').innerHTML=['name','phone','email'].map(function(k){var el=f.querySelector('[name='+k+']');return el&&val(k)?'<div><b>'+el.getAttribute('data-l')+'</b>'+val(k).replace(/[<&]/g,'')+'</div>':''}).join('')}
+if(n>0){var first=s.querySelector('input:not([type=radio]),textarea');if(first)setTimeout(function(){first.focus()},60)}
+f.scrollIntoView({block:'start'});try{gtag('event','form_step',{step:n+1,form:f.getAttribute('data-topic')})}catch(x){}}
+function check(){var s=steps[cur];var req=[].slice.call(s.querySelectorAll('[required]'));
+for(var k=0;k<req.length;k++){var el=req[k];if(el.type==='radio'){if(!val(el.name))return err('請選一個。')||false}else if(!el.value.trim())return err('請填'+el.getAttribute('data-l')+'。',el)||false}
+var tx=s.querySelector('[name=taxid]');if(tx){tx.value=tx.value.replace(/[^0-9]/g,'');if(!/^[0-9]{8}$/.test(tx.value))return err('統一編號是 8 位數字。',tx)||false}
+var em=s.querySelector('[name=email]');if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim()))return err('Email 看起來不對，請再檢查一次。',em)||false;return true}
+function send(){var d=new FormData(f);var lines=[];f.querySelectorAll('[data-q]').forEach(function(el){if(el.type==='radio'&&!el.checked)return;var v=(d.get(el.name)||'').toString().trim();if(v)lines.push(el.getAttribute('data-q')+'：'+v)});lines.push('來源：'+src);
+next.disabled=true;back.disabled=true;next.textContent='送出中…';
+fetch('https://admin.shiptolive.com/api/contact',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:val('name'),email:val('email'),topic:f.getAttribute('data-topic'),message:lines.join('\n'),heard:'ad: '+src,lang:'zh-Hant',page:location.pathname})})
+.then(function(r){if(!r.ok)throw 0;f.style.display='none';hero.hidden=true;var dn=document.getElementById('done');dn.style.display='block';dn.scrollIntoView({block:'start'});try{gtag('event','sign_up',{method:f.getAttribute('data-topic')});gtag('event','generate_lead',{form:f.getAttribute('data-topic')})}catch(x){}})
+.catch(function(){next.disabled=false;back.disabled=false;next.textContent=SUBMIT;err('送出失敗，請再試一次，或直接加 LINE：@680uqtou')})}
+next.addEventListener('click',function(){if(!check())return;if(cur===steps.length-1)send();else show(cur+1)});
+back.addEventListener('click',function(){if(cur>0)show(cur-1)});
+f.addEventListener('submit',function(ev){ev.preventDefault();next.click()});
+f.addEventListener('change',function(ev){if(ev.target.type==='radio'&&steps[cur].querySelectorAll('input:not([type=radio]),textarea').length===0)setTimeout(function(){next.click()},250)});
+show(0)})();</script></body></html>
