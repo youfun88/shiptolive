@@ -262,6 +262,10 @@ fieldset.need legend { font-size: 14px; font-weight: 600; margin-bottom: 8px; pa
 .foot a { color: #cfc9c1; text-decoration: none; display: block; padding: 4px 0; }
 .foot a:hover { color: #fff; }
 .foot .legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; color: #8f8981; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+.foot .soc { display: flex; gap: 10px; margin-top: 14px; }
+.foot .soc a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border-radius: 50%; background: rgba(255,255,255,.08); color: #efebe6; }
+.foot .soc a:hover { background: #d7612a; color: #fff; }
+.foot .soc svg { width: 20px; height: 20px; }
 .foot .motto { color: #fff; font-weight: 700; letter-spacing: .08em; margin-top: 14px; }
 
 /* reveal */
