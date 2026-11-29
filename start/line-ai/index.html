@@ -23,9 +23,12 @@ footer{margin-top:26px;font-size:12.5px;color:#6b665d;text-align:center}footer a
 <form id="f" data-topic="LINE AI 試用（廣告註冊）" novalidate>
 <label>名字<input name="name" autocomplete="name" required></label>
 <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
-<label>店名或公司 <small>（選填）</small><input name="biz" data-q="店名或公司"></label>
+<label>店名或公司名稱<input name="biz" data-q="店名或公司" autocomplete="organization" required></label>
+<label>統一編號 <small>（確認公司或商號已登記，會開立發票）</small><input name="taxid" data-q="統一編號" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="8 位數字" required></label>
 <label>行業<select name="industry" data-q="行業"><option value="">請選擇</option><option>餐廳、小吃、甜點</option><option>零售、網店</option><option>診所、美容</option><option>補習班、才藝</option><option>事務所（法律、會計）</option><option>B2B、製造</option><option>其他</option></select></label>
 <label>已經有 LINE 官方帳號嗎？<select name="oa" data-q="LINE 官方帳號"><option value="">請選擇</option><option>有</option><option>還沒有</option></select></label>
+<label>每天大約收到幾則 LINE 訊息？<select name="volume" data-q="每天訊息量"><option value="">請選擇</option><option>10 則以下</option><option>10–50 則</option><option>50 則以上</option></select></label>
+<label>電話或 LINE ID <small>（選填，方便我們聯絡）</small><input name="phone" data-q="電話或 LINE" autocomplete="tel"></label>
 <p class="err" id="err"></p>
 <button type="submit" data-t="免費試用 LINE AI">免費試用 LINE AI</button>
 <p class="fine">送出即表示同意我們用這些資料聯絡你。不會轉給別人。</p>
@@ -36,6 +39,8 @@ footer{margin-top:26px;font-size:12.5px;color:#6b665d;text-align:center}footer a
 var f=document.getElementById('f'),e=document.getElementById('err'),b=f.querySelector('button');
 f.addEventListener('submit',function(ev){ev.preventDefault();e.style.display='none';var d=new FormData(f);var name=(d.get('name')||'').trim(),email=(d.get('email')||'').trim();
 if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){e.textContent='請填名字和正確的 Email。';e.style.display='block';return}
+var miss=[].slice.call(f.querySelectorAll('[required]')).filter(function(el){return !(d.get(el.name)||'').toString().trim()});if(miss.length){e.textContent='請填完必填欄位：'+miss.map(function(el){return el.parentNode.firstChild.textContent.trim()}).join('、')+'。';e.style.display='block';miss[0].focus();return}
+var tx=(d.get('taxid')||'').toString().trim();if(tx&&!/^[0-9]{8}$/.test(tx)){e.textContent='統一編號是 8 位數字。';e.style.display='block';f.querySelector('[name=taxid]').focus();return}
 var lines=[];f.querySelectorAll('[data-q]').forEach(function(el){var v=(d.get(el.name)||'').toString().trim();if(v)lines.push(el.getAttribute('data-q')+'：'+v)});lines.push('來源：'+src);
 b.disabled=true;b.textContent='送出中…';
 fetch('https://admin.shiptolive.com/api/contact',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,email:email,topic:f.getAttribute('data-topic'),message:lines.join('\n'),heard:'ad: '+src,lang:'zh-Hant',page:location.pathname})})
