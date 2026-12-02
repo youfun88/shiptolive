@@ -69,7 +69,29 @@ SECTIONS = {
                    cta=('See how the AI would answer <span class="you-tag">your customers</span>', 'Enter your own Q&amp;A in the free demo and ask the AI on LINE, or add our LINE Official Account @680uqtou and try our own assistant.',
                         _LINE_BTN.format(demo='/en/line-ai/demo/', try_='Try it free', line='Add us on LINE @680uqtou'))),
     },
+    'website': {
+        'zh': dict(parent=('網站建置與數位行銷', '/website/'), about='/website/#service',
+                   related=[('/website/', '網站建置與數位行銷', '企業網站、網站改版、多語言網站與網站維護，以及我們做過、仍在線上的網站。'),
+                            ('/ai-search/structured-data/', '結構化資料對 AEO、GEO 有什麼幫助？', '讓 Google 和 AI 讀懂您的公司、服務和常見問題。'),
+                            ('/ai-search/what-is-ai-seo/', 'AI SEO 是什麼？', '網站做好之後，怎麼讓 Google AI 摘要和 ChatGPT 提到您。')],
+                   cta=('想做新網站，或改版 <span class="you-tag">現在的網站</span>？', '告訴我們網站現況、想改善的地方與希望的時程，我們將於 1–2 個工作天內回覆；也可以直接預約 20 分鐘線上諮詢。',
+                        '<a class="pill" href="/website/#contact">洽詢網站建置服務 <span class="arr" aria-hidden="true">→</span></a><a class="pill cta-ghost" href="https://calendly.com/yufansapp/20min" target="_blank" rel="noopener">預約 20 分鐘免費諮詢</a>')),
+        'en': dict(parent=('Website Design & Digital Marketing', '/en/website/'), about='/website/#service',
+                   related=[('/en/website/', 'Website Design & Digital Marketing', 'Company sites, redesigns, multilingual sites and maintenance, plus sites we built that are live today.'),
+                            ('/en/ai-search/structured-data/', 'How does structured data help AEO and GEO?', 'Help Google and AI read your business, services and FAQs.'),
+                            ('/en/ai-search/what-is-ai-seo/', 'What is AI SEO?', 'Once the site is built, how to get named in Google AI Overviews and ChatGPT.')],
+                   cta=('Planning a new site, or a redesign of <span class="you-tag">your current one</span>?', 'Tell us where your site is now, what you want to improve and your timeline. We reply in 1–2 business days, or book a 20-minute call.',
+                        '<a class="pill" href="/en/website/#contact">Ask about a website <span class="arr" aria-hidden="true">→</span></a><a class="pill cta-ghost" href="https://calendly.com/yufansapp/20min" target="_blank" rel="noopener">Book a free 20-minute call</a>')),
+    },
 }
+
+
+def hero_figure(a):
+    """Hero image figure. Optional front-matter: hero_sm (smaller copy for phones), hero_credit + hero_credit_url (photo credit shown under it)."""
+    srcset = f' srcset="{a["hero_sm"]} 800w, {a["hero"]} 1600w" sizes="(max-width: 800px) 100vw, 800px"' if a.get('hero_sm') else ''
+    cap = (f'<figcaption class="credit"><a href="{a["hero_credit_url"]}" target="_blank" rel="noopener">{a["hero_credit"]}</a></figcaption>'
+           if a.get('hero_credit') and a.get('hero_credit_url') else (f'<figcaption class="credit">{a["hero_credit"]}</figcaption>' if a.get('hero_credit') else ''))
+    return f'<figure class="art-fig"><img src="{a["hero"]}"{srcset} width="1200" height="630" alt="{a.get("hero_alt", "")}" loading="lazy">{cap}</figure>\n'
 
 
 def url_of(a, lang='zh'):
@@ -125,7 +147,7 @@ def run_en(b):
             ol = re.search(r'<ol>.*?</ol>', toc_m.group(0), re.S)
             toc_items = ol.group(0) if ol else ''
         if a.get('hero'):
-            hero_fig = f'<figure class="art-fig"><img src="{a["hero"]}" width="1200" height="630" alt="{a.get("hero_alt", "")}" loading="lazy"></figure>\n'
+            hero_fig = hero_figure(a)
             h2s = [m.start() for m in re.finditer(r'\n<h2 ', body_html)]
             if len(h2s) >= 2:
                 body_html = body_html[:h2s[1]] + '\n' + hero_fig + body_html[h2s[1]:]
@@ -315,7 +337,7 @@ def run(b):
             ol = re.search(r'<ol>.*?</ol>', toc_m.group(0), re.S)
             toc_items = ol.group(0) if ol else ''
         # hero art sits after the first section instead of above the first paragraph
-        hero_fig = (f'<figure class="art-fig"><img src="{a["hero"]}" width="1200" height="630" alt="{a.get("hero_alt", "")}" loading="lazy"></figure>\n')
+        hero_fig = hero_figure(a)
         h2s = [m.start() for m in re.finditer(r'\n<h2 ', body_html)]
         if len(h2s) >= 2:
             body_html = body_html[:h2s[1]] + '\n' + hero_fig + body_html[h2s[1]:]
