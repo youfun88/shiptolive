@@ -286,7 +286,7 @@ HUB_FAQ = [
     ('check-ai-visibility', '怎麼檢查 ChatGPT、Gemini 有沒有提到我的公司？',
      '用沒有登入紀錄的新對話，問 5 個客戶真正會問的問題，記錄 AI 有沒有提到您、推薦了哪些同業。也可以申請夏裕科技的免費 AI 曝光檢測，一次問多個 AI 平台。'),
     ('geo-cost', 'AI SEO（GEO）費用怎麼算？',
-     '主要看追蹤的問題數、檢查的 AI 平台、每月內容量、網站現況，以及合約長度。夏裕科技依需求報價：先做免費 AI 曝光檢測，簡短通話後提供方案與報價。'),
+     '主要看追蹤的問題數、檢查的 AI 平台、每月內容量、網站現況，以及合約長度。夏裕科技公開價格（6 個月合約、未稅）：監測 NT$3,900／月、成長 NT$9,900／月、進階 NT$19,900／月；先做免費 AI 曝光檢測，再決定方案。'),
 ]
 
 
@@ -419,7 +419,7 @@ var f=document.querySelector('.post-body .faq'),pb=document.querySelector('.post
         </g>
         <g class="fl fl2" filter="url(#hsh)">
           <rect x="286" y="104" width="250" height="226" rx="16" fill="#161513"/>
-          <text x="310" y="138" font-size="13" font-weight="700" fill="#f08a55" letter-spacing="2">20 篇 · 5 個主題</text>
+          <text x="310" y="138" font-size="13" font-weight="700" fill="#f08a55" letter-spacing="2">25 篇 · 5 個主題</text>
           <g font-size="14" fill="#efebe6">
             <text x="310" y="170">入門</text><rect x="410" y="160" width="100" height="10" rx="5" fill="#d7612a"/>
             <text x="310" y="200">實作</text><rect x="410" y="190" width="88" height="10" rx="5" fill="#d7612a"/>
