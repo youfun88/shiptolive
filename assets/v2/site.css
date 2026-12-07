@@ -639,8 +639,6 @@ p, li, dd, summary, figcaption, blockquote { text-wrap: pretty; }
 :lang(zh-Hant) h1, :lang(zh-Hant) h2, :lang(zh-Hant) h3 { letter-spacing: 0; }
 :lang(zh-Hant) .hero h1 { line-height: 1.24; }
 :lang(zh-Hant) .lede, :lang(zh-Hant) .prose p, :lang(zh-Hant) .faq details p { letter-spacing: .015em; }
-:lang(zh-Hant) .lede { max-width: 40em; }
-:lang(zh-Hant) .faq details p { max-width: 42em; }
 ::selection { background: rgba(215,97,42,.24); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 :target { scroll-margin-top: 84px; }

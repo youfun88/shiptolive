@@ -154,3 +154,8 @@ html.embed main { padding-top: 8px; }
 /* 2026-12 system pass: disabled buttons look disabled whatever their colour variant */
 .pill:disabled, .pill[aria-disabled="true"], .pill.is-disabled,
 .pill:disabled:hover, .pill[aria-disabled="true"]:hover, .pill.is-disabled:hover { background: #d6d0c8 !important; border-color: #d6d0c8 !important; color: #6b6660 !important; cursor: not-allowed; transform: none; }
+
+/* 2026-12-08: section intros run the full content width (owner: no early wrap). Centered intros keep their measure. */
+.sec-head:not(.center), #loop .sec-head:not(.center) { max-width: none; }
+.sec-head:not(.center) .lede, .wrap > .lede { max-width: none; }
+main .crm-note, main .la-mac p, main .la-plans > .la-note, main .ld-hero .lede { max-width: none; }
