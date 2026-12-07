@@ -206,7 +206,8 @@ def head(lang, slug, meta):
             f'<link rel="alternate" hreflang="zh-Hant" href="{zh_url}">\n<link rel="alternate" hreflang="en" href="{en_url}">\n<link rel="alternate" hreflang="x-default" href="{zh_url}">')
     robots = '<meta name="robots" content="noindex, nofollow">\n' if meta.get('draft') else ''
     # Page-only stylesheet (front-matter css: x-line-demo.css), so one page's styles don't ride along in every page's inline CSS.
-    extra_css = f'<link rel="stylesheet" href="/assets/v2/{meta["css"]}?v={V}">\n' if meta.get('css') else ''
+    # Several files: comma-separated (css: x-line-price.css, x-fb.css); same for js:.
+    extra_css = ''.join(f'<link rel="stylesheet" href="/assets/v2/{f}?v={V}">\n' for f in files(meta.get('css')))
     return f'''<!doctype html>
 <html lang="{t['htmllang']}">
 <head>
@@ -259,11 +260,16 @@ def build(lang, slug):
     body = body.replace('{{DEMO_OA_ID}}', DEMO_OA_ID).replace('{{DEMO_API}}', DEMO_API).replace('{{V}}', V)
     html = head(lang, slug, meta) + header(lang, slug) + '\n<main id="main">\n' + body.strip() + '\n</main>\n' + footer(lang, meta) + \
         f'\n<script src="/assets/v2/all.js?v={V}" defer></script>\n' + \
-        (f'<script src="/assets/v2/{meta["js"]}?v={V}" defer></script>\n' if meta.get('js') else '') + '</body>\n</html>\n'
+        ''.join(f'<script src="/assets/v2/{f}?v={V}" defer></script>\n' for f in files(meta.get('js'))) + '</body>\n</html>\n'
     out = ROOT / p(lang, slug).strip('/') / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html)
     return out
+
+
+def files(v):
+    """Front-matter css:/js: value -> list of file names (one, or several separated by commas)."""
+    return [f.strip() for f in (v or '').split(',') if f.strip()]
 
 
 def bundle():

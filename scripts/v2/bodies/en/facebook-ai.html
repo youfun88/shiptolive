@@ -4,7 +4,8 @@ description: An AI that answers Messenger messages to your Facebook Page 24/7 fr
 crumb: Facebook Page AI customer service
 mcta: Reserve a spot|#contact
 mcta2: See the price|#pricing
-css: x-line-price.css
+js: x-fb.js
+css: x-line-price.css, x-fb.css
 ld: [{"@type": "Service", "@id": "https://www.shiptolive.com/en/facebook-ai/#service", "name": "Facebook Page AI customer service", "serviceType": "Facebook Page Messenger AI customer service", "provider": {"@id": "https://www.shiptolive.com/#org"}, "areaServed": [{"@type": "Country", "name": "Taiwan"}], "url": "https://www.shiptolive.com/en/facebook-ai/", "description": "Ship to Live sets up an AI that answers Messenger messages to your Facebook Page 24/7 from the Q&A you approve, and hands quotes, complaints and anything it is unsure about to a person. It shares one knowledge base with our LINE AI service. NT$790 per month.", "offers": {"@type": "Offer", "price": "790", "priceCurrency": "TWD", "description": "Monthly fee before tax"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will the AI make things up?", "acceptedAnswer": {"@type": "Answer", "text": "The AI answers only from the Q&A and business details you approve. Anything outside them, plus quotes, complaints and questions it is unsure about, goes to you: it tells the customer a person will reply and emails you. It can still get an answer wrong, so we test it with you before it goes live."}}, {"@type": "Question", "name": "If I reply from the Page inbox myself, will the AI talk over me?", "acceptedAnswer": {"@type": "Answer", "text": "No. Once you or a colleague replies from the Page inbox, the AI pauses for that customer (2 hours by default, adjustable). You can also switch the AI off for one customer in the dashboard."}}, {"@type": "Question", "name": "We already use your LINE AI. Do we prepare the content again?", "acceptedAnswer": {"@type": "Answer", "text": "No. Facebook and LINE use the same Q&A and business details. Change it once and both update. Chats from both show in the same dashboard."}}, {"@type": "Question", "name": "Can we use Facebook only, without a LINE Official Account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It works with a Facebook Page alone, and you can add LINE later."}}, {"@type": "Question", "name": "Do we give you our Page password?", "acceptedAnswer": {"@type": "Answer", "text": "No. You sign in with your own Facebook account and grant our app, Ship to Live AI, access to the Page's messages. It takes about 5 minutes and you can revoke it at any time in Facebook's Business Integrations settings."}}, {"@type": "Question", "name": "When can it go live?", "acceptedAnswer": {"@type": "Answer", "text": "We are taking reservations now. Meta requires an app that answers messages for other businesses to pass its review first. When the review is complete, we switch Pages on in the order they were reserved. Billing starts the month your Page goes live."}}, {"@type": "Question", "name": "Does it answer Instagram DMs?", "acceptedAnswer": {"@type": "Answer", "text": "This service answers Messenger messages sent to a Facebook Page. Instagram DMs are not supported yet."}}, {"@type": "Question", "name": "How is it priced?", "acceptedAnswer": {"@type": "Answer", "text": "NT$790 per month before tax (about US$25), including 300 different customers a month. Reserve by 31 December 2026 and the fee is NT$699 per month with no setup fee, for as long as you keep the subscription. Billed monthly; cancel any time."}}]}]
 -->
 
@@ -21,13 +22,14 @@ ld: [{"@type": "Service", "@id": "https://www.shiptolive.com/en/facebook-ai/#ser
       </div>
       <p class="la-from">NT$790 per month (about US$25) · billed monthly · cancel any time</p>
     </div>
-    <figure class="lc fbm rv" aria-label="Illustration: a customer messages a sample hair salon's Page late at night about opening hours and prices and the AI answers at once; asked for a bridal styling quote, it says the owner has been notified">
+    <figure class="lc fbm fbx rv" aria-label="Illustration: a customer messages a sample hair salon's Page late at night about opening hours and prices and the AI answers at once; asked for a bridal styling quote, it says the owner has been notified">
       <div class="lc-ph" aria-hidden="true">
         <div class="lc-top"><span class="lc-av">S</span><b>Sample Hair Salon</b><span class="lc-oa">Active now</span></div>
         <div class="lc-body">
           <span class="lc-day">Today 23:42</span>
           <div class="lc-r c"><small>23:42</small><p class="lc-m">Are you open on Sunday? How much is hair colouring?</p></div>
           <div class="lc-r a"><p class="lc-m">Yes, Sundays 11:00–20:00. Colouring starts at NT$2,200, depending on length. To book, tell us the date and time you prefer.</p><small>23:42</small></div>
+          <span class="fb-fast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 13.5h6L9 22l10-12h-6.2z"/></svg>AI · replied in seconds</span>
           <div class="lc-r c"><small>23:44</small><p class="lc-m">I am getting married next month. Can I get a quote for bridal styling?</p></div>
           <div class="lc-r a"><p class="lc-m">Bridal styling is quoted by the owner. I have notified them and they will reply here.</p><small>23:44</small></div>
           <span class="lc-note"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Owner notified · chat sent by email</span>
@@ -35,6 +37,37 @@ ld: [{"@type": "Service", "@id": "https://www.shiptolive.com/en/facebook-ai/#ser
         <div class="lc-in"><span>Aa</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h4v11H2zM8 21h9.2a2 2 0 0 0 1.9-1.4l2.3-7A2 2 0 0 0 19.5 10H14l.8-4.2A2.3 2.3 0 0 0 12.5 3L8 10z"/></svg></div>
       </div>
       <figcaption>Illustration: a sample hair salon's Page messages (sample chat)</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="video"><!-- FB-AI VIDEO GOES HERE --></section>
+
+<section class="sec dark" id="night" aria-labelledby="nt-h">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 class="h2" id="nt-h">11:42 pm. A customer messages your Page.</h2><p class="lede">One message, two outcomes.</p></div>
+    <figure class="fb-cmp" aria-label="Sample scenario: a customer messages the Page at 11:42 pm. Without AI, nobody replies until 09:10 the next day. With AI customer service, the AI answers the hours and the price at once and notifies the owner about the quote">
+      <div class="fb-col no">
+        <h3>Without AI</h3>
+        <ol class="fb-tl">
+          <li><span class="t">23:42</span><p>A customer asks: "Are you open on Sunday? How much is hair colouring?"</p></li>
+          <li><span class="t">23:43</span><p>You have closed for the day. Nobody answers.</p></li>
+          <li><span class="t">Next day 09:10</span><p>You see the message and reply.</p></li>
+          <li><p>By then, the customer may have asked another salon.</p></li>
+        </ol>
+        <p class="fb-sum"><b data-fb-min="568">9 h 28 min</b><span>the customer's wait for a first answer</span></p>
+      </div>
+      <div class="fb-col yes">
+        <h3>With AI customer service</h3>
+        <ol class="fb-tl">
+          <li><span class="t">23:42</span><p>A customer asks: "Are you open on Sunday? How much is hair colouring?"</p></li>
+          <li><span class="t">23:42</span><p>The AI answers the hours and the price from your Q&amp;A.</p></li>
+          <li><span class="t">23:44</span><p>The customer asks for a bridal styling quote. The AI notifies you and emails you the chat.</p></li>
+          <li><span class="t">Next day 09:10</span><p>You read the email and reply with the quote.</p></li>
+        </ol>
+        <p class="fb-sum"><b>Seconds</b><span>the customer's wait for a first answer</span></p>
+      </div>
+      <figcaption>Sample scenario. Times are illustrative.</figcaption>
     </figure>
   </div>
 </section>
@@ -55,7 +88,17 @@ ld: [{"@type": "Service", "@id": "https://www.shiptolive.com/en/facebook-ai/#ser
 
 <section class="sec" id="why" aria-labelledby="why-h">
   <div class="wrap why-split">
-    <div class="rv"><h2 class="h2" id="why-h">One AI for LINE and Facebook</h2><p class="lede">Some customers use LINE and some message your Page, and they ask the same things. You do not need two bots.</p></div>
+    <div class="rv"><h2 class="h2" id="why-h">One AI for LINE and Facebook</h2><p class="lede">Some customers use LINE and some message your Page, and they ask the same things. You do not need two bots.</p>
+      <figure class="fb-hub" aria-label="Illustration: one Q&amp;A feeds the replies on both LINE and Facebook Messenger">
+        <div class="fb-hub-in" aria-hidden="true">
+          <div class="fb-src"><b>Your Q&amp;A</b><span>Opening hours</span><span class="hot">Colouring from NT$2,200</span><span>Address · how to book</span></div>
+          <div class="fb-wire"><svg viewBox="0 0 400 54" preserveAspectRatio="none"><path d="M200 0 L97 54"/><path d="M200 0 L303 54"/></svg><i class="l"><b></b></i><i class="r"><b></b></i></div>
+          <div class="fb-ch line"><em>LINE</em><p class="q">How much is colouring?</p><p class="a">From NT$2,200, depending on length.</p></div>
+          <div class="fb-ch mess"><em>Messenger</em><p class="q">How much is colouring?</p><p class="a">From NT$2,200, depending on length.</p></div>
+        </div>
+        <figcaption>Illustration: change the Q&amp;A once, and the answers on LINE and Facebook both update (sample data)</figcaption>
+      </figure>
+    </div>
     <ul class="why-list">
       <li><b>One Q&amp;A</b><p>Change a price or your hours once, and LINE and Facebook both update.</p></li>
       <li><b>One dashboard</b><p>Chats, hand-offs and monthly usage from both channels in one place.</p></li>
@@ -68,7 +111,7 @@ ld: [{"@type": "Service", "@id": "https://www.shiptolive.com/en/facebook-ai/#ser
 <section class="sec alt" id="process" aria-labelledby="pr-h">
   <div class="wrap why-split">
     <div class="rv"><h2 class="h2" id="pr-h">How to start</h2><p class="lede">You bring the common questions. We do the rest.</p></div>
-    <ul class="why-list">
+    <ul class="why-list fb-steps">
       <li><b>1. Send us your common questions</b><p>About 10 questions customers ask most, with the answers. If you already use our LINE AI, skip this step.</p></li>
       <li><b>2. Authorize your Page</b><p>You grant message access with your own Facebook account. It takes about 5 minutes, needs no password sharing, and you can revoke it at any time.</p></li>
       <li><b>3. Test together</b><p>We run real questions with you and check the answers and the hand-offs.</p></li>

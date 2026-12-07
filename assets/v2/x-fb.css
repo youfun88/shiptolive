@@ -1,0 +1,103 @@
+/* /facebook-ai/ page only (zh + en). Motion is driven by x-fb.js, which adds .fbx-on (ready) and .go (in view).
+   Without JS, or with prefers-reduced-motion, x-fb.js adds nothing and everything below is visible and static. */
+
+/* Video placeholder: the section holds only an HTML comment until the explainer video is embedded. */
+#video:empty { display: none; }
+
+/* ---------- hero chat: typing dots, then the reply ---------- */
+.fb-fast { justify-self: start; display: inline-flex; align-items: center; gap: 5px; margin: -4px 0 0 4px; font-size: 11.5px; font-weight: 600; line-height: 1.3; color: #0064d1; }
+.fb-fast svg { width: 12px; height: 12px; fill: currentColor; flex: none; }
+.fb-ty { position: absolute; left: 0; bottom: 0; display: inline-flex; gap: 4px; padding: 13px 14px; background: #f0f2f5; border-radius: 18px 18px 18px 4px;
+  opacity: 0; transform: scale(.8); transform-origin: 0 100%; transition: opacity .2s ease, transform .25s ease; pointer-events: none; }
+.fb-ty i { width: 6px; height: 6px; border-radius: 50%; background: #8a8d91; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .lc.fbm.fbx-on .lc-ph .lc-r { position: relative; opacity: 1; transform: none; transition: none; }
+  .js .lc.fbm.fbx-on .lc-ph .lc-r > .lc-m, .js .lc.fbm.fbx-on .lc-ph .lc-r > small,
+  .js .lc.fbm.fbx-on .lc-ph .lc-note, .js .lc.fbm.fbx-on .lc-ph .fb-fast { opacity: 0; transform: translateY(8px); transition: none; }
+  .js .lc.fbm.fbx-on .lc-ph .lc-r.on > .lc-m, .js .lc.fbm.fbx-on .lc-ph .lc-r.on > small,
+  .js .lc.fbm.fbx-on .lc-ph .lc-note.on, .js .lc.fbm.fbx-on .lc-ph .fb-fast.on { opacity: 1; transform: none; transition: opacity .35s ease, transform .5s var(--ease); }
+  .lc-r.ty .fb-ty { opacity: 1; transform: none; }
+  .lc-r.ty .fb-ty i { animation: fb-dot 1s ease-in-out infinite; }
+  .lc-r.ty .fb-ty i:nth-child(2) { animation-delay: .15s; }
+  .lc-r.ty .fb-ty i:nth-child(3) { animation-delay: .3s; }
+}
+@keyframes fb-dot { 0%, 60%, 100% { transform: none; opacity: .55; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+/* ---------- night: the same message without AI and with AI (sample scenario) ---------- */
+.fb-cmp { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.fb-col { background: #201e1b; border: 1px solid rgba(255,255,255,.1); border-radius: var(--r); padding: 26px 26px 24px; display: flex; flex-direction: column; }
+.fb-col.yes { border-color: rgba(240,138,85,.55); }
+.fb-col h3 { font-size: 18px; color: #b9b3ab; }
+.fb-col.yes h3 { color: #f08a55; }
+.fb-tl { list-style: none; margin: 20px 0 0; padding: 0; }
+.fb-tl li { position: relative; display: grid; grid-template-columns: 66px 18px 1fr; column-gap: 10px; padding-bottom: 20px; }
+.fb-tl .t { grid-column: 1; grid-row: 1; font: 500 12.5px/1.45 var(--mono); color: #99938b; padding-top: 3px; }
+.fb-tl p { grid-column: 3; grid-row: 1; font-size: 15.5px; line-height: 1.7; color: #e9e4dd; }
+.fb-tl li::before { content: ""; grid-column: 2; grid-row: 1; justify-self: center; width: 10px; height: 10px; margin-top: 8px; border-radius: 50%; background: #6b665f; }
+.fb-tl li::after { content: ""; position: absolute; left: 84.25px; top: 22px; bottom: -4px; width: 1.5px; background: rgba(255,255,255,.14); transform-origin: 50% 0; }
+.fb-tl li:last-child::after { display: none; }
+.fb-col.yes .fb-tl li::before { background: #f08a55; }
+.fb-col.yes .fb-tl li::after { background: rgba(240,138,85,.45); }
+.fb-col.no .fb-tl li:last-child::before { background: none; border: 1.5px solid #6b665f; }
+.fb-col.no .fb-tl li:last-child p { color: #b9b3ab; }
+.fb-sum { margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.1); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.fb-sum b { font: 800 clamp(26px, 3vw, 34px)/1.15 var(--sans); letter-spacing: -.01em; color: #f3efe9; font-variant-numeric: tabular-nums; }
+.fb-col.yes .fb-sum b { color: #f08a55; }
+.fb-sum span { font-size: 14px; color: #b9b3ab; }
+.fb-cmp figcaption { grid-column: 1 / -1; font-size: 13px; color: #99938b; }
+@media (max-width: 760px) { .fb-cmp { grid-template-columns: 1fr; gap: 14px; } .fb-col { padding: 22px 18px 20px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .fb-cmp.fbx-on .fb-tl li > *, .js .fb-cmp.fbx-on .fb-tl li::before, .js .fb-cmp.fbx-on .fb-sum { opacity: 0; transform: translateY(8px); }
+  .js .fb-cmp.fbx-on .fb-tl li::after { transform: scaleY(0); }
+  .js .fb-cmp.fbx-on.go .fb-tl li > *, .js .fb-cmp.fbx-on.go .fb-tl li::before, .js .fb-cmp.fbx-on.go .fb-sum { opacity: 1; transform: none; transition: opacity .45s ease var(--d, 0s), transform .6s var(--ease) var(--d, 0s); }
+  .js .fb-cmp.fbx-on.go .fb-tl li::after { transform: none; transition: transform .5s ease calc(var(--d, 0s) + .15s); }
+  .fb-tl li:nth-child(1) { --d: .1s; } .fb-tl li:nth-child(2) { --d: .65s; } .fb-tl li:nth-child(3) { --d: 1.2s; } .fb-tl li:nth-child(4) { --d: 1.75s; }
+  .fb-sum { --d: 2.3s; }
+  .js .fb-cmp.fbx-on.go .fb-col.yes .fb-tl li:nth-child(2)::before { animation: fb-ping 1.6s ease-out 1s 2; }
+}
+@keyframes fb-ping { 0% { box-shadow: 0 0 0 0 rgba(240,138,85,.6); } 100% { box-shadow: 0 0 0 12px rgba(240,138,85,0); } }
+
+/* ---------- why: one Q&A feeding LINE and Messenger (sample data) ---------- */
+.fb-hub { margin: 30px 0 0; max-width: 420px; }
+.fb-hub-in { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+.fb-src { grid-column: 1 / -1; justify-self: center; width: min(100%, 250px); background: var(--ink); color: #f3efe9; border-radius: var(--r); padding: 13px 14px 14px; display: grid; gap: 6px; }
+.fb-src b { font-size: 13.5px; }
+.fb-src span { position: relative; font-size: 12.5px; line-height: 1.4; padding: 6px 10px; border-radius: 8px; background: #2a2724; color: #cfc9c1; }
+.fb-src .hot { color: #fff; }
+.fb-src .hot::before { content: ""; position: absolute; inset: 0; border-radius: 8px; box-shadow: 0 0 0 1.5px #f08a55; background: rgba(215,97,42,.28); opacity: 0; }
+.fb-wire { grid-column: 1 / -1; position: relative; height: 54px; }
+.fb-wire svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fb-wire path { fill: none; stroke: rgba(22,21,19,.3); stroke-width: 1.5; stroke-dasharray: 5 7; vector-effect: non-scaling-stroke; }
+.fb-wire i { position: absolute; inset: 0; opacity: 0; }
+.fb-wire i b { position: absolute; left: 50%; top: 0; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #d7612a; }
+.fb-ch { min-width: 0; background: #fff; border: 1px solid var(--hair); border-radius: var(--r); padding: 10px 10px 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.fb-ch em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--ink); display: inline-flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+.fb-ch em::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #06c755; }
+.fb-ch.mess em::before { background: #0084ff; }
+.fb-ch p { font-size: 12.5px; line-height: 1.5; color: var(--ink); padding: 6px 10px; border-radius: 13px; max-width: 100%; overflow-wrap: anywhere; }
+.fb-ch .q { align-self: flex-end; background: #a6e38a; border-bottom-right-radius: 4px; }
+.fb-ch.mess .q { background: #0084ff; color: #fff; }
+.fb-ch .a { background: #f0f2f5; border-bottom-left-radius: 4px; }
+.fb-hub figcaption { margin-top: 12px; font-size: 13px; color: var(--ink3); }
+@media (max-width: 860px) { .fb-hub { margin-top: 24px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .fb-hub.go .fb-wire path { animation: fb-dash 1.6s linear infinite; }
+  .js .fb-hub.go .hot::before { animation: fb-hot 7s ease infinite; }
+  .js .fb-hub.go .fb-wire i { animation: fb-flow-l 7s ease-in-out infinite; }
+  .js .fb-hub.go .fb-wire i.r { animation-name: fb-flow-r; }
+  .js .fb-hub.go .fb-ch .a { animation: fb-ans 7s ease infinite; }
+}
+@keyframes fb-dash { to { stroke-dashoffset: -24; } }
+@keyframes fb-hot { 0%, 3% { opacity: 0; } 8%, 22% { opacity: 1; } 32%, 100% { opacity: 0; } }
+@keyframes fb-flow-l { 0%, 12% { opacity: 0; transform: none; } 14% { opacity: 1; transform: none; } 30% { opacity: 1; transform: translate(-25.7%, 100%); } 33%, 100% { opacity: 0; transform: translate(-25.7%, 100%); } }
+@keyframes fb-flow-r { 0%, 12% { opacity: 0; transform: none; } 14% { opacity: 1; transform: none; } 30% { opacity: 1; transform: translate(25.7%, 100%); } 33%, 100% { opacity: 0; transform: translate(25.7%, 100%); } }
+@keyframes fb-ans { 0%, 30% { opacity: 0; transform: translateY(6px); } 36%, 92% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: none; } }
+
+/* ---------- how to start: rail that fills as you scroll ---------- */
+.fb-steps li { position: relative; padding-left: 38px; }
+.fb-steps li::before { content: ""; position: absolute; z-index: 1; left: 2px; top: 28px; width: 14px; height: 14px; border-radius: 50%; background: #b8501d; border: 1.5px solid #b8501d; transition: background .3s ease, border-color .3s ease, transform .45s var(--ease); }
+.fb-steps li::after { content: ""; position: absolute; left: 8.25px; top: 35px; bottom: -35px; width: 1.5px;
+  background: linear-gradient(#d7612a, #d7612a) no-repeat 0 0 / 100% calc(var(--f, 1) * 100%), rgba(22,21,19,.18); }
+.fb-steps li:last-child::after { display: none; }
+.js .fb-steps.fbx-on li:not(.on)::before { background: var(--bg2); border-color: rgba(22,21,19,.35); transform: scale(.8); }
+@media (max-width: 860px) { .fb-steps li { padding-left: 34px; } .fb-steps li::before { top: 27px; } .fb-steps li::after { top: 34px; bottom: -34px; } }
