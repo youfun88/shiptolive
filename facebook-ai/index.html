@@ -254,6 +254,38 @@ addEventListener('load',function(){setTimeout(function(){var s=document.createEl
    "mainEntity": [
     {
      "@type": "Question",
+     "name": "預約要先付錢嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不用。預約不收費，也不用留信用卡。開通並測試完成後，從開通當月才開始計費。開通前可以隨時取消預約。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Meta 審核要多久？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "時間由 Meta 決定，我們不能保證日期。審核通過後，我們會用 Email 通知您，再依預約順序安排開通。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "如果審核一直沒過，我會被收錢嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不會。沒有開通，就不會收費。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "年底前預約，但明年才開通，還是 NT$699 嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "是。2026/12/31 23:59（台灣時間）前預約，開通後月費就是 NT$699、免設定費；只要不取消，之後每個月都是 NT$699。"
+     }
+    },
+    {
+     "@type": "Question",
      "name": "AI 會亂回答嗎？",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -265,23 +297,7 @@ addEventListener('load',function(){setTimeout(function(){var s=document.createEl
      "name": "我自己在粉專收件匣回客人，AI 會插嘴嗎？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "不會。您或同事在粉專收件匣回覆後，AI 會對那位客人暫停回覆（預設 2 小時，可以調整），不會搶話。您也可以在後台對某位客人關掉 AI。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "已經在用 LINE AI 客服，還要再準備一份資料嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "不用。Facebook 和 LINE 用同一份 Q&A 和店家資料，改一次，兩邊一起更新。兩邊的對話也在同一個後台看。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "沒有 LINE 官方帳號，可以只用 Facebook 嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "可以。只開 Facebook 粉專也能用，之後要加 LINE 隨時可以加。"
+      "text": "您或同事在粉專收件匣回覆後，AI 會對那位客人暫停回覆（預設 2 小時，可以調整），這段時間不會和您同時回。您也可以在後台對某位客人關掉 AI。"
      }
     },
     {
@@ -294,10 +310,26 @@ addEventListener('load',function(){setTimeout(function(){var s=document.createEl
     },
     {
      "@type": "Question",
-     "name": "什麼時候可以開通？",
+     "name": "費用怎麼算？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "目前開放預約。Facebook 的母公司 Meta 規定，代客回覆訊息的應用程式要先通過審核；審核完成後，我們依預約順序開通。開通當月才開始計費，年底前預約一樣適用優惠價。"
+      "text": "月費 NT$790（未稅），含每月 300 位不同的客人；2026/12/31 前預約，月費 NT$699、免設定費，只要不取消，之後每個月都是 NT$699。按月計費，隨時可以取消。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "沒有 LINE 官方帳號，可以只用 Facebook 嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以。只開 Facebook 粉專也能用，之後要加 LINE 隨時可以加。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "已經在用 LINE AI 客服，還要再準備一份資料嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不用。Facebook 和 LINE 用同一份 Q&A 和店家資料，改一次，兩邊一起更新。兩邊的對話也在同一個後台看。"
      }
     },
     {
@@ -306,14 +338,6 @@ addEventListener('load',function(){setTimeout(function(){var s=document.createEl
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "這個服務目前回覆 Facebook 粉專的 Messenger 訊息。Instagram 私訊還不支援。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "費用怎麼算？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "月費 NT$790（未稅），含每月 300 位不同的客人；2026/12/31 前預約，月費 NT$699、免設定費，只要不取消，之後每個月都是 NT$699。按月計費，隨時可以取消。"
      }
     }
    ]
@@ -358,13 +382,14 @@ addEventListener('load',function(){setTimeout(function(){var s=document.createEl
     <div>
       <p class="crumbs"><a href="/">首頁</a> / 服務項目 / Facebook 粉專＋AI 客服</p>
       <h1 id="h1"><span class="ph">Facebook 粉專</span><span class="ph"><span class="la-plus">＋</span>AI 24 小時客服</span></h1>
-      <p class="sub2">客人半夜私訊粉專，也能馬上得到正確回答。</p>
-      <p class="lede">給在 Facebook 接客人的店家、美業、餐飲和工作室：我們讓 AI 回覆粉專的 Messenger 訊息。AI 只根據您提供的常見問題和答案回答；報價、客訴和它沒把握的問題，交回您手上。和 LINE AI 客服用同一份資料。</p>
+      <p class="sub2">客人半夜私訊粉專，AI 照您給的答案先回覆。</p>
+      <p class="lede">給在 Facebook 接客人的店家、美業、餐飲和工作室。客人私訊問營業時間、價格、怎麼預約，AI 幾秒內照您確認過的答案回覆。報價、客訴和它沒把握的問題，交回您手上。您在忙的時候，詢問不會放到隔天。</p>
       <div class="btns">
         <a class="pill orange" href="#contact">預約開通 <span class="arr" aria-hidden="true">→</span></a>
         <a class="pill ghost" href="#pricing">看價格</a>
       </div>
       <p class="la-from" data-promo>年底限時：月費 NT$699、免設定費・按月計費・隨時可以取消</p><template data-norm><p class="la-from">月費 NT$790・按月計費・隨時可以取消</p></template>
+      <p class="la-note">目前開放預約，預約不收費。Meta 審核通過後依預約順序開通，開通當月才開始計費，開通前可以隨時取消。</p>
     </div>
     <figure class="lc fbm fbx rv" aria-label="示意畫面：客人晚上 11 點多私訊範例美髮沙龍的粉專問營業時間與價格，AI 馬上回答；問到新娘秘書報價時，AI 回覆已通知負責人">
       <div class="lc-ph" aria-hidden="true">
@@ -430,41 +455,20 @@ addEventListener('load',function(){setTimeout(function(){var s=document.createEl
   </div>
 </section>
 
-<section class="sec" id="why" aria-labelledby="why-h">
+<section class="sec" id="process" aria-labelledby="pr-h">
   <div class="wrap why-split">
-    <div class="rv"><h2 class="h2" id="why-h">一個 AI，LINE 和 Facebook 都幫您回</h2><p class="lede">客人有的傳 LINE，有的私訊粉專，問的卻是同幾件事。不用維護兩套機器人。</p>
-      <figure class="fb-hub" aria-label="示意圖：同一份 Q&amp;A 同時提供給 LINE 和 Facebook Messenger 的回覆">
-        <div class="fb-hub-in" aria-hidden="true">
-          <div class="fb-src"><b>您的 Q&amp;A</b><span>營業時間</span><span class="hot">染髮 NT$2,200 起</span><span>地址・怎麼預約</span></div>
-          <div class="fb-wire"><svg viewBox="0 0 400 54" preserveAspectRatio="none"><path d="M200 0 L97 54"/><path d="M200 0 L303 54"/></svg><i class="l"><b></b></i><i class="r"><b></b></i></div>
-          <div class="fb-ch line"><em>LINE</em><p class="q">染髮多少錢？</p><p class="a">NT$2,200 起，依髮長調整。</p></div>
-          <div class="fb-ch mess"><em>Messenger</em><p class="q">染髮多少錢？</p><p class="a">NT$2,200 起，依髮長調整。</p></div>
-        </div>
-        <figcaption>示意圖：Q&amp;A 改一次，LINE 和 Facebook 的回答一起更新（範例資料）</figcaption>
-      </figure>
-    </div>
-    <ul class="why-list">
-      <li><b>同一份 Q&amp;A</b><p>價格或營業時間改了，改一次，LINE 和 Facebook 一起更新。</p></li>
-      <li><b>同一個後台</b><p>兩邊的對話、轉真人紀錄和每月用量，都在同一個地方看。</p></li>
-      <li><b>同一套規則</b><p>什麼能答、什麼要轉給人，兩邊一致，客人不會在不同地方得到不同答案。</p></li>
-      <li><b>只用其中一個也可以</b><p>只有粉專、沒有 LINE 官方帳號也能用；之後要加另一個，隨時可以加。</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="sec alt" id="process" aria-labelledby="pr-h">
-  <div class="wrap why-split">
-    <div class="rv"><h2 class="h2" id="pr-h">怎麼開始</h2><p class="lede">您準備常見問題，其餘我們來。</p></div>
+    <div class="rv"><h2 class="h2" id="pr-h">怎麼開始</h2><p class="lede">現在先預約，不用付款。</p></div>
     <ul class="why-list fb-steps">
-      <li><b>1. 給我們常見問題</b><p>大約 10 題客人最常問的問題和答案。已經在用 LINE AI 客服的話，這一步可以跳過。</p></li>
-      <li><b>2. 授權粉專</b><p>您用自己的 Facebook 帳號授權訊息權限，大約 5 分鐘。不用給我們密碼，隨時可以取消。</p></li>
-      <li><b>3. 一起測試</b><p>我們和您實際問一輪，確認回答正確、該轉真人的都有轉。</p></li>
-      <li><b>4. 上線，每月補強</b><p>上線後，客人問到資料裡沒有的問題，我們整理給您補上。</p></li>
+      <li><b>1. 預約（現在）</b><p>留下粉專網址和聯絡方式，不收費。我們 1–2 個工作天內回覆。</p></li>
+      <li><b>2. 給我們常見問題</b><p>大約 10 題客人最常問的問題和答案。可以趁等待審核的時候準備。</p></li>
+      <li><b>3. Meta 審核通過後，授權粉專</b><p>我們通知您。您用自己的 Facebook 帳號授權訊息權限，大約 5 分鐘，不用給密碼，隨時可以取消。</p></li>
+      <li><b>4. 一起測試，上線</b><p>我們和您實際問一輪。測過才上線，上線當月才開始計費。</p></li>
+      <li><b>5. 每月補強</b><p>客人問到資料裡沒有的問題，我們整理給您補上。</p></li>
     </ul>
   </div>
 </section>
 
-<section class="sec" id="pricing" aria-labelledby="price-h">
+<section class="sec alt" id="pricing" aria-labelledby="price-h">
   <div class="wrap">
     <div class="sec-head rv"><h2 class="h2" id="price-h">價格</h2>
       <p class="lede">價格公開，按月計費，隨時可以取消。設定由我們幫您做好、一起測過才上線。</p></div>
@@ -488,8 +492,29 @@ addEventListener('load',function(){setTimeout(function(){var s=document.createEl
       <p class="la-buy"><a class="pill sm" href="#contact">預約開通</a></p>
     </article>
     <p class="la-note">目前開放預約：Meta 完成應用程式審核後，依預約順序開通，開通當月才開始計費。付款可選銀行匯款或信用卡，另加 5% 營業稅，每筆付款由夏裕科技開立電子發票。預約前請先閱讀<a class="tlink" href="/line-ai/terms/#t16">服務條款</a>與<a class="tlink" href="/line-ai/refund/#facebook">退款與取消</a>。Facebook 粉絲專頁本身免費，一直是您的。</p>
-    <p class="la-note la-aeo"><b>已經使用 LINE AI 客服的客戶</b>：Facebook 和 LINE 共用同一份 Q&amp;A，不用重新準備資料。</p>
     <p class="la-help">還不確定？<a class="tlink" href="https://calendly.com/yufansapp/20min" target="_blank" rel="noopener">預約 20 分鐘免費諮詢</a>・<a class="tlink" href="#contact">留言問我們</a></p>
+  </div>
+</section>
+
+<section class="sec" id="why" aria-labelledby="why-h">
+  <div class="wrap why-split">
+    <div class="rv"><h2 class="h2" id="why-h">客人也傳 LINE 嗎？同一份答案，兩邊一起回</h2><p class="lede">只用 Facebook 就可以開始。之後要加 LINE 官方帳號，不用重新準備資料。</p>
+      <figure class="fb-hub" aria-label="示意圖：同一份 Q&amp;A 同時提供給 LINE 和 Facebook Messenger 的回覆">
+        <div class="fb-hub-in" aria-hidden="true">
+          <div class="fb-src"><b>您的 Q&amp;A</b><span>營業時間</span><span class="hot">染髮 NT$2,200 起</span><span>地址・怎麼預約</span></div>
+          <div class="fb-wire"><svg viewBox="0 0 400 54" preserveAspectRatio="none"><path d="M200 0 L97 54"/><path d="M200 0 L303 54"/></svg><i class="l"><b></b></i><i class="r"><b></b></i></div>
+          <div class="fb-ch line"><em>LINE</em><p class="q">染髮多少錢？</p><p class="a">NT$2,200 起，依髮長調整。</p></div>
+          <div class="fb-ch mess"><em>Messenger</em><p class="q">染髮多少錢？</p><p class="a">NT$2,200 起，依髮長調整。</p></div>
+        </div>
+        <figcaption>示意圖：Q&amp;A 改一次，LINE 和 Facebook 的回答一起更新（範例資料）</figcaption>
+      </figure>
+    </div>
+    <ul class="why-list">
+      <li><b>同一份 Q&amp;A</b><p>價格或營業時間改了，改一次，LINE 和 Facebook 一起更新。</p></li>
+      <li><b>同一個後台</b><p>兩邊的對話、轉真人紀錄和每月用量，都在同一個地方看。</p></li>
+      <li><b>同一套規則</b><p>什麼能答、什麼要轉給人，兩邊一致，客人不會在不同地方得到不同答案。</p></li>
+      <li><b>只用其中一個也可以</b><p>只有粉專、沒有 LINE 官方帳號也能用；之後要加另一個，隨時可以加。</p></li>
+    </ul>
   </div>
 </section>
 
@@ -497,14 +522,17 @@ addEventListener('load',function(){setTimeout(function(){var s=document.createEl
   <div class="wrap faqx">
     <div class="faq-l"><div class="sec-head rv"><h2 class="h2" id="faq-h">常見問題</h2></div><p class="faq-lead rv">還有問題？直接在下方留言，1–2 個工作天內回覆。</p></div>
     <div class="faq-r rv">
-      <details open><summary>AI 會亂回答嗎？</summary><p>AI 只根據您確認過的 Q&amp;A 和店家資料回答。資料裡沒有的、報價、客訴和它沒把握的問題，它會告訴客人已經請負責人回覆，並寄 Email 通知您。AI 仍可能答錯，上線前我們會和您一起測過。</p></details>
-      <details><summary>我自己在粉專收件匣回客人，AI 會插嘴嗎？</summary><p>不會。您或同事在粉專收件匣回覆後，AI 會對那位客人暫停回覆（預設 2 小時，可以調整），不會搶話。您也可以在後台對某位客人關掉 AI。</p></details>
-      <details><summary>已經在用 LINE AI 客服，還要再準備一份資料嗎？</summary><p>不用。Facebook 和 LINE 用同一份 Q&amp;A 和店家資料，改一次，兩邊一起更新。兩邊的對話也在同一個後台看。</p></details>
-      <details><summary>沒有 LINE 官方帳號，可以只用 Facebook 嗎？</summary><p>可以。只開 Facebook 粉專也能用，之後要加 LINE 隨時可以加。</p></details>
+      <details open><summary>預約要先付錢嗎？</summary><p>不用。預約不收費，也不用留信用卡。開通並測試完成後，從開通當月才開始計費。開通前可以隨時取消預約。</p></details>
+      <details><summary>Meta 審核要多久？</summary><p>時間由 Meta 決定，我們不能保證日期。審核通過後，我們會用 Email 通知您，再依預約順序安排開通。</p></details>
+      <details><summary>如果審核一直沒過，我會被收錢嗎？</summary><p>不會。沒有開通，就不會收費。</p></details>
+      <details><summary>年底前預約，但明年才開通，還是 NT$699 嗎？</summary><p>是。2026/12/31 23:59（台灣時間）前預約，開通後月費就是 NT$699、免設定費；只要不取消，之後每個月都是 NT$699。</p></details>
+      <details><summary>AI 會亂回答嗎？</summary><p>AI 只根據您確認過的 Q&amp;A 和店家資料回答。資料裡沒有的、報價、客訴和它沒把握的問題，它會告訴客人已經請負責人回覆，並寄 Email 通知您。AI 仍可能答錯，上線前我們會和您一起測過。</p></details>
+      <details><summary>我自己在粉專收件匣回客人，AI 會插嘴嗎？</summary><p>您或同事在粉專收件匣回覆後，AI 會對那位客人暫停回覆（預設 2 小時，可以調整），這段時間不會和您同時回。您也可以在後台對某位客人關掉 AI。</p></details>
       <details><summary>需要給你們粉專的密碼嗎？</summary><p>不用。您用自己的 Facebook 帳號，把粉專的訊息權限授權給我們的應用程式「Ship to Live AI」就好，大約 5 分鐘，隨時可以在 Facebook 的企業整合設定裡取消授權。</p></details>
-      <details><summary>什麼時候可以開通？</summary><p>目前開放預約。Facebook 的母公司 Meta 規定，代客回覆訊息的應用程式要先通過審核；審核完成後，我們依預約順序開通。開通當月才開始計費，年底前預約一樣適用優惠價。</p></details>
-      <details><summary>Instagram 私訊也能回嗎？</summary><p>這個服務目前回覆 Facebook 粉專的 Messenger 訊息。Instagram 私訊還不支援。</p></details>
       <details><summary>費用怎麼算？</summary><p>月費 NT$790（未稅），含每月 300 位不同的客人；2026/12/31 前預約，月費 NT$699、免設定費，只要不取消，之後每個月都是 NT$699。按月計費，隨時可以取消。</p></details>
+      <details><summary>沒有 LINE 官方帳號，可以只用 Facebook 嗎？</summary><p>可以。只開 Facebook 粉專也能用，之後要加 LINE 隨時可以加。</p></details>
+      <details><summary>已經在用 LINE AI 客服，還要再準備一份資料嗎？</summary><p>不用。Facebook 和 LINE 用同一份 Q&amp;A 和店家資料，改一次，兩邊一起更新。兩邊的對話也在同一個後台看。</p></details>
+      <details><summary>Instagram 私訊也能回嗎？</summary><p>這個服務目前回覆 Facebook 粉專的 Messenger 訊息。Instagram 私訊還不支援。</p></details>
     </div>
   </div>
 </section>
@@ -512,7 +540,7 @@ addEventListener('load',function(){setTimeout(function(){var s=document.createEl
 <section class="sec dark" id="cta" aria-labelledby="cta-h">
   <div class="wrap">
     <div class="cta-box cta-x rv" style="margin-top:0">
-      <div><h3 id="cta-h">想讓 AI 幫您回粉專私訊嗎？</h3><p>先預約，告訴我們您的粉專和客人最常問的問題。年底前預約，月費 NT$699。</p></div>
+      <div><h3 id="cta-h">先預約，開通後才開始計費</h3><p>先預約，告訴我們您的粉專和客人最常問的問題。年底前預約，月費 NT$699。</p></div>
       <div class="btns"><a class="pill" href="#contact">預約開通</a><a class="pill cta-ghost" href="https://calendly.com/yufansapp/20min" target="_blank" rel="noopener">預約 20 分鐘免費諮詢</a></div>
     </div>
     <p class="wb-other rv">也提供：<a class="tlink" href="/line-ai/">LINE 官方帳號＋AI 客服</a> ・ <a class="tlink" href="/seo-aeo-geo/">AI SEO（AEO／GEO）</a> ・ <a class="tlink" href="/website/">網站建置與數位行銷</a> ・ <a class="tlink" href="/software/">客製化軟體開發</a></p>
