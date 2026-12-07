@@ -1,0 +1,142 @@
+/* Service pages UI pass (2026-12): seo-aeo-geo, engine, website, software, crm, about.
+   Loaded per page with front matter "css: x-svc.css". Uses the site tokens only (no new colors or fonts).
+   Motion: transform and opacity only, plays once, off with prefers-reduced-motion; everything is visible without JS. */
+
+/* ---------- AI SEO hero: an AI answer that names your company (示意畫面) ---------- */
+.sx-ai { margin: 0; width: 100%; max-width: 500px; justify-self: end; }
+.sx-card { background: #fff; border: 1px solid var(--hair); border-radius: 18px; overflow: hidden; }
+.sx-top { display: flex; align-items: center; gap: 6px; padding: 11px 14px; background: var(--card); border-bottom: 1px solid var(--hair); }
+.sx-top i { width: 9px; height: 9px; border-radius: 50%; background: rgba(22,21,19,.16); }
+.sx-top span { margin-left: 8px; font: 600 12.5px/1 var(--mono); color: var(--ink2); letter-spacing: .02em; }
+.sx-top em { margin-left: auto; font: 600 11.5px/1 var(--sans); font-style: normal; color: var(--ink2); border: 1px solid var(--hair); border-radius: 999px; padding: 5px 9px; white-space: nowrap; }
+.sx-q { display: flex; justify-content: flex-end; padding: 18px 18px 0; }
+.sx-q span { max-width: 84%; background: var(--ink); color: #fff; font-size: 14.5px; font-weight: 600; line-height: 1.5; padding: 10px 14px; border-radius: 16px 16px 4px 16px; }
+.sx-a { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; padding: 16px 18px 18px; }
+.sx-av { width: 30px; height: 30px; border-radius: 50%; background: #fbeee6; display: grid; place-items: center; }
+.sx-av svg { width: 17px; height: 17px; fill: var(--accent); }
+.sx-ans { position: relative; display: grid; gap: 8px; min-width: 0; }
+.sx-dots { position: absolute; left: 0; top: 4px; display: none; gap: 5px; }
+.sx-dots b { width: 7px; height: 7px; border-radius: 50%; background: var(--ink3); }
+.sx-ln { display: block; height: 9px; border-radius: 5px; background: rgba(22,21,19,.09); }
+.sx-ln.w1 { width: 88%; margin-top: 5px; }
+.sx-ln.w2 { width: 62%; margin-bottom: 4px; }
+.sx-ans ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sx-ans li { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--hair); font-size: 14.5px; }
+.sx-ans li .n { font: 700 12px/1 var(--mono); color: var(--ink3); width: 12px; flex: none; }
+.sx-ans li b { font-weight: 600; color: var(--ink2); white-space: nowrap; }
+.sx-ans li .bar { flex: 1; height: 8px; border-radius: 4px; background: rgba(22,21,19,.08); min-width: 12px; max-width: 120px; }
+.sx-ans li.you { background: #fbeee6; border-color: var(--accent); }
+.sx-ans li.you .n { color: var(--accent-ink); }
+.sx-ans li.you .you-tag { margin: 0; font-size: 14px; background: #b8501d; color: #fff; }
+.sx-ans li.you .bar { background: rgba(215,97,42,.22); }
+.sx-cite { margin-left: auto; flex: none; font-size: 12px; font-weight: 700; line-height: 1; color: #2c7a4b; background: #dcefe0; padding: 6px 9px; border-radius: 999px; white-space: nowrap; }
+.sx-src { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; font-size: 12.5px; }
+.sx-src span { color: var(--ink2); font-weight: 600; margin-right: 2px; }
+.sx-src b { font-weight: 600; color: var(--ink2); border: 1px solid var(--hair); border-radius: 999px; padding: 3px 9px; line-height: 1.4; }
+.sx-src b.on { color: #a3441a; border-color: rgba(215,97,42,.55); background: #fbeee6; }
+.sx-c3 { display: flex; gap: 8px; padding: 12px 18px 16px; border-top: 1px solid var(--hair); background: var(--card); }
+.sx-c3 span { flex: 1; text-align: center; font: 700 12px/1 var(--mono); padding: 9px 0; border-radius: 10px; background: var(--ink); color: #fff; }
+.sx-ai figcaption { margin-top: 10px; font-size: 12.5px; line-height: 1.6; color: var(--ink2); }
+@media (max-width: 900px) { .sx-ai { justify-self: start; max-width: 460px; } }
+@media (max-width: 480px) {
+  .sx-q { padding: 14px 14px 0; } .sx-a { padding: 14px; } .sx-c3 { padding: 10px 14px 14px; }
+  .sx-ans li .bar { max-width: 56px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sx-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes sx-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes sx-pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+  @keyframes sx-dots { 0% { opacity: 0; } 15%, 80% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes sx-blink { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+  .sx-q span { animation: sx-up .4s ease-out .1s both; }
+  .sx-dots { display: flex; animation: sx-dots 1s ease-out .4s both; }
+  .sx-dots b { animation: sx-blink .5s ease-in-out 3; }
+  .sx-dots b:nth-child(2) { animation-delay: .12s; } .sx-dots b:nth-child(3) { animation-delay: .24s; }
+  .sx-ln { animation: sx-fade .3s ease-out 1.4s both; }
+  .sx-ln.w2 { animation-delay: 1.5s; }
+  .sx-ans li { animation: sx-up .45s ease-out both; }
+  .sx-ans li:nth-child(1) { animation-delay: 1.65s; } .sx-ans li:nth-child(2) { animation-delay: 1.8s; } .sx-ans li:nth-child(3) { animation-delay: 1.95s; }
+  .sx-cite { animation: sx-pop .35s ease-out 2.4s both; }
+  .sx-src { animation: sx-fade .4s ease-out 2.6s both; }
+  .sx-c3 span { animation: sx-fade .3s ease-out both; }
+  .sx-c3 span:nth-child(1) { animation-delay: 2.8s; } .sx-c3 span:nth-child(2) { animation-delay: 2.95s; } .sx-c3 span:nth-child(3) { animation-delay: 3.1s; }
+}
+
+/* ---------- AI SEO page ---------- */
+/* pain cards: line up with the heading (the list kept the browser's default indent) */
+.pain { padding: 0; }
+.pain li { display: flex; flex-direction: column; align-items: flex-start; }
+
+/* plan cards: brand orange for the recommended plan on this page, buttons on one line */
+#pricing .la-plans.la-3 .la-plan.hot { border-color: var(--accent); }
+#pricing .la-plans.la-3 .la-plan .la-tag { background: #b8501d; }
+#pricing .la-plans.la-3 .la-plan li::before { color: #2c7a4b; }
+#pricing .la-plans.la-3 .la-plan li.la-no::before { color: var(--ink3); }
+#pricing .la-plans.la-3 .la-plan ul { align-content: start; flex: 1; }
+#pricing .la-plans.la-3 .la-buy { margin-top: auto; }
+
+/* contract table: all five columns fit on a phone, no sideways scroll */
+#pricing .ps-tbl table { border: 1px solid var(--hair); }
+#pricing .ps-tbl tbody tr:last-child th, #pricing .ps-tbl tbody tr:last-child td { border-bottom: 0; }
+@media (max-width: 640px) {
+  #pricing .ps-tbl { overflow-x: visible; }
+  #pricing .ps-tbl table { table-layout: fixed; }
+  #pricing .ps-tbl th, #pricing .ps-tbl td { padding: 11px 3px; font-size: 12.5px; white-space: normal; line-height: 1.45; }
+  #pricing .ps-tbl thead th:first-child, #pricing .ps-tbl tbody th { width: 15%; padding-left: 10px; }
+  #pricing .ps-tbl thead small { font-size: 10.5px; line-height: 1.35; margin-top: 2px; }
+  #pricing .ps-tbl td { letter-spacing: -.01em; }
+}
+@media (max-width: 380px) { #pricing .ps-tbl th, #pricing .ps-tbl td { font-size: 11.5px; } }
+
+/* ---------- engine page ---------- */
+/* "details" list: label above text on phones (the 180px label column squeezed the text) */
+@media (max-width: 860px) { .eng-hero + #features .why-list li { grid-template-columns: 1fr; gap: 4px; } }
+
+/* ---------- website page ---------- */
+/* work grid: two columns on phones so eight sites are not eight screens */
+@media (max-width: 900px) {
+  .wb-work:not(.sw-work) { grid-template-columns: 1fr 1fr; gap: 22px 14px; }
+  .wb-work:not(.sw-work) b { font-size: 15.5px; line-height: 1.35; overflow-wrap: anywhere; }
+  .wb-work:not(.sw-work) span:not(.sr-only) { font-size: 13px; line-height: 1.5; }
+  .wb-work:not(.sw-work) .wb-bar span { font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .wb-work:not(.sw-work) .wb-bar i { width: 6px; height: 6px; flex: none; }
+  .wb-work:not(.sw-work) .wb-bar { padding-left: 8px; padding-right: 8px; gap: 4px; }
+}
+@media (min-width: 601px) and (max-width: 900px) { .wb-work:not(.sw-work) { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---------- CRM page: comparison tables become one card per product on phones ---------- */
+@media (max-width: 700px) {
+  .crm-tbl, .crm-tbl tbody, .crm-tbl tr, .crm-tbl th, .crm-tbl td { display: block; width: auto; }
+  .crm-tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .crm-tbl tbody tr { background: var(--card); border: 1px solid var(--hair); border-radius: var(--r); padding: 14px 16px 6px; margin-top: 12px; }
+  .crm-tbl tbody th { width: auto; padding: 0 0 10px; font-size: 17px; border-bottom: 1px solid var(--hair); overflow-wrap: normal; }
+  .crm-tbl tbody th .crm-pick { margin: 0 0 0 8px; vertical-align: 2px; }
+  .crm-tbl tbody td { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; padding: 9px 0; font-size: 14.5px; overflow-wrap: normal; }
+  .crm-tbl tbody td::before { content: attr(data-l); font-size: 12.5px; font-weight: 600; color: var(--ink2); line-height: 1.85; }
+  .crm-tbl tbody td:last-child, .crm-tbl tbody tr:last-child td:last-child { border-bottom: 0; }
+  .crm-tbl tbody tr:last-child th { border-bottom: 1px solid var(--hair); }
+  .crm-tbl tbody tr:last-child td { border-bottom: 1px solid var(--hair); }
+  :lang(en) .crm-tbl tbody td { grid-template-columns: 96px minmax(0, 1fr); }
+}
+
+/* ---------- about page: process steps as compact rows on phones ---------- */
+@media (max-width: 640px) {
+  .ab-steps.start6 { row-gap: 8px; }
+  .ab-steps.start6 li { grid-template-columns: 34px minmax(0, 1fr); column-gap: 12px; row-gap: 2px; padding: 14px 16px; align-items: center; }
+  .ab-steps.start6 li .s-n { grid-row: 1 / span 2; align-self: start; }
+  .ab-steps.start6 li p { grid-column: 2; }
+}
+
+/* ---------- shared: hover and focus feedback (pointer devices only) ---------- */
+@media (hover: hover) {
+  .pain li, #pricing .la-plan, .wb-work .wb-frame, .metric2 > div { transition: transform .25s ease-out, border-color .2s ease-out; }
+  .pain li:hover, .metric2 > div:hover { border-color: rgba(22,21,19,.28); }
+  .wb-work a:hover .wb-frame { transform: translateY(-3px); }
+  #pricing .la-plan:hover { transform: translateY(-3px); }
+  .faq-r summary { transition: color .15s ease-out; }
+  .faq-r summary:hover { color: #a3441a; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wb-work a:hover .wb-frame, #pricing .la-plan:hover { transform: none; }
+}
