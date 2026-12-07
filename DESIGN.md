@@ -33,7 +33,9 @@ Warm paper + ink + one orange, flat illustration and real product UI. Brand colo
 
 - **Fonts:** Inter (Latin) + PingFang TC / Noto Sans TC (CJK). Mono (`ui-monospace`) only for small data labels.
 - **Type scale:** home H1 52, inner H1 44 (EN 40), H2 34, H3 18–21, lede 17–18, body 16–17, captions 12.5–13.5 (px, clamped down on phones).
-- **Radius:** 14px cards (`--r`), 999px pills/buttons only.
+- **Radius:** 14px cards (`--r`), 999px pills/buttons only. Small steps: `--r-sm` 8, `--r-md` 12, `--r-lg` 18, `--r-pill`.
+- **CSS tokens added 2026-12:** `--accent-fill` (#b8501d) and `--accent-fill-hover` (#9c4317) for orange fills with white text, `--accent-tint`, `--ok`, `--ok-tint`, `--err`, `--focus` (focus ring; lighter inside dark sections), `--shadow-1`, `--shadow-2` (hover lift), `--shadow-pop` (menus), `--ease-out`, `--dur-1` .16s, `--dur-2` .24s, `--dur-3` .4s.
+- **Chinese text:** headings h2/h3 use `text-wrap: balance`, body text `text-wrap: pretty` and `line-break: strict`; no negative letter-spacing on Chinese headings; ledes max 40em.
 - **Edges:** defined 1px border; no large diffuse shadow on bordered elements.
 - **Spacing:** section padding `clamp(64px, 9vw, 120px)`; tight within groups, generous between sections.
 
@@ -43,9 +45,10 @@ Warm paper + ink + one orange, flat illustration and real product UI. Brand colo
 - **Layouts:** do not stack identical 3-card grids back to back; vary with split layouts (statement left, list right), timelines, and real UI.
 - **Numbers:** 01/02/03 markers only for real sequences (process steps).
 - **Proof:** real product UI (dashboards, the monthly-check chart) over illustration. Demo data is always labeled 示範資料 / 示範案例; client names and numbers only with written consent.
-- **Motion:** entrance motion only on key visuals (demo console, dashboard, charts, loop). Text and cards are visible at rest. No marquees, with one exception: the home page client logo row drifts slowly left (Yufan's request, 2026-11-17); it keeps moving on hover (his call) and is a static wrapped row with `prefers-reduced-motion` or without JS. Respect `prefers-reduced-motion`.
+- **Motion:** blocks marked `.rv` rise 12px and fade in once when they scroll into view (0.4s, ease-out, transform and opacity only); `.rv-group` staggers its direct children; `.rv-fade` is fade only. Key visuals (demo console, dashboard, charts, loop) keep their own longer entrance. Hero content never fades from 0 (LCP). Clickable cards (`a.card`, `.lift`) lift 3px on hover. The header gets a shadow after scrolling and does not change height. Nothing is hidden without JS, with reduced motion or in print. No marquees, with one exception: the home page client logo row drifts slowly left (Yufan's request, 2026-11-17); it keeps moving on hover (his call) and is a static wrapped row with `prefers-reduced-motion` or without JS. Respect `prefers-reduced-motion`.
 - **CTAs:** one primary (orange `#b8501d`) per block; secondary is outlined.
 - **Accessibility:** WCAG AA contrast, visible focus, 44px targets on phones, labels on every input.
+- **States:** every button, link, input and FAQ row has hover, focus and (where it applies) disabled styles in site.css. Disabled buttons: `:disabled`, `aria-disabled="true"` or `.is-disabled` on `.pill`.
 
 ## Slop audit
 
@@ -55,3 +58,4 @@ Warm paper + ink + one orange, flat illustration and real product UI. Brand colo
 
 - 2026-11-13: created.
 - 2026-11-17: client names row became a logo row (`assets/v2/img/clients/`, transparent WebP, light-background versions of the dark logos). Each logo sets its own height with `--h` so marks and wordmarks look the same size. Logos are not links unless 「客戶 Logo 連結」 is on in the admin (then new tab + `rel="nofollow noopener"`, added by `x-a.js`).
+- 2026-12-07: system pass (site.css end block). Tokens above, one set of component states, FAQ marker rotates, custom select arrow, phone menu with dividers and a burger that turns into a close mark, footer with the logo mark, motion kit (`.rv`, `.rv-group`, `.rv-fade`, `.lift`). This replaces the 2026-11-13 rule that text and cards never animate in.

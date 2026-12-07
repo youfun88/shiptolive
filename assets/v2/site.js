@@ -6,10 +6,14 @@
 
   // phone menu
   var hdr = $('.hdr'), burger = $('.burger');
-  if (burger) burger.addEventListener('click', function () {
-    var open = hdr.classList.toggle('open');
-    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
+  function menu(open) { if (!hdr) return; hdr.classList.toggle('open', open); if (burger) burger.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  if (burger) burger.addEventListener('click', function () { menu(!hdr.classList.contains('open')); });
+  // header gets a soft shadow once the page has scrolled (no size change, so nothing below it moves)
+  if (hdr) {
+    var tick = false, setScrolled = function () { tick = false; hdr.classList.toggle('scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(setScrolled); } }, { passive: true });
+    setScrolled();
+  }
   // services dropdown (click / keyboard)
   $$('.dd > button').forEach(function (b) {
     b.addEventListener('click', function (e) {
@@ -19,11 +23,11 @@
     });
   });
   document.addEventListener('click', function () { $$('.dd.open').forEach(function (d) { d.classList.remove('open'); $('button', d).setAttribute('aria-expanded', 'false'); }); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { $$('.dd.open').forEach(function (d) { d.classList.remove('open'); }); if (hdr) hdr.classList.remove('open'); } });
-  $$('.nav a').forEach(function (a) { a.addEventListener('click', function () { if (hdr) hdr.classList.remove('open'); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { $$('.dd.open').forEach(function (d) { d.classList.remove('open'); $('button', d).setAttribute('aria-expanded', 'false'); }); menu(false); } });
+  $$('.nav a').forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
 
   // reveals
-  var rv = $$('.rv');
+  var rv = $$('.rv, .rv-group');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
     rv.forEach(function (el) { io.observe(el); });
