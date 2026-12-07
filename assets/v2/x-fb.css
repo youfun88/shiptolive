@@ -101,3 +101,8 @@
 .fb-steps li:last-child::after { display: none; }
 .js .fb-steps.fbx-on li:not(.on)::before { background: var(--bg2); border-color: rgba(22,21,19,.35); transform: scale(.8); }
 @media (max-width: 860px) { .fb-steps li { padding-left: 34px; } .fb-steps li::before { top: 27px; } .fb-steps li::after { top: 34px; bottom: -34px; } }
+
+/* Explainer video */
+.fb-video { margin: 0; }
+.fb-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; background: #161513; box-shadow: 0 10px 40px rgba(0,0,0,.12); }
+.fb-video figcaption { margin-top: 10px; font-size: 13px; color: #6b665e; }
