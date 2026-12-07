@@ -103,3 +103,18 @@
     draw();
   });
 })();
+
+/* 「預約開通」 opens the admin reservation checkout (no payment) once it is open
+   (GET /api/subscribe/status → {fb}). Until then, or if the request fails, the buttons keep going to #contact. */
+(function () {
+  var btns = document.querySelectorAll('a[data-fb-reserve]');
+  if (!btns.length || !window.fetch) return;
+  var api = 'https://admin.shiptolive.com';
+  fetch(api + '/api/subscribe/status', { credentials: 'omit' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (s) {
+      if (!s || s.fb !== true) return;
+      for (var i = 0; i < btns.length; i++) btns[i].href = api + '/subscribe/facebook';
+    })
+    .catch(function () {});
+})();
