@@ -24,6 +24,20 @@
 .lc-in span { display: block; padding: 9px 14px; border-radius: 999px; background: #f1f1f1; color: #8a8782; font-size: 13.5px; }
 .lc figcaption { margin-top: 12px; font-size: 13px; color: var(--ink3); text-align: center; }
 @media (max-width: 600px) { .lc-in { display: none; } .lc-m { font-size: 14px; } }
+/* Messenger look for /facebook-ai/: white thread, blue customer bubbles, grey Page replies */
+.lc.fbm .lc-body { background: #fff; }
+.lc.fbm .lc-av { background: #0866ff; }
+.lc.fbm .lc-oa { background: none; color: #65686c; font-weight: 500; padding: 0; display: inline-flex; align-items: center; gap: 6px; }
+.lc.fbm .lc-oa::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #31a24c; }
+.lc.fbm .lc-day { background: none; color: #65686c; }
+.lc.fbm .lc-r small { color: #8a8d91; }
+.lc.fbm .lc-r.c .lc-m { background: #0084ff; color: #fff; border-radius: 18px 18px 4px 18px; }
+.lc.fbm .lc-r.a .lc-m { background: #f0f2f5; border-radius: 18px 18px 18px 4px; }
+.lc.fbm .lc-note { color: #0064d1; background: #e7f3ff; }
+.lc.fbm .lc-in { display: flex; align-items: center; gap: 10px; }
+.lc.fbm .lc-in span { flex: 1; background: #f0f2f5; color: #65686c; }
+.lc.fbm .lc-in svg { width: 24px; height: 24px; fill: #0084ff; flex: none; }
+@media (max-width: 600px) { .lc.fbm .lc-in { display: none; } }
 @media (prefers-reduced-motion: no-preference) {
   .js .lc .lc-r, .js .lc .lc-note { opacity: 0; transform: translateY(8px); }
   .js .lc.in .lc-r, .js .lc.in .lc-note { opacity: 1; transform: none; transition: opacity .4s ease, transform .5s var(--ease); }
