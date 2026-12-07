@@ -80,9 +80,9 @@
   };
   // during the zh year-end offer the suggestion shows the offer price too
   if (!en) {
-    var P = { starter: ['NT$1,190／月，免設定費', 'NT$699／月（原價 NT$1,190），免設定費'],
-              light: ['NT$2,490／月', 'NT$699／月（原價 NT$2,490），免設定費'],
-              standard: ['NT$4,900／月', 'NT$699／月（原價 NT$4,900），免設定費'] };
+    var P = { starter: ['NT$1,190／月，免設定費', '前 12 個月 NT$699／月（第 13 個月起 NT$1,190／月），免設定費'],
+              light: ['NT$2,490／月', '前 12 個月 NT$699／月（第 13 個月起 NT$2,490／月），免設定費'],
+              standard: ['NT$4,900／月', '前 12 個月 NT$699／月（第 13 個月起 NT$4,900／月），免設定費'] };
     var promoT = {};
     for (var pk in P) promoT[pk] = [T[pk][0], T[pk][1].replace(P[pk][0], P[pk][1])];
   }
