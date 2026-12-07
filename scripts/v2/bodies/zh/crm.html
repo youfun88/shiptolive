@@ -2,7 +2,7 @@
 title: 網站後台與 CRM 建置：用 Payload CMS 自己更新網站｜夏裕科技
 description: 夏裕科技用開源的 Payload CMS 幫企業建置網站後台：Banner、最新消息、商品、門市據點與 SEO 都能自己更新，草稿預覽、版本紀錄、權限控管。也協助挑選與串接 CRM（HubSpot、Zoho、漸強 CRESCLAB、Omnichat）。依專案報價。
 crumb: 網站後台與 CRM 建置
-css: x-crm.css
+css: x-crm.css, x-svc.css
 ld: [{"@type": "Service", "name": "網站後台與 CRM 建置", "serviceType": "Website CMS and CRM setup", "provider": {"@id": "https://www.shiptolive.com/#org"}, "areaServed": [{"@type": "Country", "name": "Taiwan"}, {"@type": "Country", "name": "United States"}], "url": "https://www.shiptolive.com/crm/", "description": "用開源的 Payload CMS 建置網站後台，讓員工自己更新內容；並協助挑選、導入與串接 CRM。依專案報價。", "@id": "https://www.shiptolive.com/crm/#service"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "CMS 和 CRM 有什麼不同？", "acceptedAnswer": {"@type": "Answer", "text": "CMS 管網站內容，例如 Banner、最新消息、商品和門市；CRM 管客戶，例如會員資料、聯絡紀錄和行銷名單。很多企業兩個都需要，我們可以讓兩邊互相串接。"}}, {"@type": "Question", "name": "Payload CMS 安全嗎？", "acceptedAnswer": {"@type": "Answer", "text": "Payload 是 MIT 授權的開源軟體，程式碼公開。密碼以 PBKDF2 加鹽雜湊儲存，連續輸錯 5 次會鎖定 10 分鐘，每種內容、甚至每個欄位都能設定誰可以看、誰可以改。沒有系統是百分之百安全，我們也會協助管理帳號、權限與更新。"}}, {"@type": "Question", "name": "不會寫程式的員工也能用嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。後台是中文介面，像填表單一樣更新內容，圖片上傳後自動壓縮。交付時我們會做教育訓練。"}}, {"@type": "Question", "name": "舊網站的資料可以搬過來嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。文章、圖片、商品和門市資料都能整批搬入，不用一筆一筆重打。"}}, {"@type": "Question", "name": "費用怎麼算？", "acceptedAnswer": {"@type": "Answer", "text": "Payload 本身免授權費。建置依內容種類與搬家的資料量報價，上線後另有主機與維護月費。CRM 的訂閱費由您直接付給 CRM 廠商，我們收導入與串接費用。"}}]}]
 -->
 <section class="hero page hx" aria-labelledby="h1">
@@ -119,10 +119,10 @@ ld: [{"@type": "Service", "name": "網站後台與 CRM 建置", "serviceType": "
       <table class="cmp crm-tbl">
         <thead><tr><th scope="col">名稱</th><th scope="col">類型</th><th scope="col">適合</th><th scope="col">費用</th><th scope="col">要注意的地方</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Payload CMS<span class="crm-pick">我們推薦</span></th><td>開源，架在自己的主機</td><td>想要網站快、後台好用、之後要串接其他系統</td><td>軟體免費，付主機費</td><td>需要工程師建置與維護</td></tr>
-          <tr><th scope="row">WordPress</th><td>開源，最普及</td><td>部落格、預算有限、要自己找現成佈景</td><td>軟體免費，付主機與外掛費</td><td>外掛多，要定期更新，否則容易有資安問題</td></tr>
-          <tr><th scope="row">Strapi</th><td>開源，獨立後台</td><td>已經有前端團隊、只需要內容 API</td><td>軟體免費，付主機費</td><td>後台與網站分兩套，要多維護一台主機</td></tr>
-          <tr><th scope="row">Sanity</th><td>雲端代管</td><td>不想管主機、多人同時編輯</td><td>有免費方案，超過用量或人數再付費</td><td>內容存在 Sanity 的雲端</td></tr>
+          <tr><th scope="row">Payload CMS<span class="crm-pick">我們推薦</span></th><td data-l="類型">開源，架在自己的主機</td><td data-l="適合">想要網站快、後台好用、之後要串接其他系統</td><td data-l="費用">軟體免費，付主機費</td><td data-l="要注意的地方">需要工程師建置與維護</td></tr>
+          <tr><th scope="row">WordPress</th><td data-l="類型">開源，最普及</td><td data-l="適合">部落格、預算有限、要自己找現成佈景</td><td data-l="費用">軟體免費，付主機與外掛費</td><td data-l="要注意的地方">外掛多，要定期更新，否則容易有資安問題</td></tr>
+          <tr><th scope="row">Strapi</th><td data-l="類型">開源，獨立後台</td><td data-l="適合">已經有前端團隊、只需要內容 API</td><td data-l="費用">軟體免費，付主機費</td><td data-l="要注意的地方">後台與網站分兩套，要多維護一台主機</td></tr>
+          <tr><th scope="row">Sanity</th><td data-l="類型">雲端代管</td><td data-l="適合">不想管主機、多人同時編輯</td><td data-l="費用">有免費方案，超過用量或人數再付費</td><td data-l="要注意的地方">內容存在 Sanity 的雲端</td></tr>
         </tbody>
       </table>
     </div>
@@ -131,10 +131,10 @@ ld: [{"@type": "Service", "name": "網站後台與 CRM 建置", "serviceType": "
       <table class="cmp crm-tbl">
         <thead><tr><th scope="col">名稱</th><th scope="col">類型</th><th scope="col">適合</th><th scope="col">費用</th><th scope="col">要注意的地方</th></tr></thead>
         <tbody>
-          <tr><th scope="row">HubSpot CRM</th><td>國際通用 CRM</td><td>B2B、用 Email 和表單經營客戶</td><td>有免費方案，進階功能另收費</td><td>行銷自動化等進階功能費用較高</td></tr>
-          <tr><th scope="row">Zoho CRM</th><td>國際通用 CRM</td><td>中小企業、業務團隊追案</td><td>有免費方案（人數有限），付費方案依人數計費</td><td>功能多，第一次設定要花時間</td></tr>
-          <tr><th scope="row">漸強 CRESCLAB</th><td>台灣 LINE 會員經營</td><td>客人主要在 LINE、要做會員綁定、集點、分眾推播</td><td>洽廠商報價</td><td>LINE 訊息費另計</td></tr>
-          <tr><th scope="row">Omnichat</th><td>全通路對話與會員</td><td>LINE、Facebook、網站客服都要整合在一起</td><td>洽廠商報價，依聯絡人數與帳號數計費</td><td>LINE、WhatsApp 的 API 與訊息費另計</td></tr>
+          <tr><th scope="row">HubSpot CRM</th><td data-l="類型">國際通用 CRM</td><td data-l="適合">B2B、用 Email 和表單經營客戶</td><td data-l="費用">有免費方案，進階功能另收費</td><td data-l="要注意的地方">行銷自動化等進階功能費用較高</td></tr>
+          <tr><th scope="row">Zoho CRM</th><td data-l="類型">國際通用 CRM</td><td data-l="適合">中小企業、業務團隊追案</td><td data-l="費用">有免費方案（人數有限），付費方案依人數計費</td><td data-l="要注意的地方">功能多，第一次設定要花時間</td></tr>
+          <tr><th scope="row">漸強 CRESCLAB</th><td data-l="類型">台灣 LINE 會員經營</td><td data-l="適合">客人主要在 LINE、要做會員綁定、集點、分眾推播</td><td data-l="費用">洽廠商報價</td><td data-l="要注意的地方">LINE 訊息費另計</td></tr>
+          <tr><th scope="row">Omnichat</th><td data-l="類型">全通路對話與會員</td><td data-l="適合">LINE、Facebook、網站客服都要整合在一起</td><td data-l="費用">洽廠商報價，依聯絡人數與帳號數計費</td><td data-l="要注意的地方">LINE、WhatsApp 的 API 與訊息費另計</td></tr>
         </tbody>
       </table>
     </div>
