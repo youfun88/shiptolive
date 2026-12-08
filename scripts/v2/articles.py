@@ -58,10 +58,10 @@ SECTIONS = {
     'line': {
         'zh': dict(parent=('LINE 官方帳號＋AI 客服', '/line-ai/'), about='/line-ai/#service',
                    related=[('/line-ai/', 'LINE 官方帳號＋AI 24 小時客服', '方案、價格、AI 會做與不會做的事，以及 LINE 內建 AI 和我們的比較。'),
-                            ('/line-ai/demo/', '免費體驗 LINE AI 客服', '選您的行業，拿一組體驗碼，用 LINE 或網頁問 AI。不用留資料。'),
+                            ('/line-ai/demo/', '免費示範 LINE AI 客服', '選您的行業，拿一組體驗碼，用 LINE 或網頁問 AI。不用留資料。'),
                             ('/ai-search/clinics/', '診所怎麼讓 AI 推薦？', '病患問 ChatGPT 找診所時，怎麼讓 AI 找到您。')],
-                   cta=('想先看看 AI 怎麼回答 <span class="you-tag">您的客人</span>？', '用免費體驗輸入您的問答，拿體驗碼在 LINE 上直接問 AI；或加我們的 LINE 官方帳號 @680uqtou，問問看我們自己的 AI 客服。',
-                        _LINE_BTN.format(demo='/line-ai/demo/', try_='免費體驗 LINE AI 客服', line='加 LINE @680uqtou'))),
+                   cta=('想先看看 AI 怎麼回答 <span class="you-tag">您的客人</span>？', '用免費示範輸入您的問答，拿體驗碼在 LINE 上直接問 AI；或加我們的 LINE 官方帳號 @680uqtou，問問看我們自己的 AI 客服。',
+                        _LINE_BTN.format(demo='/line-ai/demo/', try_='免費示範 LINE AI 客服', line='加 LINE @680uqtou'))),
         'en': dict(parent=('LINE AI customer service', '/en/line-ai/'), about='/line-ai/#service',
                    related=[('/en/line-ai/', 'LINE Official Account + 24/7 AI customer service', 'Plans, prices, what the AI does and doesn\'t do, and how it compares with LINE\'s built-in AI.'),
                             ('/en/line-ai/demo/', 'Try the LINE AI assistant free', 'Pick your industry, get a code, and ask the AI on LINE or on the page. No sign-up.'),
