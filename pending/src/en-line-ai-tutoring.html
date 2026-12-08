@@ -1,0 +1,122 @@
+<!--
+slug: line-ai-tutoring
+section: line
+path: /en/line-ai/tutoring/
+pair: /line-ai/tutoring/
+draft: true
+title: Can a Tutoring Center's LINE Auto-Reply to Parents? | Ship to Live
+description: Parents ask tutoring centers about classes, fees, trial lessons and seats on LINE. What AI can answer, how to keep seats current, and what staff should handle.
+h1: Can a tutoring center use AI to answer parents on LINE? And which questions should a person answer?
+dek: Yes. Classes and grade levels, class times, how fees work, trial lessons, absence and make-up rules, and the address and pick-up are fixed answers, so the AI can reply. Keep open seats in a Google Sheet and the AI can answer "is there still a place?". A child's grades and progress, refunds, complaints, and parents who want a teacher go to the front desk or the teacher.
+category: Setup guide
+order: 53
+date: 2026-12-09
+hero: /assets/v2/img/ai-search/line-ai-tutoring.webp
+hero_sm: /assets/v2/img/ai-search/line-ai-tutoring-sm.webp
+og: /assets/v2/img/ai-search/line-ai-tutoring-og.jpg
+hero_alt: Two children leaning over a table, one writing in an exercise book with a pen
+hero_credit: Photo by Andrew Ebrahim on Unsplash
+hero_credit_url: https://unsplash.com/@sdb_sjbc?utm_source=ship_to_live&utm_medium=referral
+ld: [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a tutoring center's LINE Official Account use AI to answer parents?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Questions with fixed answers, such as classes and grade levels, class times, how fees work, trial lessons, absence and make-up rules, and the address and pick-up, the AI answers from the information the center provides. A child's grades and progress, refunds, complaints, and parents who want a teacher are not answered by the AI; it notifies the front desk or the owner to take over."}}, {"@type": "Question", "name": "Can the AI answer \"is there still a place in this class?\"", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if open seats are somewhere the AI can read. The simplest way is a Google Sheet where the front desk updates the seats left in each class, and the AI answers from it. On Ship to Live's plans, Light and above can read a Google Sheet. Enrollment and payment are still confirmed by the front desk; the AI does not enroll students itself."}}, {"@type": "Question", "name": "If a parent asks about their child's grades or progress, will the AI answer?", "acceptedAnswer": {"@type": "Answer", "text": "No. The AI only reads information the center provides and that can be public, such as classes, times and rules. It cannot see students' grades, attendance or personal details. When a parent asks about their child, the AI says a teacher or the front desk has been notified, and a person replies."}}, {"@type": "Question", "name": "Can teachers still reply to parents themselves?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On Ship to Live's plans, when a person is needed the owner gets an email with the conversation, and the front desk or a teacher can reply to the parent at any time from the LINE Official Account app on a phone or from chat.line.biz on a computer."}}, {"@type": "Question", "name": "How much does LINE AI auto-reply cost for a tutoring center?", "acceptedAnswer": {"@type": "Answer", "text": "Replies to messages parents send use LINE's free reply messages, so answering costs nothing extra on LINE; only frequent broadcasts to all parents need a paid LINE Official Account plan. Ship to Live's LINE AI plans start at $39 a month (Starter, no setup fee), billed monthly, cancel any time. To have the AI read open seats from a Google Sheet, choose Light ($79 a month) or above; with many classes and questions and monthly Q&A updates, choose Standard. Current offers and plan details are on plans and prices."}}]}]
+-->
+<div class="tldr">
+  <b>Key points</b>
+  <ul>
+    <li>Parents ask about six things most: <strong>classes and grade levels, class times, fees, trial lessons, absences and make-up classes, and the address and pick-up</strong>. These have fixed answers, so the AI can reply first.</li>
+    <li>Open seats: keep them in a <strong>Google Sheet</strong> the front desk updates, and the AI can answer "is there still a place?". Enrollment and payment are still confirmed by the front desk.</li>
+    <li>Always hand over: <strong>a child's grades and progress, refunds, complaints, and parents who want a teacher</strong>. The AI cannot see students' personal details.</li>
+    <li>Class cancelled or moved? Write one line in today's notices and the AI answers with it the same day.</li>
+  </ul>
+</div>
+
+<nav class="toc" aria-label="Contents">
+  <b>Contents</b>
+  <ol>
+    <li><a href="#questions">What do parents ask a tutoring center on LINE?</a></li>
+    <li><a href="#ai">Which questions can the AI answer?</a></li>
+    <li><a href="#seats">How does the AI handle open seats and enrollment?</a></li>
+    <li><a href="#changes">What about cancelled classes, absences and make-up classes?</a></li>
+    <li><a href="#handoff">When must a teacher or the front desk take over?</a></li>
+    <li><a href="#sample">Sample tutoring center Q&amp;A</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ol>
+</nav>
+
+<h2 id="questions">What do parents ask a tutoring center on LINE?</h2>
+<p>Tutoring centers get most LINE messages in the evening and at weekends, when parents finish work and children finish school. Most are about:</p>
+<ul>
+  <li><strong>Classes:</strong> "Do you have a grade 8 math class?" "Is it ahead of school or review?" "How many students per class?"</li>
+  <li><strong>Times:</strong> "What time is the Wednesday class?" "Are there extra classes before exams?"</li>
+  <li><strong>Fees:</strong> "How are fees calculated?" "Are materials extra?" "Can we pay in installments?"</li>
+  <li><strong>Trial lessons:</strong> "Can my child try a class first? Do we need to book?"</li>
+  <li><strong>Absences and make-up classes:</strong> "My child is sick. Can they make up the class?"</li>
+  <li><strong>Address, getting there, pick-up:</strong> "Is there parking nearby?" "How long can my child wait at the door after class?"</li>
+</ul>
+<p>Most of these answers are already in your enrollment brochure or class rules. Turning them into questions and answers is the first step to auto-replies.</p>
+
+<h2 id="ai">Which tutoring center questions on LINE can the AI answer?</h2>
+<p>A simple test: <strong>if the answer is the same for every parent, the AI can answer it. If it depends on this student or this family, a person should.</strong></p>
+<table>
+  <thead><tr><th>Question</th><th>Who answers</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>Class content, grade levels, class size</td><td>AI</td><td>Already written in your brochure.</td></tr>
+    <tr><td>Class times, how fees work, materials</td><td>AI</td><td>Fixed rules; written clearly, they are hard to get wrong.</td></tr>
+    <tr><td>Trial lessons, absence and make-up rules</td><td>AI explains the rules; booking a time goes to the front desk</td><td>The rules are fixed; times depend on teachers' schedules.</td></tr>
+    <tr><td>Open seats</td><td>AI (from a sheet)</td><td>The front desk updates the sheet; the AI answers from it.</td></tr>
+    <tr><td>Which class suits my child, their level</td><td>Teacher</td><td>Depends on the child, usually after a test or a talk.</td></tr>
+    <tr><td>Grades, attendance, behavior in class</td><td>Teacher or front desk</td><td>Students' personal details: the AI can't see them and shouldn't answer.</td></tr>
+    <tr><td>Refunds, changing class, complaints</td><td>Owner</td><td>Money and agreements need a person.</td></tr>
+  </tbody>
+</table>
+<p>LINE's built-in keyword replies and AI chatbot can also answer a few fixed questions; for a full comparison of the three approaches, see <a href="/en/line-ai/guide/">how to choose and set up LINE AI customer service</a>. Whichever you use, check your old keyword auto-replies before going live, so a parent doesn't get two answers to one message.</p>
+
+<h2 id="seats">How does the AI handle open seats and enrollment?</h2>
+<p>"Is there still a place in this class?" is the question tutoring centers get most and answer wrong most, because seats change every day. Two ways to handle it:</p>
+<ol class="steps-n">
+  <li><strong>Seats rarely change:</strong> put them in your Q&amp;A, for example "The Wednesday grade 8 math class is full; the Saturday class has places", and update it when it changes.</li>
+  <li><strong>Seats change often:</strong> keep a Google Sheet with one row per class: class, time, seats left. The front desk edits the sheet and the AI reads the latest number when it answers. On Ship to Live's plans, Light and above can read a Google Sheet.</li>
+</ol>
+<p>The AI doesn't handle enrollment or payment itself. It explains how to enroll (online form, in person or by phone), or asks the parent for the child's grade and the class they want, then notifies the front desk to follow up. That way it never clashes with the front desk's enrollment list, and never touches parents' payment details.</p>
+
+<h2 id="changes">What about cancelled classes, absences and make-up classes?</h2>
+<ul>
+  <li><strong>Typhoon closures, a teacher off sick, a moved class:</strong> on Ship to Live's plans, write one line in today's notices, such as "Classes cancelled today for the typhoon; make-up times to follow", and the AI takes it into account. Also send a LINE broadcast to all parents: the AI only answers the people who ask.</li>
+  <li><strong>A student's absence:</strong> the AI can explain the absence and make-up rules and ask for the child's name, class and the date, then notify the front desk to record it. It never says "your absence is recorded" on its own.</li>
+  <li><strong>Extra exam classes, winter and summer classes:</strong> add them to the Q&amp;A or sheet once times are set. Until then, the AI says "we'll let you know once times are confirmed" instead of guessing.</li>
+</ul>
+
+<h2 id="handoff">When must a teacher or the front desk take over?</h2>
+<p>In these cases the AI tells the parent "a teacher / the front desk has been notified and will reply soon", and notifies the owner:</p>
+<ul>
+  <li><strong>The child's learning:</strong> grades, progress in class, which class suits them.</li>
+  <li><strong>Refunds, changing class, pausing:</strong> these involve money and your agreement with the family, so the owner handles them under your rules.</li>
+  <li><strong>Complaints:</strong> the AI asks for the child's name and class, and the owner takes it from there.</li>
+  <li><strong>Parents who ask for a specific teacher, or say "I want to talk to a person".</strong></li>
+  <li><strong>Anything not in your information.</strong> The AI doesn't guess or promise anything that isn't there.</li>
+</ul>
+<p>On Ship to Live's plans, a hand-off sends the owner an email with the conversation, and the front desk or a teacher replies to the parent from the LINE Official Account app on a phone or from chat.line.biz on a computer.</p>
+
+<h2 id="sample">Sample tutoring center Q&amp;A</h2>
+<p>Below is the Q&amp;A for a sample tutoring center (demo data, not a real center). You can use the same format for your own:</p>
+<table>
+  <thead><tr><th>Question</th><th>Standard answer</th><th>Hand over?</th></tr></thead>
+  <tbody>
+    <tr><td>Do you have a grade 8 math class?</td><td>Yes, Wednesday 19:00–21:00 and Saturday 9:30–11:30, up to 12 students per class.</td><td>No</td></tr>
+    <tr><td>How are fees calculated?</td><td>Fees are per 3-month term and vary by class; materials are extra. See the brochure or visit us for exact amounts.</td><td>No</td></tr>
+    <tr><td>Can my child try a class first?</td><td>Yes, one free trial lesson. Leave your child's grade and the class, and the front desk will reply with dates.</td><td>Booking a date: yes</td></tr>
+    <tr><td>Is there a place in the Saturday class?</td><td>(AI reads the sheet) The Saturday class has 3 places left. Enroll in person or with the enrollment form.</td><td>No</td></tr>
+    <tr><td>My child is sick. Can they make up the class?</td><td>Yes, a class missed with notice can be made up once in the same month. Leave your child's name, class and the date, and the front desk will record it and reply with a make-up time.</td><td>Recording it: yes</td></tr>
+    <tr><td>My child's test scores dropped. Should they change class?</td><td>A teacher has been notified and will reply after looking at your child's progress.</td><td>Yes, teacher</td></tr>
+    <tr><td>How do I get a refund?</td><td>Refunds are handled by the owner, who has been notified and will reply on LINE.</td><td>Yes, owner</td></tr>
+  </tbody>
+</table>
+<p>Excel, a Google Sheet or a plain document all work. Want to try it now? On the <a href="/en/line-ai/demo/">free demo page</a>, choose "Tutoring center" to generate sample Q&amp;A, get a code and ask the AI on LINE. No sign-up. To help parents find your center when they ask ChatGPT or search Google, see <a href="/en/ai-search/education/">how tutoring centers get found when parents ask AI</a>.</p>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">FAQ</h2>
+  <details><summary>Can a tutoring center's LINE Official Account use AI to answer parents?</summary><p>Yes. Questions with fixed answers, such as classes and grade levels, class times, how fees work, trial lessons, absence and make-up rules, and the address and pick-up, the AI answers from the information the center provides. A child's grades and progress, refunds, complaints, and parents who want a teacher are not answered by the AI; it notifies the front desk or the owner to take over.</p></details>
+  <details><summary>Can the AI answer "is there still a place in this class?"</summary><p>Yes, if open seats are somewhere the AI can read. The simplest way is a Google Sheet where the front desk updates the seats left in each class, and the AI answers from it. On Ship to Live's plans, Light and above can read a Google Sheet. Enrollment and payment are still confirmed by the front desk; the AI does not enroll students itself.</p></details>
+  <details><summary>If a parent asks about their child's grades or progress, will the AI answer?</summary><p>No. The AI only reads information the center provides and that can be public, such as classes, times and rules. It cannot see students' grades, attendance or personal details. When a parent asks about their child, the AI says a teacher or the front desk has been notified, and a person replies.</p></details>
+  <details><summary>Can teachers still reply to parents themselves?</summary><p>Yes. On Ship to Live's plans, when a person is needed the owner gets an email with the conversation, and the front desk or a teacher can reply to the parent at any time from the LINE Official Account app on a phone or from chat.line.biz on a computer.</p></details>
+  <details><summary>How much does LINE AI auto-reply cost for a tutoring center?</summary><p>Replies to messages parents send use LINE's free reply messages, so answering costs nothing extra on LINE; only frequent broadcasts to all parents need a paid LINE Official Account plan. Ship to Live's LINE AI plans start at $39 a month (Starter, no setup fee), billed monthly, cancel any time. To have the AI read open seats from a Google Sheet, choose Light ($79 a month) or above; with many classes and questions and monthly Q&amp;A updates, choose Standard. Current offers and plan details are on <a href="/en/line-ai/#pricing">plans and prices</a>.</p></details>
+</section>
