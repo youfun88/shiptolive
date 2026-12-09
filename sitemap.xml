@@ -151,7 +151,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.shiptolive.com/en/line-ai/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.shiptolive.com/line-ai/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.shiptolive.com/line-ai/" />
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -167,7 +167,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.shiptolive.com/en/line-ai/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.shiptolive.com/line-ai/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.shiptolive.com/line-ai/" />
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -247,7 +247,7 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.shiptolive.com/ai-search/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.shiptolive.com/en/ai-search/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.shiptolive.com/ai-search/" />
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -255,7 +255,7 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.shiptolive.com/ai-search/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.shiptolive.com/en/ai-search/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.shiptolive.com/ai-search/" />
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -499,7 +499,7 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.shiptolive.com/ai-search/education/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.shiptolive.com/en/ai-search/education/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.shiptolive.com/ai-search/education/" />
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -507,7 +507,7 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.shiptolive.com/ai-search/education/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.shiptolive.com/en/ai-search/education/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.shiptolive.com/ai-search/education/" />
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -590,7 +590,7 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.shiptolive.com/line-ai/small-shops/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.shiptolive.com/en/line-ai/small-shops/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.shiptolive.com/line-ai/small-shops/" />
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -606,7 +606,23 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.shiptolive.com/line-ai/restaurants/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.shiptolive.com/en/line-ai/restaurants/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.shiptolive.com/line-ai/restaurants/" />
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.shiptolive.com/line-ai/tutoring/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.shiptolive.com/line-ai/tutoring/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.shiptolive.com/en/line-ai/tutoring/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.shiptolive.com/line-ai/tutoring/" />
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.shiptolive.com/en/line-ai/tutoring/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.shiptolive.com/line-ai/tutoring/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.shiptolive.com/en/line-ai/tutoring/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.shiptolive.com/line-ai/tutoring/" />
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>

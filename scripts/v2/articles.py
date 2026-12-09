@@ -161,7 +161,11 @@ def run_en(b):
         if a in sib:
             i = sib.index(a)
             sib = sib[i + 1:] + sib[:i]
-        rel_rows = [(url_of(x, 'en'), x['h1'], re.split(r'(?<=[.?!])\s', x.get('dek', ''), maxsplit=1)[0]) for x in sib]
+        def _lead(d):
+            parts = re.split(r'(?<=[.?!])\s', d)
+            # a one-word answer ("Yes.") reads badly alone: keep the next sentence too
+            return ' '.join(parts[:2]) if len(parts) > 1 and len(parts[0]) < 20 else parts[0]
+        rel_rows = [(url_of(x, 'en'), x['h1'], _lead(x.get('dek', ''))) for x in sib]
         rel_rows = (sec['related'][:2] + rel_rows[:2]) if sec else (rel_rows[:3] + EN_RELATED[:1])
         rel = ''.join(f'<li><a href="{u}"><b>{n}</b><span>{s}</span></a></li>' for u, n, s in rel_rows)
         cta_h, cta_p, cta_btns = sec['cta'] if sec else (
