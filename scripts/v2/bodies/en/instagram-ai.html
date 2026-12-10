@@ -5,12 +5,13 @@ og: /assets/v2/img/instagram-ai-og-en.jpg
 crumb: Instagram AI customer service
 mcta: Reserve a spot|#contact
 mcta2: See the price|#pricing
-js: x-fb.js
-css: x-line-price.css, x-fb.css
+js: x-fb.js, x-ig-b.js
+css: x-line-price.css, x-fb.css, x-ig-b.css
 ld: [{"@type": "Service", "@id": "https://www.shiptolive.com/en/instagram-ai/#service", "name": "Instagram AI customer service", "serviceType": "Instagram DM AI customer service", "provider": {"@id": "https://www.shiptolive.com/#org"}, "areaServed": [{"@type": "Country", "name": "Taiwan"}], "url": "https://www.shiptolive.com/en/instagram-ai/", "description": "Ship to Live sets up an AI that answers Instagram DMs 24/7 from the Q&A you approve, and hands quotes, complaints and anything it is unsure about to a person. Instagram and Facebook Page messages are one plan, with no extra charge for Instagram, and it shares one knowledge base with our LINE AI service. NT$790 per month.", "offers": {"@type": "Offer", "price": "790", "priceCurrency": "TWD", "description": "Monthly fee before tax, Facebook Page messages included"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I pay anything to reserve?", "acceptedAnswer": {"@type": "Answer", "text": "No. Reserving is free and needs no card. Billing starts on the 1st of the month after you go live and have tested it. You can cancel the reservation any time before that."}}, {"@type": "Question", "name": "Does Instagram cost extra?", "acceptedAnswer": {"@type": "Answer", "text": "No. Facebook and Instagram are one plan: NT$790 per month before tax (about US$25), including 300 different customers a month. Reserve by 23:59 on 31 December 2026 (Taiwan time) and the fee is NT$699 a month for your first 12 months, with no setup fee. From month 13 the regular price of NT$790 a month applies. Billed monthly; cancel any time."}}, {"@type": "Question", "name": "How long does Meta's review take?", "acceptedAnswer": {"@type": "Answer", "text": "Meta decides the timing and we cannot promise a date. When the app is approved we email you and schedule accounts in the order reserved."}}, {"@type": "Question", "name": "If the review is never approved, am I charged?", "acceptedAnswer": {"@type": "Answer", "text": "No. If you do not go live, you are not charged."}}, {"@type": "Question", "name": "Can I use a personal Instagram account?", "acceptedAnswer": {"@type": "Answer", "text": "Switch it to a professional account (business or creator) first, and link it to your business's Facebook Page."}}, {"@type": "Question", "name": "Which Instagram setting do I turn on?", "acceptedAnswer": {"@type": "Answer", "text": "In the Instagram app, go to Settings > Messages and story replies > Message controls > Connected tools, and turn on \"Allow access to messages\". Without it, the AI does not receive your DMs."}}, {"@type": "Question", "name": "Will the AI make things up?", "acceptedAnswer": {"@type": "Answer", "text": "The AI answers only from the Q&A and business details you approve. Anything outside them, plus quotes, complaints and questions it is unsure about, goes to you: it tells the customer a person will reply and emails you. It can still get an answer wrong, so we test it with you before it goes live."}}, {"@type": "Question", "name": "If I reply on Instagram myself, will the AI talk over me?", "acceptedAnswer": {"@type": "Answer", "text": "No. Once you or a colleague replies from the Instagram inbox, the AI pauses for that customer and does not reply alongside you."}}, {"@type": "Question", "name": "Can I reply to a customer the next day?", "acceptedAnswer": {"@type": "Answer", "text": "Instagram lets a business reply only within 24 hours of the customer's last message. The AI answers in seconds, so it is not affected. If a person answers a handed-off question a day or more later, reply in the Instagram app itself."}}, {"@type": "Question", "name": "What happens with a long answer?", "acceptedAnswer": {"@type": "Answer", "text": "An Instagram DM holds up to 1,000 characters. When an answer is longer, the AI sends it as several messages in order."}}, {"@type": "Question", "name": "Are customer chats saved?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The AI's first reply tells the customer that the chat is saved and only seen by customer service staff to improve the service."}}, {"@type": "Question", "name": "Do we give you our Instagram password?", "acceptedAnswer": {"@type": "Answer", "text": "No. You grant our app, Ship to Live AI, access with your own Facebook account, then turn on \"Allow access to messages\" in Instagram. It takes about 5 minutes and you can revoke it at any time."}}, {"@type": "Question", "name": "We already use your LINE or Facebook AI. Do we prepare the content again?", "acceptedAnswer": {"@type": "Answer", "text": "No. Instagram, Facebook and LINE use the same Q&A and business details. Change it once and all of them update. Chats show in the same dashboard."}}]}]
 -->
 
-<section class="hero page hx" aria-labelledby="h1">
+<section class="hero page hx igb-loop" aria-labelledby="h1">
+  <div class="igb-aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap g">
     <div>
       <p class="crumbs"><a href="/en/">Home</a> / Services / Instagram AI customer service</p>
@@ -25,6 +26,7 @@ ld: [{"@type": "Service", "@id": "https://www.shiptolive.com/en/instagram-ai/#se
       <p class="la-note">We are taking reservations now, and reserving costs nothing. When Meta (the company behind Instagram and Facebook) approves the app, accounts go live in the order reserved. Billing starts on the 1st of the month after you go live, and you can cancel any time before that.</p>
     </div>
     <figure class="lc fbm fbx igm rv" aria-label="Illustration: a customer sends a sample nail studio an Instagram DM after 10 pm about prices and opening hours and the AI answers at once; asked for a wedding nail art quote, it says the owner has been notified">
+      <span class="igb-peek" aria-hidden="true"></span><span class="igb-emit" aria-hidden="true"></span>
       <div class="lc-ph" aria-hidden="true">
         <div class="lc-top"><span class="lc-av">N</span><b>Sample Nail Studio</b><span class="lc-oa">Active now</span></div>
         <div class="lc-body">
@@ -46,20 +48,20 @@ ld: [{"@type": "Service", "@id": "https://www.shiptolive.com/en/instagram-ai/#se
 <section class="sec alt" id="items" aria-labelledby="it-h">
   <div class="wrap">
     <div class="sec-head rv"><h2 class="h2" id="it-h">What the AI does for you</h2></div>
-    <ul class="svc-list rv">
-      <li><b>Answers DMs 24/7</b><p>Prices, opening hours, address, how to book: the questions that repeat every day get an answer in seconds from what you approved, nights and holidays included.</p></li>
-      <li><b>The same AI as LINE and Facebook</b><p>It answers from the same Q&amp;A and business details, so customers get the same answer wherever they ask.</p></li>
-      <li><b>Hands over what needs a person</b><p>For quotes, complaints and anything it is unsure about, it asks the customer to wait and emails you the chat.</p></li>
-      <li><b>Stays quiet while you reply</b><p>Once you answer from the Instagram inbox, the AI pauses for that customer.</p></li>
-      <li><b>Long answers in parts</b><p>An Instagram DM holds up to 1,000 characters. When an answer is longer, the AI sends it as several messages in order.</p></li>
-      <li><b>A short privacy notice first</b><p>The AI's first reply includes one line: the chat is saved and only seen by customer service staff to improve the service.</p></li>
+    <ul class="igb-feats">
+      <li class="igb-fc fc-1"><span class="igb-vig igb-loop" aria-hidden="true"></span><div class="igb-fc-t"><b>Answers DMs 24/7</b><p>Prices, opening hours, address, how to book: the questions that repeat every day get an answer in seconds from what you approved, nights and holidays included.</p></div></li>
+      <li class="igb-fc fc-2"><span class="igb-vig igb-loop" aria-hidden="true"></span><div class="igb-fc-t"><b>The same AI as LINE and Facebook</b><p>It answers from the same Q&amp;A and business details, so customers get the same answer wherever they ask.</p></div></li>
+      <li class="igb-fc fc-3"><span class="igb-vig igb-loop" aria-hidden="true"></span><div class="igb-fc-t"><b>Hands over what needs a person</b><p>For quotes, complaints and anything it is unsure about, it asks the customer to wait and emails you the chat.</p></div></li>
+      <li class="igb-fc fc-4"><span class="igb-vig igb-loop" aria-hidden="true"></span><div class="igb-fc-t"><b>Stays quiet while you reply</b><p>Once you answer from the Instagram inbox, the AI pauses for that customer.</p></div></li>
+      <li class="igb-fc fc-5"><span class="igb-vig igb-loop" aria-hidden="true"></span><div class="igb-fc-t"><b>Long answers in parts</b><p>An Instagram DM holds up to 1,000 characters. When an answer is longer, the AI sends it as several messages in order.</p></div></li>
+      <li class="igb-fc fc-6"><span class="igb-vig igb-loop" aria-hidden="true"></span><div class="igb-fc-t"><b>A short privacy notice first</b><p>The AI's first reply includes one line: the chat is saved and only seen by customer service staff to improve the service.</p></div></li>
     </ul>
   </div>
 </section>
 
 <section class="sec" id="setup" aria-labelledby="su-h">
   <div class="wrap why-split">
-    <div class="rv"><h2 class="h2" id="su-h">What does your Instagram account need?</h2><p class="lede">Three things. We walk you through them when you go live.</p></div>
+    <div class="rv"><h2 class="h2" id="su-h">What does your Instagram account need?</h2><p class="lede">Three things. We walk you through them when you go live.</p><div class="igb-setup igb-loop" aria-hidden="true"></div></div>
     <ul class="why-list">
       <li><b>1. A professional account</b><p>The account must be a business or creator account. A personal account can be switched to a professional account in Instagram's settings.</p></li>
       <li><b>2. Linked to your Facebook Page</b><p>The Instagram account must be linked to your business's Facebook Page. The same plan also answers the Page's Messenger messages.</p></li>
@@ -70,8 +72,8 @@ ld: [{"@type": "Service", "@id": "https://www.shiptolive.com/en/instagram-ai/#se
 
 <section class="sec dark" id="rule" aria-labelledby="ru-h">
   <div class="wrap why-split">
-    <div class="rv"><h2 class="h2" id="ru-h">What is Instagram's 24-hour rule?</h2><p class="lede">Instagram lets a business reply only within 24 hours of the customer's last message.</p></div>
-    <ul class="why-list">
+    <div class="rv"><h2 class="h2" id="ru-h">What is Instagram's <span class="igb-nw">24-hour rule?</span></h2><p class="lede">Instagram lets a business reply only within 24 hours of the customer's last message.</p><div class="igb-scene igb-s-clock igb-loop" aria-hidden="true"></div></div>
+    <ul class="why-list igb-cards">
       <li><b>The AI is not affected</b><p>It replies in seconds, well inside the 24 hours.</p></li>
       <li><b>Late replies go through the app</b><p>If a person answers a handed-off question a day or more later, reply to the customer in the Instagram app itself.</p></li>
       <li><b>Email reminds you</b><p>Every hand-off emails you the chat, so you can reply sooner.</p></li>
@@ -81,7 +83,7 @@ ld: [{"@type": "Service", "@id": "https://www.shiptolive.com/en/instagram-ai/#se
 
 <section class="sec" id="process" aria-labelledby="pr-h">
   <div class="wrap why-split">
-    <div class="rv"><h2 class="h2" id="pr-h">How to start</h2><p class="lede">Reserve now. Nothing to pay.</p></div>
+    <div class="rv"><h2 class="h2" id="pr-h">How to start</h2><p class="lede">Reserve now. Nothing to pay.</p><div class="igb-scene igb-s-list igb-loop" aria-hidden="true"></div></div>
     <ul class="why-list fb-steps">
       <li><b>1. Reserve (now)</b><p>Leave your Instagram account, Page address and contact details. No charge. We reply within 1–2 business days.</p></li>
       <li><b>2. Send your common questions</b><p>About 10 questions customers ask most, with answers. You can prepare them while the review is in progress.</p></li>
@@ -115,6 +117,7 @@ ld: [{"@type": "Service", "@id": "https://www.shiptolive.com/en/instagram-ai/#se
       <p class="la-over">Monthly active contacts: the number of different customers who message the Page or the Instagram account in a month. Above 300 the AI keeps answering, at NT$450 per extra 100.</p>
       <p class="la-buy"><a class="pill sm" href="#contact">Reserve a spot</a></p>
     </article>
+    <div class="igb-plan-art igb-loop" aria-hidden="true"></div>
     <p class="la-note">We are taking reservations now. When Meta completes its review of the app, accounts are switched on in the order they were reserved, and billing starts on the 1st of the month after you go live. Pay by bank transfer or card; Taiwan's 5% business tax is added. Please read the <a class="tlink" href="/en/line-ai/terms/#t16">terms of service</a> and <a class="tlink" href="/en/line-ai/refund/#facebook">refunds and cancellation</a> before you reserve. Your Instagram account and Facebook Page are free and stay yours.</p>
     <p class="la-help">Not sure yet? <a class="tlink" href="https://calendly.com/yufansapp/20min" target="_blank" rel="noopener">Book a free 20-minute call</a> · <a class="tlink" href="#contact">Send us a question</a></p>
   </div>
@@ -123,14 +126,13 @@ ld: [{"@type": "Service", "@id": "https://www.shiptolive.com/en/instagram-ai/#se
 <section class="sec" id="why" aria-labelledby="why-h">
   <div class="wrap why-split">
     <div class="rv"><h2 class="h2" id="why-h">Customers message you on LINE or Facebook too? One set of answers covers all of them</h2><p class="lede">Instagram, Facebook and LINE use the same AI and the same content. Change it once and every answer updates.</p>
-      <figure class="fb-hub" aria-label="Illustration: one Q&amp;A feeds the replies on both LINE and Instagram DMs">
-        <div class="fb-hub-in" aria-hidden="true">
+      <figure class="igb-hub igb-loop" aria-label="Illustration: one Q&amp;A feeds the replies on LINE, Facebook and Instagram DMs">
+        <div class="igb-hub-in" aria-hidden="true">
+          <div class="igb-chs"><div class="igb-ch line"><span class="igb-ico"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 4C7 4 3 7.2 3 11.2c0 3.6 3.2 6.6 7.5 7.1.3.1.7.2.8.5.1.2.1.6 0 .8l-.1.8c0 .2-.2.9.8.5s5.3-3.1 7.2-5.4C20.4 14 21 12.7 21 11.2 21 7.2 17 4 12 4z"/></svg></span><em>LINE</em><p>Gel from NT$900</p></div><div class="igb-ch fb"><span class="igb-ico"><svg viewBox="0 0 24 24"><path fill="#fff" d="M13.4 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.7v3h2.6V21z"/></svg></span><em>Facebook</em><p>Gel from NT$900</p></div><div class="igb-ch ig"><span class="igb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".9" fill="#fff" stroke="none"/></svg></span><em>Instagram</em><p>Gel from NT$900</p></div></div>
+          <svg class="igb-wires" viewBox="0 0 300 56"><path class="w" d="M150 56C150 30 50 30 50 0"/><path class="w" d="M150 56V0"/><path class="w" d="M150 56C150 30 250 30 250 0"/><path class="p p1" pathLength="100" d="M150 56C150 30 50 30 50 0"/><path class="p p2" pathLength="100" d="M150 56V0"/><path class="p p3" pathLength="100" d="M150 56C150 30 250 30 250 0"/></svg>
           <div class="fb-src"><b>Your Q&amp;A</b><span>Opening hours</span><span class="hot">Gel from NT$900</span><span>Address · how to book</span></div>
-          <div class="fb-wire"><svg viewBox="0 0 400 54" preserveAspectRatio="none"><path d="M200 0 L97 54"/><path d="M200 0 L303 54"/></svg><i class="l"><b></b></i><i class="r"><b></b></i></div>
-          <div class="fb-ch line"><em>LINE</em><p class="q">How much is gel?</p><p class="a">Single colour from NT$900, removal extra.</p></div>
-          <div class="fb-ch ig"><em>Instagram</em><p class="q">How much is gel?</p><p class="a">Single colour from NT$900, removal extra.</p></div>
         </div>
-        <figcaption>Illustration: change the Q&amp;A once, and the answers on LINE and Instagram both update (sample data)</figcaption>
+        <figcaption>Illustration: change the Q&amp;A once, and the answers on LINE, Facebook and Instagram all update (sample data)</figcaption>
       </figure>
     </div>
     <ul class="why-list">
@@ -144,7 +146,7 @@ ld: [{"@type": "Service", "@id": "https://www.shiptolive.com/en/instagram-ai/#se
 
 <section class="sec faq alt" id="faq" aria-labelledby="faq-h">
   <div class="wrap faqx">
-    <div class="faq-l"><div class="sec-head rv"><h2 class="h2" id="faq-h">FAQ</h2></div><p class="faq-lead rv">More questions? Leave a message below and we reply within 1–2 business days.</p></div>
+    <div class="faq-l"><div class="sec-head rv"><h2 class="h2" id="faq-h">FAQ</h2></div><p class="faq-lead rv">More questions? Leave a message below and we reply within 1–2 business days.</p><div class="igb-scene igb-s-faq igb-loop" aria-hidden="true"></div></div>
     <div class="faq-r rv">
       <details open><summary>Do I pay anything to reserve?</summary><p>No. Reserving is free and needs no card. Billing starts on the 1st of the month after you go live and have tested it. You can cancel the reservation any time before that.</p></details>
       <details><summary>Does Instagram cost extra?</summary><p>No. Facebook and Instagram are one plan: NT$790 per month before tax (about US$25), including 300 different customers a month. Reserve by 23:59 on 31 December 2026 (Taiwan time) and the fee is NT$699 a month for your first 12 months, with no setup fee. From month 13 the regular price of NT$790 a month applies. Billed monthly; cancel any time.</p></details>
@@ -165,6 +167,7 @@ ld: [{"@type": "Service", "@id": "https://www.shiptolive.com/en/instagram-ai/#se
 
 <section class="sec dark" id="cta" aria-labelledby="cta-h">
   <div class="wrap">
+    <span class="igb-cta-bot igb-loop" aria-hidden="true"></span>
     <div class="cta-box cta-x rv" style="margin-top:0">
       <div><h3 id="cta-h">Reserve now. Billing starts the 1st of the month after you go live</h3><p>Reserve a spot and tell us your Instagram account and the questions customers ask most.</p></div>
       <div class="btns"><a class="pill" href="#contact">Reserve a spot</a><a class="pill cta-ghost" href="https://calendly.com/yufansapp/20min" target="_blank" rel="noopener">Book a free 20-minute call</a></div>
@@ -179,6 +182,7 @@ ld: [{"@type": "Service", "@id": "https://www.shiptolive.com/en/instagram-ai/#se
       <h2 class="h2" id="c-h">Reserve Instagram AI customer service</h2>
       <p class="muted" style="margin-top:14px">Tell us your Instagram account, your Page address, your industry and the questions customers ask most. We reply within 1–2 business days.</p>
       <p class="mail">Or email us: <a class="tlink" href="mailto:yufan@shiptolive.com">yufan@shiptolive.com</a></p>
+      <div class="igb-scene igb-s-mail igb-loop" aria-hidden="true"></div>
     </div>
     <form class="form rv" data-form="project" novalidate>
       <div class="row2">
