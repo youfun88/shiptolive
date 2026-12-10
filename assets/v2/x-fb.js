@@ -1,4 +1,4 @@
-/* /facebook-ai/ page only (zh + en): hero chat sequence, night comparison, one-Q&A diagram, start steps.
+/* /facebook-ai/ and /instagram-ai/ pages only (zh + en): hero chat sequence, night comparison, one-Q&A diagram, start steps.
    Styles in x-fb.css. With prefers-reduced-motion or no IntersectionObserver this script does nothing and the page stays static. */
 (function () {
   'use strict';

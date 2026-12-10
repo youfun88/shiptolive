@@ -1,4 +1,4 @@
-/* /facebook-ai/ page only (zh + en). Motion is driven by x-fb.js, which adds .fbx-on (ready) and .go (in view).
+/* /facebook-ai/ and /instagram-ai/ pages only (zh + en). Motion is driven by x-fb.js, which adds .fbx-on (ready) and .go (in view).
    Without JS, or with prefers-reduced-motion, x-fb.js adds nothing and everything below is visible and static. */
 
 /* Video placeholder: the section holds only an HTML comment until the explainer video is embedded. */
@@ -106,3 +106,14 @@
 .fb-video { margin: 0; }
 .fb-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; background: #161513; box-shadow: 0 10px 40px rgba(0,0,0,.12); }
 .fb-video figcaption { margin-top: 10px; font-size: 13px; color: #6b665e; }
+
+/* ---------- Instagram look for /instagram-ai/ (zh + en): .igm on the hero chat, .fb-ch.ig in the one-Q&A diagram ---------- */
+.lc.fbm.igm .lc-av { background: linear-gradient(45deg, #f58529, #dd2a7b 50%, #8134af); }
+.lc.fbm.igm .lc-r.c .lc-m { background: linear-gradient(135deg, #8a3ab9, #4c68d7); color: #fff; border-radius: 22px 22px 4px 22px; }
+.lc.fbm.igm .lc-r.a .lc-m, .lc.fbm.igm .fb-ty { background: #efefef; border-radius: 22px 22px 22px 4px; }
+.lc.fbm.igm .lc-note { color: #6a2c9c; background: #f3e9fb; }
+.lc.fbm.igm .fb-fast { color: #6a2c9c; }
+.lc.fbm.igm .lc-in span { background: #fff; border: 1px solid #dbdbdb; color: #737373; }
+.lc.fbm.igm .lc-in svg { fill: none; stroke: #262626; stroke-width: 1.8; stroke-linejoin: round; }
+.fb-ch.ig em::before { background: linear-gradient(45deg, #f58529, #dd2a7b 50%, #8134af); }
+.fb-ch.ig .q { background: linear-gradient(135deg, #8a3ab9, #4c68d7); color: #fff; }

@@ -88,14 +88,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.shiptolive.com/en/privacy/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.shiptolive.com/privacy/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.shiptolive.com/privacy/" />
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://www.shiptolive.com/en/privacy/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.shiptolive.com/en/privacy/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.shiptolive.com/privacy/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.shiptolive.com/privacy/" />
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
 
   <url>
@@ -215,7 +215,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.shiptolive.com/en/line-ai/terms/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.shiptolive.com/line-ai/terms/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.shiptolive.com/line-ai/terms/" />
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
@@ -223,7 +223,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.shiptolive.com/en/line-ai/terms/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.shiptolive.com/line-ai/terms/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.shiptolive.com/line-ai/terms/" />
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
@@ -231,7 +231,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.shiptolive.com/en/line-ai/refund/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.shiptolive.com/line-ai/refund/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.shiptolive.com/line-ai/refund/" />
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
@@ -239,7 +239,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.shiptolive.com/en/line-ai/refund/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.shiptolive.com/line-ai/refund/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.shiptolive.com/line-ai/refund/" />
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
@@ -678,7 +678,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.shiptolive.com/en/facebook-ai/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.shiptolive.com/facebook-ai/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.shiptolive.com/facebook-ai/" />
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -686,7 +686,23 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.shiptolive.com/en/facebook-ai/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.shiptolive.com/facebook-ai/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.shiptolive.com/facebook-ai/" />
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.shiptolive.com/instagram-ai/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.shiptolive.com/en/instagram-ai/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.shiptolive.com/instagram-ai/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.shiptolive.com/instagram-ai/" />
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.shiptolive.com/en/instagram-ai/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.shiptolive.com/en/instagram-ai/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.shiptolive.com/instagram-ai/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.shiptolive.com/instagram-ai/" />
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>
