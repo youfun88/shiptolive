@@ -122,7 +122,8 @@ def footer(lang, meta=None):
             f'<a class="a2" href="{a2_href}"{a2_ext}>{a2_label}</a></div>')
     # LINE Official Account 夏裕科技 (@680uqtou, free basic ID): floating button on the Chinese pages.
     fab = (f'<a class="line-fab" href="{LINE_URL}" target="_blank" rel="noopener" aria-label="加 LINE 好友，用 LINE 聯絡我們">{LINE_ICON}<span>LINE 聯絡</span></a>'
-           if lang == 'zh' else '')
+           if lang == 'zh' else
+           f'<a class="line-fab" href="{LINE_URL}" target="_blank" rel="noopener" aria-label="Add us on LINE to chat">{LINE_ICON}<span>Chat on LINE</span></a>')
     # LINE AI pages (front-matter "legal: line", and the LINE AI guide) also link the service terms and the refund policy.
     legal = (f'<a href="{p(lang,"line-terms")}">{"LINE AI 服務條款" if lang == "zh" else "LINE AI terms of service"}</a>'
              f'<a href="{p(lang,"line-refund")}">{"退款與取消" if lang == "zh" else "Refunds and cancellation"}</a>') if (meta or {}).get('legal') == 'line' else ''
