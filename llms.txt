@@ -134,6 +134,7 @@ Own products: Tally (https://www.tallybillable.com/), a billable-time and invoic
 - [What is AI SEO? The two meanings, and how to get started](https://www.shiptolive.com/en/ai-search/what-is-ai-seo/) (English): AI SEO has two common meanings. One is using AI tools to do SEO, such as finding keywords or drafting copy. The other is optimizing for AI search, so that Google AI Overviews, ChatGPT and Gemini name and cite your business when they answer customers (also called AEO and GEO). At Ship to Live, AI SEO means the second, with classic SEO included.
 - [What does an SEO company do? Services, process and what a monthly report should show](https://www.shiptolive.com/en/ai-search/seo-company-services/) (English): An SEO company's job is to make your website easier to find on Google and other search engines. The work usually has four parts: technical fixes, keywords and content, information about you on other sites, and measurement and reporting. Many SEO companies now also cover AI search (AEO and GEO).
 - [Website page design: what should each page of a business website include?](https://www.shiptolive.com/en/website/page-design/) (English): Website page design starts with two decisions for every page: which question it answers for the visitor, and what you want them to do next. Content and order come first; colors and style come after.
+- [How to choose a web design company: 7 things to check before you sign](https://www.shiptolive.com/en/website/web-design-company/) (English): Check three things first: live sites the company built that you can open today; a domain, hosting and site files registered to you; and a quote that spells out pages, revisions, SEO setup and maintenance. Then choose by budget, page count, languages and features. 中文: https://www.shiptolive.com/website/web-design-company/
 
 ## 中文摘要
 
@@ -167,7 +168,7 @@ Own products: Tally (https://www.tallybillable.com/), a billable-time and invoic
 
 ## AI SEO 知識庫 (AI search optimization guides, 繁體中文)
 
-Hub: https://www.shiptolive.com/ai-search/ · 30 articles for Taiwan businesses on GEO (getting recommended by ChatGPT, Gemini, Claude, Perplexity) and AEO (being cited in Google AI Overviews and AI Mode), written by 夏裕科技 (Ship to Live), Taipei. Each answers the question first, then explains how to do it.
+Hub: https://www.shiptolive.com/ai-search/ · 31 articles for Taiwan businesses on GEO (getting recommended by ChatGPT, Gemini, Claude, Perplexity) and AEO (being cited in Google AI Overviews and AI Mode), written by 夏裕科技 (Ship to Live), Taipei. Each answers the question first, then explains how to do it.
 
 ### 入門
 - [AI SEO 是什麼？兩種意思一次說清楚，以及怎麼開始](https://www.shiptolive.com/ai-search/what-is-ai-seo/): AI SEO 有兩種常見意思：一是用 AI 工具來做 SEO，例如找關鍵字、寫初稿；二是為 AI 搜尋做優化，讓 Google AI 摘要、ChatGPT、Gemini 回答客人問題時，提到並引用您的公司（也就是 AEO、GEO）。夏裕科技說的 AI SEO 是第二種，並包含傳統 SEO。
@@ -212,3 +213,4 @@ Hub: https://www.shiptolive.com/ai-search/ · 30 articles for Taiwan businesses 
 
 ### 網站設計
 - [網站頁面設計怎麼做？企業網站每一頁該放什麼](https://www.shiptolive.com/website/page-design/): 網站頁面設計，是先決定每一頁要回答訪客的哪個問題、要他做的下一步是什麼，再安排內容順序、版面和視覺。先想清楚內容，再談顏色和風格。
+- [網站設計推薦：網站設計公司怎麼選？簽約前先看這 7 件事](https://www.shiptolive.com/website/web-design-company/): 選網站設計公司，先看三件事：做過、仍在線上的網站能不能點開看；網域、主機和網站檔案是否在您名下；報價是否寫清楚頁數、改稿次數、SEO 設定和上線後維護。再依預算、頁數、語言和功能來選。
