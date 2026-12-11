@@ -183,6 +183,8 @@
 .post-body figure img, .post-body figure svg, .post-body figure.dg svg { border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
 .post-body figure.art-fig { margin: 34px 0; }
 .post-body figure.art-fig img { width: 100%; height: auto; }
+/* article art: the SVG background matches the page, so its corner circles looked cut off; a hairline tile makes the crop intentional */
+.post-body figure.art-fig img { border: 1px solid var(--hair) !important; border-radius: var(--r) !important; }
 @media (max-width: 640px) { .post-body figure.art-fig { display: none; } }
 /* criteria lists: bold lead, hairlines, no numbers */
 .post-body ul.leads { list-style: none; padding: 0; border-top: 1px solid var(--hair); }
