@@ -15,7 +15,7 @@ import json, re, sys, pathlib
 HERE = pathlib.Path(__file__).parent
 ROOT = pathlib.Path(sys.argv[1])
 BASE = 'https://www.shiptolive.com'
-V = '93'
+V = '94'
 # LINE AI demo (/line-ai/demo/, /en/line-ai/demo/): the demo LINE Official Account 「夏裕 AI 客服體驗」 and the admin API it talks to.
 DEMO_OA_ID = '@372xwcta'
 DEMO_API = 'https://admin.shiptolive.com'
@@ -288,7 +288,7 @@ def bundle():
     (a / 'all.css').write_text(css)
     global CSS
     CSS = css
-    (a / 'all.js').write_text('\n;\n'.join((a / f).read_text() for f in ('site.js', 'x-a.js', 'x-b.js', 'x-c.js')))
+    (a / 'all.js').write_text('\n;\n'.join((a / f).read_text() for f in ('site.js', 'x-a.js', 'x-b.js', 'x-c.js')) + '\n;\n' + (ROOT / 'assets' / 'booking.js').read_text())
 
 
 if __name__ == '__main__':

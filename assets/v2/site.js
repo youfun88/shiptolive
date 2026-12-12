@@ -218,9 +218,12 @@
       var okMsg = T.ok(name);
       if (v('_honey')) { form.reset(); status.textContent = okMsg; status.classList.add('ok'); return; }
       btn.disabled = true; var label = btn.textContent; btn.textContent = T.sending;
+      var ft = {}; try { ft = JSON.parse(localStorage.getItem('stl_first_touch') || '{}') || {}; } catch (err) {}
       fetch('https://admin.shiptolive.com/api/contact', {
         method: 'POST', headers: { 'Content-Type': 'text/plain' },
-        body: JSON.stringify({ name: name, email: email, topic: topic, message: message, heard: (function () { var h = form.elements.heard; return h && h.value ? h.value + ': ' + h.options[h.selectedIndex].text : ''; })(), lang: doc.lang, page: location.pathname })
+        body: JSON.stringify({ name: name, email: email, topic: topic, message: message, heard: (function () { var h = form.elements.heard; return h && h.value ? h.value + ': ' + h.options[h.selectedIndex].text : ''; })(), lang: doc.lang, page: location.pathname,
+          // First touch saved by booking.js (bundled after this file): where the visitor first came from.
+          referrerHost: ft.ref || '', utmSource: ft.src || '', utm: ft.utm || '', landing: ft.landing || '' })
       }).then(function (r) {
         if (!r.ok) throw new Error('bad');
         form.reset(); status.textContent = okMsg; status.classList.add('ok');
