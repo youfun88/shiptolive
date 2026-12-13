@@ -146,6 +146,13 @@ def footer(lang, meta=None):
 </footer>'''
 
 
+# One company description everywhere (homepage, about, llms.txt, schema). Approved line 2026-12-13.
+ORG_DESC = {
+    'zh': "夏裕科技（Ship to Live）總部在台北，服務台灣與歐美，提供 AI SEO（AEO／GEO）、網站建置、客製化軟體開發與 LINE 官方帳號 AI 客服，支援中文與英文。自主研發「夏裕 AI 曝光引擎」。",
+    'en': "Ship to Live (夏裕科技) is a Taipei software company serving Taiwan, Europe and North America with AI search optimization (AEO/GEO), websites, custom software and LINE AI customer service, in Chinese and English. It built its own AI Visibility Engine (夏裕 AI 曝光引擎) for the AI search work.",
+}
+
+
 def head(lang, slug, meta):
     t = L[lang]
     url = BASE + meta.get('path', p(lang, slug))
@@ -157,7 +164,7 @@ def head(lang, slug, meta):
         "alternateName": ["Ship to Live", "夏裕科技", "Xiayu Technology"],
         "legalName": "夏裕科技股份有限公司", "taxID": "90173045", "foundingDate": "2022", "url": BASE + "/", "email": "yufan@shiptolive.com",
         "logo": BASE + "/assets/logo/logo-512.png", "slogan": "敢想。敢作。敢創新。",
-        "description": "Taipei software company serving Taiwan, Europe and North America: websites and digital marketing, custom software development, and AI search optimization (AEO/GEO) on its own Ship to Live AI Visibility Engine (夏裕 AI 曝光引擎).",
+        "description": ORG_DESC[lang],
         "address": {"@type": "PostalAddress", "addressLocality": "Taipei", "addressRegion": "Taipei City", "addressCountry": "TW"},
         # Parent company (Yufan, 2026-11-27): QY LLC, San Diego, founded 2016. Matches the directory profiles (Clutch, GoodFirms, DesignRush, Sortlist).
         "parentOrganization": {"@type": "Organization", "@id": BASE + "/#entity-us", "name": "QY LLC", "legalName": "QY LLC", "foundingDate": "2016",
@@ -167,11 +174,11 @@ def head(lang, slug, meta):
         "sameAs": ["https://www.linkedin.com/company/shiptolive/", "https://www.crunchbase.com/organization/ship-to-live", "https://clutch.co/profile/ship-live", "https://www.sortlist.com/agency/ship-to-live",
                    "https://vocus.cc/salon/6b097db8f516c90449a786cd", "https://vocus.cc/user/6b097db8f516c90449a786ca",
                    LINE_URL, FB_URL, IG_URL],
-        "areaServed": [{"@type": "Country", "name": "Taiwan"}, {"@type": "Place", "name": "Europe"}, {"@type": "Country", "name": "United States"}, {"@type": "Country", "name": "Canada"}],
+        "areaServed": [{"@type": "Country", "name": "Taiwan"}, {"@type": "Place", "name": "Europe"}, {"@type": "Place", "name": "North America"}],
         "knowsLanguage": ["zh-Hant", "en"],
         "knowsAbout": ["Website design and development", "Search engine optimization (SEO)", "Answer engine optimization (AEO)",
                        "Generative engine optimization (GEO)", "AI search visibility", "Custom software development", "App development",
-                       "Booking and membership platforms", "API and system integration", "AI workflow automation", "Multilingual websites"],
+                       "Booking and membership platforms", "API and system integration", "AI workflow automation", "Multilingual websites", "LINE Official Account AI customer service"],
         "founder": {"@type": "Person", "@id": BASE + "/#yufan", "name": "Yufan Chen", "jobTitle": "Founder & CTO",
                     "sameAs": ["https://www.linkedin.com/in/yufanchen8/"]},
         "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "yufan@shiptolive.com", "availableLanguage": ["zh-Hant", "en"],
