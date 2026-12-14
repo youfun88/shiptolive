@@ -94,7 +94,7 @@ def header(lang, slug, other_href=None):
 </header>'''
 
 
-LINE_URL = 'https://line.me/R/ti/p/@680uqtou'
+LINE_URL = 'https://line.me/R/ti/p/@shiptolive'
 FB_URL = 'https://www.facebook.com/profile.php?id=61596770232687'
 IG_URL = 'https://www.instagram.com/shiptolive_tw/'
 LI_URL = 'https://www.linkedin.com/company/shiptolive/'
@@ -126,7 +126,7 @@ def footer(lang, meta=None):
     a2_ext = ' target="_blank" rel="noopener"' if a2_href.startswith('http') else ''
     mcta = (f'<div class="mcta" aria-label="{a1_label}"><a class="a1" href="{a1_href}"{a1_ext}>{a1_label}</a>'
             f'<a class="a2" href="{a2_href}"{a2_ext}>{a2_label}</a></div>')
-    # LINE Official Account 夏裕科技 (@680uqtou, free basic ID): floating button on the Chinese pages.
+    # LINE Official Account 夏裕科技 (@shiptolive premium ID, bought 2026-12-14; old basic ID @680uqtou still works): floating button on the Chinese pages.
     fab = (f'<a class="line-fab" href="{LINE_URL}" target="_blank" rel="noopener" aria-label="加 LINE 好友，用 LINE 聯絡我們">{LINE_ICON}<span>LINE 聯絡</span></a>'
            if lang == 'zh' else
            f'<a class="line-fab" href="{LINE_URL}" target="_blank" rel="noopener" aria-label="Add us on LINE to chat">{LINE_ICON}<span>Chat on LINE</span></a>')

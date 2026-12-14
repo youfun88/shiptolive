@@ -56,7 +56,7 @@ var head=k===0?esc(r.assistant)+' 的 '+n+' 個回答，<em>都沒有提到 '+es
 var h='<h2>'+head+'</h2><p class="sub">'+esc([r.category,r.location].filter(Boolean).join('・'))+'</p><ul class="qs">'+r.questions.map(function(q){return '<li>'+esc(q.q)+'<br><span class="chip '+(q.named?'y':'n')+'">'+(q.named?'有提到你':'沒有提到你')+'</span>'+(q.cited?' <span class="chip y">引用了你的官網</span>':'')+'</li>'}).join('')+'</ul>';
 if(r.instead.length)h+='<h3>這些回答提到的同業</h3><p>'+r.instead.map(esc).join('、')+'</p>';
 h+='<h3>這只是快測</h3><p>快測只問 1 個 AI、3 個問題，而且 AI 每次回答都會有些不同。完整檢測會問 ChatGPT、Gemini、Claude、Perplexity，並附上每一則回答和它引用的網站，1–2 個工作天內寄給你，同樣免費。</p>';
-h+='<a class="btn p" href="/start/ai-seo/">申請免費完整檢測</a><a class="btn s" href="/seo-aeo-geo/#pricing">看 AI SEO 方案與價格</a><a class="btn g" href="https://line.me/R/ti/p/@680uqtou">加 LINE 直接問</a>';
+h+='<a class="btn p" href="/start/ai-seo/">申請免費完整檢測</a><a class="btn s" href="/seo-aeo-geo/#pricing">看 AI SEO 方案與價格</a><a class="btn g" href="https://line.me/R/ti/p/@shiptolive">加 LINE 直接問</a>';
 res.innerHTML=h;res.style.display='block';f.style.display='none';hero.hidden=true;res.scrollIntoView({block:'start'})}
 f.addEventListener('submit',function(ev){ev.preventDefault();e.style.display='none';
 if(!val('url')||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')))return err(MSG.missing);

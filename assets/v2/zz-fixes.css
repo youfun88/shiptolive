@@ -109,7 +109,7 @@
 .now { border-left: 1px solid var(--hair) !important; background: #f3ece4 !important; }
 .faq-more { margin: 14px 0 0; font-size: 15px; }
 
-/* LINE Official Account (夏裕科技, @680uqtou): contact button + floating button on Chinese pages */
+/* LINE Official Account (夏裕科技, @shiptolive): contact button + floating button on Chinese pages */
 .pill.line { background: #00873c; color: #fff; border-color: #00873c; display: inline-flex; align-items: center; gap: 8px; }
 .pill.line:hover { background: #006f31; border-color: #006f31; }
 .contact-g .aside .line-row { margin-top: 14px; }
