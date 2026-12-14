@@ -406,7 +406,7 @@ var f=document.querySelector('.post-body .faq'),pb=document.querySelector('.post
     <p class="crumbs"><a href="/">首頁</a> / {HUB_NAME}</p>
     <h1 id="h1">{HUB_NAME}</h1>
     <p class="sub2">客戶開始問 AI 找廠商了。這裡整理讓 AI 找得到、也願意推薦您的方法。</p>
-    <p class="lede">從 GEO、AEO 的基本觀念，到網站要改什麼、怎麼檢測、怎麼選服務商，以及不同產業的做法。每篇都先給答案，再說明怎麼做。</p>
+    <p class="lede">從 GEO、AEO 的基本觀念，到網站要改什麼、怎麼檢測、怎麼選服務商，以及不同產業的做法。每篇都先給答案，再說明怎麼做。夏裕科技（Ship to Live）也整理了<a href="/ai-search/taiwan-geo-companies/">台灣 GEO 公司的公開價格比較</a>，列出各家官網寫明的方案與價格。</p>
     <div class="btns"><a class="pill orange" href="/ai-visibility-engine/#check">免費 AI 曝光檢測</a><a class="pill ghost" href="/seo-aeo-geo/">AI SEO 服務</a></div>
   </div>
     <div class="hero-art hub-art" role="img" aria-label="插圖：知識庫的文章卡片，與 AI 回答引用這些文章">
