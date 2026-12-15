@@ -15,7 +15,7 @@ import json, re, sys, pathlib
 HERE = pathlib.Path(__file__).parent
 ROOT = pathlib.Path(sys.argv[1])
 BASE = 'https://www.shiptolive.com'
-V = '94'
+V = '95'
 # LINE AI demo (/line-ai/demo/, /en/line-ai/demo/): the demo LINE Official Account 「夏裕 AI 客服體驗」 and the admin API it talks to.
 DEMO_OA_ID = '@372xwcta'
 DEMO_API = 'https://admin.shiptolive.com'
@@ -103,6 +103,22 @@ IG_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><p
 LI_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm7 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5z"/></svg>'
 LINE_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11.1c0 4 3.6 7.4 8.4 8 .3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.5-1.6 2.2-3.2 2.2-4.9C22 6.6 17.5 3 12 3zM8.3 13.4H6.3c-.3 0-.5-.2-.5-.5V9c0-.3.2-.5.5-.5s.5.2.5.5v3.4h1.5c.3 0 .5.2.5.5s-.2.5-.5.5zm2.1-.5c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm4.8 0c0 .2-.1.4-.3.5h-.2c-.2 0-.3-.1-.4-.2l-2-2.7v2.4c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9c0-.2.1-.4.3-.5h.2c.2 0 .3.1.4.2l2 2.7V9c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm3.2-2.5c.3 0 .5.2.5.5s-.2.5-.5.5h-1.5v.9h1.5c.3 0 .5.2.5.5s-.2.5-.5.5h-2c-.3 0-.5-.2-.5-.5V9c0-.3.2-.5.5-.5h2c.3 0 .5.2.5.5s-.2.5-.5.5h-1.5v.9h1.5z"/></svg>'
 
+# LINE verified account (LINE approved @shiptolive / 夏裕科技 as a 認證官方帳號 on 2026-12-15). LINE brand rules: never copy LINE's
+# blue shield or logo into our own badge. Only LINE's own add-friend button image (unmodified, from scdn.line-apps.com) plus
+# plain text with the site's own neutral check icon. One button per page: pages that show it in the body set front-matter
+# "linebadge: page", and their footer then shows the text only.
+CHECK_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+LINE_VERIFIED_TEXT = {'zh': 'LINE 認證官方帳號 @shiptolive', 'en': 'Verified LINE Official Account @shiptolive'}
+LINE_ADD_BTN = {lang: (f'<a class="lv-btn" href="{LINE_URL}" target="_blank" rel="noopener">'
+                       f'<img src="https://scdn.line-apps.com/n/line_add_friends/btn/{img}.png" alt="{alt}" width="116" height="36" loading="lazy" decoding="async"></a>')
+                for lang, img, alt in (('zh', 'zh-Hant', '加入好友'), ('en', 'en', 'Add friend'))}
+
+
+def line_verified(lang, button=True):
+    return (f'<div class="lv"><span class="lv-t">{CHECK_ICON}{LINE_VERIFIED_TEXT[lang]}</span>'
+            f'{LINE_ADD_BTN[lang] if button else ""}</div>')
+
+
 # Hatchy (養成蛋), Yufan's kids app test project on admin: one quiet footer link, kept out of the link graph (nofollow), not in nav, llms.txt or the sitemap.
 HATCHY = {lang: f'<a href="https://admin.shiptolive.com/hatchy" rel="nofollow noopener">{label}</a>'
           for lang, label in (('zh', '養成蛋 Hatchy'), ('en', 'Hatchy (kids app, beta)'))}
@@ -139,7 +155,7 @@ def footer(lang, meta=None):
       <div><b class="fbrand">{MARK}<span>{t['brand']}</span></b>{t['f_company']}<br>{t['f_tax']}<br>{t['f_loc']}<br>{t['f_parent']}<p class="motto">{t['motto']}</p></div>
       <nav aria-label="{t['f_svc']}"><b>{t['f_svc']}</b><a href="{p(lang,'seo-aeo-geo')}">{t['ai']}</a><a href="{p(lang,'website')}">{t['web']}</a><a href="{p(lang,'software')}">{t['sw']}</a><a href="{p(lang,'line-ai')}">{t['line']}</a><a href="{p(lang,'facebook-ai')}">{t['fb']}</a><a href="{p(lang,'instagram-ai')}">{t['ig']}</a><a href="{p(lang,'crm')}">{t['crm']}</a><a href="{p(lang,'engine')}">{t['engine']}</a></nav>
       <nav aria-label="{t['f_more']}"><b>{t['f_more']}</b><a href="{p(lang,'about')}">{t['about']}</a><a href="{pre}/geo-guide/">{t['f_guide']}</a>{'<a href="/ai-search/">AI SEO 知識庫</a>' if lang == 'zh' else '<a href="/en/ai-search/">AI search guides</a>'}<a href="{pre}/privacy/">{t['f_privacy']}</a>{legal}{HATCHY[lang]}{DESIGNRUSH if lang == 'en' else ''}</nav>
-      <nav aria-label="{t['contact']}"><b>{t['contact']}</b><a href="mailto:yufan@shiptolive.com">yufan@shiptolive.com</a>{f'<a href="{LINE_URL}" target="_blank" rel="noopener">LINE 官方帳號</a>' if lang == 'zh' else ''}<a href="https://calendly.com/yufansapp/20min" target="_blank" rel="noopener">{t['f_book']}</a><a href="https://admin.shiptolive.com/card{'?lang=en' if lang == 'en' else ''}">{'電子名片' if lang == 'zh' else 'Business card'}</a><a href="{p(lang,'engine')}#check">{t['cta']}</a><span class="soc">{f'<a href="{LINE_URL}" target="_blank" rel="noopener me" aria-label="LINE 官方帳號">{LINE_ICON}</a>' if lang == 'zh' else ''}<a href="{FB_URL}" target="_blank" rel="noopener me" aria-label="Facebook">{FB_ICON}</a><a href="{IG_URL}" target="_blank" rel="noopener me" aria-label="Instagram">{IG_ICON}</a><a href="{LI_URL}" target="_blank" rel="noopener me" aria-label="LinkedIn">{LI_ICON}</a></span></nav>
+      <nav aria-label="{t['contact']}"><b>{t['contact']}</b><a href="mailto:yufan@shiptolive.com">yufan@shiptolive.com</a>{f'<a href="{LINE_URL}" target="_blank" rel="noopener">LINE 官方帳號</a>' if lang == 'zh' else ''}<a href="https://calendly.com/yufansapp/20min" target="_blank" rel="noopener">{t['f_book']}</a><a href="https://admin.shiptolive.com/card{'?lang=en' if lang == 'en' else ''}">{'電子名片' if lang == 'zh' else 'Business card'}</a><a href="{p(lang,'engine')}#check">{t['cta']}</a>{line_verified(lang, (meta or {}).get('linebadge') != 'page')}<span class="soc">{f'<a href="{LINE_URL}" target="_blank" rel="noopener me" aria-label="LINE 官方帳號">{LINE_ICON}</a>' if lang == 'zh' else ''}<a href="{FB_URL}" target="_blank" rel="noopener me" aria-label="Facebook">{FB_ICON}</a><a href="{IG_URL}" target="_blank" rel="noopener me" aria-label="Instagram">{IG_ICON}</a><a href="{LI_URL}" target="_blank" rel="noopener me" aria-label="LinkedIn">{LI_ICON}</a></span></nav>
     </div>
     <div class="legal"><span>© 2026 {t['f_company']}</span><span><a href="{'/en/' if lang=='zh' else '/'}">{t['other_label']}</a></span></div>
   </div>

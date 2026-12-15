@@ -159,3 +159,12 @@ html.embed main { padding-top: 8px; }
 .sec-head:not(.center), #loop .sec-head:not(.center) { max-width: none; }
 .sec-head:not(.center) .lede, .wrap > .lede { max-width: none; }
 main .crm-note, main .la-mac p, main .la-plans > .la-note, main .ld-hero .lede { max-width: none; }
+
+/* LINE verified account (2026-12-15): our own neutral check + LINE's official add-friend button image (unmodified, fixed size). */
+.lv { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; }
+.lv-t { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; line-height: 1.4; color: var(--ink2); }
+.lv-t svg { flex: none; width: 16px; height: 16px; }
+.lv-btn { display: inline-block; line-height: 0; width: 116px; height: 36px; padding: 0 !important; }
+.lv-btn img { width: 116px; height: 36px; display: block; }
+.foot .lv { flex-direction: column; align-items: flex-start; gap: 8px; }
+.foot .lv-t { color: #cfc9c1; }
