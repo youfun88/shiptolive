@@ -121,7 +121,7 @@ def line_verified(lang, button=True):
 
 # Hatchy (養成蛋), Yufan's kids app test project on admin: one quiet footer link, kept out of the link graph (nofollow), not in nav, llms.txt or the sitemap.
 HATCHY = {lang: f'<a href="https://admin.shiptolive.com/hatchy" rel="nofollow noopener">{label}</a>'
-          for lang, label in (('zh', '養成蛋 Hatchy'), ('en', 'Hatchy (kids app, beta)'))}
+          for lang, label in (('zh', '養成蛋 Hatchy（beta）'), ('en', 'Hatchy (kids app, beta)'))}
 
 
 # DesignRush partnership link (2026-12-10): required on a live page to activate the DesignRush profile. English footer only.
