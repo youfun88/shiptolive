@@ -185,8 +185,13 @@ main .crm-note, main .la-mac p, main .la-plans > .la-note, main .ld-hero .lede {
 .motto-anim .foot .motto.in span { opacity: 1; transform: none; filter: none; }
 .motto-anim .foot .motto .m-hi::after { content: ""; position: absolute; left: 0; right: .9em; bottom: -4px; height: 2px; border-radius: 2px; background: #f08a55; transform: scaleX(0); transform-origin: left; transition: transform .6s ease-out 1.6s; }
 .motto-anim .foot .motto.in .m-hi::after { transform: scaleX(1); }
-.motto-anim .foot .motto.in.shine span { background: linear-gradient(100deg, #fff 35%, #ffd2b8 50%, #fff 65%) 120% 0 / 300% 100% no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; animation: motto-shine 1.6s ease-in-out; }
+.motto-anim .foot .motto.in.shine span { background: linear-gradient(100deg, #fff 35%, #ffd2b8 50%, #fff 65%) 120% 0 / 300% 100% repeat-x; -webkit-background-clip: text; background-clip: text; color: transparent; animation: motto-shine 1.6s ease-in-out; }
 .motto-anim .foot .motto.in.shine .m-hi { background-image: linear-gradient(100deg, #f08a55 35%, #fff2ea 50%, #f08a55 65%); }
 .motto-anim .foot .motto.in.shine span:nth-child(2) { animation-delay: .15s; }
 .motto-anim .foot .motto.in.shine span:nth-child(3) { animation-delay: .3s; }
 @keyframes motto-shine { from { background-position: 120% 0; } to { background-position: -20% 0; } }
+
+/* Footer bottom row (Yufan 2026-12-16): centered, language link right after the copyright, clear of the floating LINE button. */
+.foot .legal { justify-content: center; align-items: center; text-align: center; gap: 6px 18px; }
+.foot .legal a { display: inline; padding: 0; color: #cfc9c1; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(207,201,193,.4); }
+.foot .legal a:hover { color: #fff; }
