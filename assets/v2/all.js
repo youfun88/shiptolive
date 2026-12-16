@@ -234,6 +234,16 @@
   });
 })();
 
+// Footer motto: phrases rise in one by one when the footer comes into view (Yufan 2026-12-16).
+(function () {
+  var m = document.querySelector('.foot .motto');
+  if (!m || !('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  document.documentElement.classList.add('motto-anim');
+  new IntersectionObserver(function (e, o) {
+    if (e[0].isIntersecting) { m.classList.add('in'); o.disconnect(); }
+  }, { threshold: 0.6 }).observe(m);
+})();
+
 ;
 /* UX pass agent A: homepage (client logo row, contact steps) */
 (function () {

@@ -175,3 +175,13 @@ main .crm-note, main .la-mac p, main .la-plans > .la-note, main .ld-hero .lede {
 .foot nav > a:hover { color: #f08a55; text-decoration-color: rgba(240,138,85,.6); }
 .foot .lv-t { color: #fff; font-weight: 500; }
 .foot .lv-t svg { color: #06c755; }
+
+/* Footer motto animation (Yufan 2026-12-16). Only when JS adds .motto-anim, so the text never stays hidden. */
+.foot .motto span { display: inline-block; transition: color .45s ease-out, transform .2s ease-out; }
+.foot .motto span:hover { transform: translateY(-2px); }
+.motto-anim .foot .motto span { opacity: 0; transform: translateY(10px); transition: opacity .55s ease-out, transform .55s cubic-bezier(.2,.7,.2,1), color .45s ease-out; }
+.motto-anim .foot .motto span:nth-child(2) { transition-delay: .3s, .3s, 1.1s; }
+.motto-anim .foot .motto span:nth-child(3) { transition-delay: .6s, .6s, 0s; }
+.motto-anim .foot .motto.in span { opacity: 1; transform: none; }
+.foot .motto.in .m-hi, .foot .motto .m-hi:hover { color: #f08a55; }
+.motto-anim .foot .motto.in span:hover { transform: translateY(-2px); transition-delay: 0s; }
