@@ -234,14 +234,24 @@
   });
 })();
 
-// Footer motto: phrases rise in one by one when the footer comes into view (Yufan 2026-12-16).
+// Footer motto: phrases rise in one by one each time the footer comes into view, then a light shine passes over them every 5 s (Yufan 2026-12-16).
 (function () {
   var m = document.querySelector('.foot .motto');
   if (!m || !('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   document.documentElement.classList.add('motto-anim');
-  new IntersectionObserver(function (e, o) {
-    if (e[0].isIntersecting) { m.classList.add('in'); o.disconnect(); }
-  }, { threshold: 0.6 }).observe(m);
+  var timer = null;
+  function shine() { m.classList.remove('shine'); void m.offsetWidth; m.classList.add('shine'); }
+  new IntersectionObserver(function (e) {
+    if (e[0].isIntersecting) {
+      m.classList.add('in');
+      clearInterval(timer);
+      setTimeout(shine, 2300);
+      timer = setInterval(shine, 5000);
+    } else {
+      m.classList.remove('in', 'shine');
+      clearInterval(timer);
+    }
+  }, { threshold: 0.4 }).observe(m);
 })();
 
 ;

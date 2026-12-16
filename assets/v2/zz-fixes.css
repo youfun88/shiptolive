@@ -176,12 +176,17 @@ main .crm-note, main .la-mac p, main .la-plans > .la-note, main .ld-hero .lede {
 .foot .lv-t { color: #fff; font-weight: 500; }
 .foot .lv-t svg { color: #06c755; }
 
-/* Footer motto animation (Yufan 2026-12-16). Only when JS adds .motto-anim, so the text never stays hidden. */
-.foot .motto span { display: inline-block; transition: color .45s ease-out, transform .2s ease-out; }
-.foot .motto span:hover { transform: translateY(-2px); }
-.motto-anim .foot .motto span { opacity: 0; transform: translateY(10px); transition: opacity .55s ease-out, transform .55s cubic-bezier(.2,.7,.2,1), color .45s ease-out; }
-.motto-anim .foot .motto span:nth-child(2) { transition-delay: .3s, .3s, 1.1s; }
-.motto-anim .foot .motto span:nth-child(3) { transition-delay: .6s, .6s, 0s; }
-.motto-anim .foot .motto.in span { opacity: 1; transform: none; }
-.foot .motto.in .m-hi, .foot .motto .m-hi:hover { color: #f08a55; }
-.motto-anim .foot .motto.in span:hover { transform: translateY(-2px); transition-delay: 0s; }
+/* Footer motto animation (Yufan 2026-12-16, v2: bigger, replays on each view, shimmer loop). Only when JS adds .motto-anim. */
+.foot .motto span { display: inline-block; position: relative; }
+.foot .motto .m-hi { color: #f08a55; }
+.motto-anim .foot .motto span { opacity: 0; transform: translateY(26px) scale(.92); filter: blur(6px); transition: opacity .7s ease-out, transform .8s cubic-bezier(.2,.8,.2,1.15), filter .7s ease-out; }
+.motto-anim .foot .motto span:nth-child(2) { transition-delay: .45s; }
+.motto-anim .foot .motto span:nth-child(3) { transition-delay: .9s; }
+.motto-anim .foot .motto.in span { opacity: 1; transform: none; filter: none; }
+.motto-anim .foot .motto .m-hi::after { content: ""; position: absolute; left: 0; right: .9em; bottom: -4px; height: 2px; border-radius: 2px; background: #f08a55; transform: scaleX(0); transform-origin: left; transition: transform .6s ease-out 1.6s; }
+.motto-anim .foot .motto.in .m-hi::after { transform: scaleX(1); }
+.motto-anim .foot .motto.in.shine span { background: linear-gradient(100deg, #fff 35%, #ffd2b8 50%, #fff 65%) 120% 0 / 300% 100% no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; animation: motto-shine 1.6s ease-in-out; }
+.motto-anim .foot .motto.in.shine .m-hi { background-image: linear-gradient(100deg, #f08a55 35%, #fff2ea 50%, #f08a55 65%); }
+.motto-anim .foot .motto.in.shine span:nth-child(2) { animation-delay: .15s; }
+.motto-anim .foot .motto.in.shine span:nth-child(3) { animation-delay: .3s; }
+@keyframes motto-shine { from { background-position: 120% 0; } to { background-position: -20% 0; } }
