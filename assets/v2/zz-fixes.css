@@ -169,9 +169,9 @@ main .crm-note, main .la-mac p, main .la-plans > .la-note, main .ld-hero .lede {
 .foot .lv { flex-direction: column; align-items: flex-start; gap: 8px; }
 .foot .lv-t { color: #cfc9c1; }
 
-/* Footer (Yufan 2026-12-16): services column stands out; LINE verified line in LINE green. */
-.foot nav.fsvc b { color: #f08a55; }
-.foot nav.fsvc > a { color: #fff; font-weight: 500; }
-.foot nav.fsvc > a:hover { color: #f08a55; text-decoration-color: rgba(240,138,85,.6); }
+/* Footer (Yufan 2026-12-16): all link columns use orange headings and white links; LINE verified line in LINE green. */
+.foot nav b { color: #f08a55; }
+.foot nav > a { color: #fff; font-weight: 500; }
+.foot nav > a:hover { color: #f08a55; text-decoration-color: rgba(240,138,85,.6); }
 .foot .lv-t { color: #fff; font-weight: 500; }
 .foot .lv-t svg { color: #06c755; }
