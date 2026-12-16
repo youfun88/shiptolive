@@ -195,3 +195,8 @@ main .crm-note, main .la-mac p, main .la-plans > .la-note, main .ld-hero .lede {
 .foot .legal { justify-content: center; align-items: center; text-align: center; gap: 6px 18px; }
 .foot .legal a { display: inline; padding: 0; color: #cfc9c1; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(207,201,193,.4); }
 .foot .legal a:hover { color: #fff; }
+
+/* English motto: one phrase per line (Yufan 2026-12-16). */
+:lang(en) .foot .motto span { display: table; }
+:lang(en) .foot .motto span + span { margin-top: 4px; }
+:lang(en) .foot .motto .m-hi::after { right: .35em; }
