@@ -119,6 +119,11 @@ def line_verified(lang, button=True):
             f'{LINE_ADD_BTN[lang] if button else ""}</div>')
 
 
+# Yufan's own apps (2026-12-16): plain links in 更多, right above Hatchy.
+APPS = ('<a href="https://www.tadapop.app/" target="_blank" rel="noopener">Tadapop</a>'
+        '<a href="https://www.tallybillable.com/" target="_blank" rel="noopener">Tally</a>')
+
+
 # Hatchy (養成蛋), Yufan's kids app test project on admin: one quiet footer link, kept out of the link graph (nofollow), not in nav, llms.txt or the sitemap.
 HATCHY = {lang: f'<a href="https://admin.shiptolive.com/hatchy" rel="nofollow noopener">{label}</a>'
           for lang, label in (('zh', '養成蛋 Hatchy（beta）'), ('en', 'Hatchy (kids app, beta)'))}
@@ -154,7 +159,7 @@ def footer(lang, meta=None):
     <div class="cols">
       <div><b class="fbrand">{MARK}<span>{t['brand']}</span></b>{t['f_company']}<br>{t['f_tax']}<br>{t['f_loc']}<br>{t['f_parent']}<p class="motto">{t['motto']}</p></div>
       <nav class="fsvc" aria-label="{t['f_svc']}"><b>{t['f_svc']}</b><a href="{p(lang,'seo-aeo-geo')}">{t['ai']}</a><a href="{p(lang,'website')}">{t['web']}</a><a href="{p(lang,'software')}">{t['sw']}</a><a href="{p(lang,'line-ai')}">{t['line']}</a><a href="{p(lang,'facebook-ai')}">{t['fb']}</a><a href="{p(lang,'instagram-ai')}">{t['ig']}</a><a href="{p(lang,'crm')}">{t['crm']}</a><a href="{p(lang,'engine')}">{t['engine']}</a></nav>
-      <nav aria-label="{t['f_more']}"><b>{t['f_more']}</b><a href="{p(lang,'about')}">{t['about']}</a><a href="{pre}/geo-guide/">{t['f_guide']}</a>{'<a href="/ai-search/">AI SEO 知識庫</a>' if lang == 'zh' else '<a href="/en/ai-search/">AI search guides</a>'}<a href="{pre}/privacy/">{t['f_privacy']}</a>{legal}{HATCHY[lang]}{DESIGNRUSH if lang == 'en' else ''}</nav>
+      <nav aria-label="{t['f_more']}"><b>{t['f_more']}</b><a href="{p(lang,'about')}">{t['about']}</a><a href="{pre}/geo-guide/">{t['f_guide']}</a>{'<a href="/ai-search/">AI SEO 知識庫</a>' if lang == 'zh' else '<a href="/en/ai-search/">AI search guides</a>'}<a href="{pre}/privacy/">{t['f_privacy']}</a>{legal}{APPS}{HATCHY[lang]}{DESIGNRUSH if lang == 'en' else ''}</nav>
       <nav aria-label="{t['contact']}"><b>{t['contact']}</b><a href="mailto:yufan@shiptolive.com">yufan@shiptolive.com</a>{f'<a href="{LINE_URL}" target="_blank" rel="noopener">LINE 官方帳號</a>' if lang == 'zh' else ''}<a href="https://calendly.com/yufansapp/20min" target="_blank" rel="noopener">{t['f_book']}</a><a href="https://admin.shiptolive.com/card{'?lang=en' if lang == 'en' else ''}">{'電子名片' if lang == 'zh' else 'Business card'}</a><a href="{p(lang,'engine')}#check">{t['cta']}</a>{line_verified(lang)}<span class="soc">{f'<a href="{LINE_URL}" target="_blank" rel="noopener me" aria-label="LINE 官方帳號">{LINE_ICON}</a>' if lang == 'zh' else ''}<a href="{FB_URL}" target="_blank" rel="noopener me" aria-label="Facebook">{FB_ICON}</a><a href="{IG_URL}" target="_blank" rel="noopener me" aria-label="Instagram">{IG_ICON}</a><a href="{LI_URL}" target="_blank" rel="noopener me" aria-label="LinkedIn">{LI_ICON}</a></span></nav>
     </div>
     <div class="legal"><span>© 2026 {t['f_company']}</span><span><a href="{'/en/' if lang=='zh' else '/'}">{t['other_label']}</a></span></div>
