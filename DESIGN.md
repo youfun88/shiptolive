@@ -4,7 +4,7 @@ Source of truth for the v2 site (generated pages in `scripts/v2/`). If CSS drift
 
 ## Discovery
 
-- **Artifact:** marketing site + content hub (knowledge base) for a Taipei software studio. Primary action: request the free AI visibility check (`/ai-visibility-engine/#check`); secondary: book a 20-minute call (Calendly).
+- **Artifact:** marketing site + content hub (knowledge base) for a Taipei software studio. Primary action: request the free AI visibility check (`/ai-visibility-engine/#check`); secondary: book a 10-minute call (Calendly).
 - **Audience:** Taiwan SMB owners (Traditional Chinese first), plus English-speaking clients in Europe and North America.
 - **Positioning:** technical and credible, not agency-glossy. AI search optimization (AEO/GEO) is the lead service.
 - **Adjectives:** clear, grounded, technical, warm, honest.

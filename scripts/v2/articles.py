@@ -74,14 +74,14 @@ SECTIONS = {
                    related=[('/website/', '網站建置與數位行銷', '企業網站、網站改版、多語言網站與網站維護，以及我們做過、仍在線上的網站。'),
                             ('/ai-search/structured-data/', '結構化資料對 AEO、GEO 有什麼幫助？', '讓 Google 和 AI 讀懂您的公司、服務和常見問題。'),
                             ('/ai-search/what-is-ai-seo/', 'AI SEO 是什麼？', '網站做好之後，怎麼讓 Google AI 摘要和 ChatGPT 提到您。')],
-                   cta=('想做新網站，或改版 <span class="you-tag">現在的網站</span>？', '告訴我們網站現況、想改善的地方與希望的時程，我們將於 1–2 個工作天內回覆；也可以直接預約 20 分鐘線上諮詢。',
-                        '<a class="pill" href="/website/#contact">洽詢網站建置服務 <span class="arr" aria-hidden="true">→</span></a><a class="pill cta-ghost" href="https://calendly.com/yufansapp/20min" target="_blank" rel="noopener">預約 20 分鐘免費諮詢</a>')),
+                   cta=('想做新網站，或改版 <span class="you-tag">現在的網站</span>？', '告訴我們網站現況、想改善的地方與希望的時程，我們將於 1–2 個工作天內回覆；也可以直接預約 10 分鐘線上諮詢。',
+                        '<a class="pill" href="/website/#contact">洽詢網站建置服務 <span class="arr" aria-hidden="true">→</span></a><a class="pill cta-ghost" href="https://calendly.com/yufansapp/20min" target="_blank" rel="noopener">預約 10 分鐘免費諮詢</a>')),
         'en': dict(parent=('Website Design & Digital Marketing', '/en/website/'), about='/website/#service',
                    related=[('/en/website/', 'Website Design & Digital Marketing', 'Company sites, redesigns, multilingual sites and maintenance, plus sites we built that are live today.'),
                             ('/en/ai-search/structured-data/', 'How does structured data help AEO and GEO?', 'Help Google and AI read your business, services and FAQs.'),
                             ('/en/ai-search/what-is-ai-seo/', 'What is AI SEO?', 'Once the site is built, how to get named in Google AI Overviews and ChatGPT.')],
-                   cta=('Planning a new site, or a redesign of <span class="you-tag">your current one</span>?', 'Tell us where your site is now, what you want to improve and your timeline. We reply in 1–2 business days, or book a 20-minute call.',
-                        '<a class="pill" href="/en/website/#contact">Ask about a website <span class="arr" aria-hidden="true">→</span></a><a class="pill cta-ghost" href="https://calendly.com/yufansapp/20min" target="_blank" rel="noopener">Book a free 20-minute call</a>')),
+                   cta=('Planning a new site, or a redesign of <span class="you-tag">your current one</span>?', 'Tell us where your site is now, what you want to improve and your timeline. We reply in 1–2 business days, or book a 10-minute call.',
+                        '<a class="pill" href="/en/website/#contact">Ask about a website <span class="arr" aria-hidden="true">→</span></a><a class="pill cta-ghost" href="https://calendly.com/yufansapp/20min" target="_blank" rel="noopener">Book a free 10-minute call</a>')),
     },
 }
 
@@ -170,8 +170,8 @@ def run_en(b):
         rel = ''.join(f'<li><a href="{u}"><b>{n}</b><span>{s}</span></a></li>' for u, n, s in rel_rows)
         cta_h, cta_p, cta_btns = sec['cta'] if sec else (
             'Does AI recommend <span class="you-tag">your business</span>?',
-            "A free check: we ask ChatGPT, Gemini and other AI assistants your customers' questions and tell you whether they name you, which competitors they recommend, and what to fix first. Reply in 1–2 business days, or book a 20-minute call.",
-            '<a class="pill" href="/en/ai-visibility-engine/#check">Request a free AI visibility check <span class="arr" aria-hidden="true">→</span></a><a class="pill cta-ghost" href="https://calendly.com/yufansapp/20min" target="_blank" rel="noopener">Book a free 20-minute call</a>')
+            "A free check: we ask ChatGPT, Gemini and other AI assistants your customers' questions and tell you whether they name you, which competitors they recommend, and what to fix first. Reply in 1–2 business days, or book a 10-minute call.",
+            '<a class="pill" href="/en/ai-visibility-engine/#check">Request a free AI visibility check <span class="arr" aria-hidden="true">→</span></a><a class="pill cta-ghost" href="https://calendly.com/yufansapp/20min" target="_blank" rel="noopener">Book a free 10-minute call</a>')
         body = f'''<div class="readbar" aria-hidden="true"><i></i></div>
 <script>(function(){{var b=document.querySelector('.readbar i'),a=document.querySelector('.post-body');if(!b||!a)return;var t=0;function u(){{t=0;var r=a.getBoundingClientRect(),h=r.height-innerHeight*.6,p=h>0?Math.min(1,Math.max(0,-r.top/h)):1;b.style.transform='scaleX('+p+')';}}addEventListener('scroll',function(){{if(!t)t=requestAnimationFrame(u);}},{{passive:true}});u();}})();</script>
 <article class="post">
@@ -290,7 +290,7 @@ HUB_FAQ = [
     ('check-ai-visibility', '怎麼檢查 ChatGPT、Gemini 有沒有提到我的公司？',
      '用沒有登入紀錄的新對話，問 5 個客戶真正會問的問題，記錄 AI 有沒有提到您、推薦了哪些同業。也可以申請夏裕科技的免費 AI 曝光檢測，一次問多個 AI 平台。'),
     ('geo-cost', 'AI SEO（GEO）費用怎麼算？',
-     '主要看追蹤的問題數、檢查的 AI 平台、每月內容量、網站現況，以及合約長度。夏裕科技公開價格（6 個月合約、未稅）：監測 NT$3,900／月、成長 NT$9,900／月、進階 NT$19,900／月；先做免費 AI 曝光檢測，再決定方案。'),
+     '主要看追蹤的問題數、檢查的 AI 平台、每月內容量、網站現況，以及合約長度。夏裕科技的 AI SEO 每月 NT$3,900 起（未稅），成長和進階方案依需求報價；先做免費 AI 曝光檢測，再決定方案。'),
 ]
 
 
@@ -330,8 +330,8 @@ def run(b):
                     else ''.join(row(x) for x in related))
         cta_h, cta_p, cta_btns = sec['cta'] if sec else (
             'AI 會推薦 <span class="you-tag">您的公司</span> 嗎？',
-            '免費檢測 ChatGPT、Gemini 等 AI 是否提到您、推薦了哪些同業，以及網站最該先改善的地方。1–2 個工作天內回覆；也可以直接預約 20 分鐘線上諮詢。',
-            '<a class="pill" href="/ai-visibility-engine/#check">申請免費 AI 曝光檢測 <span class="arr" aria-hidden="true">→</span></a><a class="pill cta-ghost" href="https://calendly.com/yufansapp/20min" target="_blank" rel="noopener">預約 20 分鐘免費諮詢</a>')
+            '免費檢測 ChatGPT、Gemini 等 AI 是否提到您、推薦了哪些同業，以及網站最該先改善的地方。1–2 個工作天內回覆；也可以直接預約 10 分鐘線上諮詢。',
+            '<a class="pill" href="/ai-visibility-engine/#check">申請免費 AI 曝光檢測 <span class="arr" aria-hidden="true">→</span></a><a class="pill cta-ghost" href="https://calendly.com/yufansapp/20min" target="_blank" rel="noopener">預約 10 分鐘免費諮詢</a>')
         # TOC moves out of the body into a rail (sticky on desktop, collapsed on phones)
         body_html = a['body']
         toc_m = re.search(r'\s*<nav class="toc"[^>]*>.*?</nav>\s*', body_html, re.S)
