@@ -1,0 +1,122 @@
+<!--
+slug: line-ai-qa-writing
+pair: /en/line-ai/qa-writing/
+section: line
+path: /line-ai/qa-writing/
+draft: true
+title: LINE AI 客服的 Q&A 怎麼寫？7 個寫法與範例對照｜夏裕科技
+description: LINE AI 客服答得好不好，看您給它的 Q&A。本文說明第一版要寫幾題、先寫哪些，7 個讓 AI 答對的寫法，哪些問題要寫成轉真人，以及上線前怎麼測、上線後怎麼補強，附範例對照表。
+h1: LINE AI 客服的 Q&A 怎麼寫？讓 AI 答對客人的 7 個寫法
+dek: 先寫客人最常問的約 10 題就能上線。每題只問一件事，答案寫完整、寫具體（時間、價格、條件和例外），用客人的說法當問題；做不到的事和要轉真人的情況寫清楚；會變的資料放今日公告或 Google 試算表，不寫死在 Q&A 裡。上線後看真實對話，把答不好的題目補進去。
+category: LINE AI 客服導入
+order: 54
+date: 2026-12-19
+hero: /assets/v2/img/ai-search/line-ai-qa-writing.webp
+hero_sm: /assets/v2/img/ai-search/line-ai-qa-writing-sm.webp
+og: /assets/v2/img/ai-search/line-ai-qa-writing-og.jpg
+hero_alt: 一個人坐在書桌前，拿黑色簽字筆在空白筆記本上準備寫字
+hero_credit: Photo by Kelly Sikkema on Unsplash
+hero_credit_url: https://unsplash.com/@kellysikkema?utm_source=ship_to_live&utm_medium=referral
+ld: [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "LINE AI 客服的 Q&A 一開始要寫幾題？", "acceptedAnswer": {"@type": "Answer", "text": "先寫客人最常問的約 10 題就能上線，例如營業時間與公休、地址與停車、價格、預約或購買流程、取消與退換。不用一次寫完，上線後看真實對話，把 AI 答不好或常轉給真人的問題補進去。"}}, {"@type": "Question", "name": "已經有網站了，還需要另外寫 Q&A 嗎？", "acceptedAnswer": {"@type": "Answer", "text": "建議要。用夏裕科技的方案，AI 也會讀您的網站和檔案，但網站的說法常常分散、舊資料沒刪；資料之間說法不同時，以您確認過的 Q&A 為準。最常被問、答錯會有麻煩的問題，例如價格、取消規定，寫成 Q&A 最保險。不想從零開始，我們可以從您的網站、價目表或過去的 LINE 對話整理出第一版，您確認就好。"}}, {"@type": "Question", "name": "Q&A 的答案要寫多長？", "acceptedAnswer": {"@type": "Answer", "text": "客人多半用手機看 LINE，答案通常 1 到 3 句就夠，但要完整：時間、價格、條件和例外都寫進去，不要寫「請看官網」或「同上」。需要一長串規定的，拆成幾題，每題回答一件事。"}}, {"@type": "Question", "name": "價格要寫進 Q&A 嗎？", "acceptedAnswer": {"@type": "Answer", "text": "能公開的價格就寫，而且寫清楚含不含什麼、什麼情況會加價。需要個別報價的，在 Q&A 裡註明轉給真人，AI 會通知您接手，不自己報價。"}}, {"@type": "Question", "name": "怎麼知道 Q&A 寫得好不好？", "acceptedAnswer": {"@type": "Answer", "text": "上線前，同一個問題用三種不同的說法問 AI，再問幾題資料裡沒有的問題和一定要轉真人的問題，看 AI 有沒有答對、會不會亂猜。夏裕科技的免費示範頁可以輸入自己的 Q&A，用 LINE 直接問 AI。上線後每月看真實對話，答不好的題目改寫或補上。"}}]}]
+-->
+<div class="tldr">
+  <b>重點整理</b>
+  <ul>
+    <li>第一版：先寫客人<strong>最常問的約 10 題</strong>就能上線，不用一次寫完。</li>
+    <li>寫法：<strong>一題一件事、答案完整、寫具體</strong>（時間、價格、條件、例外），問題用客人的說法。</li>
+    <li>做不到的事和<strong>要轉真人的情況</strong>（報價、客訴、付款、需要專業判斷）要寫清楚。</li>
+    <li>會變的資料（今天公休、名額、庫存）放<strong>今日公告或 Google 試算表</strong>，不要寫死。</li>
+    <li>上線後每月看真實對話，把答不好的題目補進去。</li>
+  </ul>
+</div>
+
+<nav class="toc" aria-label="目錄">
+  <b>本文目錄</b>
+  <ol>
+    <li><a href="#why">為什麼 Q&amp;A 決定 AI 答得好不好？</a></li>
+    <li><a href="#first">第一版要寫幾題？先寫哪些？</a></li>
+    <li><a href="#rules">Q&amp;A 要怎麼寫，AI 才答得對？7 個寫法</a></li>
+    <li><a href="#sample">範例對照：要改的寫法和改好的寫法</a></li>
+    <li><a href="#handoff">哪些問題要寫成「轉真人」？</a></li>
+    <li><a href="#test">寫好之後怎麼測？上線後怎麼補強？</a></li>
+    <li><a href="#faq">常見問題</a></li>
+  </ol>
+</nav>
+
+<h2 id="why">為什麼 Q&amp;A 決定 AI 答得好不好？</h2>
+<p>LINE AI 客服不是自己知道您的店。它只根據您給它的資料回答：用夏裕科技的方案，這些資料叫 AI 知識庫，包含您的 Q&amp;A、網站、檔案（例如菜單、價目表）、今日公告，輕量以上方案還有 Google 試算表即時資料。每則訊息，系統只找出相關的部分交給 AI。</p>
+<p>其中 Q&amp;A 最重要：資料之間說法不同時，以您確認過的 Q&amp;A 為準。所以 Q&amp;A 寫得清楚，AI 就答得準；Q&amp;A 寫得模糊或過時，AI 只能照著模糊或過時的內容回答。資料裡沒有的事，AI 不承諾，會轉給您。</p>
+
+<h2 id="first">第一版要寫幾題？先寫哪些？</h2>
+<p>先寫客人<strong>最常問的約 10 題</strong>就夠了，上線後再依真實對話補。最快找出這 10 題的方法：</p>
+<ul>
+  <li><strong>翻過去的 LINE 對話：</strong>同一個問題被問過三次以上的，先寫。</li>
+  <li><strong>問第一線的人：</strong>櫃台、店員、助理每天回答最多次的是哪幾題。</li>
+  <li><strong>看電話和私訊：</strong>Facebook、Instagram、電話裡常被問的，LINE 上也會被問。</li>
+</ul>
+<p>多數行業的前 10 題，都落在這幾類：</p>
+<ul>
+  <li>營業時間、公休日、國定假日有沒有開</li>
+  <li>地址、交通、停車</li>
+  <li>價格，以及含不含什麼</li>
+  <li>怎麼預約或購買，要準備什麼</li>
+  <li>改期、取消、退換貨的規定</li>
+</ul>
+<p>不想從零開始寫，也可以先整理手邊的資料：網站、價目表、招生簡章或過去的對話。用夏裕科技的方案，我們可以從這些資料整理出第一版 Q&amp;A，您確認就好；入門方案則由系統從您的網站先建議 Q&amp;A，您自己調整。</p>
+
+<h2 id="rules">Q&amp;A 要怎麼寫，AI 才答得對？7 個寫法</h2>
+<ol class="steps-n">
+  <li><strong>一題只講一件事。</strong>「預約、改期、取消怎麼辦？」拆成三題。一題塞太多，AI 容易只回答其中一部分。</li>
+  <li><strong>答案要完整，單獨看也懂。</strong>不要寫「請看官網」「同上」「依現場為準」。客人在 LINE 上問，就希望在 LINE 上得到答案。</li>
+  <li><strong>寫具體：數字、時間、條件、例外。</strong>「平日 11:00–20:00，週一公休；國定假日照常營業」比「營業時間請洽門市」好用得多。有例外（春節、颱風、包場）就寫出來，或註明會另外公告。</li>
+  <li><strong>用客人的說法寫問題。</strong>客人問「有車位嗎」「好停車嗎」，不會問「停車資訊」。同一件事有幾種常見問法，可以寫在同一題的問題裡，例如「附近好停車嗎？有沒有停車場？」。</li>
+  <li><strong>寫清楚做不到的事。</strong>不接的服務、不能保證的事、不方便透露的資訊，直接寫成答案，例如「我們目前沒有外送」。AI 才不會為了幫忙而答應客人。</li>
+  <li><strong>會變的資料不要寫死。</strong>今天臨時公休、品項賣完，用「今日公告」寫一句，AI 當天就照新資料回答；名額、庫存、價格常變的，放 Google 試算表（輕量以上方案），AI 回答時讀最新的資料。Q&amp;A 只放不常變的規定。</li>
+  <li><strong>同一件事只寫一種說法。</strong>改了價格或規定，Q&amp;A、網站和檔案要一起改，舊的刪掉。雖然說法不同時以 Q&amp;A 為準，但留著過時的版本，客人在網站上看到的也會不一樣。</li>
+</ol>
+<p>語氣也可以寫進 Q&amp;A 的答案裡：稱呼客人「您」或「你」、要不要用表情符號，照您平常回 LINE 的習慣寫就好。標準方案還會依您寫過的回覆整理語氣指引，讓 AI 用您的語氣回答。</p>
+
+<h2 id="sample">範例對照：要改的寫法和改好的寫法</h2>
+<p>下面是一家範例美髮店的 Q&amp;A（示範資料，不是真實店家）。左邊是常見的寫法，右邊是改好的寫法：</p>
+<table>
+  <thead><tr><th>要改的寫法</th><th>改好的寫法</th><th>改了什麼</th></tr></thead>
+  <tbody>
+    <tr><td>問：營業時間？<br>答：請看官網。</td><td>問：幾點開？週一有開嗎？<br>答：週二到週日 11:00–20:00，週一公休；國定假日照常營業，春節公休日會另外公告。</td><td>答案完整、寫出例外，問題用客人的說法。</td></tr>
+    <tr><td>問：價格？<br>答：剪髮 500 起。</td><td>問：剪髮多少錢？<br>答：女生剪髮 NT$600、男生 NT$400，都含洗髮；頭髮超過肩膀加 NT$100。</td><td>寫具體，說清楚含什麼、什麼時候加價。</td></tr>
+    <tr><td>問：染燙多少？<br>答：依髮質而定。</td><td>問：染髮、燙髮多少錢？<br>答：染燙要看長度和髮質，請傳一張目前頭髮的照片，設計師會回覆報價。（轉真人：報價）</td><td>個別報價的，寫明轉真人。</td></tr>
+    <tr><td>問：預約、改期、取消？<br>答：請來電。</td><td>拆成三題：怎麼預約、怎麼改期、取消有沒有規定，各寫完整答案。</td><td>一題只講一件事。</td></tr>
+    <tr><td>問：今天有開嗎？<br>答：（寫在 Q&amp;A 裡的固定答案）</td><td>Q&amp;A 寫一般營業時間；臨時公休寫在今日公告。</td><td>會變的資料不寫死。</td></tr>
+  </tbody>
+</table>
+<p>用 Excel、Google 試算表或一份文件整理都可以；欄位就是「問題、標準答案、要不要轉真人」三欄。各行業的範例，可以看<a href="/line-ai/restaurants/">餐廳的問答範例表</a>和<a href="/line-ai/tutoring/">補習班的問答範例表</a>。</p>
+
+<h2 id="handoff">哪些問題要寫成「轉真人」？</h2>
+<p>這些情況，在 Q&amp;A 裡註明轉真人。用夏裕科技的方案，AI 會告訴客人負責人已收到通知，同時寄一封附上對話內容的 Email 給您：</p>
+<ul>
+  <li><strong>個別報價、合約、付款：</strong>牽涉金錢和約定，由您確認。</li>
+  <li><strong>客訴或不滿：</strong>答案可以寫「先向客人致歉，請客人留下姓名和訂單或照片，負責人會盡快聯絡」。</li>
+  <li><strong>需要專業判斷的問題：</strong>例如醫療、法律，或要看客人自己的情況才能回答的。</li>
+  <li><strong>客人說要找真人。</strong></li>
+  <li><strong>資料裡沒有的問題：</strong>這個不用寫，AI 本來就不猜，會轉給您。</li>
+</ul>
+<p>轉真人之後，您隨時可以用手機的 LINE 官方帳號 App 或電腦上的 chat.line.biz 直接回覆客人。哪些問題該交給 AI、哪些該交給人，更多例子請看<a href="/line-ai/small-shops/">小店要不要用 LINE AI 客服</a>。</p>
+
+<h2 id="test">寫好之後怎麼測？上線後怎麼補強？</h2>
+<p><strong>上線前，用這幾種問題測一次：</strong></p>
+<ol class="steps-n">
+  <li><strong>換說法問：</strong>同一個問題用三種說法問，例如「幾點開」「營業時間」「現在有開嗎」，看答案是否一致。</li>
+  <li><strong>問細節：</strong>問到例外情況，例如「國定假日有開嗎」「長髮也是這個價嗎」。</li>
+  <li><strong>問資料裡沒有的：</strong>看 AI 會不會說不知道、轉給您，而不是自己編。</li>
+  <li><strong>問一定要轉真人的：</strong>報價、客訴、「我要找老闆」，看有沒有通知到您。</li>
+</ol>
+<p>想先試試看，可以到<a href="/line-ai/demo/">免費示範頁</a>輸入您自己的 Q&amp;A，拿體驗碼用 LINE 直接問 AI，不用留資料。用夏裕科技的輕量和標準方案，我們會和您一起用真實問題測過才上線。</p>
+<p><strong>上線後，每月補強一次：</strong>看真實對話，找出 AI 答得不好的、常被轉給真人的、客人換了說法 AI 沒認出來的題目，改寫或補進 Q&amp;A。輕量方案每月由我們依真實對話補強最多 5 題，標準方案每月補強。方案內容請看<a href="/line-ai/#pricing">方案與價格</a>；三種 LINE AI 客服做法的比較，請看<a href="/line-ai/guide/">LINE AI 客服怎麼選、怎麼導入</a>。</p>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">常見問題</h2>
+  <details><summary>LINE AI 客服的 Q&amp;A 一開始要寫幾題？</summary><p>先寫客人最常問的約 10 題就能上線，例如營業時間與公休、地址與停車、價格、預約或購買流程、取消與退換。不用一次寫完，上線後看真實對話，把 AI 答不好或常轉給真人的問題補進去。</p></details>
+  <details><summary>已經有網站了，還需要另外寫 Q&amp;A 嗎？</summary><p>建議要。用夏裕科技的方案，AI 也會讀您的網站和檔案，但網站的說法常常分散、舊資料沒刪；資料之間說法不同時，以您確認過的 Q&amp;A 為準。最常被問、答錯會有麻煩的問題，例如價格、取消規定，寫成 Q&amp;A 最保險。不想從零開始，我們可以從您的網站、價目表或過去的 LINE 對話整理出第一版，您確認就好。</p></details>
+  <details><summary>Q&amp;A 的答案要寫多長？</summary><p>客人多半用手機看 LINE，答案通常 1 到 3 句就夠，但要完整：時間、價格、條件和例外都寫進去，不要寫「請看官網」或「同上」。需要一長串規定的，拆成幾題，每題回答一件事。</p></details>
+  <details><summary>價格要寫進 Q&amp;A 嗎？</summary><p>能公開的價格就寫，而且寫清楚含不含什麼、什麼情況會加價。需要個別報價的，在 Q&amp;A 裡註明轉給真人，AI 會通知您接手，不自己報價。</p></details>
+  <details><summary>怎麼知道 Q&amp;A 寫得好不好？</summary><p>上線前，同一個問題用三種不同的說法問 AI，再問幾題資料裡沒有的問題和一定要轉真人的問題，看 AI 有沒有答對、會不會亂猜。夏裕科技的<a href="/line-ai/demo/">免費示範頁</a>可以輸入自己的 Q&amp;A，用 LINE 直接問 AI。上線後每月看真實對話，答不好的題目改寫或補上。</p></details>
+</section>

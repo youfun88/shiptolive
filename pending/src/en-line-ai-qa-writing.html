@@ -1,0 +1,122 @@
+<!--
+slug: line-ai-qa-writing
+section: line
+path: /en/line-ai/qa-writing/
+pair: /line-ai/qa-writing/
+draft: true
+title: How to Write Q&A for a LINE AI Assistant: 7 Rules | Ship to Live
+description: A LINE AI assistant is only as good as the Q&A you give it. How many questions to start with, 7 ways to write answers the AI gets right, what to hand to a person, and how to test.
+h1: How do you write Q&A for a LINE AI customer service assistant? 7 rules that help the AI answer correctly
+dek: Start with the 10 or so questions customers ask most; that is enough to launch. Ask one thing per question, write complete and specific answers (times, prices, conditions, exceptions), and phrase questions the way customers do. Say clearly what you don't do and which questions go to a person. Keep things that change, like today's closure or open seats, in today's notices or a Google Sheet, not in the Q&A. After launch, read real chats and add the questions the AI handled badly.
+category: Setup guide
+order: 54
+date: 2026-12-19
+hero: /assets/v2/img/ai-search/line-ai-qa-writing.webp
+hero_sm: /assets/v2/img/ai-search/line-ai-qa-writing-sm.webp
+og: /assets/v2/img/ai-search/line-ai-qa-writing-og.jpg
+hero_alt: A person at a desk holding a black marker over a blank spiral notebook, about to write
+hero_credit: Photo by Kelly Sikkema on Unsplash
+hero_credit_url: https://unsplash.com/@kellysikkema?utm_source=ship_to_live&utm_medium=referral
+ld: [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many Q&A should I write for a LINE AI assistant at the start?", "acceptedAnswer": {"@type": "Answer", "text": "The 10 or so questions customers ask most are enough to launch: opening hours and closed days, address and parking, prices, how to book or buy, and cancellations and returns. You don't need to write everything at once. After launch, read real chats and add the questions the AI handled badly or often passed to a person."}}, {"@type": "Question", "name": "I already have a website. Do I still need to write Q&A?", "acceptedAnswer": {"@type": "Answer", "text": "We recommend it. On Ship to Live's plans the AI also reads your website and files, but websites often say things in several places and keep old information; when sources disagree, the Q&A you approved wins. For the questions asked most, and the ones that cause trouble when answered wrong, such as prices and cancellation rules, a Q&A entry is the safest. If you'd rather not start from scratch, we can draft the first Q&A from your website, price list or past LINE chats, and you approve it."}}, {"@type": "Question", "name": "How long should each answer be?", "acceptedAnswer": {"@type": "Answer", "text": "Customers mostly read LINE on a phone, so 1 to 3 sentences is usually enough, as long as the answer is complete: times, prices, conditions and exceptions included, never \"see our website\" or \"same as above\". If a rule needs a long explanation, split it into several questions that each answer one thing."}}, {"@type": "Question", "name": "Should prices go in the Q&A?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for prices you can publish, with what is included and when it costs more. For anything that needs a custom quote, mark the question as one for a person; the AI then notifies you and does not quote a price itself."}}, {"@type": "Question", "name": "How do I know whether my Q&A is good?", "acceptedAnswer": {"@type": "Answer", "text": "Before launch, ask the AI the same question three different ways, then ask a few questions your information doesn't cover and a few that must go to a person, and check that it answers correctly and doesn't guess. On Ship to Live's free demo page you can enter your own Q&A and ask the AI on LINE. After launch, read real chats each month and rewrite or add the questions it handled badly."}}]}]
+-->
+<div class="tldr">
+  <b>Key points</b>
+  <ul>
+    <li>First version: the <strong>10 or so questions customers ask most</strong> are enough to launch.</li>
+    <li>How to write: <strong>one thing per question, complete and specific answers</strong> (times, prices, conditions, exceptions), questions in the customer's words.</li>
+    <li>Say clearly what you don't do and <strong>which questions go to a person</strong> (quotes, complaints, payments, professional judgment).</li>
+    <li>Things that change (closed today, open seats, stock) go in <strong>today's notices or a Google Sheet</strong>, not in the Q&amp;A.</li>
+    <li>After launch, read real chats each month and add what the AI handled badly.</li>
+  </ul>
+</div>
+
+<nav class="toc" aria-label="Contents">
+  <b>Contents</b>
+  <ol>
+    <li><a href="#why">Why does the Q&amp;A decide how well the AI answers?</a></li>
+    <li><a href="#first">How many questions should the first version have?</a></li>
+    <li><a href="#rules">How should you write Q&amp;A so the AI gets it right? 7 rules</a></li>
+    <li><a href="#sample">Before and after: a sample Q&amp;A</a></li>
+    <li><a href="#handoff">Which questions should go to a person?</a></li>
+    <li><a href="#test">How do you test it, and keep improving it after launch?</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ol>
+</nav>
+
+<h2 id="why">Why does the Q&amp;A decide how well the AI answers?</h2>
+<p>A LINE AI assistant doesn't know your business on its own. It answers only from what you give it. On Ship to Live's plans that is called the AI knowledge base: your Q&amp;A, your website, files such as a menu or price list, today's notices, and on Light and above, live data from Google Sheets. For each message, the system picks out only the relevant parts and gives them to the AI.</p>
+<p>The Q&amp;A matters most, because when sources disagree, the Q&amp;A you approved wins. Clear Q&amp;A gives accurate answers; vague or outdated Q&amp;A gives vague or outdated answers. Anything your information doesn't cover, the AI doesn't promise; it passes the question to you.</p>
+
+<h2 id="first">How many questions should the first version have?</h2>
+<p>The <strong>10 or so questions customers ask most</strong> are enough to launch. You add more later from real chats. The quickest ways to find those 10:</p>
+<ul>
+  <li><strong>Scroll back through your LINE chats:</strong> anything asked three times or more goes first.</li>
+  <li><strong>Ask your front line:</strong> which questions the front desk, shop staff or assistant answer most every day.</li>
+  <li><strong>Look at calls and other messages:</strong> what people ask on the phone, Facebook or Instagram, they also ask on LINE.</li>
+</ul>
+<p>In most businesses the top 10 fall into these groups:</p>
+<ul>
+  <li>Opening hours, closed days, public holidays</li>
+  <li>Address, getting there, parking</li>
+  <li>Prices, and what they include</li>
+  <li>How to book or buy, and what to bring</li>
+  <li>Rescheduling, cancellations, returns</li>
+</ul>
+<p>You don't have to start from a blank page. Gather what you already have: your website, price list, brochure or past chats. On Ship to Live's plans we can draft the first Q&amp;A from those and you approve it; on Starter, the system suggests Q&amp;A from your website and you adjust it yourself.</p>
+
+<h2 id="rules">How should you write Q&amp;A so the AI gets it right? 7 rules</h2>
+<ol class="steps-n">
+  <li><strong>One thing per question.</strong> Split "How do I book, reschedule or cancel?" into three. When one entry covers too much, the AI tends to answer only part of it.</li>
+  <li><strong>Make each answer complete on its own.</strong> No "see our website", "same as above" or "ask in store". A customer asking on LINE wants the answer on LINE.</li>
+  <li><strong>Be specific: numbers, times, conditions, exceptions.</strong> "Tuesday to Sunday 11:00 to 20:00, closed Mondays; open on public holidays" works far better than "please contact the shop for opening hours". If there are exceptions (Lunar New Year, typhoons, private events), write them down or say they will be announced.</li>
+  <li><strong>Phrase questions the way customers do.</strong> Customers ask "is there parking?" or "can I park nearby?", not "parking information". If a question comes in a few common forms, put them together in the same entry, for example "Is it easy to park? Is there a car park?".</li>
+  <li><strong>Say clearly what you don't do.</strong> Services you don't offer, things you can't guarantee, information you won't share: write them as answers, for example "We don't offer delivery at the moment." Then the AI won't agree to something just to be helpful.</li>
+  <li><strong>Don't hard-code things that change.</strong> Closed today or sold out? Post one line in today's notices and the AI uses it the same day. Seats, stock or prices that change often go in a Google Sheet (Light and above) so the AI reads the latest numbers. Keep the Q&amp;A for rules that rarely change.</li>
+  <li><strong>Say each fact one way, in one place.</strong> When a price or rule changes, update the Q&amp;A, website and files together and delete the old version. The Q&amp;A wins when sources disagree, but an outdated page still shows customers something different.</li>
+</ol>
+<p>Your tone can go into the answers too: formal or friendly, emoji or not, the way you normally reply on LINE. On Standard, we also turn replies you have written into a tone guide so the AI answers in your voice.</p>
+
+<h2 id="sample">Before and after: a sample Q&amp;A</h2>
+<p>Below is the Q&amp;A for a sample hair salon in Taiwan (demo data, not a real business). On the left, the way Q&amp;A is often written; on the right, the improved version:</p>
+<table>
+  <thead><tr><th>Needs work</th><th>Improved</th><th>What changed</th></tr></thead>
+  <tbody>
+    <tr><td>Q: Opening hours?<br>A: See our website.</td><td>Q: What time do you open? Are you open on Mondays?<br>A: Tuesday to Sunday 11:00 to 20:00, closed Mondays. Open on public holidays; Lunar New Year closing days are announced separately.</td><td>Complete answer, exceptions included, question in the customer's words.</td></tr>
+    <tr><td>Q: Prices?<br>A: Haircuts from 500.</td><td>Q: How much is a haircut?<br>A: Women NT$600, men NT$400, both including a wash. Hair past the shoulders is NT$100 more.</td><td>Specific: what's included and when it costs more.</td></tr>
+    <tr><td>Q: Colouring and perms?<br>A: Depends on your hair.</td><td>Q: How much is colouring or a perm?<br>A: It depends on length and hair type. Send us a photo of your hair as it is now and a stylist will reply with a quote. (To a person: quote)</td><td>Custom quotes marked for a person.</td></tr>
+    <tr><td>Q: Booking, rescheduling, cancelling?<br>A: Please call us.</td><td>Three entries: how to book, how to reschedule, and the cancellation rule, each with a complete answer.</td><td>One thing per question.</td></tr>
+    <tr><td>Q: Are you open today?<br>A: (a fixed answer in the Q&amp;A)</td><td>The Q&amp;A gives normal hours; an unexpected closure goes in today's notices.</td><td>Things that change aren't hard-coded.</td></tr>
+  </tbody>
+</table>
+<p>Excel, a Google Sheet or a document all work; the columns are simply question, standard answer, and whether it goes to a person. For examples from other businesses, see the <a href="/en/line-ai/restaurants/">restaurant sample Q&amp;A</a> and the <a href="/en/line-ai/tutoring/">tutoring center sample Q&amp;A</a>.</p>
+
+<h2 id="handoff">Which questions should go to a person?</h2>
+<p>Mark these in the Q&amp;A as questions for a person. On Ship to Live's plans, the AI tells the customer the owner has been notified and emails you the conversation:</p>
+<ul>
+  <li><strong>Custom quotes, contracts and payments:</strong> money and agreements need you.</li>
+  <li><strong>Complaints:</strong> the answer can say "We're sorry. Please leave your name and your order number or a photo, and the owner will contact you soon."</li>
+  <li><strong>Questions that need professional judgment:</strong> medical or legal questions, or anything that depends on the customer's own situation.</li>
+  <li><strong>A customer who asks for a person.</strong></li>
+  <li><strong>Questions your information doesn't cover:</strong> no need to write these; the AI doesn't guess and passes them to you anyway.</li>
+</ul>
+<p>After a hand-off you can reply any time from the LINE Official Account app on a phone or from chat.line.biz on a computer. For more on what to leave to the AI and what to keep for people, see <a href="/en/line-ai/small-shops/">should a small shop use a LINE AI chatbot</a>.</p>
+
+<h2 id="test">How do you test it, and keep improving it after launch?</h2>
+<p><strong>Before launch, test with these kinds of questions:</strong></p>
+<ol class="steps-n">
+  <li><strong>Rephrase:</strong> ask the same thing three ways, such as "what time do you open", "opening hours" and "are you open now", and check the answers match.</li>
+  <li><strong>Ask about details:</strong> exceptions such as "are you open on public holidays?" or "is long hair the same price?".</li>
+  <li><strong>Ask what isn't covered:</strong> check the AI says it doesn't know and passes it to you, instead of making something up.</li>
+  <li><strong>Ask what must go to a person:</strong> a quote, a complaint, "I want to talk to the owner", and check you get notified.</li>
+</ol>
+<p>To try it first, enter your own Q&amp;A on the <a href="/en/line-ai/demo/">free demo page</a> and ask the AI on LINE, without leaving any details. On Light and Standard, we test with real questions together with you before launch.</p>
+<p><strong>After launch, improve it once a month:</strong> read real chats and find the questions the AI handled badly, the ones often passed to a person, and the phrasings it didn't recognise, then rewrite or add Q&amp;A. On Light we add up to 5 Q&amp;A fixes a month from real chats; on Standard we tune the Q&amp;A every month. See <a href="/en/line-ai/#pricing">plans and prices</a>, and for a comparison of the three ways to set up LINE AI customer service, see <a href="/en/line-ai/guide/">how to choose and set up LINE AI customer service</a>.</p>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">FAQ</h2>
+  <details><summary>How many Q&amp;A should I write for a LINE AI assistant at the start?</summary><p>The 10 or so questions customers ask most are enough to launch: opening hours and closed days, address and parking, prices, how to book or buy, and cancellations and returns. You don't need to write everything at once. After launch, read real chats and add the questions the AI handled badly or often passed to a person.</p></details>
+  <details><summary>I already have a website. Do I still need to write Q&amp;A?</summary><p>We recommend it. On Ship to Live's plans the AI also reads your website and files, but websites often say things in several places and keep old information; when sources disagree, the Q&amp;A you approved wins. For the questions asked most, and the ones that cause trouble when answered wrong, such as prices and cancellation rules, a Q&amp;A entry is the safest. If you'd rather not start from scratch, we can draft the first Q&amp;A from your website, price list or past LINE chats, and you approve it.</p></details>
+  <details><summary>How long should each answer be?</summary><p>Customers mostly read LINE on a phone, so 1 to 3 sentences is usually enough, as long as the answer is complete: times, prices, conditions and exceptions included, never "see our website" or "same as above". If a rule needs a long explanation, split it into several questions that each answer one thing.</p></details>
+  <details><summary>Should prices go in the Q&amp;A?</summary><p>Yes, for prices you can publish, with what is included and when it costs more. For anything that needs a custom quote, mark the question as one for a person; the AI then notifies you and does not quote a price itself.</p></details>
+  <details><summary>How do I know whether my Q&amp;A is good?</summary><p>Before launch, ask the AI the same question three different ways, then ask a few questions your information doesn't cover and a few that must go to a person, and check that it answers correctly and doesn't guess. On Ship to Live's <a href="/en/line-ai/demo/">free demo page</a> you can enter your own Q&amp;A and ask the AI on LINE. After launch, read real chats each month and rewrite or add the questions it handled badly.</p></details>
+</section>
