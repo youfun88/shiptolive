@@ -201,3 +201,6 @@ main .crm-note, main .la-mac p, main .la-plans > .la-note, main .ld-hero .lede {
 :lang(en) .foot .motto { line-height: 1.35; margin-top: 20px; }
 :lang(en) .foot .motto span + span { margin-top: 16px; }
 :lang(en) .foot .motto .m-hi::after { right: .35em; bottom: -7px; }
+
+/* Chinese "your company" pill (2026-12-19, Yufan): same fix as English: room inside, even spacing either side. */
+html[lang^="zh"] .you-tag { padding: .12em .5em .14em; margin: 0 .14em 0 .1em; font-size: .86em; line-height: 1.15; vertical-align: .06em; }
