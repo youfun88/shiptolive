@@ -15,7 +15,7 @@ import json, re, sys, pathlib
 HERE = pathlib.Path(__file__).parent
 ROOT = pathlib.Path(sys.argv[1])
 BASE = 'https://www.shiptolive.com'
-V = '106'
+V = '107'
 # LINE AI demo (/line-ai/demo/, /en/line-ai/demo/): the demo LINE Official Account 「夏裕 AI 客服體驗」 and the admin API it talks to.
 DEMO_OA_ID = '@372xwcta'
 DEMO_API = 'https://admin.shiptolive.com'
@@ -137,6 +137,11 @@ HATCHY = {lang: f'<a href="https://admin.shiptolive.com/hatchy" rel="nofollow no
           for lang, label in (('zh', '養成蛋 Hatchy（beta）'), ('en', 'Hatchy (kids app, beta)'))}
 
 
+# Claude skills shop on admin (2026-12-19, Yufan): a plain footer link in 更多. The shop is in Chinese.
+SKILLS_LINK = {lang: f'<a href="https://admin.shiptolive.com/skills" target="_blank" rel="noopener">{label}</a>'
+               for lang, label in (('zh', 'Claude 技能商店'), ('en', 'Claude skills shop (Chinese)'))}
+
+
 # DesignRush partnership link (2026-12-10): required on a live page to activate the DesignRush profile. English footer only.
 DESIGNRUSH = '<a href="https://www.designrush.com/agency/search-engine-optimization" target="_blank" rel="noopener">As seen on DesignRush</a>'
 
@@ -174,7 +179,7 @@ def footer(lang, meta=None):
     <div class="cols">
       <div><b class="fbrand">{MARK}<span>{t['brand']}</span></b>{t['f_company']}<br>{t['f_tax']}<br>{t['f_loc']}<br>{t['f_parent']}<p class="motto">{motto_html(lang)}</p></div>
       <nav class="fsvc" aria-label="{t['f_svc']}"><b>{t['f_svc']}</b><a href="{p(lang,'seo-aeo-geo')}">{t['ai']}</a><a href="{p(lang,'website')}">{t['web']}</a><a href="{p(lang,'software')}">{t['sw']}</a><a href="{p(lang,'line-ai')}">{t['line']}</a><a href="{p(lang,'facebook-ai')}">{t['fb']}</a><a href="{p(lang,'instagram-ai')}">{t['ig']}</a><a href="{p(lang,'crm')}">{t['crm']}</a><a href="{p(lang,'engine')}">{t['engine']}</a></nav>
-      <nav aria-label="{t['f_more']}"><b>{t['f_more']}</b><a href="{p(lang,'about')}">{t['about']}</a><a href="{pre}/geo-guide/">{t['f_guide']}</a>{'<a href="/ai-search/">AI SEO 知識庫</a>' if lang == 'zh' else '<a href="/en/ai-search/">AI search guides</a>'}<a href="{pre}/privacy/">{t['f_privacy']}</a>{legal}{APPS}{HATCHY[lang]}{DESIGNRUSH if lang == 'en' else ''}</nav>
+      <nav aria-label="{t['f_more']}"><b>{t['f_more']}</b><a href="{p(lang,'about')}">{t['about']}</a><a href="{pre}/geo-guide/">{t['f_guide']}</a>{'<a href="/ai-search/">AI SEO 知識庫</a>' if lang == 'zh' else '<a href="/en/ai-search/">AI search guides</a>'}{SKILLS_LINK[lang]}<a href="{pre}/privacy/">{t['f_privacy']}</a>{legal}{APPS}{HATCHY[lang]}{DESIGNRUSH if lang == 'en' else ''}</nav>
       <nav aria-label="{t['contact']}"><b>{t['contact']}</b><a href="mailto:yufan@shiptolive.com">yufan@shiptolive.com</a>{f'<a href="{LINE_URL}" target="_blank" rel="noopener">LINE 官方帳號</a>' if lang == 'zh' else ''}<a href="https://calendly.com/yufansapp/20min" target="_blank" rel="noopener">{t['f_book']}</a><a href="https://admin.shiptolive.com/card{'?lang=en' if lang == 'en' else ''}">{'電子名片' if lang == 'zh' else 'Business card'}</a><a href="{p(lang,'engine')}#check">{t['cta']}</a>{line_verified(lang)}<span class="soc">{f'<a href="{LINE_URL}" target="_blank" rel="noopener me" aria-label="LINE 官方帳號">{LINE_ICON}</a>' if lang == 'zh' else ''}<a href="{FB_URL}" target="_blank" rel="noopener me" aria-label="Facebook">{FB_ICON}</a><a href="{IG_URL}" target="_blank" rel="noopener me" aria-label="Instagram">{IG_ICON}</a><a href="{LI_URL}" target="_blank" rel="noopener me" aria-label="LinkedIn">{LI_ICON}</a></span></nav>
     </div>
     <div class="legal"><span>© 2026 {t['f_company']}</span><span><a href="{'/en/' if lang=='zh' else '/'}">{t['other_label']}</a></span></div>
