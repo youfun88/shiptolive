@@ -36,6 +36,7 @@ PAGES = {  # slug -> (zh path, en path)
     'crm': ('/crm/', '/en/crm/'),  # 網站後台與 CRM 建置 (Payload CMS); /crm/namyang/ is a separate client demo redirect
     'articles': ('/ai-search/', '/en/ai-search/'),
     'about': ('/about/', '/en/about/'),
+    'privacy': ('/privacy/', '/en/privacy/'),  # en only (2026-12-19): /en/privacy/ uses the shared template; zh /privacy/ is still hand-written
 }
 L = {
     'zh': dict(htmllang='zh-Hant', brand='夏裕科技', brand_sub='SHIP TO LIVE', place='TAIPEI · SAN DIEGO', home='首頁', services='服務項目',
