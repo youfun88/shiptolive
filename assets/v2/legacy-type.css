@@ -7,3 +7,35 @@ h3 { font-size: clamp(18px, 1.6vw, 21px) !important; line-height: 1.4 !important
 .sub { font-size: clamp(16px, 1.3vw, 18px) !important; }
 .prose p, main p, main li { font-size: clamp(15.5px, 1.1vw, 17px); line-height: 1.8; }
 .delta .v { font-size: clamp(36px, 4vw, 52px) !important; }
+
+/* EN polish: foundations (2026-12-19). Old header on the hand-written pages (class hdr-legacy): /en/geo-guide/, /en/privacy/,
+   /ideas/, /ai-video/ (4 pages), /glp1-protein-calculator/ (all English), plus /geo-guide/ and /privacy/ (zh).
+   It held all links, the language switch and the CTA on one row down to 960px and pushed the CTA off screen
+   below ~1000px (en) / ~1110px (zh). Bug on both languages, so both are fixed. Step-down:
+   en: >= 1240px one row + "Free AI visibility check"; 1060-1239px one row, tighter links, "Free AI check"; 720-1059px links on a second row.
+   zh: >= 1200px one row (unchanged); 720-1199px links on a second row.
+   The second row is the same layout home.css already uses below 720px. */
+.hdr.hdr-legacy .pill { flex: none; }
+.hdr.hdr-legacy .pill .cta-s { display: none; }
+html[lang="en"] .hdr.hdr-legacy .brand b { letter-spacing: -.01em; }
+@media (max-width: 1239px) {
+  .hdr.hdr-legacy .pill .cta-l { display: none; }
+  .hdr.hdr-legacy .pill .cta-s { display: inline; }
+}
+@media (min-width: 1060px) and (max-width: 1239px) { html[lang="en"] .hdr.hdr-legacy .nav { gap: 18px; } }
+@media (min-width: 720px) and (max-width: 1059px) {
+  html:has(.hdr-legacy) { scroll-padding-top: 112px; }
+  .hdr.hdr-legacy { padding-top: 8px; }
+  .hdr.hdr-legacy .wrap { height: auto; flex-wrap: wrap; row-gap: 0; }
+  .hdr.hdr-legacy .nav { display: flex; order: 10; flex: 0 0 auto; width: calc(100% + var(--gut) * 2); gap: 8px; margin: 0 calc(var(--gut) * -1); padding: 0 calc(var(--gut) - 8px); overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .hdr.hdr-legacy .nav::-webkit-scrollbar { display: none; }
+  .hdr.hdr-legacy .nav a { padding: 0 8px; }
+}
+@media (min-width: 1060px) and (max-width: 1199px) {
+  html[lang="zh-Hant"]:has(.hdr-legacy) { scroll-padding-top: 112px; }
+  html[lang="zh-Hant"] .hdr.hdr-legacy { padding-top: 8px; }
+  html[lang="zh-Hant"] .hdr.hdr-legacy .wrap { height: auto; flex-wrap: wrap; row-gap: 0; }
+  html[lang="zh-Hant"] .hdr.hdr-legacy .nav { display: flex; order: 10; flex: 0 0 auto; width: calc(100% + var(--gut) * 2); gap: 8px; margin: 0 calc(var(--gut) * -1); padding: 0 calc(var(--gut) - 8px); overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  html[lang="zh-Hant"] .hdr.hdr-legacy .nav::-webkit-scrollbar { display: none; }
+  html[lang="zh-Hant"] .hdr.hdr-legacy .nav a { padding: 0 8px; }
+}
