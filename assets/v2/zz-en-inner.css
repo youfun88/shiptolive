@@ -1,0 +1,12 @@
+/* EN polish: inner pages (2026-12-19)
+   English inner pages only (html[lang="en"]); Chinese pages are unchanged.
+   Lives in its own file, bundled last by scripts/v2/build.py, so it does not touch the shared site rules. */
+
+/* Articles, guides and legal pages (.post-head) use the same H1 size as the service pages (DESIGN.md: inner H1 EN 40). */
+html[lang="en"] .post-head h1 { font-size: clamp(28px, 3vw, 40px); line-height: 1.2; }
+
+/* Service heroes: the text column starts at the top, so the breadcrumb and H1 sit at the same height on every service page
+   (CRM and Facebook were pushed down because their illustration is taller than the text). The illustration stays centered. */
+@media (min-width: 901px) {
+  html[lang="en"] .hero.page.hx .g > div:first-child { align-self: start; }
+}
