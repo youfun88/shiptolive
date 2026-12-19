@@ -15,7 +15,7 @@ import json, re, sys, pathlib
 HERE = pathlib.Path(__file__).parent
 ROOT = pathlib.Path(sys.argv[1])
 BASE = 'https://www.shiptolive.com'
-V = '104'
+V = '105'
 # LINE AI demo (/line-ai/demo/, /en/line-ai/demo/): the demo LINE Official Account 「夏裕 AI 客服體驗」 and the admin API it talks to.
 DEMO_OA_ID = '@372xwcta'
 DEMO_API = 'https://admin.shiptolive.com'
@@ -324,8 +324,7 @@ def files(v):
 
 def bundle():
     a = ROOT / 'assets' / 'v2'
-    css = '
-'.join((a / f).read_text() for f in ('site.css', 'x-a.css', 'x-b.css', 'x-c.css', 'x-post.css', 'x-aipage.css', 'x-line.css', 'zz-fixes.css', 'x-en-foundations.css', 'zz-en-inner.css'))
+    css = '\n'.join((a / f).read_text() for f in ('site.css', 'x-a.css', 'x-b.css', 'x-c.css', 'x-post.css', 'x-aipage.css', 'x-line.css', 'zz-fixes.css', 'x-en-foundations.css', 'zz-en-inner.css'))
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
     css = re.sub(r'\s+', ' ', css)
     css = re.sub(r'\s*([{};:,>])\s*', r'\1', css).replace(';}', '}')
