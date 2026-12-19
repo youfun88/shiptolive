@@ -35,3 +35,7 @@ html[lang="en"] .foot nav > a { line-height: 1.45; }
 /* ---------- type scale ----------
    Article H1 (AI search guides) to the inner-page EN H1 (DESIGN.md: 40px, line-height 1.2). */
 html[lang="en"] .post-head h1 { font-size: clamp(28px, 3vw, 40px); line-height: 1.2; }
+
+/* EN "your company" pill (2026-12-19, Yufan): the text hugged the pill edges and the gap before it was wider than after.
+   More inner room, a touch smaller, centered on the line, and even spacing either side (the space before it plus a small margin; none before "?"). */
+html[lang="en"] .you-tag { padding: .1em .48em .14em; margin: 0 .14em 0 .02em; font-size: .86em; line-height: 1.12; vertical-align: .06em; letter-spacing: -.005em; }
