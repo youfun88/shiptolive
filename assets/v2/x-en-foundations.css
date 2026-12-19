@@ -1,0 +1,37 @@
+/* EN polish: foundations (2026-12-19)
+   Site-wide rules for the English pages: header step-down, Services menu width, footer link rhythm, article H1 on the type scale.
+   Loaded last in the bundle (build.py). English-only rules are scoped with html[lang="en"]; the one rule for both languages says so. */
+
+/* ---------- header: step down before it crowds ----------
+   >= 1240px: full nav + "Free AI visibility check".
+   1061-1239px (laptop window, or 1440px at 125% zoom): tighter nav, short CTA label "Free AI check".
+   <= 1060px: menu button (unchanged). */
+html[lang="en"] .hdr .cta { flex: none; }
+html[lang="en"] .hdr .nav { min-width: 0; }
+html[lang="en"] .hdr .cta .cta-s { display: none; }
+@media (min-width: 1061px) and (max-width: 1239px) {
+  html[lang="en"] .hdr .wrap { gap: 16px; }
+  html[lang="en"] .nav { gap: 2px; }
+  html[lang="en"] .nav > a, html[lang="en"] .nav .dd > button { padding-left: 10px; padding-right: 10px; }
+  html[lang="en"] .hdr .cta .cta-l { display: none; }
+  html[lang="en"] .hdr .cta .cta-s { display: inline; }
+}
+
+/* Services menu: English service names are longer; a wider panel keeps each one on one line. */
+@media (min-width: 1061px) {
+  html[lang="en"] .dd .menu { min-width: 330px; }
+  html[lang="en"] .dd .menu a { line-height: 1.4; }
+}
+
+/* Phone menu open: the floating LINE button and the bottom CTA bar sat on top of the menu (both languages). */
+.hdr.open ~ .line-fab, .hdr.open ~ .mcta { visibility: hidden; opacity: 0; pointer-events: none; }
+
+/* ---------- footer ----------
+   Wrapped English link labels read as two links; tighter line-height inside a link, the gap between links stays. */
+html[lang="en"] .foot nav > a { line-height: 1.45; }
+@media (min-width: 761px) { html[lang="en"] .foot nav > a { padding: 6px 0; } }
+@media (min-width: 861px) { html[lang="en"] .foot .cols { grid-template-columns: 1.25fr 1.3fr 1fr 1fr; } }
+
+/* ---------- type scale ----------
+   Article H1 (AI search guides) to the inner-page EN H1 (DESIGN.md: 40px, line-height 1.2). */
+html[lang="en"] .post-head h1 { font-size: clamp(28px, 3vw, 40px); line-height: 1.2; }

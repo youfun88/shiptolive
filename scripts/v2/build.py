@@ -15,7 +15,7 @@ import json, re, sys, pathlib
 HERE = pathlib.Path(__file__).parent
 ROOT = pathlib.Path(sys.argv[1])
 BASE = 'https://www.shiptolive.com'
-V = '103'
+V = '104'
 # LINE AI demo (/line-ai/demo/, /en/line-ai/demo/): the demo LINE Official Account 「夏裕 AI 客服體驗」 and the admin API it talks to.
 DEMO_OA_ID = '@372xwcta'
 DEMO_API = 'https://admin.shiptolive.com'
@@ -48,7 +48,7 @@ L = {
     'en': dict(htmllang='en', brand='Ship to Live', brand_sub='夏裕科技 · TAIPEI', place='TAIPEI · SAN DIEGO', home='Home', services='Services',
                web='Website Design & Digital Marketing', web_s='Company sites, SEO, multilingual', sw='Custom Software Development', sw_s='Business systems, apps, integration',
                ai='AI Search Optimization (AEO/GEO)', ai_s='Get named by ChatGPT and Gemini', engine='AI Visibility Engine', line='LINE AI customer service', line_s='AI answers customer messages 24/7', fb='Facebook Page AI customer service', fb_s='AI answers Page messages 24/7', ig='Instagram AI customer service', ig_s='AI answers Instagram DMs 24/7', crm='CMS and CRM setup', crm_s='Payload CMS, customer data', about='About',
-               contact='Contact', cta='Free AI visibility check', other='中文', other_label='中文版', menu='Menu', skip='Skip to content',
+               contact='Contact', cta='Free AI visibility check', cta_s='Free AI check', other='中文', other_label='中文版', menu='Menu', skip='Skip to content',
                f_company='Ship to Live (夏裕科技股份有限公司)', f_tax='Taiwan tax ID 90173045', f_loc='Headquartered in Taipei, serving Taiwan, Europe and North America', f_parent='Parent company: QY LLC, San Diego, California (founded 2016)',
                f_svc='Services', f_more='More', f_guide='AI search optimization guide', f_work='Past work', f_tools='Free tools', f_privacy='Privacy policy',
                f_book='Book a free consultation', motto='Dare to think. Dare to build. Dare to innovate.', locale='en_US', alt_locale='zh_TW'),
@@ -58,6 +58,13 @@ MARK = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="16" width="3
 
 def p(lang, slug):
     return PAGES[slug][0 if lang == 'zh' else 1]
+
+
+def cta_label(t):
+    """Header CTA text. EN has a long and a short label; x-en-foundations.css shows the short one on 1061-1239px windows so the header never crowds."""
+    if not t.get('cta_s'):
+        return t['cta']
+    return f'<span class="cta-l">{t["cta"]}</span><span class="cta-s">{t["cta_s"]}</span>'
 
 
 def header(lang, slug, other_href=None):
@@ -89,7 +96,7 @@ def header(lang, slug, other_href=None):
       <a class="lang" href="{other_href or p(other,slug)}" hreflang="{L[other]['htmllang']}" lang="{L[other]['htmllang']}" aria-label="{t['other_label']}">{t['other']}</a>
       <a class="pill sm orange cta-m" href="{p(lang,'engine')}#check">{t['cta']}</a>
     </nav>
-    <a class="pill sm orange cta" href="{p(lang,'engine')}#check">{t['cta']}</a>
+    <a class="pill sm orange cta" href="{p(lang,'engine')}#check">{cta_label(t)}</a>
   </div>
 </header>'''
 
@@ -316,7 +323,7 @@ def files(v):
 
 def bundle():
     a = ROOT / 'assets' / 'v2'
-    css = '\n'.join((a / f).read_text() for f in ('site.css', 'x-a.css', 'x-b.css', 'x-c.css', 'x-post.css', 'x-aipage.css', 'x-line.css', 'zz-fixes.css'))
+    css = '\n'.join((a / f).read_text() for f in ('site.css', 'x-a.css', 'x-b.css', 'x-c.css', 'x-post.css', 'x-aipage.css', 'x-line.css', 'zz-fixes.css', 'x-en-foundations.css'))
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
     css = re.sub(r'\s+', ' ', css)
     css = re.sub(r'\s*([{};:,>])\s*', r'\1', css).replace(';}', '}')
