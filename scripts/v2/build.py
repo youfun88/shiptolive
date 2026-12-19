@@ -36,6 +36,7 @@ PAGES = {  # slug -> (zh path, en path)
     'crm': ('/crm/', '/en/crm/'),  # 網站後台與 CRM 建置 (Payload CMS); /crm/namyang/ is a separate client demo redirect
     'articles': ('/ai-search/', '/en/ai-search/'),
     'about': ('/about/', '/en/about/'),
+    'privacy': ('/privacy/', '/en/privacy/'),  # en only (2026-12-19): /en/privacy/ uses the shared template; zh /privacy/ is still hand-written
 }
 L = {
     'zh': dict(htmllang='zh-Hant', brand='夏裕科技', brand_sub='SHIP TO LIVE', place='TAIPEI · SAN DIEGO', home='首頁', services='服務項目',
@@ -323,7 +324,8 @@ def files(v):
 
 def bundle():
     a = ROOT / 'assets' / 'v2'
-    css = '\n'.join((a / f).read_text() for f in ('site.css', 'x-a.css', 'x-b.css', 'x-c.css', 'x-post.css', 'x-aipage.css', 'x-line.css', 'zz-fixes.css', 'x-en-foundations.css'))
+    css = '
+'.join((a / f).read_text() for f in ('site.css', 'x-a.css', 'x-b.css', 'x-c.css', 'x-post.css', 'x-aipage.css', 'x-line.css', 'zz-fixes.css', 'x-en-foundations.css', 'zz-en-inner.css'))
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
     css = re.sub(r'\s+', ' ', css)
     css = re.sub(r'\s*([{};:,>])\s*', r'\1', css).replace(';}', '}')

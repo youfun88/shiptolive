@@ -53,6 +53,7 @@ These 12 pages are **generated**. Do not edit their `index.html` directly; the n
 - Labeled demo content stays labeled: the homepage 示範案例 results band (accounting firm), the 每月檢測 chart and dashboards captioned 示範資料 / 示意. Do not relabel them as real or add dates or sources to them.
 - The archived copies `/old-2026-11/` and `/old-site/` were deleted 2026-11-27 (they held a client case study the client asked not to show). They remain in git history.
 - Older hand-written pages (geo-guide, projects, tools, ai-video, ideas, privacy and others) are still plain HTML and can be edited directly.
+- Exception: `/en/privacy/` is generated since 2026-12-19 (body `scripts/v2/bodies/en/privacy.html`, same layout as the LINE AI terms). The Chinese `/privacy/` is still hand-written.
 
 - Visual rules (DESIGN.md): read DESIGN.md before changing layout or styles; keep the signature tag, labeled demo data, and the no-kicker / no-marquee rules.
 - `/namyang/` is a client demo: a static copy of www.namyang.com.tw (林貝兒) for a rebuild pitch, built 2026-11-26. Every page is noindex with a 示範網站 label, trackers (GTM, UA, FB pixel) removed, images converted to WebP, store finder reads `namyang/demo/stores-data.js` (534 stores crawled 2026-11-26). Not in the sitemap, llms.txt or /log; AI crawlers disallowed in robots.txt. Rebuild script lives outside the repo; delete the folder when the pitch is over.
