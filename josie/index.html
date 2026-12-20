@@ -74,6 +74,22 @@
   .choice.wrong { background: var(--bad-bg); border-color: var(--bad); }
   .choice.miss { border: 2px dashed var(--good); }
   .typed { display: grid; gap: 10px; }
+  .typed.numrow { grid-template-columns: 1fr auto; align-items: center; }
+  .typed.numrow .primary { grid-column: 1 / -1; }
+  .unit { font-size: 22px; font-weight: 600; }
+  .mapm { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -6px 0 16px; padding: 12px; background: #f2f6fc; border-radius: 10px; font-size: 16px; }
+  .mapm .stop { padding: 6px 10px; background: #fff; border: 2px solid var(--accent); border-radius: 8px; font-weight: 600; }
+  .mapm .dist { color: var(--muted); white-space: nowrap; }
+  .barm { margin: -6px 0 16px; font-size: 15px; }
+  .barm .tot { text-align: center; font-weight: 700; border-bottom: 2px solid var(--ink); margin: 0 0 6px; padding-bottom: 2px; }
+  .barm .row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .barm .nm { width: 4.5em; flex: none; color: var(--muted); }
+  .barm .line { display: flex; flex: 1; }
+  .barm .seg { min-height: 34px; display: flex; align-items: center; justify-content: center; background: #cfdcec; border: 1px solid #8aa2bf; font-weight: 600; white-space: nowrap; overflow: hidden; }
+  .barm .seg.b { background: #a9bfdb; }
+  .barm .seg.c { background: #8aa2bf; color: #fff; }
+  .barm .seg.q { background: #fff3cf; border-color: #e0a526; }
+  .barm .seg.gap { background: transparent; border: 2px dashed #e0a526; }
   .field {
     width: 100%; font: inherit; font-size: 20px; padding: 12px 14px; color: var(--ink); background: #fff;
     border: 2px solid var(--line); border-radius: 10px; resize: vertical;
@@ -1591,7 +1607,438 @@ var WB74_PARTS = [
   ], NOWTHEN, 'Look for the clue word (today, now, yesterday, last night). Which word fits?') }
 ];
 
+/* ---------- Math Chapter 5 Activity 8: Real-world problems, adding and subtracting lengths ---------- */
+// Number answers (she can type 118 or 118 in.). Bar models and the map are drawn in the question.
+// Built around what she missed on pages 147–150: the walk that goes back past home (630 → 860),
+// adding when she should subtract (156 + 38), and the "taller than / nearer" words.
+function N(q, a, unit, o) { return extend({ kind: 'type', num: true, q: q, a: String(a), unit: unit, alts: [] }, o); }
+function bars(total, rows) { return { total: total, rows: rows }; }
+var M_MAP = [['Gavin’s home', 350], ['King School', 400], ['Alex’s home', 230], ['bookstore']];
+var M_MAP2 = [['Mia’s home', 150], ['library', 200], ['pool', 120], ['Leo’s home']];
+var OPS = function (a, b) { return [a + ' + ' + b, a + ' − ' + b]; };
+var M_PARTS = [
+  { title: 'Part 1. The workbook problems again', items: fixAll([
+    N('How far does Alex walk from his home to King School?', 400, 'ft', { map: M_MAP, tip: 'Find Alex’s home and King School on the map. The number between them is 400 ft.' }),
+    P('Who lives nearer to King School, Alex or Gavin?', ['Gavin', 'Alex'], 'Gavin', { map: M_MAP, tip: 'Gavin: 350 ft. Alex: 400 ft. 350 is less, so Gavin is nearer.' }),
+    N('How much nearer?', 50, 'ft', { map: M_MAP, tip: '“How much nearer” = find the difference: 400 − 350 = 50 ft.' }),
+    N('Alex goes to the bookstore from his home. How far is that?', 230, 'ft', { map: M_MAP, ask: 'Problem 3, step 1', tip: 'Alex’s home → bookstore = 230 ft.' }),
+    N('Then Alex goes from the bookstore to King School. How far is that?', 630, 'ft', { map: M_MAP, ask: 'Problem 3, step 2', tip: 'From the bookstore he walks back past his home (230 ft) and then on to school (400 ft): 230 + 400 = 630 ft.' }),
+    N('Alex goes to the bookstore from his home, and then goes to King School. How far does he walk in all?', 860, 'ft', { map: M_MAP, ask: 'Problem 3, put it together', tip: 'Home → bookstore 230, bookstore → home 230, home → school 400. 230 + 230 + 400 = 860 ft. (630 forgets the first walk to the bookstore.)' }),
+    N('Gavin left his home to walk to Alex’s home. He walked 400 feet. How much further will he have to walk?', 350, 'ft', { map: M_MAP, tip: 'Gavin’s home → Alex’s home = 350 + 400 = 750 ft. He walked 400, so 750 − 400 = 350 ft more.' }),
+    N('A flag pole is 10 feet tall. It stands on a building 43 feet tall. How high is the top of the flag pole from the ground?', 53, 'ft', { bar: bars('? ft', [{ segs: [[43, '43 ft'], [10, '10 ft', 'b']] }]), tip: 'Building + pole = the whole height: 43 + 10 = 53 ft.' }),
+    P('A flag pole 156 inches tall is driven into the ground. 38 inches of it is below the ground. Which number sentence finds the part above the ground?', OPS(156, 38), '156 − 38', { bar: bars('156 in.', [{ segs: [[38, '38 in.', 'b'], [118, '? in.', 'q']] }]), tip: 'The whole pole is 156. One part is 38. Whole − part = the other part, so subtract.' }),
+    N('How much of the flag pole is above the ground?', 118, 'in.', { bar: bars('156 in.', [{ segs: [[38, '38 in.', 'b'], [118, '? in.', 'q']] }]), tip: '156 − 38 = 118 in. Check: 118 + 38 = 156 ✓' }),
+    N('A rope is cut into three pieces. They measure 8 feet, 6 feet, and 4 feet. How long was the rope before it was cut?', 18, 'ft', { bar: bars('? ft', [{ segs: [[8, '8 ft'], [6, '6 ft', 'b'], [4, '4 ft', 'c']] }]), tip: 'Put the pieces back together: 8 + 6 + 4 = 18 ft.' }),
+    N('Two pieces of wood are 36 feet long in all. The first piece is 27 feet long. What is the length of the second piece?', 9, 'ft', { bar: bars('36 ft in all', [{ name: 'first', segs: [[27, '27 ft']] }, { name: 'second', segs: [[9, '? ft', 'q']] }]), tip: 'Both pieces = 36. First = 27. 36 − 27 = 9 ft.' }),
+    N('How much shorter is the second piece than the first piece?', 18, 'ft', { bar: bars('36 ft in all', [{ name: 'first', segs: [[27, '27 ft']] }, { name: 'second', segs: [[9, '9 ft', 'b'], [18, '? ft', 'gap']] }]), tip: '“How much shorter” = the difference: 27 − 9 = 18 ft.' }),
+    N('Amelia has three rolls of cable, 67 feet in all. The first roll is 32 feet. The second roll is 17 feet. What is the total length of the first two rolls?', 49, 'ft', { bar: bars('67 ft', [{ segs: [[32, '32 ft'], [17, '17 ft', 'b'], [18, '? ft', 'q']] }]), tip: '32 + 17 = 49 ft.' }),
+    N('How long is the third roll?', 18, 'ft', { bar: bars('67 ft', [{ segs: [[32, '32 ft'], [17, '17 ft', 'b'], [18, '? ft', 'q']] }]), tip: 'All three = 67. First two = 49. 67 − 49 = 18 ft.' }),
+    N('Hugo is 57 inches tall. Hugo is 8 inches taller than Tyler. How tall is Tyler?', 49, 'in.', { bar: bars('', [{ name: 'Hugo', segs: [[57, '57 in.']] }, { name: 'Tyler', segs: [[49, '? in.', 'q'], [8, '8 in.', 'gap']] }]), tip: 'Hugo is taller, so Tyler is shorter: 57 − 8 = 49 in.' }),
+    N('Tyler is taller than Luis by 6 inches. How tall is Luis?', 43, 'in.', { bar: bars('', [{ name: 'Tyler', segs: [[49, '49 in.', 'b']] }, { name: 'Luis', segs: [[43, '? in.', 'q'], [6, '6 in.', 'gap']] }]), tip: 'Tyler is 49. Luis is 6 inches shorter: 49 − 6 = 43 in.' })
+  ]) },
+  { title: 'Part 2. Add or subtract?', items: [
+    P('A ribbon is 64 inches long. Mom cuts off 25 inches. How long is the ribbon now?', OPS(64, 25), '64 − 25', { tip: 'Cut off = take away. The ribbon gets shorter, so subtract.' }),
+    P('Ben’s tower is 34 inches tall. He adds 18 more inches of blocks. How tall is it now?', OPS(34, 18), '34 + 18', { tip: 'Adds more = it gets taller, so add.' }),
+    P('A fence is 90 feet long. 52 feet are painted. How many feet are not painted yet?', OPS(90, 52), '90 − 52', { tip: 'Whole fence − painted part = part not painted.' }),
+    P('A pole is 120 inches tall. 45 inches are under the water. How much is above the water?', OPS(120, 45), '120 − 45', { tip: 'Same as the flag pole: whole − part under = part above.' }),
+    P('A slide is 15 feet long. A ladder is 9 feet long. How long are they together?', OPS(15, 9), '15 + 9', { tip: 'Together = put the parts together, so add.' }),
+    P('A desk is 30 inches tall. A lamp on the desk is 18 inches tall. How high is the top of the lamp from the floor?', OPS(30, 18), '30 + 18', { tip: 'The lamp stands ON the desk, like the flag pole on the building. Add.' }),
+    N('A pole is 120 inches tall. 45 inches are under the water. How much is above the water?', 75, 'in.', { bar: bars('120 in.', [{ segs: [[45, '45 in.', 'b'], [75, '? in.', 'q']] }]), tip: '120 − 45 = 75 in.' }),
+    N('A desk is 30 inches tall. A lamp on the desk is 18 inches tall. How high is the top of the lamp from the floor?', 48, 'in.', { tip: '30 + 18 = 48 in.' }),
+    N('A ribbon is 64 inches long. Mom cuts off 25 inches. How long is the ribbon now?', 39, 'in.', { tip: '64 − 25 = 39 in.' }),
+    N('A fence is 90 feet long. 52 feet are painted. How many feet are not painted yet?', 38, 'ft', { tip: '90 − 52 = 38 ft.' }),
+    P('When we know the WHOLE and ONE PART, we find the other part by …', ['subtracting', 'adding'], 'subtracting', { tip: 'Whole − part = other part.' }),
+    P('When we know ALL THE PARTS, we find the whole by …', ['adding', 'subtracting'], 'adding', { tip: 'Part + part = whole.' })
+  ] },
+  { title: 'Part 3. Taller, shorter, nearer, further', items: [
+    P('Ana is 52 inches tall. Ana is 5 inches taller than Ben. Who is taller?', ['Ana', 'Ben'], 'Ana', { tip: '“Ana is taller than Ben” means Ana is the taller one.' }),
+    N('Ana is 52 inches tall. Ana is 5 inches taller than Ben. How tall is Ben?', 47, 'in.', { bar: bars('', [{ name: 'Ana', segs: [[52, '52 in.']] }, { name: 'Ben', segs: [[47, '? in.', 'q'], [5, '5 in.', 'gap']] }]), tip: 'Ben is the shorter one, so 52 − 5 = 47 in.' }),
+    N('Ben is 47 inches tall. Ana is 5 inches taller than Ben. How tall is Ana?', 52, 'in.', { tip: 'This time we know Ben, the shorter one. Ana is taller, so 47 + 5 = 52 in. “Taller than” does not always mean subtract: find who is bigger first.' }),
+    N('A red ribbon is 40 inches. A blue ribbon is 12 inches shorter than the red one. How long is the blue ribbon?', 28, 'in.', { tip: 'Blue is shorter, so 40 − 12 = 28 in.' }),
+    N('A green ribbon is 12 inches longer than a 40-inch ribbon. How long is the green ribbon?', 52, 'in.', { tip: 'Longer = more: 40 + 12 = 52 in.' }),
+    N('Sam’s kite string is 75 feet. Kim’s is 50 feet. How much longer is Sam’s string?', 25, 'ft', { tip: '“How much longer” = the difference: 75 − 50 = 25 ft.' }),
+    N('The oak tree is 36 feet tall. The pine tree is 54 feet tall. How much shorter is the oak tree?', 18, 'ft', { tip: '“How much shorter” is also the difference: 54 − 36 = 18 ft.' }),
+    P('Kai lives 200 feet from the park. Zoe lives 260 feet from the park. Who lives nearer to the park?', ['Kai', 'Zoe'], 'Kai', { tip: 'Nearer = closer = the smaller number. 200 is less than 260.' }),
+    N('Kai lives 200 feet from the park. Zoe lives 260 feet from the park. How much nearer does Kai live?', 60, 'ft', { tip: '260 − 200 = 60 ft.' }),
+    P('Which question means “find the difference”?', ['How much shorter is the oak tree?', 'How long are they together?', 'How long was the rope before it was cut?'], 'How much shorter is the oak tree?', { shuffle: true, tip: 'How much shorter / longer / taller / nearer / further → find the difference (subtract).' })
+  ] },
+  { title: 'Part 4. Walking on a map', items: fixAll([
+    N('How far is it from Mia’s home to the pool?', 350, 'ft', { map: M_MAP2, tip: 'Mia’s home → library 150, library → pool 200. 150 + 200 = 350 ft.' }),
+    N('How far does Leo walk from his home to the library?', 320, 'ft', { map: M_MAP2, tip: 'Leo’s home → pool 120, pool → library 200. 120 + 200 = 320 ft.' }),
+    P('Who lives nearer to the library, Mia or Leo?', ['Mia', 'Leo'], 'Mia', { map: M_MAP2, tip: 'Mia: 150 ft. Leo: 320 ft. Mia is nearer.' }),
+    N('How much nearer?', 170, 'ft', { map: M_MAP2, tip: '320 − 150 = 170 ft.' }),
+    N('Mia walks from her home to the library and then back home. How far does she walk in all?', 300, 'ft', { map: M_MAP2, tip: 'There and back = the same road two times: 150 + 150 = 300 ft.' }),
+    N('Leo walks from his home to the library. Then he walks back to the pool. How far does he walk in all?', 520, 'ft', { map: M_MAP2, tip: 'Home → library = 320 ft. Library → pool (going back) = 200 ft. 320 + 200 = 520 ft. Count every part of the walk, even the parts he walks twice.' }),
+    N('Mia goes from her home to the pool. Then she goes back to the library. How far does she walk in all?', 550, 'ft', { map: M_MAP2, tip: 'Home → pool = 350 ft. Pool → library = 200 ft. 350 + 200 = 550 ft.' }),
+    N('Mia left her home to walk to Leo’s home. She walked 200 feet. How much further does she have to walk?', 270, 'ft', { map: M_MAP2, tip: 'The whole walk: 150 + 200 + 120 = 470 ft. She walked 200. 470 − 200 = 270 ft.' })
+  ]) },
+  { title: 'Part 5. Two-step problems', items: fixAll([
+    N('Three ribbons are 85 inches long in all. The first is 40 inches. The second is 25 inches. How long are the first two ribbons together?', 65, 'in.', { bar: bars('85 in.', [{ segs: [[40, '40 in.'], [25, '25 in.', 'b'], [20, '? in.', 'q']] }]), ask: 'Step 1', tip: '40 + 25 = 65 in.' }),
+    N('How long is the third ribbon?', 20, 'in.', { bar: bars('85 in.', [{ segs: [[40, '40 in.'], [25, '25 in.', 'b'], [20, '? in.', 'q']] }]), ask: 'Step 2', tip: '85 − 65 = 20 in.' }),
+    N('Maya is 50 inches tall. Maya is 7 inches taller than Zoe. How tall is Zoe?', 43, 'in.', { ask: 'Step 1', tip: 'Zoe is shorter: 50 − 7 = 43 in.' }),
+    N('Zoe is taller than Kai by 5 inches. How tall is Kai?', 38, 'in.', { ask: 'Step 2', tip: 'Zoe is 43. Kai is shorter: 43 − 5 = 38 in.' }),
+    N('A board is 48 feet long. It is cut into two pieces. The first piece is 30 feet. How long is the second piece?', 18, 'ft', { ask: 'Step 1', tip: '48 − 30 = 18 ft.' }),
+    N('How much shorter is the second piece than the first piece?', 12, 'ft', { ask: 'Step 2', tip: '30 − 18 = 12 ft.' }),
+    N('A stick is 95 inches long. 27 inches of it is stuck in the mud. How much of the stick is above the mud?', 68, 'in.', { tip: '95 − 27 = 68 in. Check: 68 + 27 = 95 ✓' }),
+    N('A flag pole is 12 feet tall. It stands on a wall 28 feet tall. How high is the top of the flag pole from the ground?', 40, 'ft', { tip: '28 + 12 = 40 ft.' })
+  ]) },
+  { title: 'Part 6. Find the mistake', items: [
+    P('A pole is 156 inches tall. 38 inches are below the ground. Josh wrote 156 + 38 = 194 inches above the ground. What went wrong?', ['He should subtract. The part above the ground must be shorter than the whole pole.', 'He should add 38 two times.', 'Nothing. 194 is right.'], 'He should subtract. The part above the ground must be shorter than the whole pole.', { shuffle: true, tip: 'A part can never be longer than the whole. 156 − 38 = 118.' }),
+    P('Alex walks from his home to the bookstore (230 ft), then to King School. Kim wrote 230 + 400 = 630 ft in all. What did Kim forget?', ['The first walk from home to the bookstore. Alex walks those 230 feet two times.', 'Nothing. 630 is right.', 'Kim should subtract.'], 'The first walk from home to the bookstore. Alex walks those 230 feet two times.', { shuffle: true, map: M_MAP, tip: '630 is only bookstore → school. Add the first walk: 230 + 630 = 860 ft.' }),
+    P('Hugo is 57 inches. Hugo is 8 inches taller than Tyler. Max wrote 57 + 8 = 65 inches for Tyler. What went wrong?', ['Tyler is shorter than Hugo, so subtract: 57 − 8 = 49.', 'He should add 8 again.', 'Nothing. 65 is right.'], 'Tyler is shorter than Hugo, so subtract: 57 − 8 = 49.', { shuffle: true, tip: 'Find who is taller first. Hugo is taller, so Tyler’s number must be smaller.' }),
+    P('Check your answer: the part of the pole above the ground must be ___ than the whole pole.', ['shorter', 'longer'], 'shorter', { tip: 'A part is always smaller than the whole.' }),
+    P('Lily found 67 − 49 = 18. Which addition checks her answer?', ['18 + 49 = 67', '18 + 67 = 85', '49 − 18 = 31'], '18 + 49 = 67', { shuffle: true, tip: 'Add your answer back to the number you took away. You should get the whole.' })
+  ] }
+];
+
+/* ---------- Phonics Book Weeks 11–15 (the book pages, then the words in new sentences) ---------- */
+// Each week: the page's sentences with the page's own word box, then new sentences, then read it out loud.
+// Extra questions where she slipped: field/heal (Week 11), often/once/went (Week 14), spotless (Week 14), high (Week 13).
+function pg(bank, rows) { return fixAll(dragList(bank, rows, 'Same as the book page. Drag the word into the sentence.')); }
+function two(rows) { return fixAll(rows.map(function (r) { return { kind: 'drag', q: r[0], a: r[1][0], options: r[1], tip: r[2], ask: 'Same as the book page. Pick the word that fits.' }; })); }
+function mean(rows) { return rows.map(function (r) { return P(r[0], r[1], r[1][0], { shuffle: true, tip: r[2], fixed: true }); }); }
+
+var W11_E = ['seed', 'leaf', 'team', 'piece', 'heal', 'see', 'clean', 'field'];
+var W11_HF = ['means', 'our', 'read', 'between', 'leave', 'head', 'children', 'family'];
+var W11_PARTS = [
+  { title: 'Part 1. Long e: ee, ea, ie (book page)', items: pg(W11_E, [
+    ['Dean planted a bean ___.', 'seed', null, 'Seed: a plant grows from it. ee says long e.'],
+    ['One ___ fell from the tree.', 'leaf', null, 'Leaf: ea says long e.'],
+    ['Bree ran into the ___ to see the mules.', 'field', null, 'Field: a big open piece of land with grass, where animals can be. ie says long e.'],
+    ['We helped Dad ___ the basement.', 'clean', null, 'Clean: make it not dirty.'],
+    ['It took three days for her cut to ___.', 'heal', null, 'Heal: get better. A cut heals when it closes up.'],
+    ['Lee hopes to ___ a seal on the beach.', 'see', null, 'See: look with your eyes.'],
+    ['Bea is on the swim ___.', 'team', null, 'Team: a group that plays or works together.'],
+    ['I ate just one ___ of meat.', 'piece', null, 'Piece: one part of something. ie says long e.']
+  ]) },
+  { title: 'Part 2. field or heal? (the two that got mixed up)', items: dragList(['field', 'heal'], [
+    ['The cows eat grass in the ___.', 'field', null, 'Field = a big grassy place outside.'],
+    ['Put a bandage on it, and your knee will ___.', 'heal', null, 'Heal = get better.'],
+    ['We played soccer on the big ___.', 'field', null, 'Field = a place, like a soccer field.'],
+    ['A broken arm takes weeks to ___.', 'heal', null, 'Heal = get better.'],
+    ['The horses ran across the ___.', 'field', null, 'Field = where the horses run.'],
+    ['My scraped elbow will ___ in a few days.', 'heal', null, 'Heal = the hurt goes away.']
+  ], 'Is it a place (field) or getting better (heal)? Drag the word.').concat(mean([
+    ['What does [[heal]] mean?', ['get better', 'a big grassy place', 'a part of something'], 'Heal = get better.'],
+    ['What is a [[field]]?', ['a big open place with grass', 'getting better', 'a group of players'], 'Field = a big open place with grass.']
+  ])) },
+  { title: 'Part 3. High-frequency words (book page)', items: pg(W11_HF, [
+    ['My ___ is going to the beach.', 'family', null, 'Family: the people you live with, like Mom, Dad and you.'],
+    ['Mom likes to ___ to us at bedtime.', 'read', null, 'Read: say the words in a book.'],
+    ['Dad put a table ___ the two beds.', 'between', null, 'Between: in the middle of two things.'],
+    ['We must clean ___ rabbit’s cage.', 'our', null, 'Our: belongs to us.'],
+    ['All the ___ like to play this game.', 'children', null, 'Children: more than one child.'],
+    ['That bell ___ it is time to go.', 'means', null, 'Means: tells you something.'],
+    ['Mel has a hat on top of her ___.', 'head', null, 'Head: the top of your body. ea here says short e.'],
+    ['Please don’t ___ a big mess!', 'leave', null, 'Leave: let something stay behind.']
+  ]) },
+  { title: 'Part 4. Contractions (book page)', items: two([
+    ['Jenn said ___ going to read to us.', ['she’s', 'won’t'], 'she’s = she is.'],
+    ['Lee and I ___ be at the game this week.', ['won’t', 'didn’t'], 'won’t = will not. “This week” has not happened yet.'],
+    ['Reed ___ want to leave his family.', ['didn’t', 'I’m'], 'didn’t = did not.'],
+    ['Beth says ___ going to be a great day!', ['it’s', 'he’s'], 'it’s = it is. A day is an “it”.'],
+    ['Nate asked, “___ in the bag?”', ['What’s', 'Isn’t'], 'What’s = what is.'],
+    ['___ sad to see you go.', ['I’m', 'Won’t'], 'I’m = I am.']
+  ]).concat(mean([
+    ['[[she’s]] means …', ['she is', 'she will', 'she did'], 'she’s = she + is. The apostrophe takes the place of the i.'],
+    ['[[won’t]] means …', ['will not', 'was not', 'want not'], 'won’t = will not. This one is special: it changes a lot!'],
+    ['[[didn’t]] means …', ['did not', 'do not', 'does not'], 'didn’t = did + not.'],
+    ['[[What’s]] means …', ['what is', 'what was', 'what will'], 'What’s = what + is.'],
+    ['[[I’m]] means …', ['I am', 'I will', 'I made'], 'I’m = I + am.']
+  ])) },
+  { title: 'Part 5. Week 11 words in new sentences', items: dragList(W11_E.concat(W11_HF), [
+    ['Our class has eight boys and ten girls. There are 18 ___ in all.', 'children', null, 'Children = more than one child.'],
+    ['Please ___ your room before dinner.', 'clean', null, 'Clean = make it not dirty.'],
+    ['The farmer planted one tiny ___ in the dirt.', 'seed', null, 'Seed: ee says long e.'],
+    ['Can I have a ___ of your birthday cake?', 'piece', null, 'Piece = one part.'],
+    ['Look at this pretty red ___ from the tree!', 'leaf', null, 'Leaf: one leaf, many leaves.'],
+    ['Put your hat on your ___.', 'head', null, 'Head: ea can say short e.'],
+    ['The cat sat ___ me and my sister.', 'between', null, 'Between = in the middle.'],
+    ['We have to ___ now or we will be late.', 'leave', null, 'Leave = go away from a place.'],
+    ['I ___ a book every night.', 'read', null, 'Read = look at the words and say them.'],
+    ['A red light ___ stop.', 'means', null, 'Means = tells you.'],
+    ['This is ___ house. Come in!', 'our', null, 'Our = belongs to us.'],
+    ['My whole ___ came to my party.', 'family', null, 'Family = your mom, dad, brothers, sisters …'],
+    ['Our soccer ___ won the game!', 'team', null, 'Team = a group that plays together.'],
+    ['Can you ___ the bird in the tree?', 'see', null, 'See = look with your eyes.']
+  ], 'Drag the word that fits. (You can also tap it.)') },
+  { title: 'Part 6. Read it out loud', items: readList([
+    'The [[children]] on our [[team]] ran onto the [[field]].',
+    'My [[family]] will [[clean]] the yard and rake every [[leaf]].',
+    'I [[didn’t]] [[see]] the [[seed]] [[between]] the rocks.',
+    'Mom said, “[[It’s]] OK. Your cut will [[heal]].”',
+    '[[I’m]] going to [[read]] one more [[piece]] of the story.',
+    '[[What’s]] on your [[head]]? [[She’s]] laughing at your hat!'
+  ]) }
+];
+
+var W12_O = ['float', 'toad', 'throw', 'tow', 'slow', 'below'];
+var W12_PARTS = [
+  { title: 'Part 1. Long o: oa, ow (book page)', items: pg(W12_O, [
+    ['Sloan helped his dad ___ a boat.', 'tow', null, 'Tow: pull something behind a car or truck.'],
+    ['Then they began to ___ on the lake.', 'float', null, 'Float: stay on top of the water. oa says long o.'],
+    ['Sloan saw something ___ the boat.', 'below', null, 'Below: under.'],
+    ['A ___ hopped onto the boat.', 'toad', null, 'Toad: an animal like a frog.'],
+    ['It was ___, and Sloan got it!', 'slow', null, 'Slow: not fast.'],
+    ['Dad said, “Now ___ this toad back in the lake.”', 'throw', null, 'Throw: toss it with your hand.']
+  ]) },
+  { title: 'Part 2. High-frequency words (book page)', items: two([
+    ['___ time to fly a kite.', ['It’s', 'Don’t', 'Does'], 'It’s = it is.'],
+    ['Where ___ a goat live?', ['does', 'oats', 'know'], 'Where does … live? asks a question.'],
+    ['My cat likes to ___ me.', ['follow', 'does', 'its'], 'Follow: go behind someone.'],
+    ['We will sing a song ___.', ['together', 'its', 'don’t'], 'Together: with each other.'],
+    ['Do you ___ what time it is?', ['know', 'together', 'open'], 'Know: have it in your head. The k is silent.'],
+    ['Please don’t leave the gate ___.', ['open', 'second', 'follow'], 'Open: not closed.']
+  ]) },
+  { title: 'Part 3. Contractions with ’ll, ’re, ’m (book page)', items: two([
+    ['___ have to wait to get on the bus.', ['You’ll', 'You’re'], 'You’ll = you will. “You are have to wait” does not make sense.'],
+    ['Kent says ___ fix the window.', ['he’ll', 'I’ll'], 'he’ll = he will. Kent is a he.'],
+    ['___ going to like sailing on the boat.', ['I’m', 'You’ll'], 'I’m = I am. “I am going to …”'],
+    ['When Cate gets here, ___ see us.', ['she’ll', 'we’ll'], 'she’ll = she will. Cate is a she.'],
+    ['___ call you later when I get home.', ['I’ll', 'You’ll'], 'I’ll = I will. “When I get home”, so it is I.'],
+    ['___ going to class together.', ['We’re', 'I’ll'], 'We’re = we are. “Together” means more than one person.']
+  ]).concat(mean([
+    ['[[you’ll]] means …', ['you will', 'you are', 'you all'], '’ll = will.'],
+    ['[[you’re]] means …', ['you are', 'you will', 'your'], '’re = are.'],
+    ['[[we’re]] means …', ['we are', 'we will', 'were'], '’re = are.'],
+    ['[[she’ll]] means …', ['she will', 'she is', 'she all'], '’ll = will.'],
+    ['[[its]] (no apostrophe) means …', ['belongs to it', 'it is', 'it will'], 'its = belongs to it (The dog wagged its tail). it’s = it is.']
+  ])) },
+  { title: 'Part 4. Week 12 words in new sentences', items: dragList(W12_O.concat(['know', 'open', 'follow', 'together', 'does']), [
+    ['A snail is very ___.', 'slow', null, 'Slow: ow says long o.'],
+    ['Can you ___ the ball to me?', 'throw', null, 'Throw: toss it.'],
+    ['A rubber duck will ___ in the bathtub.', 'float', null, 'Float: stays on top of the water.'],
+    ['Fish swim ___ the ice.', 'below', null, 'Below: under.'],
+    ['The ___ has bumpy brown skin.', 'toad', null, 'Toad: oa says long o.'],
+    ['The truck will ___ our broken car.', 'tow', null, 'Tow: pull it behind.'],
+    ['Ducklings ___ their mother.', 'follow', null, 'Follow: go behind.'],
+    ['Please ___ the window. It is hot!', 'open', null, 'Open: not closed.'],
+    ['Let’s build the puzzle ___.', 'together', null, 'Together: with each other.'],
+    ['I ___ how to ride a bike.', 'know', null, 'Know: silent k.'],
+    ['What ___ your dog like to eat?', 'does', null, 'Does: used to ask a question about one person or animal.']
+  ], 'Drag the word that fits. (You can also tap it.)').concat(dragList(['it’s', 'its'], [
+    ['The bird flapped ___ wings.', 'its', null, 'its = belongs to it. No apostrophe.'],
+    ['___ raining outside.', 'It’s', ['It’s', 'Its'], 'It’s = it is. “It is raining.”'],
+    ['Look! ___ a rainbow!', 'It’s', ['It’s', 'Its'], 'It’s = it is.'],
+    ['The cat licked ___ paw.', 'its', null, 'its = belongs to it.']
+  ], 'it’s (it is) or its (belongs to it)?')) },
+  { title: 'Part 5. Read it out loud', items: readList([
+    'A [[slow]] [[toad]] sat [[below]] the boat.',
+    '[[You’ll]] see the boat [[float]] when we [[tow]] it to the lake.',
+    '[[It’s]] fun to [[throw]] the ball [[together]].',
+    '[[I’ll]] [[follow]] you, and [[we’re]] going to be on time.',
+    'Do you [[know]] where the [[toad]] lives?',
+    '[[She’ll]] leave the gate [[open]] for [[its]] owner.'
+  ]) }
+];
+
+var W13_I = ['lie', 'types', 'might', 'high', 'bright', 'sights'];
+var W13_HF = ['friends', 'things', 'eyes', 'right', 'think', 'idea', 'my', 'try'];
+var W13_PARTS = [
+  { title: 'Part 1. Long i: ie, igh, y (book page)', items: pg(W13_I, [
+    ['We went on a hike to see some ___.', 'sights', null, 'Sights: things to look at.'],
+    ['We hiked ___ up a hill.', 'high', null, 'High: far up. Spelled h-i-g-h (no t!).'],
+    ['I saw different ___ of rocks and plants.', 'types', null, 'Types: kinds. y says long i.'],
+    ['The sun was shining ___ that day.', 'bright', null, 'Bright: full of light.'],
+    ['It was so hot, I had to ___ in the shade.', 'lie', null, 'Lie: rest flat on the ground.'],
+    ['Mom told me we ___ go on a second hike!', 'might', null, 'Might: maybe we will.']
+  ]) },
+  { title: 'Part 2. Spell the igh words', items: [
+    T('Spell the word: far up (We hiked ___ up a hill.)', 'high', { ask: 'Type the word. Hint: h _ _ _ (4 letters)', tip: 'high = h-i-g-h. No t at the end. (h-i-g-h-t is not a word; height is a different word.)' }),
+    T('Spell the word: full of light (The sun is ___.)', 'bright', { ask: 'Type the word. Hint: b _ _ _ _ _', tip: 'bright = b-r-igh-t.' }),
+    T('Spell the word: maybe (We ___ go.)', 'might', { ask: 'Type the word. Hint: m _ _ _ _', tip: 'might = m-igh-t.' }),
+    T('Spell the word: night time is dark. It is ___.', 'night', { ask: 'Type the word. Hint: n _ _ _ _', tip: 'night = n-igh-t.' }),
+    P('Which one is spelled right?', ['high', 'hight', 'hi'], 'high', { shuffle: true, tip: 'high: igh says long i. No t.' })
+  ] },
+  { title: 'Part 3. High-frequency words (book page)', items: pg(W13_HF, [
+    ['It was my ___ to play a game.', 'idea', null, 'Idea: a thought or plan.'],
+    ['I was able to fit all my ___ in one bag.', 'things', null, 'Things: stuff.'],
+    ['The bright light made me shut my ___.', 'eyes', null, 'Eyes: what you see with.'],
+    ['The little bug is in my ___ hand.', 'right', null, 'Right: not left.'],
+    ['Have you met ___ dad yet?', 'my', null, 'My: belongs to me.'],
+    ['Wes is going to ___ to untie the bow.', 'try', null, 'Try: do your best to do it.'],
+    ['It is nice to have ___ who help you.', 'friends', null, 'Friends: people you like to be with.'],
+    ['Who do you ___ will win the game?', 'think', null, 'Think: what is your idea?']
+  ]) },
+  { title: 'Part 4. Prefixes un- and re- (book page)', items: two([
+    ['Tim tried to ___ the bow on his gift.', ['untie', 'reheat'], 'un + tie = open the knot.'],
+    ['The key did not ___ the box.', ['unlock', 'remove'], 'un + lock = open the lock.'],
+    ['Cain had to ___ the note to his friends.', ['reread', 'regain'], 're + read = read again.'],
+    ['Pam ___ her bags last night.', ['unpacked', 'untraced'], 'un + packed = took things out.'],
+    ['Dane had to ___ the math test.', ['retake', 'repack'], 're + take = take again.'],
+    ['We need to ___ the bright red bench.', ['repaint', 'retie'], 're + paint = paint again.']
+  ]).concat(mean([
+    ['[[re-]] at the start of a word means …', ['again', 'not / undo', 'before'], 're- = again. reread = read again.'],
+    ['[[un-]] at the start of a word means …', ['not, or undo', 'again', 'very'], 'un- = not, or undo. untie = undo the tie.'],
+    ['What does [[reheat]] mean?', ['heat again', 'not hot', 'make cold'], 're + heat = heat again.'],
+    ['What does [[unhappy]] mean?', ['not happy', 'happy again', 'very happy'], 'un + happy = not happy.'],
+    ['What does [[refill]] mean?', ['fill again', 'not full', 'empty it'], 're + fill = fill again.'],
+    ['Which word means “lock again”?', ['relock', 'unlock', 'locked'], 're + lock = lock again. unlock = open it.']
+  ])) },
+  { title: 'Part 5. Week 13 words in new sentences', items: dragList(W13_I.concat(W13_HF), [
+    ['The kite flew ___ in the sky.', 'high', null, 'High: igh, no t.'],
+    ['Turn off the light. It is too ___!', 'bright', null, 'Bright: full of light.'],
+    ['Bring your ___ to the park and play together.', 'friends', null, 'Friends.'],
+    ['Close your ___ and make a wish.', 'eyes', null, 'Eyes.'],
+    ['I have a great ___! Let’s make a fort.', 'idea', null, 'Idea: a plan.'],
+    ['Put your ___ in your backpack.', 'things', null, 'Things: stuff.'],
+    ['Write with your ___ hand.', 'right', null, 'Right: not left.'],
+    ['I ___ it will rain today.', 'think', null, 'Think.'],
+    ['If you fall, get up and ___ again.', 'try', null, 'Try.'],
+    ['The dog likes to ___ on the rug.', 'lie', null, 'Lie: rest flat.'],
+    ['Take your coat. It ___ snow.', 'might', null, 'Might: maybe.'],
+    ['The zoo has many ___ of animals.', 'types', null, 'Types: kinds.']
+  ], 'Drag the word that fits. (You can also tap it.)') },
+  { title: 'Part 6. Read it out loud', items: readList([
+    'My [[friends]] and I hiked [[high]] up the hill.',
+    'The [[bright]] sun hurt my [[eyes]], so I had to [[lie]] in the shade.',
+    'I [[think]] we [[might]] see many [[types]] of birds.',
+    'It was my [[idea]] to [[repaint]] the bench.',
+    '[[Try]] to [[untie]] the bow with your [[right]] hand.',
+    'I had to [[reread]] the note and [[unpack]] my [[things]].'
+  ]) }
+];
+
+var W14_K = ['know', 'comb', 'wrap', 'limb', 'gnawed', 'wrist'];
+var W14_HF = ['help', 'went', 'often', 'land', 'watch', 'school', 'write', 'once'];
+var W14_PARTS = [
+  { title: 'Part 1. Silent letters: kn, mb, wr, gn (book page)', items: pg(W14_K, [
+    ['Dad and Ted ___ how to play chess.', 'know', null, 'Know: silent k.'],
+    ['Mom hung a swing on the ___ of the tree.', 'limb', null, 'Limb: a big branch. Silent b.'],
+    ['I ___ my cat’s fur each day.', 'comb', null, 'Comb: brush hair or fur. Silent b.'],
+    ['Seth asked me to ___ a gift.', 'wrap', null, 'Wrap: cover with paper. Silent w.'],
+    ['Quinn twisted her ___ while doing a handstand.', 'wrist', null, 'Wrist: where your hand meets your arm. Silent w.'],
+    ['The mice ___ a hole in the wall.', 'gnawed', null, 'Gnawed: chewed and chewed. Silent g.']
+  ]).concat(mean([
+    ['Which letter is silent in [[know]]?', ['k', 'n', 'w'], 'kn: the k is silent.'],
+    ['Which letter is silent in [[comb]]?', ['b', 'm', 'c'], 'mb: the b is silent.'],
+    ['Which letter is silent in [[wrist]]?', ['w', 'r', 't'], 'wr: the w is silent.'],
+    ['Which letter is silent in [[gnawed]]?', ['g', 'n', 'd'], 'gn: the g is silent.']
+  ])) },
+  { title: 'Part 2. High-frequency words (book page)', items: pg(W14_HF, [
+    ['I had to go to a different ___.', 'school', null, 'School.'],
+    ['I don’t ___ cry, but I did then.', 'often', null, 'Often = many times. “I don’t often cry” = I don’t cry a lot.'],
+    ['I got lost ___ on my way to class.', 'once', null, 'Once = one time.'],
+    ['I had to ask for ___ twice.', 'help', null, 'Help.'],
+    ['I had to ___ my name on a sticker.', 'write', null, 'Write: silent w!'],
+    ['We read about how planes ___.', 'land', null, 'Land: come down to the ground.'],
+    ['We got to ___ a plane fly.', 'watch', null, 'Watch: look at.'],
+    ['I was happy we ___ to lunch.', 'went', null, 'Went: the past of go. “We went to lunch” = we got to go to lunch.']
+  ]) },
+  { title: 'Part 3. often, once, went (the tricky three)', items: dragList(['often', 'once', 'went'], [
+    ['I ___ to the zoo last Sunday.', 'went', null, 'Went = past of go. I go today, I went yesterday.'],
+    ['I have been to Japan only ___.', 'once', null, 'Once = one time.'],
+    ['We ___ eat noodles. We have them every week!', 'often', null, 'Often = many times, a lot.'],
+    ['___ upon a time, there was a little bear.', 'Once', ['Once', 'Often', 'Went'], 'Once upon a time = how stories start.'],
+    ['Grandpa ___ home after dinner.', 'went', null, 'Went = he left, in the past.'],
+    ['It does not ___ snow in Taipei.', 'often', null, 'Not often = not many times.'],
+    ['Ring the bell ___. Just one time!', 'once', null, 'Once = one time.'],
+    ['Yesterday we ___ to the park.', 'went', null, '“Yesterday” tells you it is past: went.']
+  ], 'Drag often, once or went into the sentence.').concat(mean([
+    ['[[often]] means …', ['many times', 'one time', 'never'], 'Often = many times.'],
+    ['[[once]] means …', ['one time', 'many times', 'two times'], 'Once = one time. Twice = two times.'],
+    ['[[went]] is the past of …', ['go', 'want', 'wet'], 'Today I go. Yesterday I went.']
+  ])) },
+  { title: 'Part 4. Suffixes -ful and -less (book page)', items: two([
+    ['A raincoat is ___ in the rain.', ['useful', 'useless'], 'useful = full of use, it helps. A raincoat keeps you dry.'],
+    ['Seth was ___ when he picked up the trash.', ['helpful', 'helpless'], 'helpful = full of help.'],
+    ['Jan felt ___ they might win the game.', ['hopeful', 'hopeless'], 'hopeful = full of hope. “They might win.”'],
+    ['Pam’s cut on her leg looks ___.', ['painful', 'endless'], 'painful = full of pain.'],
+    ['Miss Chen is happy the class is ___.', ['spotless', 'careless'], 'spotless = no spots, very clean. That makes a teacher happy!'],
+    ['The kitten was ___ with the string.', ['playful', 'timeless'], 'playful = full of play.']
+  ]).concat(mean([
+    ['[[-ful]] at the end of a word means …', ['full of', 'without', 'again'], 'hopeful = full of hope.'],
+    ['[[-less]] at the end of a word means …', ['without', 'full of', 'more'], 'spotless = without spots.'],
+    ['What does [[spotless]] mean?', ['very clean, no spots', 'full of spots', 'messy'], 'spot + less = without spots.'],
+    ['What does [[careless]] mean?', ['not careful', 'full of care', 'very careful'], 'care + less = without care. Careless kids make mistakes.'],
+    ['Miss Chen is happy because the room is …', ['spotless', 'careless'], 'Happy teacher → clean room → spotless.'],
+    ['A broken umbrella is …', ['useless', 'useful'], 'It does not work, so it is without use: useless.']
+  ])) },
+  { title: 'Part 5. Week 14 words in new sentences', items: dragList(W14_K.concat(W14_HF), [
+    ['Do you ___ my name?', 'know', null, 'Know: silent k.'],
+    ['I ___ my hair after my bath.', 'comb', null, 'Comb: silent b.'],
+    ['I wear my watch on my ___.', 'wrist', null, 'Wrist: silent w.'],
+    ['The bird sat on a ___ of the tree.', 'limb', null, 'Limb: a big branch.'],
+    ['Let’s ___ the present in red paper.', 'wrap', null, 'Wrap: silent w.'],
+    ['The dog ___ on the bone all day.', 'gnawed', null, 'Gnawed: chewed.'],
+    ['Please ___ your name at the top.', 'write', null, 'Write: silent w.'],
+    ['Can you ___ me carry this box?', 'help', null, 'Help.'],
+    ['Let’s ___ a movie tonight.', 'watch', null, 'Watch.'],
+    ['The plane will ___ in ten minutes.', 'land', null, 'Land: come down.'],
+    ['We ride the bus to ___.', 'school', null, 'School.']
+  ], 'Drag the word that fits. (You can also tap it.)') },
+  { title: 'Part 6. Read it out loud', items: readList([
+    'I [[know]] how to [[comb]] my cat’s fur.',
+    'I [[once]] twisted my [[wrist]] at [[school]].',
+    'We [[went]] to [[watch]] the planes [[land]].',
+    'I don’t [[often]] [[wrap]] gifts, but I can [[help]].',
+    'A raincoat is [[useful]], and the clean room is [[spotless]].',
+    'The [[playful]] kitten [[gnawed]] on the string.'
+  ]) }
+];
+
+var W15_Y = ['happy', 'tiny', 'sandy', 'penny', 'baby', 'bunny', 'pretty', 'copy'];
+var W15_PARTS = [
+  { title: 'Part 1. y says long e (book page)', items: pg(W15_Y, [
+    ['Jenny is so ___ she won the prize!', 'happy', null, 'Happy: y at the end says long e.'],
+    ['My feet got ___ at the beach.', 'sandy', null, 'Sandy: covered with sand.'],
+    ['Tammy likes her ___ new hat.', 'pretty', null, 'Pretty: nice to look at.'],
+    ['I spent every ___ I had saved.', 'penny', null, 'Penny: one cent.'],
+    ['Bobby got to pet the fluffy ___.', 'bunny', null, 'Bunny: a rabbit.'],
+    ['We had to ___ the math problems.', 'copy', null, 'Copy: write the same thing again.'],
+    ['We have a ___ in our family.', 'baby', null, 'Baby: a very young child.'],
+    ['Those ants are so ___.', 'tiny', null, 'Tiny: very, very small.']
+  ]) },
+  { title: 'Part 2. High-frequency words (book page)', items: two([
+    ['We like to hear the teacher tell us a ___.', ['story', 'study', 'must'], 'Story: tell a story.'],
+    ['We can ___ for the test together.', ['study', 'story', 'carry'], 'Study: learn for a test.'],
+    ['Do you have ___ peaches left?', ['any', 'every', 'very'], 'Any: some, even one.'],
+    ['It is ___ sunny at the beach.', ['very', 'story', 'every'], 'Very: a lot.'],
+    ['How ___ days of school are left?', ['many', 'must', 'every'], 'How many = what number.'],
+    ['Will you ___ my bags for me?', ['carry', 'any', 'every'], 'Carry: hold and take with you.']
+  ]) },
+  { title: 'Part 3. y to ies (book page)', items: two([
+    ['My sister ___ every day.', ['studies', 'ladies'], 'study → studies.'],
+    ['How many ___ can fit in the basket?', ['kitties', 'bellies'], 'kitty → kitties.'],
+    ['The ___ waited at the bus stop.', ['ladies', 'skies'], 'lady → ladies.'],
+    ['The ___ were crying for their bottles.', ['babies', 'skies'], 'baby → babies.'],
+    ['My mom and I shopped for school ___.', ['supplies', 'babies'], 'supply → supplies: pencils, paper, glue.'],
+    ['Mike’s ___ are fishing and playing games.', ['hobbies', 'pennies'], 'hobby → hobbies: things you like to do for fun.']
+  ]).concat(mean([
+    ['More than one [[baby]]:', ['babies', 'babys', 'babyes'], 'Change y to i, add es: babies.'],
+    ['More than one [[penny]]:', ['pennies', 'pennys', 'penny'], 'Change y to i, add es: pennies.'],
+    ['More than one [[bunny]]:', ['bunnies', 'bunnys', 'bunnyes'], 'Change y to i, add es: bunnies.'],
+    ['More than one [[story]]:', ['stories', 'storys', 'storyes'], 'Change y to i, add es: stories.'],
+    ['More than one [[party]]:', ['parties', 'partys', 'partyes'], 'Change y to i, add es: parties.']
+  ])) },
+  { title: 'Part 4. Week 15 words in new sentences', items: dragList(W15_Y.concat(['story', 'study', 'any', 'very', 'many', 'carry', 'every']), [
+    ['The ___ hopped across the grass.', 'bunny', null, 'Bunny.'],
+    ['A mouse is ___ next to an elephant.', 'tiny', null, 'Tiny: very small.'],
+    ['I found a ___ on the sidewalk. It is one cent.', 'penny', null, 'Penny.'],
+    ['Please ___ the words from the board.', 'copy', null, 'Copy.'],
+    ['The ___ is sleeping in her crib.', 'baby', null, 'Baby.'],
+    ['Read me a bedtime ___, please!', 'story', null, 'Story.'],
+    ['I ___ my spelling words before the test.', 'study', null, 'Study.'],
+    ['Is there ___ milk left?', 'any', null, 'Any.'],
+    ['I brush my teeth ___ morning.', 'every', null, 'Every: each one.'],
+    ['How ___ apples do you want?', 'many', null, 'How many.'],
+    ['The soup is ___ hot. Wait a bit!', 'very', null, 'Very.'],
+    ['Can you help me ___ this heavy box?', 'carry', null, 'Carry.']
+  ], 'Drag the word that fits. (You can also tap it.)') },
+  { title: 'Part 5. Read it out loud', items: readList([
+    'The [[happy]] [[baby]] has [[sandy]] feet.',
+    'I saved [[every]] [[penny]] for a [[pretty]] hat.',
+    'Tell me a [[story]] about a [[tiny]] [[bunny]].',
+    'How [[many]] [[kitties]] can you [[carry]]?',
+    'My sister [[studies]] [[very]] hard.',
+    'The [[ladies]] bought school [[supplies]] for the [[babies]].'
+  ]) }
+];
+
 var MENU = [
+  { group: 'Math · Chapter 5 Length', top: true, tests: [
+    { id: 'm-ch5-a8', title: 'Activity 8: Real-world problems with lengths', sub: 'The workbook problems again step by step, add or subtract, taller / nearer words, the map walks, two-step problems, find the mistake', parts: M_PARTS }
+  ] },
   { group: 'English Workbook Plus', top: true, tests: [
     { id: 'wbp-74', title: 'English Workbook Plus p. 74–75: was and were', sub: 'The same parts as the pages (write it correctly, proofread the poem, the storm story, writing), plus was and were in new sentences', parts: WB74_PARTS },
     { id: 'wbp-72', title: 'English Workbook Plus p. 72–73: is and are', sub: 'The same parts as the pages (write it correctly, proofread the traffic report, the picture story, writing), plus is and are in new sentences', parts: WB72_PARTS }
@@ -1603,7 +2050,12 @@ var MENU = [
     { id: 'zh-l7-p50', title: '國語習作 第七課 第50頁：寫國字或注音', sub: '和習作一樣的兩題，加上金頭腦', parts: ZH7_P50 },
     { id: 'zh-l7', title: '國語 第七課 不一樣的美食', sub: '課文大意、多音字、不但……還……、造詞、選擇題和聽寫', parts: ZH7_PARTS }
   ] },
-  { group: 'Phonics Book', tests: [
+  { group: 'Phonics Book', top: true, tests: [
+    { id: 'ph-w15', title: 'Week 15: y says long e, y to ies', sub: 'The book pages, then the words in new sentences, then read it out loud', parts: W15_PARTS },
+    { id: 'ph-w14', title: 'Week 14: Silent letters, -ful and -less', sub: 'The book pages, often / once / went, then new sentences and read it out loud', parts: W14_PARTS },
+    { id: 'ph-w13', title: 'Week 13: Long i (igh), un- and re-', sub: 'The book pages, spelling high, then new sentences and read it out loud', parts: W13_PARTS },
+    { id: 'ph-w12', title: 'Week 12: Long o, contractions with ’ll and ’re', sub: 'The book pages, it’s or its, then new sentences and read it out loud', parts: W12_PARTS },
+    { id: 'ph-w11', title: 'Week 11: Long e, contractions', sub: 'The book pages, field or heal, then new sentences and read it out loud', parts: W11_PARTS },
     { id: 'ph-w10', title: 'Week 10: Long a, Sight Words, Compound Words', sub: 'Drag the word into the sentence, then read it out loud', parts: W10_PARTS }
   ] },
   { group: 'Midterm', tests: [
@@ -1699,6 +2151,7 @@ function answerText(item) {
   if (item.kind === 'mc') return cap(item.w);
   if (item.kind === 'multi') return item.a.join(', ');
   if (item.kind === 'write') return item.sample;
+  if (item.num) return item.a + ' ' + item.unit;
   return item.a;
 }
 function filled(item) {
@@ -1720,6 +2173,34 @@ function promptText(item) {
 }
 function speakAnswer(item) {
   return item.a.replace(/\s*\/\s*/g, ', ');
+}
+
+/* ---------- Math pictures: a map with distances, and bar models ---------- */
+function mapModel(stops) {
+  var box = el('div', 'mapm');
+  stops.forEach(function (s) {
+    box.appendChild(el('span', 'stop', s[0]));
+    if (s[1]) box.appendChild(el('span', 'dist', '← ' + s[1] + ' ft →'));
+  });
+  return box;
+}
+function barModel(b) {
+  var box = el('div', 'barm');
+  if (b.total) box.appendChild(el('div', 'tot', b.total));
+  var max = Math.max.apply(null, b.rows.map(function (r) { return r.segs.reduce(function (t, x) { return t + x[0]; }, 0); }));
+  b.rows.forEach(function (r) {
+    var row = el('div', 'row');
+    if (b.rows.some(function (x) { return x.name; })) row.appendChild(el('span', 'nm', r.name || ''));
+    var line = el('div', 'line');
+    r.segs.forEach(function (x) {
+      var seg = el('span', 'seg' + (x[2] ? ' ' + x[2] : ''), x[1]);
+      seg.style.width = (x[0] / max * 100) + '%';
+      line.appendChild(seg);
+    });
+    row.appendChild(line);
+    box.appendChild(row);
+  });
+  return box;
 }
 
 /* ---------- Grading ---------- */
@@ -1748,6 +2229,7 @@ function grade(item, resp) {
   if (item.kind === 'drag') return { ok: resp === item.a };
   if (item.kind === 'read') return { ok: resp === 'ok' };
   if (item.kind === 'multi') return { ok: same(resp, item.a) };
+  if (item.kind === 'type' && item.num) { var m = String(resp).replace(/,/g, '').match(/\d+/); return { ok: !!m && Number(m[0]) === Number(item.a) }; }
   if (item.kind === 'type') {
     var list = [item.a].concat(item.alts || []);
     if (item.lang) { var clean = function (x) { return x.replace(/[\s，。、！？,.!?]/g, ''); }; return { ok: list.some(function (x) { return clean(resp) === clean(x); }) }; }
@@ -2018,6 +2500,8 @@ function stem(item) {
   var p = el('p', item.spell || item.big ? 'q big' : 'q');
   if (item.spell) zhText(p, item.zh); else rich(p, item.q);
   wrap.appendChild(p);
+  if (item.map) wrap.appendChild(mapModel(item.map));
+  if (item.bar) wrap.appendChild(barModel(item.bar));
   if (item.spell) {
     var h = el('div', 'hint', item.a.split('').map(function (c) { return /[A-Za-z]/.test(c) ? '_' : c === ' ' ? ' ' : c; }).join(' '));
     h.setAttribute('aria-hidden', 'true');
@@ -2130,6 +2614,7 @@ function answerArea(item, card) {
   var wrapT = el('div', 'typed');
   var f = el(kind === 'write' ? 'textarea' : 'input', 'field');
   if (kind === 'write') f.rows = 3; else f.type = 'text';
+  if (item.num) { f.setAttribute('inputmode', 'numeric'); f.placeholder = 'Number of ' + (item.unit === 'ft' ? 'feet' : 'inches'); wrapT.classList.add('numrow'); }
   f.setAttribute('autocapitalize', 'off');
   f.setAttribute('autocomplete', 'off');
   f.setAttribute('autocorrect', 'off');
@@ -2142,6 +2627,7 @@ function answerArea(item, card) {
   if (kind === 'type') f.onkeydown = function (e) { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); check(); } };
   if (item.lang) { f.classList.add('zhfield'); f.setAttribute('lang', 'zh-Hant-TW'); f.setAttribute('aria-label', '寫下你聽到的國字'); go2.textContent = '對答案'; }
   wrapT.appendChild(f);
+  if (item.num) wrapT.appendChild(el('span', 'unit', item.unit));
   wrapT.appendChild(go2);
   return { el: wrapT, focus: function () { f.focus(); }, lock: function (resp, ok) {
     f.value = resp;
