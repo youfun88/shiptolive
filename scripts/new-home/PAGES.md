@@ -1,0 +1,107 @@
+# Redesign preview: how pages are built
+
+Preview of the new shiptolive.com layout under `/new/` (zh) and `/en/new/` (en). Everything is noindex, nofollow, not in sitemap.xml or llms.txt, and not linked from live pages.
+
+```
+scripts/new-home/
+  build.py      finds home.py + pages/*.py and writes <path>/index.html for zh and en
+  common.py     routes, icons, site-wide labels, header, footer, <head>, components, inner_page()
+  home.py       the home (/new/, /en/new/)
+  pages/<slug>.py   one module per inner page (zh + en copy inside)
+  home.css      tokens, buttons, header, footer, home sections, service/product/case cards (shared by every page)
+  pages.css     inner-page components (hero, breadcrumb, capability cards, FAQ, form, tables, hub...)
+  home.js       header menus, phone menu, reveal-on-scroll (every page)
+  forms.js      project / free-check form submit, same endpoint and messages as assets/v2/site.js (inlined only when a page has a form)
+  content/      copy decks from the content team (read them, don't edit them here)
+```
+
+## Build and check
+
+```sh
+python3 scripts/new-home/build.py .               # all pages
+python3 scripts/new-home/build.py . crm about     # only these slugs
+python3 -m http.server 8000                       # then open http://localhost:8000/new/
+```
+
+Commit the module and the generated `new/<slug>/index.html` + `en/new/<slug>/index.html` together. Never edit the generated HTML.
+
+## Add a page
+
+1. Pick the slug from `NEW` in `common.py` (all page-map routes are already there: software, website, crm, system-integration, ai-solutions, seo-aeo-geo, ai-visibility-engine, products, case-studies, about, ai-search). The slug decides the path: `/new/<slug>/` and `/en/new/<slug>/`.
+2. Create `pages/<slug>.py`. Copy `pages/software.py` as a starting point. Shape:
+
+```python
+from common import *
+
+SLUG = 'system-integration'          # must be a key of common.NEW
+
+C = {                                # all copy lives here, plain strings / lists / dicts, one dict per language
+ 'zh': dict(title='...', desc='...', crumbs=['服務與解決方案', '系統整合與流程自動化'], h1='...', en='System Integration & Automation',
+            sub='...', lede='...', items=[dict(icon='link', h='...', p='...', link=('...', '@crm'))], faq=[('Q', 'A')], ...),
+ 'en': dict(...),
+}
+
+def render(lang):                    # returns the full HTML document
+    c = C[lang]
+    u = lambda v: url(lang, v)       # '@crm' -> /new/crm/ or /en/new/crm/
+    faq_html, faq_ld = faq_section(lang, c['faq'])
+    return inner_page(lang, SLUG, title=c['title'], desc=c['desc'],
+        crumbs=[(c['crumbs'][0], None), (c['crumbs'][1], None)],
+        h1=c['h1'], en=c['en'], sub=c['sub'], lede=c['lede'],
+        buttons=[('討論您的專案', '#contact', 'primary'), ('預約免費諮詢', CAL, 'ghost')],
+        visual=frame(shot('con', 'alt text', big=True)), caption='示意資料',
+        sections=[section('items', '服務項目', cap_grid(c['items']), muted=True), faq_html,
+                  project_form(lang, '...', '...', 'system-integration', 'placeholder')],
+        ld=[faq_ld])
+```
+
+3. Run the build. `build.py` imports every `pages/*.py` (files starting with `_` are skipped), checks `SLUG` is in `NEW`, and writes both languages.
+4. Check it (see "Verify" below).
+
+Nothing else needs editing: header, footer, the home and every other page already link to `/new/<slug>/` through `href()`.
+
+## Links
+
+- Always link through the route map: `href(lang, key, anchor='')`, or `url(lang, '@key#anchor')` for links stored in content dicts.
+- `NEW` = preview pages. `LIVE` = pages we are not rebuilding (contact `/#contact`, privacy, `/line-ai/`, `/facebook-ai/`, `/instagram-ai/`, article URLs). Need another live target? Add a key to `LIVE`.
+- External links (`https://...`) open in a new tab automatically (`ext()`).
+
+## Helpers (common.py)
+
+| Helper | What it renders |
+|---|---|
+| `inner_page(lang, slug, ...)` | Whole document: `<head>` (noindex, canonical, hreflang, OG, GA, Clarity), header, dark hero with breadcrumb, your sections, footer, JS. Adds BreadcrumbList JSON-LD; pass more in `ld=[...]`. `css=` adds page-only CSS. |
+| `section(sid, h2, inner, lede='', muted=False, center=False, foot='')` | Standard section, one H2 (`id="<sid>-h"`). `muted` = grey band. Alternate muted / white. |
+| `cap_grid(items, cols=3)` | Capability cards. items: `dict(icon=, h=, p=, link=(label, url))`; icon is a key of `ICONS` (`code web link ai rd full team globe app cal tool db lock user move search lang refresh edit train eye coin codebase`). |
+| `check_list(items, cols=2)` | Short check-mark points. |
+| `split(left, right, flip=False)` | Two columns (text + visual). |
+| `svc_card(lang, key, vis)` + `svc_grid(cards)` | Service card exactly like the home. |
+| `prod_card(...)` | Product card like the home. |
+| `case_card(cat, name, desc, vis, url=None, go='', demo='')` + `case_grid(cards, cols=3, feature_first=False)` | Work / case cards. No url = plain card (internal systems). `demo=NAV[lang]['demo']` adds the 示意資料 tag. |
+| `steps(items)` | Numbered process (title, en subtitle or '', text). |
+| `faq(items)` / `faq_section(lang, items, ...)` | Accordion + FAQPage JSON-LD. |
+| `table(head, rows)` | Comparison table; stacks into cards on phones. |
+| `hub(core, core_sub, left, right, label)` | "One system, tools around it" diagram. |
+| `note(html)` | Small aside box under a section. |
+| `cta_band(h, p, primary, secondary=None, ai=False)` | Closing CTA box (dark, or orange for the AI check). |
+| `related(lang, keys)` | "Other services" link strip. |
+| `project_form(lang, h2, intro, selected, placeholder, extra='', muted=True)` | Project form, `id="contact"`. Same endpoint, field names, honeypot and messages as the live forms; the six services + 其他需求 as the topic. |
+| `shot(key, alt, big=False)` / `img(...)` / `frame(inner, bar, cls)` / `phone(src, w, h)` | Real screenshots from `/assets/v2/img/work/` (`<key>-card.webp` 640x400, `<key>-desktop.webp` 1200x750), browser frame, phone overlay. |
+| `NAV[lang]`, `SERVICES[lang]`, `service(lang, key)` | Site-wide labels and the six services (names, en subtitle, card text). |
+
+Free AI check form (engine page): copy the live `#check` markup from `scripts/v2/bodies/<lang>/engine.html` into the page; `forms.js` already handles `form[data-form="check"]` exactly like `assets/v2/site.js`.
+
+## Rules (from the brief, spec and FACTS.md)
+
+- Copy comes from the live pages, `content/<slug>.md` decks and `content/FACTS.md`. No new prices, counts, results, reviews, cases or features.
+- Say 「AI SEO」, never 「AI 搜尋優化」 in visible copy. No em dashes. Never WU LAW, Queenie, gohike / 山行接駁, Travis (TalentSmartEQ, LEADx). Founded 2022.
+- Demo screens carry 示意資料 / Sample data. Real screenshots only.
+- Consult button: 「預約免費諮詢」 / "Book a free consultation" (length not stated until FACTS C1 is decided).
+- zh and en change together.
+
+## Verify
+
+- Build, serve, open the page zh + en at 1440 and 390 wide; check 360 / 768 / 1024 for horizontal overflow.
+- Every internal link on `/new/*` must resolve (no 404 inside `/new/`); anchors must exist.
+- `grep -iE 'travis|talentsmart|leadx|wu ?law|queenie|gohike|山行|AI 搜尋優化|—'` over the generated HTML returns nothing.
+- Home stays as it is unless you mean to change it: diff `new/index.html` before and after.

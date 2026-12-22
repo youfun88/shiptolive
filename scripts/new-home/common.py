@@ -1,0 +1,585 @@
+"""Shared pieces for the redesign preview (/new/ and /en/new/): routes, icons, site-wide labels, header, footer,
+<head>, components and the inner_page() renderer. Page modules import from here; see PAGES.md.
+
+Page copy does NOT live here. The only text in this file is site-wide UI: nav/footer labels (NAV), the six services
+(SERVICES, also used by the home cards and the nav) and the project form labels (FORM).
+"""
+import html, json, pathlib, re
+
+HERE = pathlib.Path(__file__).parent
+BASE = 'https://www.shiptolive.com'
+IMG = '/assets/v2/img'
+W = IMG + '/work'
+CAL = 'https://calendly.com/yufansapp/20min'
+LINE_URL = 'https://line.me/R/ti/p/@shiptolive'
+FB_URL = 'https://www.facebook.com/profile.php?id=61596770232687'
+IG_URL = 'https://www.instagram.com/shiptolive_tw/'
+LI_URL = 'https://www.linkedin.com/company/shiptolive/'
+TALLY_URL = 'https://www.tallybillable.com/'
+TADAPOP_URL = 'https://tadapop.app/'
+LANGS = ('zh', 'en')
+
+# ---------------------------------------------------------------- routes
+# Every internal link goes through href(lang, key). Keys in NEW are preview pages (/new/... and /en/new/...);
+# keys in LIVE stay on the existing live pages. A page module's SLUG must be a key in NEW.
+NEW = {
+    'home': '', 'software': 'software/', 'website': 'website/', 'crm': 'crm/', 'system-integration': 'system-integration/',
+    'ai-solutions': 'ai-solutions/', 'seo-aeo-geo': 'seo-aeo-geo/', 'ai-visibility-engine': 'ai-visibility-engine/',
+    'products': 'products/', 'case-studies': 'case-studies/', 'about': 'about/', 'ai-search': 'ai-search/',
+}
+LIVE = {
+    'contact': '/#contact', 'privacy': '/privacy/', 'line-ai': '/line-ai/', 'facebook-ai': '/facebook-ai/',
+    'instagram-ai': '/instagram-ai/', 'qa-writing': '/line-ai/qa-writing/', 'web-design-company': '/website/web-design-company/',
+    'page-design': '/website/page-design/', 'what-is-ai-seo': '/ai-search/what-is-ai-seo/',
+}
+
+
+def href(lang, key, anchor=''):
+    """URL for a route key in this language. href('zh','software') -> /new/software/ ; href('en','line-ai') -> /en/line-ai/"""
+    pre = '' if lang == 'zh' else '/en'
+    if key in NEW:
+        u = f'{pre}/new/{NEW[key]}'
+    elif key in LIVE:
+        u = pre + LIVE[key]
+    else:
+        raise KeyError(f'unknown route key {key!r}; add it to NEW or LIVE in common.py')
+    return u + (f'#{anchor}' if anchor else '')
+
+
+def url(lang, v):
+    """Content-friendly link: '@key' or '@key#anchor' -> href(lang, key, anchor); '#x', 'https://...' returned as is.
+    Use '@key' in page content dicts so links follow the route map."""
+    if not v.startswith('@'):
+        return v
+    k, _, a = v[1:].partition('#')
+    return href(lang, k, a)
+
+
+# ---------------------------------------------------------------- icons
+MARK = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="16" width="38" height="12" rx="6" fill="currentColor"/><rect x="6" y="36" width="31" height="12" rx="6" fill="currentColor"/><circle cx="49" cy="42" r="7.5" fill="#E76229"/></svg>'
+CARET = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+ARR = '<span class="arr" aria-hidden="true">→</span>'
+CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+LINE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11.1c0 4 3.6 7.4 8.4 8 .3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.5-1.6 2.2-3.2 2.2-4.9C22 6.6 17.5 3 12 3zM8.3 13.4H6.3c-.3 0-.5-.2-.5-.5V9c0-.3.2-.5.5-.5s.5.2.5.5v3.4h1.5c.3 0 .5.2.5.5s-.2.5-.5.5zm2.1-.5c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm4.8 0c0 .2-.1.4-.3.5h-.2c-.2 0-.3-.1-.4-.2l-2-2.7v2.4c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9c0-.2.1-.4.3-.5h.2c.2 0 .3.1.4.2l2 2.7V9c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm3.2-2.5c.3 0 .5.2.5.5s-.2.5-.5.5h-1.5v.9h1.5c.3 0 .5.2.5.5s-.2.5-.5.5h-2c-.3 0-.5-.2-.5-.5V9c0-.3.2-.5.5-.5h2c.3 0 .5.2.5.5s-.2.5-.5.5h-1.5v.9h1.5z"/></svg>'
+
+
+def ico(d):
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
+
+
+I_CODE = ico('<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13"/>')
+I_WEB = ico('<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9h18M6.5 6.8h.01M9 6.8h.01"/>')
+I_LINK = ico('<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.3l2.8 8.4M16 7.3l-2.8 8.4M8.5 6h7"/>')
+I_AI = ico('<path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/>')
+I_RD = ico('<path d="M9 3.5h6M10 3.5v5.2L5 18a1.8 1.8 0 0 0 1.6 2.5h10.8A1.8 1.8 0 0 0 19 18l-5-9.3V3.5"/><path d="M7.5 14.5h9"/>')
+I_FULL = ico('<path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18.5" cy="17" r="2"/>')
+I_TEAM = ico('<circle cx="8" cy="8.5" r="3"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M2.5 19.5c.6-3.3 2.9-5 5.5-5s4.9 1.7 5.5 5M14 15c.8-.6 1.6-.9 2.5-.9 2.2 0 4 1.5 4.5 4.4"/>')
+I_GLOBE = ico('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5S9.7 5.9 12 3.5z"/>')
+I_APP = ico('<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>')
+I_CAL = ico('<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3"/>')
+I_TOOL = ico('<path d="M14.5 6.5a4 4 0 0 0-5.3 5.1L4 16.8 7.2 20l5.2-5.2a4 4 0 0 0 5.1-5.3l-2.5 2.5-2.6-.7-.7-2.6z"/>')
+I_DB = ico('<ellipse cx="12" cy="6" rx="7.5" ry="2.8"/><path d="M4.5 6v12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/>')
+I_LOCK = ico('<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/>')
+I_USER = ico('<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>')
+I_MOVE = ico('<path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/>')
+I_SEARCH = ico('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5"/>')
+I_LANG = ico('<path d="M4 5.5h9M8.5 3.5v2M6 5.5c.6 3 2.6 5.6 5.5 7M11 5.5c-.8 3.4-3.2 6.3-6.5 7.8"/><path d="M12.5 20.5l3.8-9 3.7 9M13.8 17.5h5"/>')
+I_REFRESH = ico('<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/>')
+I_EDIT = ico('<path d="M4 20h4.5L19 9.5 14.5 5 4 15.5z"/><path d="M12.5 7l4.5 4.5"/>')
+I_TRAIN = ico('<path d="M3.5 9 12 5l8.5 4L12 13z"/><path d="M7 11v4.5c1.4 1.3 3.1 2 5 2s3.6-.7 5-2V11M20.5 9v5"/>')
+I_EYE = ico('<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>')
+I_COIN = ico('<circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.5-.9-1.5-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2.1 0 2.8 5.8 1.5 5.8 4.3 0 1.3-1.3 2.1-3 2.1-1.4 0-2.5-.6-3-1.6M12 6v1.8M12 16.3V18"/>')
+I_CODEBASE = ico('<path d="M5 4.5h10l4 4v11H5z"/><path d="M15 4.5v4h4M9.5 12l-2 2 2 2M14.5 12l2 2-2 2"/>')
+
+ICONS = {k[2:].lower(): v for k, v in dict(globals()).items() if k.startswith('I_')}  # 'code' -> I_CODE ... for content dicts
+
+# Abstract feature visuals for services with no public screenshot (spec 2.3 allows them). No text, no data.
+V_CRM = '''<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#F4F6F8"/>
+<rect x="28" y="22" width="264" height="140" rx="10" fill="#fff" stroke="#E1E6EB"/>
+<rect x="28" y="22" width="64" height="140" rx="10" fill="#131C26"/><rect x="82" y="22" width="10" height="140" fill="#131C26"/>
+<rect x="40" y="38" width="38" height="6" rx="3" fill="#E76229"/><rect x="40" y="56" width="32" height="5" rx="2.5" fill="#53606D"/><rect x="40" y="70" width="36" height="5" rx="2.5" fill="#53606D"/><rect x="40" y="84" width="28" height="5" rx="2.5" fill="#53606D"/>
+<rect x="106" y="36" width="80" height="8" rx="4" fill="#192630"/><rect x="232" y="34" width="46" height="14" rx="7" fill="#B84C1D"/>
+<g fill="#E1E6EB"><rect x="106" y="62" width="172" height="1"/><rect x="106" y="86" width="172" height="1"/><rect x="106" y="110" width="172" height="1"/><rect x="106" y="134" width="172" height="1"/></g>
+<g fill="#C9D2DB"><circle cx="114" cy="74" r="6"/><circle cx="114" cy="98" r="6"/><circle cx="114" cy="122" r="6"/><circle cx="114" cy="146" r="6"/>
+<rect x="128" y="71" width="60" height="6" rx="3"/><rect x="128" y="95" width="48" height="6" rx="3"/><rect x="128" y="119" width="66" height="6" rx="3"/><rect x="128" y="143" width="52" height="6" rx="3"/></g>
+<g><rect x="222" y="69" width="40" height="11" rx="5.5" fill="#E3F3E8"/><rect x="222" y="93" width="40" height="11" rx="5.5" fill="#FFF1EA"/><rect x="222" y="117" width="40" height="11" rx="5.5" fill="#E3F3E8"/><rect x="222" y="141" width="40" height="11" rx="5.5" fill="#EEF1F4"/></g></svg>'''
+V_INT = '''<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#F4F6F8"/>
+<g fill="none" stroke="#C9D2DB" stroke-width="2"><path d="M86 46 C130 46 128 90 160 90"/><path d="M86 90 H160"/><path d="M86 134 C130 134 128 90 160 90"/><path d="M160 90 C192 90 190 52 234 52"/><path d="M160 90 C192 90 190 128 234 128"/></g>
+<g fill="#E76229"><circle cx="118" cy="56" r="3"/><circle cx="124" cy="90" r="3"/><circle cx="200" cy="66" r="3"/></g>
+<g fill="#fff" stroke="#E1E6EB"><rect x="30" y="30" width="56" height="32" rx="8"/><rect x="30" y="74" width="56" height="32" rx="8"/><rect x="30" y="118" width="56" height="32" rx="8"/><rect x="234" y="36" width="58" height="32" rx="8"/><rect x="234" y="112" width="58" height="32" rx="8"/></g>
+<g fill="#9AA7B4"><rect x="40" y="43" width="30" height="6" rx="3"/><rect x="40" y="87" width="36" height="6" rx="3"/><rect x="40" y="131" width="26" height="6" rx="3"/><rect x="244" y="49" width="36" height="6" rx="3"/><rect x="244" y="125" width="30" height="6" rx="3"/></g>
+<circle cx="160" cy="90" r="26" fill="#131C26"/><path d="M150 84h20M150 90h20M150 96h12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="172" cy="96" r="3.5" fill="#E76229"/></svg>'''
+V_AI = '''<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#F4F6F8"/>
+<g fill="none" stroke="#C9D2DB" stroke-width="2"><path d="M74 44 C120 44 120 90 150 90"/><path d="M74 90 H150"/><path d="M74 136 C120 136 120 90 150 90"/><path d="M196 90 H226"/></g>
+<circle cx="56" cy="44" r="18" fill="#06C755"/><path d="M48 44h16M48 39h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="56" cy="90" r="18" fill="#0866FF"/><path d="M47 94l6-7 5 4 6-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="56" cy="136" r="18" fill="#C13584"/><rect x="47" y="127" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="56" cy="136" r="4" fill="none" stroke="#fff" stroke-width="2.2"/>
+<rect x="150" y="66" width="46" height="48" rx="12" fill="#131C26"/><path d="M173 77l2.6 6.4 6.4 2.6-6.4 2.6L173 95l-2.6-6.4-6.4-2.6 6.4-2.6z" fill="#E76229"/>
+<rect x="226" y="52" width="70" height="76" rx="10" fill="#fff" stroke="#E1E6EB"/>
+<g fill="#C9D2DB"><rect x="238" y="66" width="46" height="6" rx="3"/><rect x="238" y="80" width="38" height="6" rx="3"/><rect x="238" y="94" width="44" height="6" rx="3"/></g>
+<circle cx="244" cy="113" r="5" fill="#E3F3E8"/><path d="M241.5 113l1.8 1.8 3.4-3.6" fill="none" stroke="#2C7A4B" stroke-width="1.6" stroke-linecap="round"/><rect x="254" y="110" width="28" height="6" rx="3" fill="#E1E6EB"/></svg>'''
+
+
+# ---------------------------------------------------------------- site-wide labels
+# The six services, same order everywhere (spec 3): (route key, home card id, name, en subtitle, card text, card points)
+SERVICES = {
+ 'zh': [
+  ('software', 'svc-software', '客製化軟體開發', 'Custom Software Development', '依照企業實際需求，設計及開發管理系統、App 與商業應用軟體。', '企業管理系統・App・會員平台'),
+  ('website', 'svc-web', '網站設計與數位平台', 'Web & Digital Platforms', '建立兼具品牌形象、使用體驗及商業效益的專業網站與數位平台。', '企業網站・多語系網站・會員平台'),
+  ('crm', 'svc-crm', '企業系統與 CRM', 'Business Systems & CRM', '整合客戶、業務、內容及內部營運資料，提升企業管理效率。', 'CRM・CMS・營運管理後台'),
+  ('system-integration', 'svc-integration', '系統整合與流程自動化', 'System Integration & Automation', '串接不同系統與資料來源，減少重複作業及人工處理流程。', 'API 串接・資料整合・工作流程'),
+  ('ai-solutions', 'svc-ai', 'AI 應用與智慧客服', 'AI Solutions & Intelligent Support', '將 AI 技術導入企業日常營運、客戶服務及資料處理。', 'LINE AI 客服・社群客服・AI 工作流程'),
+  ('seo-aeo-geo', 'svc-seo', 'AI SEO 與數位成長', 'AI SEO & Digital Growth', '提升品牌在搜尋引擎與 AI 搜尋平台中的能見度，創造更多商業機會。', 'SEO・GEO・AEO・品牌曝光'),
+ ],
+ 'en': [
+  ('software', 'svc-software', 'Custom Software Development', '', 'Build business applications, mobile apps and management systems tailored to your operations.', 'Business Systems · Apps · Membership Platforms'),
+  ('website', 'svc-web', 'Web & Digital Platforms', '', 'Create websites and digital platforms that balance brand identity, usability and business goals.', 'Corporate Websites · Multilingual Sites · Member Platforms'),
+  ('crm', 'svc-crm', 'Business Systems & CRM', '', 'Connect customer, sales, content and operational information to streamline business management.', 'CRM · CMS · Admin Portals'),
+  ('system-integration', 'svc-integration', 'System Integration & Automation', '', 'Connect systems and data sources to reduce repetitive tasks and manual workflows.', 'APIs · Data Integration · Workflows'),
+  ('ai-solutions', 'svc-ai', 'AI Solutions & Intelligent Support', '', 'Bring AI into daily operations, customer support and data processing.', 'LINE AI Support · Social Messaging · AI Workflows'),
+  ('seo-aeo-geo', 'svc-seo', 'AI SEO & Digital Growth', '', 'Improve brand visibility in traditional and AI search to support digital growth.', 'SEO · GEO · AEO · Brand Visibility'),
+ ],
+}
+
+
+def service(lang, key):
+    """(key, id, name, en, desc, pts) for one service."""
+    return next(s for s in SERVICES[lang] if s[0] == key)
+
+
+NAV = {
+ 'zh': dict(
+  lang='zh-Hant', other_lab='EN', other_full='English version', other_lang='en',
+  brand='夏裕科技', brand_sub='SHIP TO LIVE', home_lab='夏裕科技 首頁', skip='跳到主要內容', menu='選單', home='首頁', crumbs='頁面路徑',
+  n_svc='服務與解決方案', n_prod='自主研發產品', n_case='成功案例', n_ins='技術觀點', n_about='關於我們', n_contact='聯絡我們',
+  p_engine='夏裕 AI 曝光引擎', p_engine_s='AI 搜尋分析與品牌能見度管理平台', p_tally_s='律師與顧問的工時與請款系統', p_tada_s='社群互動的習慣養成 App', p_all='產品總覽',
+  check='免費 AI 曝光檢測', other_svc='其他服務',
+  f_company='夏裕科技股份有限公司 Ship to Live', f_lines=['統一編號 90173045', '總部：台北・服務台灣與歐美', '母公司：QY LLC（美國加州聖地牙哥）'],
+  motto=['敢想。', '敢作。', '敢創新。'], f_svc='服務與解決方案', f_prod='自主研發產品', f_more='公司', f_contact='聯絡方式',
+  f_line='LINE 官方帳號', f_book='預約免費諮詢', f_privacy='隱私權政策', f_lang='English version',
+  fab='加 LINE 好友，用 LINE 聯絡我們', demo='示意資料', colon='：', new_tab='（開新分頁）',
+ ),
+ 'en': dict(
+  lang='en', other_lab='中文', other_full='中文版', other_lang='zh-Hant',
+  brand='Ship to Live', brand_sub='夏裕科技 · TAIPEI', home_lab='Ship to Live home', skip='Skip to content', menu='Menu', home='Home', crumbs='Breadcrumb',
+  n_svc='Services & Solutions', n_prod='Our Products', n_case='Case Studies', n_ins='Insights', n_about='About', n_contact='Contact Us',
+  p_engine='AI Visibility Engine', p_engine_s='AI search analytics & brand visibility platform', p_tally_s='Time tracking & billing for professionals', p_tada_s='Social habit-building app', p_all='All Products',
+  check='Free AI Visibility Check', other_svc='Other services',
+  f_company='Ship to Live (夏裕科技股份有限公司)', f_lines=['Taiwan tax ID 90173045', 'Headquartered in Taipei, serving Taiwan, Europe and North America', 'Parent company: QY LLC, San Diego, California'],
+  motto=['Dare to think.', 'Dare to build.', 'Dare to innovate.'], f_svc='Services & Solutions', f_prod='Our Products', f_more='Company', f_contact='Contact',
+  f_line='LINE Official Account', f_book='Book a free consultation', f_privacy='Privacy policy', f_lang='中文版',
+  fab='Add us on LINE to chat', demo='Sample data', colon=': ', new_tab=' (opens in a new tab)',
+ ),
+}
+
+FORM = {
+ 'zh': dict(name='姓名', email='Email', company='公司名稱', opt='（選填）', need='有興趣的服務', msg='需求說明',
+            heard='您是怎麼找到我們的？', choose='請選擇', send='送出需求', book='預約免費諮詢', mail='也可以直接寫信：',
+            heard_opts=[('google', 'Google 搜尋'), ('ai', 'ChatGPT 或其他 AI 助理'), ('referral', '朋友或客戶介紹'), ('social', '社群媒體'), ('other', '其他')],
+            other='其他需求'),
+ 'en': dict(name='Name', email='Email', company='Company', opt='(optional)', need='What do you need?', msg='Project details',
+            heard='How did you find us?', choose='Choose one', send='Send', book='Book a free consultation', mail='Or email us directly:',
+            heard_opts=[('google', 'Google search'), ('ai', 'ChatGPT or another AI assistant'), ('referral', 'A friend or client'), ('social', 'Social media'), ('other', 'Somewhere else')],
+            other='Something else'),
+}
+# `need` value per service. ai / web / software / other are the values the live forms and ?need= links already use.
+NEED_VALUE = {'software': 'software', 'website': 'web', 'crm': 'crm', 'system-integration': 'integration', 'ai-solutions': 'ai-support', 'seo-aeo-geo': 'ai'}
+
+
+# ---------------------------------------------------------------- small helpers
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def strip_tags(s):
+    return re.sub('<[^>]+>', '', s)
+
+
+def ext(u):
+    return ' target="_blank" rel="noopener"' if u.startswith('http') else ''
+
+
+def img(src, w, h, alt, cls='', lazy=True, sizes=None, srcset=None, high=False):
+    a = [f'src="{src}"', f'width="{w}"', f'height="{h}"', f'alt="{alt}"']
+    if srcset:
+        a.append(f'srcset="{srcset}"')
+    if sizes:
+        a.append(f'sizes="{sizes}"')
+    if cls:
+        a.append(f'class="{cls}"')
+    if high:
+        a.append('fetchpriority="high"')
+    elif lazy:
+        a.append('loading="lazy"')
+    a.append('decoding="async"')
+    return '<img ' + ' '.join(a) + '>'
+
+
+def shot(key, alt, sizes='(max-width: 767px) 92vw, 640px', big=False, **kw):
+    """Real screenshot /assets/v2/img/work/<key>-card.webp (640x400) + <key>-desktop.webp (1200x750) in srcset."""
+    src, wh = (f'{W}/{key}-desktop.webp', (1200, 750)) if big else (f'{W}/{key}-card.webp', (640, 400))
+    return img(src, *wh, alt, srcset=f'{W}/{key}-card.webp 640w, {W}/{key}-desktop.webp 1200w', sizes=sizes, **kw)
+
+
+def frame(inner, bar='admin.shiptolive.com', cls=''):
+    """Browser-window frame around a screenshot. cls='w90' leaves room for a phone() overlay in the hero."""
+    return f'<div class="frame{" " + cls if cls else ""}"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{bar}</span></div>{inner}</div>'
+
+
+def phone(src, w, h):
+    """Phone mock overlaid on the hero frame (decorative, alt='')."""
+    return f'<div class="phone">{img(src, w, h, "", lazy=False, sizes="(max-width: 767px) 28vw, 160px")}</div>'
+
+
+def minify_css(css):
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    css = re.sub(r'\s+', ' ', css)
+    return re.sub(r'\s*([{};>])\s*', r'\1', css).replace(';}', '}')
+
+
+def read(name):
+    return (HERE / name).read_text()
+
+
+# ---------------------------------------------------------------- header / footer / document
+def header(lang, home_path, other_path):
+    """Site header + phone menu. home_path = brand link, other_path = this page in the other language."""
+    t, zh = NAV[lang], lang == 'zh'
+    engine, products, cases, ins, about = (href(lang, k) for k in ('ai-visibility-engine', 'products', 'case-studies', 'ai-search', 'about'))
+    contact, check = href(lang, 'contact'), href(lang, 'ai-visibility-engine', 'check')
+    ol = t['other_lang']
+    svc_links = ''.join(f'<a href="{href(lang, k)}">{n}<small>{en}</small></a>' if zh else f'<a href="{href(lang, k)}">{n}</a>' for k, _, n, en, _, _ in SERVICES[lang])
+    prod_menu = (f'<a class="m-feat" href="{engine}"><img src="{W}/eng2-card.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><span><b>{t["p_engine"]}</b><small>{t["p_engine_s"]}</small></span></a>'
+                 f'<a href="{TALLY_URL}" target="_blank" rel="noopener">Tally<small>{t["p_tally_s"]}</small></a>'
+                 f'<a href="{TADAPOP_URL}" target="_blank" rel="noopener">Tadapop<small>{t["p_tada_s"]}</small></a>'
+                 f'<a class="m-all" href="{products}">{t["p_all"]} {ARR}</a>')
+    return f'''<a class="skip" href="#main">{t['skip']}</a>
+<header class="hdr" id="top">
+  <div class="wrap">
+    <a class="brand" href="{home_path}" aria-label="{t['home_lab']}">{MARK}<span>{t['brand']}<small>{t['brand_sub']}</small></span></a>
+    <nav class="nav" aria-label="{t['menu']}">
+      <div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-svc">{t['n_svc']}{CARET}</button><div class="menu menu-svc" id="dd-svc">{svc_links}</div></div>
+      <div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-prod">{t['n_prod']}{CARET}</button><div class="menu" id="dd-prod">{prod_menu}</div></div>
+      <a href="{cases}">{t['n_case']}</a>
+      <a href="{ins}">{t['n_ins']}</a>
+      <a href="{about}">{t['n_about']}</a>
+      <a class="lang" href="{other_path}" lang="{ol}" hreflang="{ol}" aria-label="{t['other_full']}">{t['other_lab']}</a>
+      <a class="btn btn-primary" href="{contact}">{t['n_contact']}</a>
+    </nav>
+    <a class="m-lang" href="{other_path}" lang="{ol}" hreflang="{ol}" aria-label="{t['other_full']}">{t['other_lab']}</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="{t['menu']}"><span></span></button>
+  </div>
+</header>
+<div class="mnav" id="mnav" hidden>
+  <div class="grp"><button type="button" aria-expanded="false" aria-controls="m-svc">{t['n_svc']}{CARET}</button><div class="sub" id="m-svc" hidden>{svc_links}</div></div>
+  <div class="grp"><button type="button" aria-expanded="false" aria-controls="m-prod">{t['n_prod']}{CARET}</button><div class="sub" id="m-prod" hidden><a class="feat" href="{engine}">{t['p_engine']}<small>{t['p_engine_s']}</small></a><a href="{TALLY_URL}" target="_blank" rel="noopener">Tally<small>{t['p_tally_s']}</small></a><a href="{TADAPOP_URL}" target="_blank" rel="noopener">Tadapop<small>{t['p_tada_s']}</small></a><a href="{products}">{t['p_all']}</a></div></div>
+  <a class="row" href="{cases}">{t['n_case']}</a>
+  <a class="row" href="{ins}">{t['n_ins']}</a>
+  <a class="row" href="{about}">{t['n_about']}</a>
+  <a class="row" href="{LINE_URL}" target="_blank" rel="noopener">{t['f_line']} @shiptolive</a>
+  <div class="m-cta"><a class="btn btn-primary" href="{contact}">{t['n_contact']}</a><a class="btn btn-ghost" href="{check}">{t['check']}</a></div>
+</div>'''
+
+
+def footer(lang, other_path):
+    t, zh = NAV[lang], lang == 'zh'
+    engine, products, cases, ins, about = (href(lang, k) for k in ('ai-visibility-engine', 'products', 'case-studies', 'ai-search', 'about'))
+    contact, check = href(lang, 'contact'), href(lang, 'ai-visibility-engine', 'check')
+    fsvc = ''.join(f'<a href="{href(lang, k)}">{n}</a>' for k, _, n, _, _, _ in SERVICES[lang])
+    motto = ('' if zh else ' ').join(f'<span>{m}</span>' for m in t['motto'])
+    return f'''<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><span class="fb">{MARK}<span>{t['brand']}</span></span><br>{t['f_company']}<br>{'<br>'.join(t['f_lines'])}<p class="motto">{motto}</p></div>
+      <nav aria-label="{t['f_svc']}"><b class="h">{t['f_svc']}</b>{fsvc}</nav>
+      <nav aria-label="{t['f_prod']}"><b class="h">{t['f_prod']}</b><a href="{engine}">{t['p_engine']}</a><a href="{TALLY_URL}" target="_blank" rel="noopener">Tally</a><a href="{TADAPOP_URL}" target="_blank" rel="noopener">Tadapop</a><a href="{products}">{t['p_all']}</a></nav>
+      <nav aria-label="{t['f_more']}"><b class="h">{t['f_more']}</b><a href="{cases}">{t['n_case']}</a><a href="{ins}">{t['n_ins']}</a><a href="{about}">{t['n_about']}</a><a href="{href(lang, 'privacy')}">{t['f_privacy']}</a></nav>
+      <div class="cl"><b class="h">{t['f_contact']}</b><a href="mailto:yufan@shiptolive.com">yufan@shiptolive.com</a><a href="{LINE_URL}" target="_blank" rel="noopener">{t['f_line']} @shiptolive</a><a href="{contact}">{t['n_contact']}</a><a href="{CAL}" target="_blank" rel="noopener">{t['f_book']}</a><a href="{check}">{t['check']}</a></div>
+    </div>
+    <div class="legal"><span>© 2026 {t['f_company']}</span><a href="{other_path}" lang="{t['other_lang']}">{t['f_lang']}</a></div>
+  </div>
+</footer>
+<a class="line-fab" href="{LINE_URL}" target="_blank" rel="noopener" aria-label="{t['fab']}">{LINE_ICON}</a>'''
+
+
+def document(lang, *, path, other_path, title, desc, css, body, js, preload='', ld=None):
+    """Full HTML document. path/other_path are site paths (e.g. /new/crm/). Preview pages are always noindex, nofollow."""
+    url = BASE + path
+    zh_path, en_path = (path, other_path) if lang == 'zh' else (other_path, path)
+    ld_tag = f'\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":"))}</script>' if ld else ''
+    return f'''<!doctype html>
+<html lang="{NAV[lang]['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="zh-Hant" href="{BASE + zh_path}">
+<link rel="alternate" hreflang="en" href="{BASE + en_path}">
+<meta name="theme-color" content="#131C26">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{NAV[lang]['brand']}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{BASE}/assets/img/og-{lang}.png?v=1">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-5W92T6J80C');
+addEventListener('load',function(){{setTimeout(function(){{var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-5W92T6J80C';document.head.appendChild(s);}},1500);}});</script>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+{preload}<style>{css}</style>
+<script src="https://admin.shiptolive.com/stl-track.js" data-site="shiptolive" defer></script>
+<script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})(window,document,"clarity","script","zwgr2nrmix");</script>
+<script>document.documentElement.classList.add('js')</script>{ld_tag}
+</head>
+<body>
+{header(lang, href(lang, 'home'), other_path)}
+<main id="main">
+{body}
+</main>
+{footer(lang, other_path)}
+<script>{js}</script>
+</body>
+</html>
+'''
+
+
+# ---------------------------------------------------------------- components (inner pages; styles in pages.css)
+# All take plain strings / lists so a page module can fill them straight from a content dict.
+
+def breadcrumb(lang, items):
+    """items after Home: [(label, url_or_None), ...]; the last one is the current page. Returns (html, BreadcrumbList)."""
+    allitems = [(NAV[lang]['home'], href(lang, 'home'))] + list(items)
+    parts = []
+    for i, (lab, u) in enumerate(allitems):
+        if i == len(allitems) - 1:
+            parts.append(f'<li aria-current="page">{lab}</li>')
+        elif u:
+            parts.append(f'<li><a href="{u}">{lab}</a></li>')
+        else:
+            parts.append(f'<li>{lab}</li>')
+    ld = {'@type': 'BreadcrumbList', 'itemListElement': [
+        dict({'@type': 'ListItem', 'position': i + 1, 'name': strip_tags(lab)}, **({'item': BASE + u} if u else {}))
+        for i, (lab, u) in enumerate(allitems)]}
+    return f'<nav class="crumbs" aria-label="{NAV[lang]["crumbs"]}"><ol>{"".join(parts)}</ol></nav>', ld
+
+
+def sec_head(h2, hid, lede='', center=False):
+    lp = f'<p class="lede">{lede}</p>' if lede else ''
+    return f'<div class="sec-head{" center" if center else ""} rv"><h2 class="h2" id="{hid}">{h2}</h2>{lp}</div>'
+
+
+def section(sid, h2, inner, lede='', muted=False, center=False, foot=''):
+    """Standard section: one H2 (id '<sid>-h'), optional lede, content, optional footer row (buttons/links)."""
+    f = f'\n    <div class="sec-foot">{foot}</div>' if foot else ''
+    return f'''<section class="sec{" muted" if muted else ""}" id="{sid}" aria-labelledby="{sid}-h">
+  <div class="wrap">
+    {sec_head(h2, sid + '-h', lede, center)}
+    {inner}{f}
+  </div>
+</section>'''
+
+
+def btn(label, u, kind='primary', arrow=None):
+    """kind: primary | ghost | light. Arrow on primary buttons by default."""
+    arrow = (kind != 'ghost') if arrow is None else arrow
+    return f'<a class="btn btn-{kind}" href="{u}"{ext(u)}>{label}{" " + ARR if arrow else ""}</a>'
+
+
+def tlink(label, u):
+    return f'<a class="tlink" href="{u}"{ext(u)}>{label} {ARR}</a>'
+
+
+def cap_grid(items, cols=3):
+    """Capability cards. items: dicts {icon: ICONS key or '', h: title, p: text, link: (label, url) optional}."""
+    out = []
+    for it in items:
+        ic = f'<span class="ic">{ICONS[it["icon"]]}</span>' if it.get('icon') else ''
+        lk = tlink(*it['link']) if it.get('link') else ''
+        out.append(f'<li>{ic}<h3>{it["h"]}</h3><p>{it["p"]}</p>{lk}</li>')
+    return f'<ul class="caps c{cols} rv">{"".join(out)}</ul>'
+
+
+def check_list(items, cols=2):
+    """Short check-mark points (same look as the home engine features)."""
+    return f'<ul class="feats c{cols}">{"".join(f"<li>{CHECK}<span>{x}</span></li>" for x in items)}</ul>'
+
+
+def split(left, right, flip=False):
+    """Two columns: text left, visual right (flip=True swaps on desktop)."""
+    return f'<div class="split{" flip" if flip else ""}"><div class="rv">{left}</div><div class="rv">{right}</div></div>'
+
+
+def svc_card(lang, key, vis, alt='', cta=None):
+    """Service card, same markup as home S03. vis = work screenshot key (e.g. 'azw') or an SVG string."""
+    t = NAV[lang]
+    k, sid, name, en, d, pts = service(lang, key)
+    v = vis if vis.startswith('<') else shot(vis, alt, sizes='(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 400px')
+    en_line = f'<p class="en" lang="en">{en}</p>' if en else ''
+    cta = cta or ('了解服務' if lang == 'zh' else 'Explore Service')
+    return (f'<li><article class="svc"><div class="vis">{v}</div><div class="body"><h3>{name}</h3>{en_line}<p class="d">{d}</p><p class="pts">{pts}</p>'
+            f'<a class="tlink" href="{href(lang, k)}" aria-label="{cta}{t["colon"]}{name}">{cta} {ARR}</a></div></article></li>')
+
+
+def svc_grid(cards):
+    return f'<ul class="svc-grid">{"".join(cards)}</ul>'
+
+
+def prod_card(lang, name, desc, u, vis, cta, feat=False, flag='', heading=None):
+    """Product card, same markup as home S04. vis = ready image html. heading overrides the <h3> (e.g. a logo)."""
+    sep = NAV[lang]['colon']
+    fl = f'<span class="flag">{flag}</span>' if flag else ''
+    return (f'<li><article class="prod{" feat" if feat else ""}"><div class="vis">{vis}</div><div class="body"><div class="nm">{heading or f"<h3>{name}</h3>"}{fl}</div><p>{desc}</p>'
+            f'<a class="tlink" href="{u}"{ext(u)} aria-label="{cta}{sep}{name}">{cta} {ARR}</a></div></article></li>')
+
+
+def case_card(cat, name, desc, vis, u=None, go='', demo='', bar=None):
+    """Case card, same look as home S05. Without u it is a plain card (internal systems with nothing public to open).
+    bar: wrap the screenshot in a browser frame with this address."""
+    tag = f'<span class="demo-tag">{demo}</span>' if demo else ''
+    body = f'<div class="vis">{vis}{tag}</div><div class="body"><span class="cat">{cat}</span><h3>{name}</h3><p>{desc}</p>'
+    if u:
+        return f'<li><a class="case" href="{u}"{ext(u)}>{body}<span class="go">{go} {ARR}</span></div></a></li>'
+    return f'<li><div class="case">{body}</div></div></li>'
+
+
+def case_grid(cards, cols=3, feature_first=False):
+    return f'<ul class="cases c{cols}{" feat1" if feature_first else ""} rv">{"".join(cards)}</ul>'
+
+
+def steps(items):
+    """Process steps, same as home S07. items: (title, en subtitle or '', text)."""
+    li = ''.join(f'<li><h3>{h}{f"<span class=en lang=en>{en}</span>" if en else ""}</h3><p>{p}</p></li>' for h, en, p in items)
+    return f'<ol class="steps rv">{li}</ol>'
+
+
+def faq(items):
+    """FAQ accordion. items: (question, answer). Returns (html, FAQPage JSON-LD)."""
+    d = ''.join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><div class="a"><p>{a}</p></div></details>' for i, (q, a) in enumerate(items))
+    ld = {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': strip_tags(q),
+          'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(a)}} for q, a in items]}
+    return f'<div class="faq rv">{d}</div>', ld
+
+
+def faq_section(lang, items, sid='faq', h2=None, lede='', muted=False):
+    """FAQ section. Returns (section html, FAQPage JSON-LD)."""
+    body, ld = faq(items)
+    return section(sid, h2 or ('常見問題' if lang == 'zh' else 'FAQ'), body, lede=lede, muted=muted), ld
+
+
+def note(html_text):
+    """Small aside row under a section (e.g. 'we can also connect AI...')."""
+    return f'<div class="note rv">{html_text}</div>'
+
+
+def cta_band(h, p, primary, secondary=None, ai=False, sid='cta'):
+    """Closing call to action. primary/secondary = (label, url). ai=True uses the orange AI-check style."""
+    b2 = f'<a class="btn btn-ghost" href="{secondary[1]}"{ext(secondary[1])}>{secondary[0]}</a>' if secondary else ''
+    kind = 'btn-light' if ai else 'btn-primary'
+    return f'''<section class="sec" id="{sid}" aria-labelledby="{sid}-h">
+  <div class="wrap">
+    <div class="cta-b {"cta-ai" if ai else "cta-a"} cta-wide rv"><div><h2 id="{sid}-h">{h}</h2><p>{p}</p></div>
+    <div class="btns"><a class="btn {kind}" href="{primary[1]}"{ext(primary[1])}>{primary[0]} {ARR}</a>{b2}</div></div>
+  </div>
+</section>'''
+
+
+def table(head, rows, caption=''):
+    """Comparison table that stacks into cards on phones. head: column labels. rows: lists of cells; the first cell
+    is the row header (may contain html, e.g. '<span class="pick">推薦</span>')."""
+    th = ''.join(f'<th scope="col">{h}</th>' for h in head)
+    body = ''.join('<tr><th scope="row">' + r[0] + '</th>' + ''.join(f'<td data-l="{strip_tags(h)}">{c}</td>' for h, c in zip(head[1:], r[1:])) + '</tr>' for r in rows)
+    cap = f'<caption class="sr-only">{caption}</caption>' if caption else ''
+    return f'<div class="tbl-wrap rv"><table class="tbl">{cap}<thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def hub(core, core_sub, left, right, label):
+    """'One system in the middle, tools around it' diagram. left/right: lists of node labels. label: accessible summary."""
+    l = ''.join(f'<li>{x}</li>' for x in left)
+    r = ''.join(f'<li>{x}</li>' for x in right)
+    return f'<div class="hub rv" role="group" aria-label="{label}"><ul class="l">{l}</ul><div class="core">{core}<small>{core_sub}</small></div><ul class="r">{r}</ul></div>'
+
+
+def related(lang, keys, label=None):
+    """'Other services' strip linking to other preview pages (route keys)."""
+    names = {s[0]: s[2] for s in SERVICES[lang]}
+    names.update({'ai-visibility-engine': NAV[lang]['p_engine'], 'products': NAV[lang]['p_all'], 'case-studies': NAV[lang]['n_case'], 'about': NAV[lang]['n_about']})
+    lab = label or NAV[lang]['other_svc']
+    links = ''.join(f'<li><a href="{href(lang, k)}">{names[k]} {ARR}</a></li>' for k in keys)
+    return f'<nav class="related" aria-label="{lab}"><b>{lab}</b><ul>{links}</ul></nav>'
+
+
+def project_form(lang, h2, intro, selected, placeholder, sid='contact', extra='', muted=True):
+    """Project inquiry form. Same endpoint, field names and submit logic as the live forms (forms.js ->
+    POST https://admin.shiptolive.com/api/contact). selected = service key preselected; its label is sent as the topic.
+    extra: html under the form row, full width (e.g. a related() strip). muted: grey background."""
+    f = FORM[lang]
+    opts = ''.join(f'<label><input type="radio" name="need" value="{NEED_VALUE[k]}"{" checked" if k == selected else ""} data-label="{esc(n)}"> {n}</label>' for k, _, n, _, _, _ in SERVICES[lang])
+    opts += f'<label><input type="radio" name="need" value="other"{" checked" if selected == "other" else ""} data-label="{f["other"]}"> {f["other"]}</label>'
+    heard = ''.join(f'<option value="{v}">{l}</option>' for v, l in f['heard_opts'])
+    return f'''<section class="sec{" muted" if muted else ""}" id="{sid}" aria-labelledby="{sid}-h">
+  <div class="wrap">
+  <div class="contact-g">
+    <div class="aside rv">
+      <h2 class="h2" id="{sid}-h">{h2}</h2>
+      <p class="lede">{intro}</p>
+      <p class="mail">{f['mail']} <a class="tlink" href="mailto:yufan@shiptolive.com">yufan@shiptolive.com</a></p>
+      <p><a class="btn btn-ghost" href="{CAL}" target="_blank" rel="noopener">{f['book']}</a></p>
+    </div>
+    <form class="form rv" data-form="project" novalidate>
+      <div class="row2">
+        <label class="fld"><span>{f['name']}</span><input name="name" required autocomplete="name"></label>
+        <label class="fld"><span>{f['email']}</span><input name="email" type="email" required autocomplete="email" inputmode="email"></label>
+      </div>
+      <label class="fld"><span>{f['company']} <em>{f['opt']}</em></span><input name="company" autocomplete="organization"></label>
+      <fieldset class="need"><legend>{f['need']}</legend><div class="opts">{opts}</div></fieldset>
+      <label class="fld"><span>{f['msg']}</span><textarea name="message" rows="4" required placeholder="{placeholder}"></textarea></label>
+      <label class="fld"><span>{f['heard']} <em>{f['opt']}</em></span><select name="heard"><option value="">{f['choose']}</option>{heard}</select></label>
+      <div class="hp" aria-hidden="true"><input name="_honey" tabindex="-1" autocomplete="off"></div>
+      <div class="send"><button class="btn btn-primary" type="submit">{f['send']}</button><p class="status" role="status" aria-live="polite"></p></div>
+    </form>
+  </div>
+  {extra}
+  </div>
+</section>'''
+
+
+def page_hero(crumbs_html, h1, en, sub, lede, buttons, visual='', caption=''):
+    """Inner-page hero (dark band). buttons: [(label, url, kind)]. visual: html for the right column."""
+    en_line = f'<p class="h1-en" lang="en">{en}</p>' if en else ''
+    bs = ''.join(btn(l, u, k) for l, u, k in buttons)
+    cap = f'<figcaption class="demo-tag">{caption}</figcaption>' if caption else ''
+    vis = f'<figure class="ph-vis">{visual}{cap}</figure>' if visual else ''
+    lp = f'<p class="sub2">{lede}</p>' if lede else ''
+    return f'''<section class="hero dark page-hero{" no-vis" if not visual else ""}" aria-labelledby="h1">
+  <div class="wrap">
+    {crumbs_html}
+    <div class="ph-g">
+      <div>
+        <h1 id="h1">{h1}</h1>{en_line}
+        <p class="sub">{sub}</p>{lp}
+        <div class="btns">{bs}</div>
+      </div>
+      {vis}
+    </div>
+  </div>
+</section>'''
+
+
+def inner_page(lang, slug, *, title, desc, crumbs, h1, sub, sections, en='', lede='', buttons=(), visual='', caption='',
+               ld=(), css='', preload=''):
+    """Render a complete inner page and return the HTML document.
+    crumbs: [(label, url_or_None), ...] after Home, last = this page. sections: list of html strings.
+    ld: extra JSON-LD objects (BreadcrumbList is added for you). css: extra CSS for this page only.
+    preload: extra <link rel=preload ...> lines for the hero image."""
+    other = 'en' if lang == 'zh' else 'zh'
+    path, other_path = href(lang, slug), href(other, slug)
+    crumbs_html, crumb_ld = breadcrumb(lang, crumbs)
+    body = page_hero(crumbs_html, h1, en, sub, lede, list(buttons), visual, caption) + '\n' + '\n'.join(sections)
+    full_css = minify_css(read('home.css') + read('pages.css') + css)
+    js = read('home.js') + ('\n' + read('forms.js') if 'data-form=' in body else '')
+    return document(lang, path=path, other_path=other_path, title=title, desc=desc, css=full_css, body=body, js=js,
+                    preload=preload, ld={'@context': 'https://schema.org', '@graph': [crumb_ld] + list(ld)})
