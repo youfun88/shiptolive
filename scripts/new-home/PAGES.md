@@ -12,6 +12,7 @@ scripts/new-home/
   pages.css     inner-page components (hero, breadcrumb, capability cards, FAQ, form, tables, hub...)
   home.js       header menus, phone menu, reveal-on-scroll (every page)
   forms.js      project / free-check form submit, same endpoint and messages as assets/v2/site.js (inlined only when a page has a form)
+  forms.css     form styles (inlined with forms.js when the body has data-form=, home included)
   content/      copy decks from the content team (read them, don't edit them here)
 ```
 
@@ -63,14 +64,15 @@ Nothing else needs editing: header, footer, the home and every other page alread
 ## Links
 
 - Always link through the route map: `href(lang, key, anchor='')`, or `url(lang, '@key#anchor')` for links stored in content dicts.
-- `NEW` = preview pages. `LIVE` = pages we are not rebuilding (contact `/#contact`, privacy, `/line-ai/`, `/facebook-ai/`, `/instagram-ai/`, article URLs). Need another live target? Add a key to `LIVE`.
+- `contact` is special: `href(lang, 'contact')` = the project form on the preview home, `/new/#contact` (`/en/new/#contact`). Use `'@contact'` for every 聯絡我們 / 討論您的專案 / 預約專案諮詢 link that should land on the home form; a page with its own form can use `'#contact'`.
+- `NEW` = preview pages. `LIVE` = pages we are not rebuilding (privacy, `/line-ai/`, `/facebook-ai/`, `/instagram-ai/`, article URLs). Need another live target? Add a key to `LIVE`.
 - External links (`https://...`) open in a new tab automatically (`ext()`).
 
 ## Helpers (common.py)
 
 | Helper | What it renders |
 |---|---|
-| `inner_page(lang, slug, ...)` | Whole document: `<head>` (noindex, canonical, hreflang, OG, GA, Clarity), header, dark hero with breadcrumb, your sections, footer, JS. Adds BreadcrumbList JSON-LD; pass more in `ld=[...]`. `css=` adds page-only CSS. |
+| `inner_page(lang, slug, ...)` | Whole document: `<head>` (noindex, canonical, hreflang, OG, GA, stl-track.js, Clarity, same tags as live), `/assets/booking.js` (first-touch, booking clicks, Calendly completion, as live via all.js), header, dark hero with breadcrumb, your sections, footer, JS. Adds BreadcrumbList JSON-LD; pass more in `ld=[...]`. `css=` adds page-only CSS. |
 | `section(sid, h2, inner, lede='', muted=False, center=False, foot='')` | Standard section, one H2 (`id="<sid>-h"`). `muted` = grey band. Alternate muted / white. |
 | `cap_grid(items, cols=3)` | Capability cards. items: `dict(icon=, h=, p=, link=(label, url))`; icon is a key of `ICONS` (`code web link ai rd full team globe app cal tool db lock user move search lang refresh edit train eye coin codebase`). |
 | `check_list(items, cols=2)` | Short check-mark points. |
@@ -85,7 +87,8 @@ Nothing else needs editing: header, footer, the home and every other page alread
 | `note(html)` | Small aside box under a section. |
 | `cta_band(h, p, primary, secondary=None, ai=False)` | Closing CTA box (dark, or orange for the AI check). |
 | `related(lang, keys)` | "Other services" link strip. |
-| `project_form(lang, h2, intro, selected, placeholder, extra='', muted=True)` | Project form, `id="contact"`. Same endpoint, field names, honeypot and messages as the live forms; the six services + 其他需求 as the topic. |
+| `project_form(lang, h2, intro, selected, placeholder, extra='', muted=True, note='')` | Project form, `id="contact"`. Same endpoint, field names, honeypot and messages as the live forms; the six services + 其他需求 as the topic (admin stores the topic as free text, so new labels are fine). `selected=None` preselects nothing. |
+| `ORG_REF` | Use as `Service.provider` in page JSON-LD: points at the Organization node (`/#org`) the home carries (`org_ld()`, ported from v2). |
 | `shot(key, alt, big=False)` / `img(...)` / `frame(inner, bar, cls)` / `phone(src, w, h)` | Real screenshots from `/assets/v2/img/work/` (`<key>-card.webp` 640x400, `<key>-desktop.webp` 1200x750), browser frame, phone overlay. |
 | `NAV[lang]`, `SERVICES[lang]`, `service(lang, key)` | Site-wide labels and the six services (names, en subtitle, card text). |
 

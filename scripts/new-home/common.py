@@ -28,7 +28,7 @@ NEW = {
     'products': 'products/', 'case-studies': 'case-studies/', 'about': 'about/', 'ai-search': 'ai-search/',
 }
 LIVE = {
-    'contact': '/#contact', 'privacy': '/privacy/', 'line-ai': '/line-ai/', 'facebook-ai': '/facebook-ai/',
+    'privacy': '/privacy/', 'line-ai': '/line-ai/', 'facebook-ai': '/facebook-ai/',
     'instagram-ai': '/instagram-ai/', 'qa-writing': '/line-ai/qa-writing/', 'web-design-company': '/website/web-design-company/',
     'page-design': '/website/page-design/', 'what-is-ai-seo': '/ai-search/what-is-ai-seo/',
 }
@@ -37,6 +37,8 @@ LIVE = {
 def href(lang, key, anchor=''):
     """URL for a route key in this language. href('zh','software') -> /new/software/ ; href('en','line-ai') -> /en/line-ai/"""
     pre = '' if lang == 'zh' else '/en'
+    if key == 'contact':  # project form on the preview home (S10). At cutover this becomes /#contact with everything else.
+        key, anchor = 'home', anchor or 'contact'
     if key in NEW:
         u = f'{pre}/new/{NEW[key]}'
     elif key in LIVE:
@@ -302,6 +304,72 @@ def footer(lang, other_path):
 <a class="line-fab" href="{LINE_URL}" target="_blank" rel="noopener" aria-label="{t['fab']}">{LINE_ICON}</a>'''
 
 
+# ---------------------------------------------------------------- organization JSON-LD
+# Ported verbatim from scripts/v2/build.py head() (the live home's Organization node, 2026-12-22).
+# Home carries the full node; inner pages point at it with ORG_REF. Keep in step with v2 until cutover.
+ORG_DESC = {
+    'zh': "夏裕科技（Ship to Live）總部在台北，服務台灣與歐美，提供 AI SEO（AEO／GEO）、網站建置、客製化軟體開發與 LINE 官方帳號 AI 客服，支援中文與英文。自主研發「夏裕 AI 曝光引擎」。",
+    'en': "Ship to Live (夏裕科技) is a Taipei software company serving Taiwan, Europe and North America with AI search optimization (AEO/GEO), websites, custom software and LINE AI customer service, in Chinese and English. It built its own AI Visibility Engine (夏裕 AI 曝光引擎) for the AI search work.",
+}
+
+
+def org_ld(lang):
+    """Organization node of the live site (legal name, 統編, founded 2022, parent QY LLC 2016, sameAs, offers)."""
+    org = {
+        "@type": "Organization", "@id": BASE + "/#org", "name": "夏裕科技股份有限公司",
+        "alternateName": ["Ship to Live", "夏裕科技", "Xiayu Technology"],
+        "legalName": "夏裕科技股份有限公司", "taxID": "90173045", "foundingDate": "2022", "url": BASE + "/", "email": "yufan@shiptolive.com",
+        "logo": BASE + "/assets/logo/logo-512.png", "slogan": "敢想。敢作。敢創新。",
+        "description": ORG_DESC[lang],
+        "address": {"@type": "PostalAddress", "addressLocality": "Taipei", "addressRegion": "Taipei City", "addressCountry": "TW"},
+        # Parent company (Yufan, 2026-11-27): QY LLC, San Diego, founded 2016. Matches the directory profiles (Clutch, GoodFirms, DesignRush, Sortlist).
+        "parentOrganization": {"@type": "Organization", "@id": BASE + "/#entity-us", "name": "QY LLC", "legalName": "QY LLC", "foundingDate": "2016",
+                               "address": {"@type": "PostalAddress", "addressLocality": "San Diego", "addressRegion": "CA", "addressCountry": "US"}},
+        # Profiles of this same company elsewhere (2026-11-27). Only live ones: add GoodFirms
+        # (goodfirms.co/company/ship-to-live-qy-llc) and DesignRush once approved, and LinkedIn once the company page exists.
+        "sameAs": ["https://www.linkedin.com/company/shiptolive/", "https://www.crunchbase.com/organization/ship-to-live", "https://clutch.co/profile/ship-live", "https://www.sortlist.com/agency/ship-to-live",
+                   "https://vocus.cc/salon/6b097db8f516c90449a786cd", "https://vocus.cc/user/6b097db8f516c90449a786ca",
+                   LINE_URL, FB_URL, IG_URL],
+        "areaServed": [{"@type": "Country", "name": "Taiwan"}, {"@type": "Place", "name": "Europe"}, {"@type": "Place", "name": "North America"}],
+        "knowsLanguage": ["zh-Hant", "en"],
+        "knowsAbout": ["Website design and development", "Search engine optimization (SEO)", "Answer engine optimization (AEO)",
+                       "Generative engine optimization (GEO)", "AI search visibility", "Custom software development", "App development",
+                       "Booking and membership platforms", "API and system integration", "AI workflow automation", "Multilingual websites", "LINE Official Account AI customer service"],
+        "founder": {"@type": "Person", "@id": BASE + "/#yufan", "name": "Yufan Chen", "jobTitle": "Founder & CTO",
+                    "sameAs": ["https://www.linkedin.com/in/yufanchen8/"]},
+        "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "yufan@shiptolive.com", "availableLanguage": ["zh-Hant", "en"],
+                         "url": BASE + "/#contact"},
+        "hasOfferCatalog": {"@type": "OfferCatalog", "name": "夏裕科技 services", "itemListElement": [
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "@id": BASE + "/seo-aeo-geo/#service", "name": "AI SEO（AEO／GEO）",
+                                                "alternateName": "AI Search Optimization (AEO/GEO)", "url": BASE + "/seo-aeo-geo/"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "@id": BASE + "/website/#service", "name": "網站建置與數位行銷",
+                                                "alternateName": "Websites and Digital Marketing", "url": BASE + "/website/"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "@id": BASE + "/software/#service", "name": "客製化軟體開發",
+                                                "alternateName": "Custom Software Development", "url": BASE + "/software/"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "@id": BASE + "/line-ai/#service", "name": "LINE 官方帳號＋AI 24 小時客服",
+                                                "alternateName": "LINE Official Account with a 24/7 AI customer service assistant", "url": BASE + "/line-ai/"}},
+            {"@type": "Offer", "itemOffered": {"@type": "SoftwareApplication", "@id": BASE + "/ai-visibility-engine/#product",
+                                                "name": "夏裕 AI 曝光引擎", "alternateName": "Ship to Live AI Visibility Engine",
+                                                "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
+                                                "url": BASE + "/ai-visibility-engine/"}},
+        ]},
+    }
+    return org
+
+
+def site_ld(lang, path, title, desc):
+    """WebSite + WebPage nodes for the home, same ids as the live home."""
+    return [
+        {"@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": "夏裕科技 Ship to Live",
+         "inLanguage": ["zh-Hant", "en"], "publisher": {"@id": BASE + "/#org"}},
+        {"@type": "WebPage", "@id": BASE + path + "#page", "url": BASE + path, "name": title, "description": desc,
+         "inLanguage": NAV[lang]['lang'], "isPartOf": {"@id": BASE + "/#site"}, "publisher": {"@id": BASE + "/#org"}},
+    ]
+
+
+ORG_REF = {"@type": "Organization", "@id": BASE + "/#org", "name": "夏裕科技股份有限公司", "url": BASE + "/"}  # Service.provider on inner pages
+
+
 def document(lang, *, path, other_path, title, desc, css, body, js, preload='', ld=None):
     """Full HTML document. path/other_path are site paths (e.g. /new/crm/). Preview pages are always noindex, nofollow."""
     url = BASE + path
@@ -342,6 +410,7 @@ addEventListener('load',function(){{setTimeout(function(){{var s=document.create
 </main>
 {footer(lang, other_path)}
 <script>{js}</script>
+<script src="/assets/booking.js" defer></script>
 </body>
 </html>
 '''
@@ -512,10 +581,11 @@ def related(lang, keys, label=None):
     return f'<nav class="related" aria-label="{lab}"><b>{lab}</b><ul>{links}</ul></nav>'
 
 
-def project_form(lang, h2, intro, selected, placeholder, sid='contact', extra='', muted=True):
+def project_form(lang, h2, intro, selected, placeholder, sid='contact', extra='', muted=True, note=''):
     """Project inquiry form. Same endpoint, field names and submit logic as the live forms (forms.js ->
     POST https://admin.shiptolive.com/api/contact). selected = service key preselected; its label is sent as the topic.
-    extra: html under the form row, full width (e.g. a related() strip). muted: grey background."""
+    extra: html under the form row, full width (e.g. a related() strip). muted: grey background.
+    note: optional html paragraph(s) under the intro (e.g. the home's reply-time line). selected=None: nothing preselected."""
     f = FORM[lang]
     opts = ''.join(f'<label><input type="radio" name="need" value="{NEED_VALUE[k]}"{" checked" if k == selected else ""} data-label="{esc(n)}"> {n}</label>' for k, _, n, _, _, _ in SERVICES[lang])
     opts += f'<label><input type="radio" name="need" value="other"{" checked" if selected == "other" else ""} data-label="{f["other"]}"> {f["other"]}</label>'
@@ -525,7 +595,7 @@ def project_form(lang, h2, intro, selected, placeholder, sid='contact', extra=''
   <div class="contact-g">
     <div class="aside rv">
       <h2 class="h2" id="{sid}-h">{h2}</h2>
-      <p class="lede">{intro}</p>
+      <p class="lede">{intro}</p>{note}
       <p class="mail">{f['mail']} <a class="tlink" href="mailto:yufan@shiptolive.com">yufan@shiptolive.com</a></p>
       <p><a class="btn btn-ghost" href="{CAL}" target="_blank" rel="noopener">{f['book']}</a></p>
     </div>
@@ -579,7 +649,7 @@ def inner_page(lang, slug, *, title, desc, crumbs, h1, sub, sections, en='', led
     path, other_path = href(lang, slug), href(other, slug)
     crumbs_html, crumb_ld = breadcrumb(lang, crumbs)
     body = page_hero(crumbs_html, h1, en, sub, lede, list(buttons), visual, caption) + '\n' + '\n'.join(sections)
-    full_css = minify_css(read('home.css') + read('pages.css') + css)
+    full_css = minify_css(read('home.css') + read('pages.css') + (read('forms.css') if 'data-form=' in body else '') + css)
     js = read('home.js') + ('\n' + read('forms.js') if 'data-form=' in body else '')
     return document(lang, path=path, other_path=other_path, title=title, desc=desc, css=full_css, body=body, js=js,
                     preload=preload, ld={'@context': 'https://schema.org', '@graph': [crumb_ld] + list(ld)})

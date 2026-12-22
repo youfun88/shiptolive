@@ -55,6 +55,10 @@ T = {
         ('網站設計', '網站設計公司怎麼選？簽約前先看這 7 件事', '@web-design-company', 'web-design-company', '2026-12-11', '2026 年 12 月 11 日', '木桌上的筆電和桌上型螢幕，螢幕上開著網站'),
         ('AI 客服', 'LINE AI 客服的 Q&A 怎麼寫？讓 AI 答對客人的 7 個寫法', '@qa-writing', 'line-ai-qa-writing', '2026-12-19', '2026 年 12 月 19 日', 'LINE AI 客服 Q&A 撰寫文章的封面圖')],
   a_h='有新的科技專案構想？', a_p='無論是網站、App、企業系統或數位轉型，讓我們一起討論最適合您的解決方案。', a_b='預約專案諮詢',
+  # S10 contact form: copy from the live home #contact (scripts/v2/bodies/zh/home.html)
+  c_h2='聯絡我們', c_intro='<b>有網站、系統或 AI SEO 的需求嗎？</b><br>歡迎告訴我們您的需求。無論是建立新網站、開發企業系統，或想了解品牌在 AI 搜尋中的表現，都可以與我們討論。',
+  c_note='送出後，我們會在 1–2 個工作天內回覆。想申請免費 AI 曝光檢測？請改用<a class="tlink" href="{check}">免費 AI 曝光檢測表單</a>。',
+  c_ph='您的網站或系統現況、想解決的問題、希望的時程',
   b_h='想知道 AI 會不會推薦您？', b_p='取得免費 AI 曝光檢測報告，了解品牌目前的曝光狀況及優先改善方向。', b_b='免費 AI 曝光檢測',
  ),
  'en': dict(
@@ -103,6 +107,10 @@ T = {
         ('Website design', 'How to choose a web design company: 7 things to check before you sign', '@web-design-company', 'web-design-company', '2026-12-11', 'Dec 11, 2026', 'A laptop and a desktop monitor on a wooden desk, a website open on the screen'),
         ('AI customer service', 'How do you write Q&A for a LINE AI customer service assistant? 7 rules', '@qa-writing', 'line-ai-qa-writing', '2026-12-19', 'Dec 19, 2026', 'Cover image for the article on writing Q&A for LINE AI customer service')],
   a_h='Have a Technology Project in Mind?', a_p="Whether you're planning a website, an app or a new business system, let's discuss the right solution for you.", a_b='Discuss Your Project',
+  # S10 contact form: copy from the live home #contact (scripts/v2/bodies/en/home.html)
+  c_h2='Contact us', c_intro="<b>Need a website, a system, or better AI search visibility?</b><br>Tell us what you need. Whether it's a new website, a business system, or a look at how your brand shows up in AI search, we're happy to talk it through.",
+  c_note='We reply in 1 to 2 business days. Want the free AI visibility check? Please use the <a class="tlink" href="{check}">free AI visibility check form</a>.',
+  c_ph='Your current website or system, the problem you want to solve, and your timeline',
   b_h='Curious Whether AI Can Find Your Brand?', b_p='Get a free AI visibility check and understand your current visibility and next steps.', b_b='Free AI Visibility Check',
  ),
 }
@@ -125,7 +133,7 @@ def render(lang):
     cases_href = href(lang, 'case-studies')
     products_href = href(lang, 'products')
     ins_hub = href(lang, 'ai-search')
-    css = minify_css(read('home.css'))
+    css = minify_css(read('home.css') + read('forms.css'))
 
     # S01
     entries = ''.join(f'<a class="entry" href="{h}"><span class="ic">{i}</span><span>{n}</span><span class="arr" aria-hidden="true">→</span></a>' for n, h, i in t['entries'])
@@ -272,7 +280,12 @@ def render(lang):
   </div>
 </section>'''
 
+    # S10 project form (target of every 聯絡我們 / 預約專案諮詢 link: href(lang, 'contact') -> /new/#contact)
+    s10 = project_form(lang, t['c_h2'], t['c_intro'], None, t['c_ph'], note=f'<p class="note-s">{t["c_note"].format(check=check)}</p>')
+
     preload = f'<link rel="preload" as="image" href="{W}/con-desktop.webp" imagesrcset="{W}/con-card.webp 640w, {W}/con-desktop.webp 1200w" imagesizes="(max-width: 1023px) 88vw, 620px" fetchpriority="high">\n'
-    body = '\n'.join([s01, s02, s03, s04, s05, s06, s07, s08, s09])
+    body = '\n'.join([s01, s02, s03, s04, s05, s06, s07, s08, s09, s10])
     return document(lang, path=path, other_path=other_path, title=t['title'], desc=t['desc'], css=css, body=body,
-                    js=read('home.js'), preload=preload)
+                    js=read('home.js') + '\n' + read('forms.js'), preload=preload,
+                    ld={'@context': 'https://schema.org', '@graph': [org_ld(lang)] + site_ld(lang, path, t['title'], t['desc'])})
+    # No FAQPage here: the old home's FAQ is not shown on /new/ (it moves to /new/about/, which carries its own FAQPage).

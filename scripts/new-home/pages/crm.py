@@ -232,7 +232,7 @@ def render(lang):
                      extra=related(lang, ['website', 'software', 'system-integration', 'ai-solutions']), muted=False),
     ]
     svc_ld = {'@type': 'Service', 'name': c['h1'], 'serviceType': 'Website CMS and CRM setup', 'url': BASE + href(lang, SLUG),
-              'provider': {'@type': 'Organization', 'name': t['brand'], 'url': BASE + '/'}}
+              'provider': ORG_REF}
     return inner_page(lang, SLUG, title=c['title'], desc=c['desc'], crumbs=[(c['crumbs'][0], None), (c['crumbs'][1], None)],
                       h1=c['h1'], en=c['en'], sub=c['sub'], lede=c['lede'],
                       buttons=[(c['cta1'], '#contact', 'primary'), (c['cta2'], CAL, 'ghost')],
