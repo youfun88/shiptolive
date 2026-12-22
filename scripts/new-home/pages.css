@@ -30,6 +30,8 @@
 .caps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
 .caps.c2{grid-template-columns:repeat(2,1fr)}
 .caps.c4{grid-template-columns:repeat(4,1fr)}
+.caps.c5{grid-template-columns:repeat(5,1fr)}
+.caps.c5 li{padding:22px 18px}
 .caps li{display:flex;flex-direction:column;padding:26px 24px 22px;border-radius:var(--r);background:var(--color-surface);border:1px solid var(--color-border)}
 .caps .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#FFF1EA;color:var(--color-action);margin-bottom:16px}
 .caps .ic svg{width:24px;height:24px}
@@ -129,13 +131,13 @@ div.case:hover{box-shadow:none;transform:none}
 @media (max-width:1023px){
   .page-hero .ph-g{grid-template-columns:1fr}
   .ph-vis{max-width:720px}
-  .caps,.caps.c4,.cases{grid-template-columns:repeat(2,1fr)}
+  .caps,.caps.c4,.caps.c5,.cases{grid-template-columns:repeat(2,1fr)}
   .feats.c3{grid-template-columns:1fr 1fr}
   .split{grid-template-columns:1fr}
   .split.flip > :first-child{order:0}
 }
 @media (max-width:767px){
-  .caps,.caps.c2,.caps.c4,.cases,.cases.c2,.feats.c3{grid-template-columns:1fr}
+  .caps,.caps.c2,.caps.c4,.caps.c5,.cases,.cases.c2,.feats.c3{grid-template-columns:1fr}
   .cases.feat1 li:first-child .case{display:block}
   .cases.feat1 li:first-child .case .vis{border-right:0;border-bottom:1px solid var(--color-border)}
   .ph-vis .phone{width:28%;bottom:34px;border-width:4px;border-radius:14px}

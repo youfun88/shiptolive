@@ -80,7 +80,7 @@ C = {
   opt_note='費用與方案以各家官網為準（2026 年 11 月整理）。CRM 的訂閱費由您直接付給廠商，我們不從中加價，只收導入與串接費用。',
   faq=[
    ('CMS 和 CRM 有什麼不同？', 'CMS 管網站內容，例如 Banner、最新消息、商品和門市；CRM 管客戶，例如會員資料、聯絡紀錄和行銷名單。很多企業兩個都需要，我們可以讓兩邊互相串接。'),
-   ('Payload CMS 安全嗎？', 'Payload 是 MIT 授權的開源軟體，程式碼公開。密碼以 PBKDF2 加鹽雜湊儲存，連續輸錯 5 次會鎖定 10 分鐘，每種內容、甚至每個欄位都能設定誰可以看、誰可以改。沒有系統是百分之百安全，我們也會協助管理帳號、權限與更新。'),
+   ('後台安全嗎？', 'Payload 是 MIT 授權的開源軟體，程式碼公開。密碼以 PBKDF2 加鹽雜湊儲存，連續輸錯 5 次會鎖定 10 分鐘，每種內容、甚至每個欄位都能設定誰可以看、誰可以改。沒有系統是百分之百安全，我們也會協助管理帳號、權限與更新。'),
    ('不會寫程式的員工也能用嗎？', '可以。後台是中文介面，像填表單一樣更新內容，圖片上傳後自動壓縮。交付時我們會做教育訓練。'),
    ('舊網站的資料可以搬過來嗎？', '可以。文章、圖片、商品和門市資料都能整批搬入，不用一筆一筆重打。'),
    ('費用怎麼算？', '採用 Payload CMS 時，軟體本身免授權費。建置依內容種類與搬家的資料量報價，上線後另有主機與維護月費。CRM 的訂閱費由您直接付給 CRM 廠商，我們收導入與串接費用。'),
@@ -159,7 +159,7 @@ C = {
   opt_note='Prices and plans are set by each vendor; check their sites (compiled November 2026). You pay CRM subscriptions to the vendor directly. We add no markup and charge only for setup and integration.',
   faq=[
    ('What is the difference between a CMS and a CRM?', 'A CMS manages website content, such as banners, news, products and store locations. A CRM manages customers, such as member records, contact history and marketing lists. Many businesses need both, and we can connect the two.'),
-   ('Is Payload CMS secure?', 'Payload is MIT-licensed open source with public code. Passwords are salted and hashed with PBKDF2, five wrong passwords in a row lock the account for 10 minutes, and every content type and field can have its own read and edit rules. No system is 100% secure, so we also help you manage accounts, permissions and updates.'),
+   ('Is the admin secure?', 'Payload is MIT-licensed open source with public code. Passwords are salted and hashed with PBKDF2, five wrong passwords in a row lock the account for 10 minutes, and every content type and field can have its own read and edit rules. No system is 100% secure, so we also help you manage accounts, permissions and updates.'),
    ('Can staff who do not code use it?', 'Yes. Updating content feels like filling in a form, and uploaded images are compressed automatically. We train your team at handover.'),
    ('Can our old site content move over?', 'Yes. Posts, images, products and store locations move over in bulk. Nobody retypes anything.'),
    ('How is it priced?', 'When we use Payload CMS, the software itself has no license fee. The build is quoted by content types and how much data moves over, and hosting and support are a monthly fee after launch. You pay CRM subscriptions to the vendor directly; we charge for setup and integration.'),
@@ -232,7 +232,7 @@ def render(lang):
         section('items', c['items_h2'], items, lede=c['items_lede'], muted=True),
         section('fit', c['fit_h2'], check_list(c['fit'], cols=2)),
         section('ops', c['ops_h2'], ops, lede=c['ops_lede'], muted=True, foot=btn(c['ops_more'][0], u(c['ops_more'][1]), 'ghost', arrow=True)),
-        section('cms', c['why_h2'], cap_grid(c['why']) + tech, lede=c['why_lede']),
+        section('cms', c['why_h2'], cap_grid(c['why'], cols=5) + tech, lede=c['why_lede']),
         section('connect', c['hub_h2'], hub(h['core'], h['core_sub'], h['left'], h['right'], h['label']), lede=c['hub_lede'], muted=True,
                 foot=tlink(c['hub_more'][0], u(c['hub_more'][1]))),
         section('security', c['sec_h2'], cap_grid(c['sec']) + note(f'<p>{c["sec_note"]}</p>'), lede=c['sec_lede']),
