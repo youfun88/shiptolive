@@ -1,5 +1,6 @@
 """/new/case-studies/ and /en/new/case-studies/: 成功案例 / Case Studies (spec 4 S05, 5).
-Copy: content/case-studies.md. Only work already public on the live site (/website/#work, /software/#work, /line-ai/).
+Copy: content/case-studies.md. Only work already public on the live site (/website/#work, /software/#work).
+Spec v1.2 5.3: the AI 應用 group (our own LINE account as a case) is removed for now, with its filter chip.
 Labels: 客戶專案 (client), 網站作品 (Azure Waves + SHX, neutral until Yufan confirms), 自有產品, 內部系統.
 No Travis / TalentSmartEQ / LEADx, no results numbers, no 「為什麼沒有成效數字？」 FAQ (REVIEW must-fix).
 Logo wall = same set as the home (home.LOGOS).
@@ -11,13 +12,13 @@ SLUG = 'case-studies'
 
 C = {
  'zh': dict(
-  title='成功案例：網站、軟體系統、App 與 AI 應用｜夏裕科技',
-  desc='夏裕科技設計建置的網站、自主開發的軟體系統與 App，以及我們實際使用的 AI 客服設定。網站作品都還在線上，可以直接打開看。',
+  title='成功案例：網站、軟體系統與 App｜夏裕科技',
+  desc='夏裕科技設計建置的網站，以及自主開發的軟體系統與 App。網站作品都還在線上，可以直接打開看。',
   crumb='成功案例', h1='成功案例', en='Case Studies',
   sub='用技術解決真實的商業問題。', lede='探索我們如何將商業需求轉化為網站、系統與數位產品。',
   b1='預約專案諮詢', b2='預約免費諮詢',
   hero_alt='Jeanify：聖地牙哥房地產經紀人 Jean Riley 的網站首頁，由夏裕科技設計建置',
-  filter='作品分類', chips=[('web', '網站'), ('systems', '軟體系統'), ('apps', 'App'), ('ai', 'AI 應用')],
+  filter='作品分類', chips=[('web', '網站'), ('systems', '軟體系統'), ('apps', 'App')],
   web_h2='網站', web_lede='以下是我們設計建置、目前仍在線上的網站。點開可以直接看。', go_web='查看網站',
   web=[
    ('客戶專案・網站', 'Jeanify（Jean Riley）', '聖地牙哥房地產經紀人網站。', 'https://www.soldbyjean.com/', 'jean', 'Jeanify：聖地牙哥房地產經紀人 Jean Riley 的網站首頁'),
@@ -38,10 +39,6 @@ C = {
    ('自有產品・App', 'Tally', '給律師與顧問的工時記錄與請款 App（iPhone、Mac 與網頁版）。', TALLY_URL, 'phone', 'Tally App 計時畫面（示意資料）', True),
    ('自有產品・App', 'Tadapop', '和朋友一起養成習慣的 App（iPhone、iPad 與 Android）。', TADAPOP_URL, 'tadapop', 'Tadapop 官網：和朋友一起養成習慣的 App', False),
   ],
-  ai_h2='AI 應用', ai_cat='自有產品・AI 客服', ai_name='夏裕科技 LINE 官方帳號 AI 客服',
-  ai_p='我們自己的 LINE 官方帳號用的就是這套設定：AI 幾秒內回覆，用中文問就回中文，用英文問就回英文；問到報價、合約或付款，或想找真人，負責人收到通知後親自回覆。',
-  ai_b1='加 LINE 親自問問看', ai_b2='了解 AI 應用與智慧客服', ai_cap='示意圖',
-  ai_note='夏裕 AI 曝光引擎也用到 AI：請見', ai_note_l='軟體系統',
   logos_h2='合作客戶',
   faq=[
    ('這些作品可以直接看嗎？', '可以。網站作品都還在線上，點開就能看；自有產品附官網連結。系統畫面因為含客戶資料，以示意資料呈現。'),
@@ -49,13 +46,13 @@ C = {
   ],
  ),
  'en': dict(
-  title='Case Studies: Websites, Software, Apps and AI | Ship to Live',
-  desc='Websites we designed and built, software and apps we develop and run, and the AI customer service we use ourselves. Every live site is one click away.',
+  title='Case Studies: Websites, Software and Apps | Ship to Live',
+  desc='Websites we designed and built, and software and apps we develop and run. Every live site is one click away.',
   crumb='Case Studies', h1='Case Studies', en='',
   sub='Technology That Solves Real Business Problems.', lede='Explore how we turn business needs into websites, systems and digital products.',
   b1='Discuss Your Project', b2='Book a free consultation',
   hero_alt='Jeanify: home page of San Diego Realtor Jean Riley, designed and built by Ship to Live',
-  filter='Categories', chips=[('web', 'Websites'), ('systems', 'Software systems'), ('apps', 'Apps'), ('ai', 'AI solutions')],
+  filter='Categories', chips=[('web', 'Websites'), ('systems', 'Software systems'), ('apps', 'Apps')],
   web_h2='Websites', web_lede='Live sites we designed and built. Open any of them to look around.', go_web='Visit website',
   web=[
    ('Client project · Website', 'Jeanify (Jean Riley)', 'San Diego real estate website.', 'https://www.soldbyjean.com/', 'jean', 'Jeanify: home page of San Diego Realtor Jean Riley'),
@@ -76,10 +73,6 @@ C = {
    ('Our product · App', 'Tally', 'A billable-time and invoicing app for lawyers and consultants (iPhone, Mac and web).', TALLY_URL, 'phone', 'Tally app timer screen (sample data)', True),
    ('Our product · App', 'Tadapop', 'A habit app you use with friends (iPhone, iPad and Android).', TADAPOP_URL, 'tadapop', 'Tadapop website: a habit app you use with friends', False),
   ],
-  ai_h2='AI solutions', ai_cat='Our product · AI customer service', ai_name="Ship to Live's own LINE Official Account",
-  ai_p='Our own LINE Official Account runs this exact setup. The AI replies in seconds, in the language you write in; quotes, contracts, payments or a request for a person go to the owner, who replies on LINE.',
-  ai_b1='Add us on LINE', ai_b2='AI Solutions & Intelligent Support', ai_cap='Illustration',
-  ai_note='The AI Visibility Engine also runs on AI: see', ai_note_l='Software systems',
   logos_h2='Clients',
   faq=[
    ('Can I see the work?', 'Yes. The websites are live, so you can open them. Our own products link to their sites. System screens use sample data because the real ones contain client information.'),
@@ -92,15 +85,7 @@ CSS = '''
 .sec[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
 .case .vis .phv{position:relative;height:100%;background:linear-gradient(180deg,#EEF1F4,#F8F9FB)}
 .case .vis .phv img{position:absolute;top:6%;left:50%;transform:translateX(-50%);width:auto;height:88%;object-fit:contain;border-radius:14px;border:4px solid #0B1118;background:#0B1118}
-.ai-txt .cat{font-size:13.5px;font-weight:700;color:var(--color-action)}
-.ai-txt h3{font-size:clamp(20px,1.8vw,24px);font-weight:750;line-height:1.3;margin-top:6px}
-.ai-txt p{color:var(--color-muted-text);margin-top:10px}
-.ai-txt .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.ai-vis{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--color-border)}
-.ai-vis svg{display:block;width:100%;height:auto}
-.ai-cap{margin-top:12px}
 .cs-logos{margin-top:0;padding-top:0;border-top:0}
-@media (max-width:767px){.ai-txt .btns .btn{flex:1 1 auto}}
 '''
 
 
@@ -127,14 +112,9 @@ def render(lang):
         return shot(k, alt, sizes=sz)
     apps = case_grid([case_card(cat, n, d, app_vis(k, alt), hr, c['go_app'], t['demo'] if demo else '') for cat, n, d, hr, k, alt, demo in c['apps']], cols=2)
 
-    ai_txt = (f'<div class="ai-txt"><span class="cat">{c["ai_cat"]}</span><h3>{c["ai_name"]}</h3><p>{c["ai_p"]}</p>'
-              f'<div class="btns">{btn(c["ai_b1"], LINE_URL)}{btn(c["ai_b2"], href(lang, "ai-solutions"), "ghost")}</div>'
-              f'<p>{c["ai_note"]} <a class="tlink" href="#systems">{c["ai_note_l"]} {ARR}</a></p></div>')
-    ai_vis = f'<figure class="ai-vis">{V_AI}</figure><p class="ai-cap"><span class="demo-tag" style="position:static">{c["ai_cap"]}</span></p>'
-
     logos = ''.join(f'<li><img src="{IMG}/clients/{k}.webp" width="{w}" height="{h}" style="--h:{hh}px" alt="{a}" loading="lazy" decoding="async"></li>' for k, w, h, hh, a in H.LOGOS)
     logo_wall = f'<div class="logos cs-logos rv"><ul>{logos}</ul></div>'
-    faq_html, faq_ld = faq_section(lang, c['faq'], muted=True)
+    faq_html, faq_ld = faq_section(lang, c['faq'])
     hh = H.T[lang]
 
     sections = [
@@ -142,9 +122,8 @@ def render(lang):
         section('web', c['web_h2'], web, lede=c['web_lede'], muted=True, foot=btn(c['web_more'][0], u(c['web_more'][1]), 'ghost', arrow=True)),
         section('systems', c['sys_h2'], systems),
         section('apps', c['apps_h2'], apps, muted=True),
-        section('ai', c['ai_h2'], split(ai_txt, ai_vis)),
-        section('clients', c['logos_h2'], logo_wall, muted=True, center=True),
-        section('process', hh['pr_h2'], steps(hh['steps'])),
+        section('clients', c['logos_h2'], logo_wall, center=True),
+        section('process', hh['pr_h2'], steps(hh['steps']), muted=True),
         faq_html,
         cta_band(hh['a_h'], hh['a_p'], (hh['a_b'], href(lang, 'contact')), (c['b2'], CAL)),
     ]

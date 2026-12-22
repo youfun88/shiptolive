@@ -1,4 +1,6 @@
 """/new/crm/ and /en/new/crm/: 企業系統與 CRM / Business Systems & CRM (spec 5).
+Spec v1.2 5.1/5.2: the CMS section leads with business benefits (定稿 copy); Payload CMS is secondary technical detail
+(技術架構 H3, security section, comparison table, FAQ). Never a headline.
 Copy reused from the live page (scripts/v2/bodies/{zh,en}/crm.html): Payload CMS, CRM selection, integrations,
 security facts and the CMS / CRM comparison (vendor facts compiled November 2026, as on the live page).
 The en FAQ is a translation of the zh FAQ (the live en page has no FAQ); every fact in it is on the live en page.
@@ -9,12 +11,12 @@ SLUG = 'crm'
 
 C = {
  'zh': dict(
-  title='網站後台與 CRM 建置：用 Payload CMS 自己更新網站｜夏裕科技',
-  desc='夏裕科技用開源的 Payload CMS 幫企業建置網站後台：Banner、最新消息、商品、門市據點與 SEO 都能自己更新，草稿預覽、版本紀錄、權限控管。也協助挑選與串接 CRM（HubSpot、Zoho、漸強 CRESCLAB、Omnichat）。依專案報價。',
+  title='網站後台（CMS）與 CRM 建置：自己更新網站、集中管理客戶資料｜夏裕科技',
+  desc='夏裕科技依企業營運需求建置網站後台（CMS）與客戶管理系統：Banner、最新消息、商品、門市據點與 SEO 都能自己更新，草稿預覽、版本紀錄、權限控管，客戶資料集中管理。也協助挑選與串接 CRM（HubSpot、Zoho、漸強 CRESCLAB、Omnichat）。依專案報價。',
   crumbs=['服務與解決方案', '企業系統與 CRM'],
   h1='企業系統與 CRM', en='Business Systems & CRM',
   sub='整合客戶、業務、內容及內部營運資料，提升企業管理效率。',
-  lede='網站內容自己改，不用每次找工程師。我們用開源的 Payload CMS 幫企業建置網站後台與客戶管理系統（CRM）；會員、詢問表單和客戶資料也集中在同一個後台管理。',
+  lede='網站內容自己改，不用每次找工程師。我們依您的營運需求建置網站後台與客戶管理系統（CRM）；會員、詢問表單和客戶資料也集中在同一個後台管理。',
   mock=dict(bar='admin.yourcompany.com', side=['首頁 Banner', '最新消息', '商品', '門市據點', '網站設定'], on=1, l1='標題', v1='週年慶活動開跑', l2='發布日期', v2='2026-12-01 10:00',
             pub='發佈', done='✓ 已發佈', site='最新消息', cards=[('週年慶活動開跑', '2026-12-01'), ('新品上市', '2026-11-20')]),
   fit_h2='適合這些情況',
@@ -35,19 +37,22 @@ C = {
    dict(icon='link', h='系統串接', p='網站表單、LINE 官方帳號、CRM 與夏裕 AI 曝光引擎互相串接，資料不用手動搬。', link=('系統整合與流程自動化', '@system-integration')),
    dict(icon='train', h='教育訓練與維護', p='交付時教員工怎麼用，上線後負責主機、備份、更新與問題排除。'),
   ],
-  why_h2='為什麼我們選 Payload CMS', why_lede='我們比較過 WordPress、Strapi、Sanity，最後選 Payload。原因很實際。',
+  why_h2='具備擴充能力的企業內容管理與後台系統',
+  why_lede='我們依據企業的營運需求，規劃及建置客製化網站後台與內容管理系統，讓企業能夠自主管理網站內容、客戶資料及營運資訊，並保留未來功能擴充與系統整合的彈性。',
   why=[
-   dict(icon='coin', h='開源、免授權費', p='MIT 授權，沒有每月按人數收費。您付的是建置和維護，不是軟體租金。'),
-   dict(icon='code', h='跟網站是同一套程式', p='後台和網站都用 Next.js，網站可以做得很快，不必另外架一台後台主機。'),
-   dict(icon='edit', h='中文介面，員工好上手', p='像填表單一樣更新內容。圖片上傳後自動壓縮、產生手機版尺寸。'),
-   dict(icon='refresh', h='草稿、預覽、版本紀錄', p='改到一半可以存草稿，改錯了可以回到上一個版本。'),
-   dict(icon='link', h='內建 API，好串接', p='LINE 官方帳號、CRM、ERP、夏裕 AI 曝光引擎都能直接串，文章核准後可以自動上架。'),
-   dict(icon='db', h='資料在您自己的資料庫', p='內容存在您的資料庫，不被平台綁住。想換廠商，資料可以完整帶走。'),
+   dict(icon='edit', h='自主內容管理', p='無須具備程式開發能力，即可更新網站內容。'),
+   dict(icon='tool', h='客製化管理介面', p='依照企業營運需求設計後台功能。'),
+   dict(icon='lock', h='權限與資料管理', p='依不同使用者角色設定管理權限。'),
+   dict(icon='link', h='系統整合與擴充', p='支援 API 串接、第三方服務及未來功能擴充。'),
+   dict(icon='refresh', h='長期維護與技術支援', p='配合企業發展持續調整系統。'),
   ],
-  hub_h2='一個後台，串起所有工具', hub_lede='Payload 內建 API。內容改一次，網站、LINE、CRM 都同步，不用複製貼上。',
-  hub=dict(core='Payload', core_sub='後台', left=['網站', 'LINE 官方帳號', '網站表單'], right=['CRM 客戶管理', 'AI 曝光引擎', 'POS／ERP'],
+  tech_h3='技術架構',
+  tech_p='依據專案需求，我們採用 Payload CMS 等現代化內容管理技術，結合客製化軟體開發，打造符合企業需求的數位管理平台。',
+  tech_fine='以 Payload CMS 為例：開源（MIT 授權），免軟體授權費；後台與網站同一套 Next.js 程式，不必另架後台主機；支援草稿、預覽與版本紀錄；內建 API；內容存在您自己的資料庫，換廠商也能完整帶走。',
+  hub_h2='一個後台，串起所有工具', hub_lede='後台內建 API。內容改一次，網站、LINE、CRM 都同步，不用複製貼上。',
+  hub=dict(core='企業後台', core_sub='CMS／CRM', left=['網站', 'LINE 官方帳號', '網站表單'], right=['CRM 客戶管理', 'AI 曝光引擎', 'POS／ERP'],
            label='一個後台，串起所有工具：網站、LINE 官方帳號、網站表單、CRM 客戶管理、AI 曝光引擎、POS／ERP'),
-  sec_h2='Payload 安全嗎？', sec_lede='安全的做法，是讓每個環節都有把關。以下是 Payload 內建的，加上我們會幫您做的。',
+  sec_h2='後台資料安全嗎？', sec_lede='安全的做法，是讓每個環節都有把關。以下是我們常用的 Payload CMS 內建的保護，加上我們會幫您做的。',
   sec=[
    dict(icon='code', h='程式碼公開', p='Payload 是開源軟體，程式碼放在 GitHub 上，全世界的開發者都能檢查、回報問題。'),
    dict(icon='lock', h='密碼不存明碼', p='密碼加密後才儲存（PBKDF2 加鹽雜湊），連我們也看不到員工的密碼。'),
@@ -57,7 +62,7 @@ C = {
    dict(icon='refresh', h='全程加密連線與更新', p='後台、網站與資料庫之間都走加密連線。我們定期更新套件、套用安全修補，並設定資料備份。'),
   ],
   sec_note='老實說，沒有任何系統能保證百分之百安全。帳號管理也很重要：每人一組帳號、離職就停用、不共用密碼，這些我們都會幫您設定好。',
-  opt_h2='還有哪些選擇？', opt_lede='Payload 不一定適合每一家。以下是我們常幫客戶比較的選項，依您的情況建議。',
+  opt_h2='還有哪些選擇？', opt_lede='技術依專案需求選用，不是每一家都適合同一套。以下是我們常幫客戶比較的選項，依您的情況建議。',
   cms_h3='網站後台（CMS）', crm_h3='客戶管理（CRM）', pick='我們推薦',
   head=['名稱', '類型', '適合', '費用', '要注意的地方'],
   cms=[
@@ -78,19 +83,19 @@ C = {
    ('Payload CMS 安全嗎？', 'Payload 是 MIT 授權的開源軟體，程式碼公開。密碼以 PBKDF2 加鹽雜湊儲存，連續輸錯 5 次會鎖定 10 分鐘，每種內容、甚至每個欄位都能設定誰可以看、誰可以改。沒有系統是百分之百安全，我們也會協助管理帳號、權限與更新。'),
    ('不會寫程式的員工也能用嗎？', '可以。後台是中文介面，像填表單一樣更新內容，圖片上傳後自動壓縮。交付時我們會做教育訓練。'),
    ('舊網站的資料可以搬過來嗎？', '可以。文章、圖片、商品和門市資料都能整批搬入，不用一筆一筆重打。'),
-   ('費用怎麼算？', 'Payload 本身免授權費。建置依內容種類與搬家的資料量報價，上線後另有主機與維護月費。CRM 的訂閱費由您直接付給 CRM 廠商，我們收導入與串接費用。'),
+   ('費用怎麼算？', '採用 Payload CMS 時，軟體本身免授權費。建置依內容種類與搬家的資料量報價，上線後另有主機與維護月費。CRM 的訂閱費由您直接付給 CRM 廠商，我們收導入與串接費用。'),
   ],
   form_h2='想讓員工自己更新網站，或把客戶資料集中管理？',
   form_intro='告訴我們目前的網站、後台用起來哪裡不方便、有沒有在用 CRM，我們將於 1–2 個工作天內回覆。確認範圍、時程與費用後再開始，依專案報價。',
   form_ph='您的網站網址、現在怎麼更新內容、想改善的地方',
  ),
  'en': dict(
-  title='Website CMS and CRM setup with Payload CMS | Ship to Live',
-  desc='Ship to Live builds website admin panels on the open-source Payload CMS so your team updates banners, news, products, store locations and SEO themselves, with drafts, version history and per-field permissions. We also help you pick and connect a CRM (HubSpot, Zoho, Crescendo Lab, Omnichat). Quoted per project.',
+  title='Website CMS and CRM Setup: Update Your Site, Centralize Customer Data | Ship to Live',
+  desc='Ship to Live builds website admin panels (CMS) and customer management systems around how your business runs: your team updates banners, news, products, store locations and SEO themselves, with drafts, version history and per-field permissions, and customer data sits in one place. We also help you pick and connect a CRM (HubSpot, Zoho, Crescendo Lab, Omnichat). Quoted per project.',
   crumbs=['Services & Solutions', 'Business Systems & CRM'],
   h1='Business Systems & CRM', en='',
   sub='Connect customer, sales, content and operational information to streamline business management.',
-  lede='Update your own website. No developer ticket needed. We build website admin panels and customer management (CRM) on the open-source Payload CMS, and members, inquiry forms and customer records sit in the same admin.',
+  lede='Update your own website. No developer ticket needed. We build website admin panels and customer management (CRM) around how your business runs, and members, inquiry forms and customer records sit in the same admin.',
   mock=dict(bar='admin.yourcompany.com', side=['Banners', 'News', 'Products', 'Stores', 'Settings'], on=1, l1='Title', v1='Anniversary sale is on', l2='Publish date', v2='2026-12-01 10:00',
             pub='Publish', done='✓ Published', site='Latest news', cards=[('Anniversary sale is on', '2026-12-01'), ('New arrivals', '2026-11-20')]),
   fit_h2='When it fits',
@@ -111,19 +116,22 @@ C = {
    dict(icon='link', h='Integrations', p='Website forms, LINE Official Account, your CRM and the AI Visibility Engine talk to each other. No copying data by hand.', link=('System Integration & Automation', '@system-integration')),
    dict(icon='train', h='Training and support', p='We train your team at handover, then look after hosting, backups, updates and fixes.'),
   ],
-  why_h2='Why we picked Payload CMS', why_lede='We compared WordPress, Strapi and Sanity. Payload won for practical reasons.',
+  why_h2='Scalable Business Content Management &amp; Admin Systems',
+  why_lede='We design and build custom admin interfaces and content management systems around your business needs, enabling your team to manage website content, customer information and operational data while retaining flexibility for future features and integrations.',
   why=[
-   dict(icon='coin', h='Open source, no license fee', p='MIT licensed, no per-seat monthly fee. You pay for the build and support, not software rent.'),
-   dict(icon='code', h='Same code as the website', p='Admin and site both run on Next.js, so the site stays fast and there is no separate admin server.'),
-   dict(icon='edit', h='Easy for non-technical staff', p='Updating content feels like filling in a form. Uploaded images are compressed and resized for phones automatically.'),
-   dict(icon='refresh', h='Drafts, preview, version history', p='Save half-finished work as a draft. Roll back a mistake to an earlier version.'),
-   dict(icon='link', h='Built-in API', p='Connects to LINE, CRMs, ERPs and the AI Visibility Engine. Approved articles can publish automatically.'),
-   dict(icon='db', h='Your data, your database', p='Content lives in your own database. If you ever switch vendors, it all comes with you.'),
+   dict(icon='edit', h='Independent Content Management', p='Update website content without programming expertise.'),
+   dict(icon='tool', h='Custom Admin Interfaces', p='Design management features around your business operations.'),
+   dict(icon='lock', h='Access &amp; Data Management', p='Configure access permissions for different user roles.'),
+   dict(icon='link', h='System Integration &amp; Scalability', p='Support API integrations, third-party services and future enhancements.'),
+   dict(icon='refresh', h='Ongoing Maintenance &amp; Technical Support', p='Adapt your systems as your business evolves.'),
   ],
-  hub_h2='One admin, connected to everything', hub_lede='Payload has an API built in. Change content once and the site, LINE and your CRM stay in sync. No copy and paste.',
-  hub=dict(core='Payload', core_sub='admin', left=['Website', 'LINE Official Account', 'Web forms'], right=['CRM', 'AI Visibility Engine', 'POS / ERP'],
+  tech_h3='Technology Architecture',
+  tech_p='We select modern content management technologies such as Payload CMS based on project requirements and combine them with custom software development to build digital management platforms tailored to your business.',
+  tech_fine='Taking Payload CMS as an example: open source (MIT licensed) with no license fee; admin and site run on the same Next.js code, so there is no separate admin server; drafts, preview and version history; a built-in API; and content lives in your own database, so it all comes with you if you switch vendors.',
+  hub_h2='One admin, connected to everything', hub_lede='The admin has an API built in. Change content once and the site, LINE and your CRM stay in sync. No copy and paste.',
+  hub=dict(core='Admin', core_sub='CMS / CRM', left=['Website', 'LINE Official Account', 'Web forms'], right=['CRM', 'AI Visibility Engine', 'POS / ERP'],
            label='One admin, connected to everything: website, LINE Official Account, web forms, CRM, AI Visibility Engine, POS / ERP'),
-  sec_h2='Is Payload secure?', sec_lede='Security comes from checks at every layer. Here is what Payload has built in, plus what we set up for you.',
+  sec_h2='Is your admin data secure?', sec_lede='Security comes from checks at every layer. Here is what Payload CMS, which we often use, has built in, plus what we set up for you.',
   sec=[
    dict(icon='code', h='Open code', p='Payload is open source on GitHub. Developers worldwide can read it and report problems.'),
    dict(icon='lock', h='No plain-text passwords', p='Passwords are salted and hashed with PBKDF2 before they are stored. Even we cannot see them.'),
@@ -133,7 +141,7 @@ C = {
    dict(icon='refresh', h='Encrypted connections and updates', p='Admin, site and database talk over encrypted connections. We apply updates and security patches regularly and set up backups.'),
   ],
   sec_note='To be honest, no system is 100% secure. Account hygiene matters too: one account per person, switch it off when someone leaves, never share passwords. We set this up with you.',
-  opt_h2='Other options', opt_lede='Payload is not right for everyone. These are the options we usually compare with clients.',
+  opt_h2='Other options', opt_lede='We choose the technology per project; no single tool is right for everyone. These are the options we usually compare with clients.',
   cms_h3='Website admin (CMS)', crm_h3='Customer management (CRM)', pick='Our pick',
   head=['Name', 'Type', 'Good for', 'Cost', 'Watch out for'],
   cms=[
@@ -154,7 +162,7 @@ C = {
    ('Is Payload CMS secure?', 'Payload is MIT-licensed open source with public code. Passwords are salted and hashed with PBKDF2, five wrong passwords in a row lock the account for 10 minutes, and every content type and field can have its own read and edit rules. No system is 100% secure, so we also help you manage accounts, permissions and updates.'),
    ('Can staff who do not code use it?', 'Yes. Updating content feels like filling in a form, and uploaded images are compressed automatically. We train your team at handover.'),
    ('Can our old site content move over?', 'Yes. Posts, images, products and store locations move over in bulk. Nobody retypes anything.'),
-   ('How is it priced?', 'Payload itself has no license fee. The build is quoted by content types and how much data moves over, and hosting and support are a monthly fee after launch. You pay CRM subscriptions to the vendor directly; we charge for setup and integration.'),
+   ('How is it priced?', 'When we use Payload CMS, the software itself has no license fee. The build is quoted by content types and how much data moves over, and hosting and support are a monthly fee after launch. You pay CRM subscriptions to the vendor directly; we charge for setup and integration.'),
   ],
   form_h2='Want your team to update the site, or your customer data in one place?',
   form_intro='Share your site, what is hard about updating it today, and whether you use a CRM. We reply within 1–2 business days. We agree scope, timeline and price before we start.',
@@ -166,6 +174,8 @@ C = {
 from home import T as HOME_T
 
 CSS = """
+.tech h3{font-size:17px;font-weight:750;margin:0 0 6px}
+.tech .fine{margin-top:8px}
 .cms{position:relative;padding:0 0 30px}
 .cms .frame{width:88%}
 .cms-app{display:grid;grid-template-columns:30% 1fr;min-height:300px;background:#fff;font-size:14px;color:var(--color-text)}
@@ -217,11 +227,12 @@ def render(lang):
                + f'<h3 class="h3-sub rv">{c["crm_h3"]}</h3>' + table(c['head'], _rows(c['crm'], c['pick']), c['crm_h3'])
                + f'<p class="fine rv">{c["opt_note"]}</p>')
     faq_html, faq_ld = faq_section(lang, c['faq'], muted=True)
+    tech = (f'<div class="note tech rv"><h3>{c["tech_h3"]}</h3><p>{c["tech_p"]}</p><p class="fine">{c["tech_fine"]}</p></div>')
     sections = [
         section('items', c['items_h2'], items, lede=c['items_lede'], muted=True),
         section('fit', c['fit_h2'], check_list(c['fit'], cols=2)),
         section('ops', c['ops_h2'], ops, lede=c['ops_lede'], muted=True, foot=btn(c['ops_more'][0], u(c['ops_more'][1]), 'ghost', arrow=True)),
-        section('why', c['why_h2'], cap_grid(c['why']), lede=c['why_lede']),
+        section('cms', c['why_h2'], cap_grid(c['why']) + tech, lede=c['why_lede']),
         section('connect', c['hub_h2'], hub(h['core'], h['core_sub'], h['left'], h['right'], h['label']), lede=c['hub_lede'], muted=True,
                 foot=tlink(c['hub_more'][0], u(c['hub_more'][1]))),
         section('security', c['sec_h2'], cap_grid(c['sec']) + note(f'<p>{c["sec_note"]}</p>'), lede=c['sec_lede']),

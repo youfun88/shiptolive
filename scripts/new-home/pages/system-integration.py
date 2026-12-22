@@ -1,7 +1,7 @@
 """/new/system-integration/ and /en/new/system-integration/: 系統整合與流程自動化 / System Integration & Automation (spec 4 S03 card 4, 5).
 No live page exists. Copy: content/system-integration.md; every capability traces to a live line (/software/, /crm/, /line-ai/#addon).
 REVIEW fix: the work section shows OUR OWN systems and says so in the heading (no client-integration claim); each card
-says what is connected. Tadapop Mission Control left out (no stated integration). No ERP vendor names, no Zapier/n8n.
+says what is connected. Tadapop Mission Control left out (no stated integration). LINE AI card removed (spec v1.2 5.3). No ERP vendor names, no Zapier/n8n.
 """
 from common import *
 
@@ -17,7 +17,7 @@ C = {
   cta1='討論您的整合需求', cta2='預約免費諮詢', hero_cap='示意圖：實際串接項目依您的系統與需求規劃。',
   items_h2='服務項目', items_lede='API、資料、LINE 與 CRM，以及 AI 流程，依您現有的工具規劃。',
   items=[
-   dict(icon='link', h='API 與系統串接', p='串接現有軟體、資料庫及 API，讓不同系統之間可以交換資料。'),
+   dict(icon='link', h='跨平台系統串接', p='串接現有軟體、資料庫及 API，讓不同系統之間可以交換資料。'),
    dict(icon='move', h='資料整合與轉移', p='把舊系統的資料整批轉進新系統，文章、圖片、商品和門市資料都能搬，不用一筆一筆重打。'),
    dict(icon='refresh', h='網站、LINE 與 CRM 串接', p='網站表單、LINE 官方帳號、CRM 與夏裕 AI 曝光引擎互相串接，資料不用手動搬。內容改一次，網站、LINE、CRM 都同步。', link=('企業系統與 CRM', '@crm')),
    dict(icon='search', h='讓 AI 查您的系統', p='客人問「這款還有貨嗎？」「週六還有空位嗎？」，AI 直接查您的系統回答。可串接 Google 試算表，以及 Shopline、Shopify、91APP、WooCommerce、iCHEF、Google 日曆等網店、POS 或預約系統；只做唯讀查詢，不碰客人資料，也不自己下單或收款。', link=('LINE AI 客服的系統串接', '@line-ai#addon')),
@@ -32,7 +32,6 @@ C = {
   fit=['同一筆客戶資料，要在網站、LINE 和 Excel 各打一次。', '換新系統，舊資料不知道怎麼搬。', '客人常問庫存、名額、空位，員工每次都要去查。', '現有工具其實夠用，只是彼此沒接起來。'],
   work_h2='我們自己的系統，也是這樣串起來的', work_lede='以下是我們自己開發、每天實際運作的系統，以及它們串接了什麼。',
   work=[
-   ('自有產品', 'LINE AI 客服', 'LINE 官方帳號接上 AI，AI 依 Q&A 與 Google 試算表即時資料回答客人；問到報價、合約或付款，系統通知負責人，並寄出附上對話內容的 Email。', 'ai', '@ai-solutions', '了解 AI 應用與智慧客服', ''),
    ('自有產品', '夏裕 AI 曝光引擎成效後台', 'Google 造訪、預約點擊、AI 提及，一頁看完。', 'eng2', '@ai-visibility-engine', '了解產品', '夏裕 AI 曝光引擎成效後台（範例公司，示意資料）'),
    ('內部系統', '線上合約簽署系統', '線上簽名、用印與簽署紀錄，雙方簽完自動寄出完整合約。我們的 AI SEO 合作流程也用它：合約在線上簽署，雙方簽完後，系統會把完整合約 Email 寄給您。', 'con', None, '', '線上合約簽署系統：甲乙雙方簽名與用印畫面（示意資料）'),
   ],
@@ -63,7 +62,7 @@ C = {
   cta1='Discuss your integration', cta2='Book a free consultation', hero_cap='Illustration only. The actual connections depend on your systems and needs.',
   items_h2='What we do', items_lede='APIs, data, LINE and CRM connections, and AI workflows, planned around the tools you already use.',
   items=[
-   dict(icon='link', h='APIs and system integration', p='Connect your existing software, databases and APIs so different systems can share data.'),
+   dict(icon='link', h='Cross-platform system integration', p='Connect your existing software, databases and APIs so different systems can share data.'),
    dict(icon='move', h='Data integration and migration', p='Move your existing data into the new system in bulk (posts, images, products and stores too). Nobody retypes anything.'),
    dict(icon='refresh', h='Website, LINE and CRM connections', p='Website forms, LINE Official Account, your CRM and the AI Visibility Engine talk to each other. Change content once and the site, LINE and your CRM stay in sync.', link=('Business Systems & CRM', '@crm')),
    dict(icon='search', h='Let AI look things up in your systems', p='Customers ask "Is this in stock?" or "Any slots left on Saturday?" and the AI checks your system: Google Sheets, plus online shop, POS and booking systems such as Shopline, Shopify, 91APP, WooCommerce, iCHEF and Google Calendar. Lookups are read-only; the AI never touches customer records, places orders or takes payments.', link=('LINE AI system lookups', '@line-ai#addon')),
@@ -78,7 +77,6 @@ C = {
   fit=['The same customer record is typed into the website, LINE and a spreadsheet.', 'A new system, and no clear way to move the old data.', 'Customers keep asking about stock or open spots, and staff look it up every time.', "The tools you have are fine, they just don't talk to each other."],
   work_h2='Our own systems, connected the same way', work_lede='Systems we built and run every day, and what each one connects.',
   work=[
-   ('Our product', 'LINE AI customer service', 'A LINE Official Account connected to AI that answers from your Q&A and live Google Sheet data; quotes, contracts or payments notify the owner by email with the chat attached.', 'ai', '@ai-solutions', 'AI Solutions & Intelligent Support', ''),
    ('Our product', 'AI Visibility Engine dashboard', 'Google visits, booking clicks and AI mentions on one page.', 'eng2', '@ai-visibility-engine', 'Explore the product', 'AI Visibility Engine dashboard (sample company, sample data, Chinese interface)'),
    ('Internal system', 'Online contract signing', 'Online signatures, company seals and a signing record; the full contract is emailed once both sides sign. Our own AI SEO contracts use it.', 'con', None, '', 'Online contract signing system: both parties sign and apply seals (sample data)'),
   ],
@@ -117,13 +115,11 @@ def render(lang):
     dia = hub(c['dia_core'], c['dia_core_sub'], c['dia_left'], c['dia_right'], c['dia_label']) + note(f'<p>{c["dia_note"]}</p>')
 
     def wvis(k, alt):
-        if k == 'ai':
-            return V_AI
         if k == 'con':
             return img(f'{W}/con-mobile.webp', 720, 450, alt, sizes='(max-width: 767px) 92vw, 400px')
         return shot(k, alt, sizes='(max-width: 767px) 92vw, 400px')
     work = case_grid([case_card(cat, n, d, wvis(k, alt), u(lk) if lk else None, go, t['demo'] if k in ('eng2', 'con') else '')
-                      for cat, n, d, k, lk, go, alt in c['work']], cols=3)
+                      for cat, n, d, k, lk, go, alt in c['work']], cols=2)
 
     shown = [(q, a + (f' {tlink(l[0], u(l[1]))}' if l else '')) for q, a, l in c['faq']]
     faq_body, _ = faq(shown)
