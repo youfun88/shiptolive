@@ -88,6 +88,9 @@ Nothing else needs editing: header, footer, the home and every other page alread
 | `cta_band(h, p, primary, secondary=None, ai=False)` | Closing CTA box (dark, or orange for the AI check). |
 | `related(lang, keys)` | "Other services" link strip. |
 | `project_form(lang, h2, intro, selected, placeholder, extra='', muted=True, note='')` | Project form, `id="contact"`. Same endpoint, field names, honeypot and messages as the live forms; the six services + 其他需求 as the topic (admin stores the topic as free text, so new labels are fine). `selected=None` preselects nothing. |
+| `dual_cta(lang)` | The home S09 pair (有新的科技專案構想？ → home form, 想知道 AI 會不會推薦您？ → free check). Copy comes from `home.T`. |
+| `inner_page(..., eyebrow='', lede=...)` | `eyebrow` = small line above the H1; `lede` may be a list (one paragraph each). |
+| Shared classes in pages.css | `.tag-f` (flag pill), `.cs-filter` (filter chips), `.il` (inline text link, also on dark), `.page-hero .eyebrow`. Don't copy these into page CSS. |
 | `ORG_REF` | Use as `Service.provider` in page JSON-LD: points at the Organization node (`/#org`) the home carries (`org_ld()`, ported from v2). |
 | `shot(key, alt, big=False)` / `img(...)` / `frame(inner, bar, cls)` / `phone(src, w, h)` | Real screenshots from `/assets/v2/img/work/` (`<key>-card.webp` 640x400, `<key>-desktop.webp` 1200x750), browser frame, phone overlay. |
 | `NAV[lang]`, `SERVICES[lang]`, `service(lang, key)` | Site-wide labels and the six services (names, en subtitle, card text). |

@@ -88,11 +88,6 @@ def live_hub(lang):
 
 
 CSS = '''
-.cs-filter{background:var(--color-surface);border-bottom:1px solid var(--color-border)}
-.cs-filter ul{list-style:none;margin:0;padding:14px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.cs-filter b{font-size:14px;font-weight:700;color:var(--color-muted-text);margin-right:6px}
-.cs-filter a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:var(--r-pill);border:1.5px solid var(--color-border);color:var(--color-text);font-weight:650;font-size:15px;text-decoration:none}
-.cs-filter a:hover{border-color:var(--color-action);color:var(--color-action)}
 .sec[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
 .grp-h{font-size:clamp(19px,1.6vw,22px);font-weight:750;margin:clamp(32px,4vw,44px) 0 16px}
 .sec-head + .grp-h,.start + .grp-h{margin-top:8px}
@@ -116,16 +111,6 @@ CSS = '''
 @media (max-width:1023px){.start{grid-template-columns:1fr}}
 @media (max-width:767px){.alist{grid-template-columns:1fr}.cat-btns .btn{flex:1 1 auto}}
 '''
-
-
-def dual_cta(lang):
-    t = H.T[lang]
-    return f'''<section class="sec" id="contact-options" aria-label="{NAV[lang]['n_contact']}">
-  <div class="wrap dual">
-    <div class="cta-b cta-a rv"><h2>{t['a_h']}</h2><p>{t['a_p']}</p><a class="btn btn-primary" href="{href(lang, 'contact')}">{t['a_b']} {ARR}</a></div>
-    <div class="cta-b cta-ai rv"><h2>{t['b_h']}</h2><p>{t['b_p']}</p><a class="btn btn-light" href="{href(lang, 'ai-visibility-engine', 'check')}">{t['b_b']} {ARR}</a></div>
-  </div>
-</section>'''
 
 
 def render(lang):

@@ -1,7 +1,7 @@
 """/new/ai-visibility-engine/ and /en/new/ai-visibility-engine/: 夏裕 AI 曝光引擎 product page (spec 6, steps 1-9 in order).
 Copy deck: content/ai-visibility-engine.md. The free-check form (#check), FAQ and the no-guarantee / 交付保證 lines are
 copied from the live page (scripts/v2/bodies/{zh,en}/engine.html); forms.js submits #check exactly like the live site.
-This module also holds small helpers the other AI pages (seo_aeo_geo, ai_solutions) import: il(), faq_items(), eyebrow(),
+This module also holds small helpers the other AI pages (seo_aeo_geo, ai_solutions) import: il(), faq_items(),
 AI_CSS.
 """
 import html as _html
@@ -34,16 +34,7 @@ def faq_items(items, open_first=True):
     return f'<div class="faq rv">{"".join(out)}</div>', ents
 
 
-def eyebrow(doc, text):
-    """Put a small eyebrow line above the hero H1 (inner_page has no eyebrow slot)."""
-    return doc.replace('<h1 id="h1">', f'<p class="eyebrow">{text}</p><h1 id="h1">', 1)
-
-
 AI_CSS = """
-.page-hero .eyebrow{margin-bottom:14px}
-.il{color:var(--color-action);font-weight:650;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.il:hover{text-decoration-thickness:2px}
-.dark .il{color:#FFB38A}
 .faq .a .more{margin-top:2px}
 .faq .a p + p{margin-top:0}
 .you-tag{display:inline-block;padding:0 .3em;border-radius:8px;background:#FFF1EA;color:var(--color-action);line-height:1.35}
@@ -286,11 +277,10 @@ def render(lang):
     ]
     app_ld = {'@type': 'SoftwareApplication', 'name': c['ld_name'], 'alternateName': c['ld_alt'], 'applicationCategory': 'BusinessApplication',
               'operatingSystem': 'Web', 'url': BASE + href(lang, SLUG), 'description': c['ld_desc'], 'featureList': c['ld_feats'],
-              'publisher': {'@type': 'Organization', 'name': t['brand'], 'url': BASE + '/'}}
-    doc = inner_page(lang, SLUG, title=c['title'], desc=c['desc'], crumbs=[(c['crumbs'][0], None), (c['crumbs'][1], None)],
+              'publisher': ORG_REF}
+    return inner_page(lang, SLUG, eyebrow=c['eyebrow'], title=c['title'], desc=c['desc'], crumbs=[(c['crumbs'][0], None), (c['crumbs'][1], None)],
                      h1=c['h1'], sub=c['sub'], lede=c['lede'],
                      buttons=[(c['b1'], '#check', 'primary'), (c['b2'], '#process', 'ghost')],
                      visual=hero_vis, caption=c['hero_cap'], sections=sections,
                      ld=[app_ld, {'@type': 'FAQPage', 'mainEntity': ents}], css=CSS,
                      preload=f'<link rel="preload" as="image" href="{W}/eng2-desktop.webp" imagesrcset="{W}/eng2-card.webp 640w, {W}/eng2-desktop.webp 1200w" imagesizes="(max-width: 1023px) 92vw, 600px" fetchpriority="high">\n')
-    return eyebrow(doc, c['eyebrow'])

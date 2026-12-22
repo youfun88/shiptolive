@@ -89,11 +89,6 @@ C = {
 }
 
 CSS = '''
-.cs-filter{background:var(--color-surface);border-bottom:1px solid var(--color-border)}
-.cs-filter ul{list-style:none;margin:0;padding:14px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.cs-filter b{font-size:14px;font-weight:700;color:var(--color-muted-text);margin-right:6px}
-.cs-filter a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:var(--r-pill);border:1.5px solid var(--color-border);color:var(--color-text);font-weight:650;font-size:15px;text-decoration:none}
-.cs-filter a:hover{border-color:var(--color-action);color:var(--color-action)}
 .sec[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
 .case .vis .phv{position:relative;height:100%;background:linear-gradient(180deg,#EEF1F4,#F8F9FB)}
 .case .vis .phv img{position:absolute;top:6%;left:50%;transform:translateX(-50%);width:auto;height:88%;object-fit:contain;border-radius:14px;border:4px solid #0B1118;background:#0B1118}

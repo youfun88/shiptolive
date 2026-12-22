@@ -581,6 +581,18 @@ def related(lang, keys, label=None):
     return f'<nav class="related" aria-label="{lab}"><b>{lab}</b><ul>{links}</ul></nav>'
 
 
+
+def dual_cta(lang):
+    """Home S09 pair: 有新的科技專案構想？ (-> home form) + 想知道 AI 會不會推薦您？ (-> free check). Copy lives in home.T."""
+    from home import T  # late import: home imports common
+    t = {**NAV[lang], **T[lang]}
+    return f'''<section class="sec" id="contact-options" aria-label="{t['n_contact']}">
+  <div class="wrap dual">
+    <div class="cta-b cta-a rv"><h2>{t['a_h']}</h2><p>{t['a_p']}</p><a class="btn btn-primary" href="{href(lang, 'contact')}">{t['a_b']} {ARR}</a></div>
+    <div class="cta-b cta-ai rv"><h2>{t['b_h']}</h2><p>{t['b_p']}</p><a class="btn btn-light" href="{href(lang, 'ai-visibility-engine', 'check')}">{t['b_b']} {ARR}</a></div>
+  </div>
+</section>'''
+
 def project_form(lang, h2, intro, selected, placeholder, sid='contact', extra='', muted=True, note=''):
     """Project inquiry form. Same endpoint, field names and submit logic as the live forms (forms.js ->
     POST https://admin.shiptolive.com/api/contact). selected = service key preselected; its label is sent as the topic.
@@ -617,19 +629,22 @@ def project_form(lang, h2, intro, selected, placeholder, sid='contact', extra=''
 </section>'''
 
 
-def page_hero(crumbs_html, h1, en, sub, lede, buttons, visual='', caption=''):
-    """Inner-page hero (dark band). buttons: [(label, url, kind)]. visual: html for the right column."""
+def page_hero(crumbs_html, h1, en, sub, lede, buttons, visual='', caption='', eyebrow=''):
+    """Inner-page hero (dark band). buttons: [(label, url, kind)]. visual: html for the right column.
+    lede: a string or a list of strings (one <p class="sub2"> each). eyebrow: small line above the H1."""
     en_line = f'<p class="h1-en" lang="en">{en}</p>' if en else ''
     bs = ''.join(btn(l, u, k) for l, u, k in buttons)
     cap = f'<figcaption class="demo-tag">{caption}</figcaption>' if caption else ''
     vis = f'<figure class="ph-vis">{visual}{cap}</figure>' if visual else ''
-    lp = f'<p class="sub2">{lede}</p>' if lede else ''
+    ledes = [lede] if isinstance(lede, str) else list(lede)
+    lp = ''.join(f'<p class="sub2">{p}</p>' for p in ledes if p)
+    eb = f'<p class="eyebrow">{eyebrow}</p>' if eyebrow else ''
     return f'''<section class="hero dark page-hero{" no-vis" if not visual else ""}" aria-labelledby="h1">
   <div class="wrap">
     {crumbs_html}
     <div class="ph-g">
       <div>
-        <h1 id="h1">{h1}</h1>{en_line}
+        {eb}<h1 id="h1">{h1}</h1>{en_line}
         <p class="sub">{sub}</p>{lp}
         <div class="btns">{bs}</div>
       </div>
@@ -640,15 +655,15 @@ def page_hero(crumbs_html, h1, en, sub, lede, buttons, visual='', caption=''):
 
 
 def inner_page(lang, slug, *, title, desc, crumbs, h1, sub, sections, en='', lede='', buttons=(), visual='', caption='',
-               ld=(), css='', preload=''):
+               ld=(), css='', preload='', eyebrow=''):
     """Render a complete inner page and return the HTML document.
     crumbs: [(label, url_or_None), ...] after Home, last = this page. sections: list of html strings.
     ld: extra JSON-LD objects (BreadcrumbList is added for you). css: extra CSS for this page only.
-    preload: extra <link rel=preload ...> lines for the hero image."""
+    preload: extra <link rel=preload ...> lines for the hero image. lede: string or list of paragraphs. eyebrow: line above the H1."""
     other = 'en' if lang == 'zh' else 'zh'
     path, other_path = href(lang, slug), href(other, slug)
     crumbs_html, crumb_ld = breadcrumb(lang, crumbs)
-    body = page_hero(crumbs_html, h1, en, sub, lede, list(buttons), visual, caption) + '\n' + '\n'.join(sections)
+    body = page_hero(crumbs_html, h1, en, sub, lede, list(buttons), visual, caption, eyebrow) + '\n' + '\n'.join(sections)
     full_css = minify_css(read('home.css') + read('pages.css') + (read('forms.css') if 'data-form=' in body else '') + css)
     js = read('home.js') + ('\n' + read('forms.js') if 'data-form=' in body else '')
     return document(lang, path=path, other_path=other_path, title=title, desc=desc, css=full_css, body=body, js=js,

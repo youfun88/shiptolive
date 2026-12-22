@@ -273,12 +273,7 @@ def render(lang):
 </section>'''
 
     # S09
-    s09 = f'''<section class="sec" id="contact-options" aria-label="{t['n_contact']}">
-  <div class="wrap dual">
-    <div class="cta-b cta-a rv"><h2>{t['a_h']}</h2><p>{t['a_p']}</p><a class="btn btn-primary" href="{contact}">{t['a_b']} {ARR}</a></div>
-    <div class="cta-b cta-ai rv"><h2>{t['b_h']}</h2><p>{t['b_p']}</p><a class="btn btn-light" href="{check}">{t['b_b']} {ARR}</a></div>
-  </div>
-</section>'''
+    s09 = dual_cta(lang)  # common.py; same pair is reused on inner pages
 
     # S10 project form (target of every 聯絡我們 / 預約專案諮詢 link: href(lang, 'contact') -> /new/#contact)
     s10 = project_form(lang, t['c_h2'], t['c_intro'], None, t['c_ph'], note=f'<p class="note-s">{t["c_note"].format(check=check)}</p>')

@@ -132,16 +132,6 @@ def faq_block(lang, items, muted=False):
     return section('faq', '常見問題' if lang == 'zh' else 'FAQ', body, muted=muted), ld
 
 
-def dual_cta(lang):
-    t = H.T[lang]
-    return f'''<section class="sec" id="contact-options" aria-label="{NAV[lang]['n_contact']}">
-  <div class="wrap dual">
-    <div class="cta-b cta-a rv"><h2>{t['a_h']}</h2><p>{t['a_p']}</p><a class="btn btn-primary" href="{href(lang, 'contact')}">{t['a_b']} {ARR}</a></div>
-    <div class="cta-b cta-ai rv"><h2>{t['b_h']}</h2><p>{t['b_p']}</p><a class="btn btn-light" href="{href(lang, 'ai-visibility-engine', 'check')}">{t['b_b']} {ARR}</a></div>
-  </div>
-</section>'''
-
-
 def product_strip(lang, c):
     t = H.T[lang]
     vis = [f'{img(W + "/eng2-card.webp", 640, 400, t["prods"][0][3], sizes="(max-width: 767px) 92vw, 400px")}<span class="demo-tag">{NAV[lang]["demo"]}</span>',

@@ -108,6 +108,23 @@ div.case:hover{box-shadow:none;transform:none}
 .hub .core{display:grid;place-items:center;align-content:center;text-align:center;width:150px;height:150px;border-radius:50%;background:var(--color-ink);color:#fff;font-weight:800;font-size:17px;line-height:1.35;box-shadow:0 0 0 10px #FFF1EA}
 .hub .core small{display:block;font-size:12.5px;font-weight:600;color:#FFB38A}
 
+/* flag tag (home .eng .tag-f, unscoped for inner pages) */
+.tag-f{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--color-action);background:#FFF1EA;border:1px solid #F7D3C2;border-radius:var(--r-pill);padding:6px 14px;margin-bottom:18px}
+.tag-f::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--color-brand)}
+
+/* filter chips (case-studies, ai-search) */
+.cs-filter{background:var(--color-surface);border-bottom:1px solid var(--color-border)}
+.cs-filter ul{list-style:none;margin:0;padding:14px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.cs-filter b{font-size:14px;font-weight:700;color:var(--color-muted-text);margin-right:6px}
+.cs-filter a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:var(--r-pill);border:1.5px solid var(--color-border);color:var(--color-text);font-weight:650;font-size:15px;text-decoration:none}
+.cs-filter a:hover{border-color:var(--color-action);color:var(--color-action)}
+
+/* hero eyebrow (inner_page(eyebrow=...)) and inline text links (class="il") */
+.page-hero .eyebrow{margin-bottom:14px}
+.il{color:var(--color-action);font-weight:650;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.il:hover{text-decoration-thickness:2px}
+.dark .il{color:#FFB38A}
+
 /* responsive */
 @media (max-width:1023px){
   .page-hero .ph-g{grid-template-columns:1fr}

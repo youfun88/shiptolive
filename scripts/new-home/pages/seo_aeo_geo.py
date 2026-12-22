@@ -6,7 +6,7 @@ Copy deck: content/seo-aeo-geo.md. Method, #pricing (plans, conditions, price FA
 Time-limited: the price FAQ 「NT$699 年底優惠適用 AI SEO 嗎？」 must be removed on 2027-01-01.
 """
 from common import *
-from pages.ai_visibility_engine import AI_CSS, il, live, faq_items, eyebrow
+from pages.ai_visibility_engine import AI_CSS, il, live, faq_items
 
 SLUG = 'seo-aeo-geo'
 
@@ -369,7 +369,7 @@ def render(lang):
                 f'<span class="sx-ln"></span><span class="sx-ln w2"></span><ol><li class="you"><span class="n">1</span><span class="you-tag">{x["you"]}</span><span class="bar"></span><span class="cite">{x["cite"]}</span></li>{rivals}</ol>'
                 f'<p class="sx-src"><span>{x["src"]}</span>{srcs}</p></div></div></div>'
                 f'<div class="sx-c3" aria-hidden="true"><span>SEO</span><span>AEO</span><span>GEO</span></div></div>')
-    lede = '</p><p class="sub2">'.join(rich(p) for p in c['lede'])
+    lede = [rich(p) for p in c['lede']]
 
     items = cap_grid([dict(it, h=rich(it['h'])) for it in c['items']])
     pain = (f'<ul class="quotes rv">{"".join(f"<li>{q}</li>" for q in c["pain"])}</ul><p class="pain-a rv">{c["pain_a"]}</p>'
@@ -468,10 +468,9 @@ def render(lang):
 
     svc_ld = {'@type': 'Service', 'name': c['ld_name'], 'serviceType': c['ld_type'], 'url': BASE + href(lang, SLUG), 'description': c['ld_desc'],
               'areaServed': [{'@type': 'Country', 'name': 'Taiwan'}, {'@type': 'Place', 'name': 'Europe'}, {'@type': 'Place', 'name': 'North America'}],
-              'provider': {'@type': 'Organization', 'name': t['brand'], 'url': BASE + '/'}}
-    doc = inner_page(lang, SLUG, title=c['title'], desc=c['desc'], crumbs=[(c['crumbs'][0], None), (c['crumbs'][1], None)],
+              'provider': ORG_REF}
+    return inner_page(lang, SLUG, eyebrow=c['eyebrow'], title=c['title'], desc=c['desc'], crumbs=[(c['crumbs'][0], None), (c['crumbs'][1], None)],
                      h1=c['h1'], en=c['en'], sub=c['sub'], lede=lede,
                      buttons=[(c['b1'], href(lang, 'ai-visibility-engine', 'check'), 'primary'), (c['b2'], CAL, 'ghost')],
                      visual=hero_vis, caption=c['sx']['cap'], sections=sections,
                      ld=[svc_ld, {'@type': 'FAQPage', 'mainEntity': faq_ents}], css=CSS)
-    return eyebrow(doc, c['eyebrow'])
