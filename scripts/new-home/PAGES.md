@@ -8,6 +8,7 @@ scripts/new-home/
   common.py     routes, icons, site-wide labels, header, footer, <head>, components, inner_page()
   home.py       the home (/new/, /en/new/)
   pages/<slug>.py   one module per inner page (zh + en copy inside)
+  articles.py   every article (AI SEO, LINE AI and website guides) in the new layout, at its live path under /new/
   home.css      tokens, buttons, header, footer, home sections, service/product/case cards (shared by every page)
   pages.css     inner-page components (hero, breadcrumb, capability cards, FAQ, form, tables, hub...)
   home.js       header menus, phone menu, reveal-on-scroll (every page)
@@ -21,6 +22,7 @@ scripts/new-home/
 ```sh
 python3 scripts/new-home/build.py .               # all pages
 python3 scripts/new-home/build.py . crm about     # only these slugs
+python3 scripts/new-home/build.py . articles      # only the articles (or name article slugs, e.g. geo-cost)
 python3 -m http.server 8000                       # then open http://localhost:8000/new/
 ```
 
@@ -65,8 +67,16 @@ Nothing else needs editing: header, footer, the home and every other page alread
 
 - Always link through the route map: `href(lang, key, anchor='')`, or `url(lang, '@key#anchor')` for links stored in content dicts.
 - `contact` is special: `href(lang, 'contact')` = the project form on the preview home, `/new/#contact` (`/en/new/#contact`). Use `'@contact'` for every 聯絡我們 / 討論您的專案 / 預約專案諮詢 link that should land on the home form; a page with its own form can use `'#contact'`.
-- `NEW` = preview pages. `LIVE` = pages we are not rebuilding (privacy, `/line-ai/`, `/facebook-ai/`, `/instagram-ai/`, article URLs). Need another live target? Add a key to `LIVE`.
+- `NEW` = preview pages. `LIVE` = live paths (privacy, `/line-ai/`, `/facebook-ai/`, `/instagram-ai/`, `/geo-guide/`, article URLs); a LIVE key whose page has a preview copy (articles) resolves to the copy through `preview()`. Need another live target? Add a key to `LIVE`.
+- Live paths written straight into content (e.g. `/ai-search/geo-cost/`) must go through `preview()` (or `url()`), never into `href=` raw.
 - External links (`https://...`) open in a new tab automatically (`ext()`).
+
+## Articles (articles.py)
+
+- Source: the live article files `scripts/v2/bodies/<zh|en>/articles/*.html` (front-matter + body), loaded once into `common.ARTICLE_SRC`. Edit an article there, then run both builds (`scripts/v2/build.py` for live, this one for the preview). Never edit the article text here.
+- Output: `preview(live path)`, e.g. `/ai-search/geo-cost/` -> `/new/ai-search/geo-cost/`, `/en/line-ai/guide/` -> `/en/new/line-ai/guide/`.
+- Page: dark hero (首頁 / 技術觀點 / title, category, H1, dek, dates, reading time), TOC rail (sticky on desktop, collapsed on phones), body unchanged except internal links, related articles (same picks as live), `dual_cta`. JSON-LD: BreadcrumbList + Article at the preview URL + the article's own `ld` (FAQPage, HowTo) with site URLs moved to the preview.
+- `preview(u)` in common.py maps a live internal URL to its preview copy when one exists (home, the NEW pages, the article hubs, every article); anything else (/line-ai/, /privacy/, /geo-guide/...) stays live. `href()` for LIVE keys and `url()` for plain paths go through it, so a link to an article from any page lands on the preview copy. At cutover make `preview()` return `u`.
 
 ## Helpers (common.py)
 

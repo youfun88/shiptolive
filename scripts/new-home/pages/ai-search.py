@@ -1,5 +1,6 @@
 """/new/ai-search/ and /en/new/ai-search/: 技術觀點 / Technology Insights hub (spec 3, 4 S08, 5, 7).
-Article cards link to the EXISTING live article URLs (/ai-search/<slug>/, /line-ai/<slug>/, /website/<slug>/).
+Article cards link to the preview copies of the articles (common.preview: /new/ai-search/<slug>/, /new/line-ai/<slug>/,
+/new/website/<slug>/, built by articles.py); at cutover the same links become the live article URLs.
 The article list, titles, summaries and the short FAQ are read at build time from the live hubs (ai-search/index.html,
 en/ai-search/index.html, written by scripts/v2/articles.py), so no article is missed and nothing is rewritten.
 Live groups are mapped to the spec 7 categories; categories with no articles are not shown (spec 7).
@@ -127,7 +128,7 @@ def render(lang):
     featured = section('featured', c['feat_h2'], f'<ul class="ins-grid rv">{arts}</ul>')
 
     def alist(items):
-        return '<ul class="alist rv">' + ''.join(f'<li><a href="{u}"><b>{esc(t)}</b><span>{esc(s)}</span></a></li>' for u, t, s in items) + '</ul>'
+        return '<ul class="alist rv">' + ''.join(f'<li><a href="{preview(u)}"><b>{esc(t)}</b><span>{esc(s)}</span></a></li>' for u, t, s in items) + '</ul>'
 
     secs = []
     for i, k in enumerate(order):
@@ -135,12 +136,12 @@ def render(lang):
         inner = ''
         if k == 'ai-search' and start and c['start_h']:
             inner += f'<h3 class="start-h">{c["start_h"]}</h3><ol class="start rv">' + ''.join(
-                f'<li><a href="{u}"><span class="n">{n + 1}</span><span><b>{_text(b)}</b><em>{_text(s)}</em></span></a></li>' for n, (u, b, s) in enumerate(start)) + '</ol>'
+                f'<li><a href="{preview(u)}"><span class="n">{n + 1}</span><span><b>{_text(b)}</b><em>{_text(s)}</em></span></a></li>' for n, (u, b, s) in enumerate(start)) + '</ol>'
         multi = len(gs) > 1
         for _, name, items in gs:
             inner += (f'<h3 class="grp-h">{esc(name)}</h3>' if multi else '') + alist(items)
         if k == 'ai-search' and faqs:
-            shown = [(q, esc(a) + (f' {tlink(l[0], l[1])}' if l else '')) for q, a, l in faqs]
+            shown = [(q, esc(a) + (f' {tlink(l[0], preview(l[1]))}' if l else '')) for q, a, l in faqs]
             body, _ = faq(shown)
             inner += f'<div class="hub-faq"><h3 class="grp-h">{c["faq_h"]}</h3>{body}</div>'
         foot = '<div class="cat-btns">' + ''.join(btn(l, url(lang, v), kind, arrow=True) for l, v, kind in c['cat_links'][k]) + '</div>'
@@ -149,7 +150,7 @@ def render(lang):
     faq_ld = {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a, _ in faqs]}
     all_arts = [a for k in order for g in groups if g[0] == k for a in g[2]]
     coll = {'@type': 'CollectionPage', 'name': c['h1'], 'url': BASE + href(lang, SLUG),
-            'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': BASE + u, 'name': t} for i, (u, t, _) in enumerate(all_arts)]}}
+            'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': BASE + preview(u), 'name': t} for i, (u, t, _) in enumerate(all_arts)]}}
     sections = [filt, featured] + secs + [dual_cta(lang)]
     return inner_page(lang, SLUG, title=c['title'], desc=c['desc'], crumbs=[(c['crumb'], None)],
                       h1=c['h1'], en=c['en'], sub=c['sub'], lede=c['lede'],

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Build the redesign preview (/new/ and /en/new/). See PAGES.md.
 
-Writes the home (home.py) and every page module in pages/*.py to <slug>/index.html under /new/ (zh) and /en/new/ (en).
+Writes the home (home.py) and every page module in pages/*.py to <slug>/index.html under /new/ (zh) and /en/new/ (en),
+then every article (articles.py) at its live path under /new/ and /en/new/.
 A page module needs SLUG (a key of common.NEW) and render(lang) -> full HTML string.
 Preview only: every page is noindex, nofollow; not in sitemap.xml or llms.txt; not linked from live pages.
 
 Run from the repo root:  python3 scripts/new-home/build.py .            (all pages)
                          python3 scripts/new-home/build.py . crm about  (only these slugs, plus nothing else)
+                         python3 scripts/new-home/build.py . articles   (only the articles; or name article slugs)
 """
 import importlib, pathlib, sys
 
@@ -38,6 +40,19 @@ def main():
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(m.render(lang))
             print('wrote', out)
+    # articles (articles.py): all of them, or only the slugs named; 'articles' = all articles, no pages
+    if not ONLY or 'articles' in ONLY or ONLY & ART_SLUGS:
+        import articles
+        n = 0
+        for path, doc in articles.pages(() if (not ONLY or 'articles' in ONLY) else ONLY):
+            out = ROOT / path.strip('/') / 'index.html'
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(doc)
+            n += 1
+        print(f'wrote {n} article pages')
+
+
+ART_SLUGS = {a['slug'] for arts in common.ARTICLE_SRC.values() for a in arts}
 
 
 if __name__ == '__main__':

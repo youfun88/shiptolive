@@ -18,8 +18,8 @@ def il(label, u):
 
 
 def live(lang, path):
-    """Live page we are not rebuilding (article, demo, guide). path is the zh path; en gets the /en prefix."""
-    return path if lang == 'zh' else '/en' + path
+    """Live path (article, demo, guide). path is the zh path; en gets the /en prefix. Articles go to their preview copy (common.preview)."""
+    return preview(path if lang == 'zh' else '/en' + path)
 
 
 def faq_items(items, open_first=True):

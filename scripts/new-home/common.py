@@ -21,7 +21,8 @@ LANGS = ('zh', 'en')
 
 # ---------------------------------------------------------------- routes
 # Every internal link goes through href(lang, key). Keys in NEW are preview pages (/new/... and /en/new/...);
-# keys in LIVE stay on the existing live pages. A page module's SLUG must be a key in NEW.
+# keys in LIVE are live paths: they stay on the live page unless the preview has a copy (articles, see preview() below),
+# then href() returns the copy. A page module's SLUG must be a key in NEW.
 NEW = {
     'home': '', 'software': 'software/', 'website': 'website/', 'crm': 'crm/', 'system-integration': 'system-integration/',
     'ai-solutions': 'ai-solutions/', 'seo-aeo-geo': 'seo-aeo-geo/', 'ai-visibility-engine': 'ai-visibility-engine/',
@@ -29,9 +30,50 @@ NEW = {
 }
 LIVE = {
     'privacy': '/privacy/', 'line-ai': '/line-ai/', 'facebook-ai': '/facebook-ai/',
-    'instagram-ai': '/instagram-ai/', 'qa-writing': '/line-ai/qa-writing/', 'web-design-company': '/website/web-design-company/',
+    'instagram-ai': '/instagram-ai/', 'geo-guide': '/geo-guide/', 'qa-writing': '/line-ai/qa-writing/', 'web-design-company': '/website/web-design-company/',
     'page-design': '/website/page-design/', 'what-is-ai-seo': '/ai-search/what-is-ai-seo/',
 }
+
+
+# Articles: every page written by scripts/v2/articles.py (AI SEO guides under /ai-search/, LINE AI guides under /line-ai/,
+# website guides under /website/) has a preview copy at the same path under /new/ (articles.py here builds them).
+# The list is read from the v2 article sources, so a new article gets a preview copy and the links follow on the next build.
+def _load_v2_articles():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('v2_articles', HERE.parent / 'v2' / 'articles.py')
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+V2A = _load_v2_articles()
+ARTICLE_SRC = {lang: sorted((V2A.parse(f) for f in (HERE.parent / 'v2' / 'bodies' / lang / 'articles').glob('*.html')),
+                            key=lambda a: (a['order'], a['slug'])) for lang in ('zh', 'en')}
+ARTICLE_PATHS = {V2A.url_of(a, lang) for lang, arts in ARTICLE_SRC.items() for a in arts if not a['draft']}  # live paths
+LIVE_HUBS = {'/ai-search/': 'ai-search', '/en/ai-search/': 'ai-search'}  # live article hubs -> preview hub route
+
+
+def preview(u):
+    """Live internal URL -> its preview copy (/new/... or /en/new/...) when the preview has that page, else unchanged.
+    '/ai-search/geo-cost/#price' -> '/new/ai-search/geo-cost/#price'; '/line-ai/' and '/privacy/' stay live.
+    At cutover this becomes the identity and the same links point at the real paths."""
+    if not u.startswith('/') or u.startswith('//') or re.match(r'/(en/)?new/', u) or u.startswith('/assets/'):
+        return u
+    m = re.match(r'([^#?]*)(.*)', u)
+    path, rest = m.group(1), m.group(2)
+    lang = 'en' if path == '/en' or path.startswith('/en/') else 'zh'
+    bare = path[3:] if lang == 'en' else path  # '/ai-search/geo-cost/'
+    pre = '' if lang == 'zh' else '/en'
+    if bare in ('', '/'):
+        return href(lang, 'home') + rest
+    if path in LIVE_HUBS:
+        return href(lang, LIVE_HUBS[path]) + rest
+    if path in ARTICLE_PATHS:
+        return f'{pre}/new{bare}' + rest
+    key = next((k for k, v in NEW.items() if v and '/' + v == bare), None)
+    if key:
+        return href(lang, key) + rest
+    return u
 
 
 def href(lang, key, anchor=''):
@@ -42,17 +84,17 @@ def href(lang, key, anchor=''):
     if key in NEW:
         u = f'{pre}/new/{NEW[key]}'
     elif key in LIVE:
-        u = pre + LIVE[key]
+        u = preview(pre + LIVE[key])  # article keys (qa-writing, page-design...) resolve to their /new/ copy
     else:
         raise KeyError(f'unknown route key {key!r}; add it to NEW or LIVE in common.py')
     return u + (f'#{anchor}' if anchor else '')
 
 
 def url(lang, v):
-    """Content-friendly link: '@key' or '@key#anchor' -> href(lang, key, anchor); '#x', 'https://...' returned as is.
-    Use '@key' in page content dicts so links follow the route map."""
+    """Content-friendly link: '@key' or '@key#anchor' -> href(lang, key, anchor); '#x', 'https://...' returned as is;
+    a live path ('/ai-search/geo-cost/') goes through preview(). Use '@key' in page content dicts so links follow the route map."""
     if not v.startswith('@'):
-        return v
+        return preview(v)
     k, _, a = v[1:].partition('#')
     return href(lang, k, a)
 
@@ -63,6 +105,10 @@ CARET = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3
 ARR = '<span class="arr" aria-hidden="true">→</span>'
 CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 LINE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11.1c0 4 3.6 7.4 8.4 8 .3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.5-1.6 2.2-3.2 2.2-4.9C22 6.6 17.5 3 12 3zM8.3 13.4H6.3c-.3 0-.5-.2-.5-.5V9c0-.3.2-.5.5-.5s.5.2.5.5v3.4h1.5c.3 0 .5.2.5.5s-.2.5-.5.5zm2.1-.5c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm4.8 0c0 .2-.1.4-.3.5h-.2c-.2 0-.3-.1-.4-.2l-2-2.7v2.4c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9c0-.2.1-.4.3-.5h.2c.2 0 .3.1.4.2l2 2.7V9c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm3.2-2.5c.3 0 .5.2.5.5s-.2.5-.5.5h-1.5v.9h1.5c.3 0 .5.2.5.5s-.2.5-.5.5h-2c-.3 0-.5-.2-.5-.5V9c0-.3.2-.5.5-.5h2c.3 0 .5.2.5.5s-.2.5-.5.5h-1.5v.9h1.5z"/></svg>'
+
+FB_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg>'
+IG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7.2A4.8 4.8 0 1 0 12 16.8 4.8 4.8 0 0 0 12 7.2zm0 7.9a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2zM17 5.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM21 7.9c-.1-1.5-.4-2.9-1.5-4S17.1 2.5 15.6 2.4C14.1 2.3 9.9 2.3 8.4 2.4 6.9 2.5 5.5 2.8 4.4 3.9S3 6.4 2.9 7.9c-.1 1.5-.1 5.7 0 7.2.1 1.5.4 2.9 1.5 4s2.5 1.4 4 1.5c1.5.1 5.7.1 7.2 0 1.5-.1 2.9-.4 4-1.5s1.4-2.5 1.5-4c.1-1.5.1-5.7 0-7.2zm-2 9.4a3.1 3.1 0 0 1-1.7 1.7c-1.2.5-4.1.4-5.3.4s-4.1.1-5.3-.4A3.1 3.1 0 0 1 5 17.3c-.5-1.2-.4-4.1-.4-5.3s-.1-4.1.4-5.3A3.1 3.1 0 0 1 6.7 5c1.2-.5 4.1-.4 5.3-.4s4.1-.1 5.3.4A3.1 3.1 0 0 1 19 6.7c.5 1.2.4 4.1.4 5.3s.1 4.1-.4 5.3z"/></svg>'
+LI_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm7 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5z"/></svg>'
 
 
 def ico(d):
@@ -159,6 +205,9 @@ NAV = {
   f_company='夏裕科技股份有限公司 Ship to Live', f_lines=['統一編號 90173045', '總部：台北・服務台灣與歐美', '母公司：QY LLC（美國加州聖地牙哥）'],
   motto=['敢想。', '敢作。', '敢創新。'], f_svc='服務與解決方案', f_prod='自主研發產品', f_more='公司', f_contact='聯絡方式',
   f_line='LINE 官方帳號', f_book='預約免費諮詢', f_privacy='隱私權政策', f_lang='English version',
+  f_ai_pages=[('line-ai', 'LINE 官方帳號＋AI 客服'), ('facebook-ai', 'Facebook 粉專＋AI 客服'), ('instagram-ai', 'Instagram＋AI 客服')],
+  f_card='電子名片', f_card_url='https://admin.shiptolive.com/card', f_hatchy='養成蛋 Hatchy（beta）', f_skills='Claude 技能商店',
+  f_guide='AI SEO 指南', f_social='社群帳號', f_rush=None,
   fab='加 LINE 好友，用 LINE 聯絡我們', demo='示意資料', colon='：', new_tab='（開新分頁）',
  ),
  'en': dict(
@@ -170,6 +219,9 @@ NAV = {
   f_company='Ship to Live (夏裕科技股份有限公司)', f_lines=['Taiwan tax ID 90173045', 'Headquartered in Taipei, serving Taiwan, Europe and North America', 'Parent company: QY LLC, San Diego, California'],
   motto=['Dare to think.', 'Dare to build.', 'Dare to innovate.'], f_svc='Services & Solutions', f_prod='Our Products', f_more='Company', f_contact='Contact',
   f_line='LINE Official Account', f_book='Book a free consultation', f_privacy='Privacy policy', f_lang='中文版',
+  f_ai_pages=[('line-ai', 'LINE AI customer service'), ('facebook-ai', 'Facebook Page AI customer service'), ('instagram-ai', 'Instagram AI customer service')],
+  f_card='Business card', f_card_url='https://admin.shiptolive.com/card?lang=en', f_hatchy='Hatchy (kids app, beta)', f_skills='Claude skills shop (Chinese)',
+  f_guide='AI search optimization guide', f_social='Social media', f_rush=('As seen on DesignRush', 'https://www.designrush.com/agency/search-engine-optimization'),
   fab='Add us on LINE to chat', demo='Sample data', colon=': ', new_tab=' (opens in a new tab)',
  ),
 }
@@ -287,16 +339,21 @@ def footer(lang, other_path):
     t, zh = NAV[lang], lang == 'zh'
     engine, products, cases, ins, about = (href(lang, k) for k in ('ai-visibility-engine', 'products', 'case-studies', 'ai-search', 'about'))
     contact, check = href(lang, 'contact'), href(lang, 'ai-visibility-engine', 'check')
-    fsvc = ''.join(f'<a href="{href(lang, k)}">{n}</a>' for k, _, n, _, _, _ in SERVICES[lang])
+    ai_sub = ''.join(f'<a class="fsub" href="{href(lang, k)}">{n}</a>' for k, n in t['f_ai_pages'])  # live AI service pages, under AI 應用與智慧客服
+    fsvc = ''.join(f'<a href="{href(lang, k)}">{n}</a>' + (ai_sub if k == 'ai-solutions' else '') for k, _, n, _, _, _ in SERVICES[lang])
+    rush = f'<a href="{t["f_rush"][1]}" target="_blank" rel="noopener">{t["f_rush"][0]}</a>' if t['f_rush'] else ''  # en only, required by the DesignRush listing
+    soc = (f'<span class="soc" role="group" aria-label="{t["f_social"]}"><a href="{FB_URL}" target="_blank" rel="noopener me" aria-label="Facebook">{FB_ICON}</a>'
+           f'<a href="{IG_URL}" target="_blank" rel="noopener me" aria-label="Instagram">{IG_ICON}</a>'
+           f'<a href="{LI_URL}" target="_blank" rel="noopener me" aria-label="LinkedIn">{LI_ICON}</a></span>')
     motto = ('' if zh else ' ').join(f'<span>{m}</span>' for m in t['motto'])
     return f'''<footer class="foot">
   <div class="wrap">
     <div class="cols">
       <div><span class="fb">{MARK}<span>{t['brand']}</span></span><br>{t['f_company']}<br>{'<br>'.join(t['f_lines'])}<p class="motto">{motto}</p></div>
       <nav aria-label="{t['f_svc']}"><b class="h">{t['f_svc']}</b>{fsvc}</nav>
-      <nav aria-label="{t['f_prod']}"><b class="h">{t['f_prod']}</b><a href="{engine}">{t['p_engine']}</a><a href="{TALLY_URL}" target="_blank" rel="noopener">Tally</a><a href="{TADAPOP_URL}" target="_blank" rel="noopener">Tadapop</a><a href="{products}">{t['p_all']}</a></nav>
-      <nav aria-label="{t['f_more']}"><b class="h">{t['f_more']}</b><a href="{cases}">{t['n_case']}</a><a href="{ins}">{t['n_ins']}</a><a href="{about}">{t['n_about']}</a><a href="{href(lang, 'privacy')}">{t['f_privacy']}</a></nav>
-      <div class="cl"><b class="h">{t['f_contact']}</b><a href="mailto:yufan@shiptolive.com">yufan@shiptolive.com</a><a href="{LINE_URL}" target="_blank" rel="noopener">{t['f_line']} @shiptolive</a><a href="{contact}">{t['n_contact']}</a><a href="{CAL}" target="_blank" rel="noopener">{t['f_book']}</a><a href="{check}">{t['check']}</a></div>
+      <nav aria-label="{t['f_prod']}"><b class="h">{t['f_prod']}</b><a href="{engine}">{t['p_engine']}</a><a href="{TALLY_URL}" target="_blank" rel="noopener">Tally</a><a href="{TADAPOP_URL}" target="_blank" rel="noopener">Tadapop</a><a href="https://admin.shiptolive.com/hatchy" rel="nofollow noopener">{t['f_hatchy']}</a><a href="https://admin.shiptolive.com/skills" target="_blank" rel="noopener">{t['f_skills']}</a><a href="{products}">{t['p_all']}</a></nav>
+      <nav aria-label="{t['f_more']}"><b class="h">{t['f_more']}</b><a href="{cases}">{t['n_case']}</a><a href="{ins}">{t['n_ins']}</a><a href="{href(lang, 'geo-guide')}">{t['f_guide']}</a><a href="{about}">{t['n_about']}</a><a href="{href(lang, 'privacy')}">{t['f_privacy']}</a>{rush}</nav>
+      <div class="cl"><b class="h">{t['f_contact']}</b><a href="mailto:yufan@shiptolive.com">yufan@shiptolive.com</a><a href="{LINE_URL}" target="_blank" rel="noopener">{t['f_line']} @shiptolive</a><a href="{contact}">{t['n_contact']}</a><a href="{CAL}" target="_blank" rel="noopener">{t['f_book']}</a><a href="{t['f_card_url']}">{t['f_card']}</a><a href="{check}">{t['check']}</a>{soc}</div>
     </div>
     <div class="legal"><span>© 2026 {t['f_company']}</span><a href="{other_path}" lang="{t['other_lang']}">{t['f_lang']}</a></div>
   </div>
