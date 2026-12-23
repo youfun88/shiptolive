@@ -116,9 +116,10 @@ T = {
 }
 
 SVC_VIS = [('tadapop-admin', 640, 400), ('azw', 640, 400), V_CRM, V_INT, V_AI, ('eng-trend-sm', 630, 240)]
-LOGOS = [('jeanify', 299, 132, 54, 'Jeanify (Jean Riley, San Diego Realtor)'), ('tiva', 576, 132, 46, '台灣智匯願景協會 TIVA'),
-         ('realgifts', 651, 107, 30, 'RealGifts'), ('shx', 353, 132, 44, 'SHX 夏裕企業顧問'),
-         ('giftme', 442, 132, 36, 'gift.me'), ('stupid', 350, 132, 46, '笨蛋工作室 Stupid Particle')]
+LOGOS = [('jeanify', 299, 132, 54, 'Jeanify (Jean Riley, San Diego Realtor)'), ('talentsmart', 1112, 132, 26, 'TalentSmartEQ'),
+         ('tiva', 576, 132, 46, '台灣智匯願景協會 TIVA'), ('realgifts', 651, 107, 30, 'RealGifts'), ('leadx', 509, 108, 24, 'LEADx'),
+         ('shx', 353, 132, 44, 'SHX 夏裕企業顧問'), ('giftme', 442, 132, 36, 'gift.me'), ('tb', 952, 132, 38, 'Travis Bradberry'),
+         ('stupid', 350, 132, 46, '笨蛋工作室 Stupid Particle')]
 
 
 def render(lang):
@@ -233,12 +234,14 @@ def render(lang):
         cs += (f'<li><a class="case" href="{hr}"{ext(hr)}><div class="vis">{img(src, *wh, alt, srcset=srcset, sizes="(max-width: 767px) 92vw, 640px" if srcset else None)}{tag}</div>'
                f'<div class="body"><span class="cat">{cat}</span><h3>{n}</h3><p>{d}</p><span class="go">{go} {ARR}</span></div></a></li>')
     logos = ''.join(f'<li><img src="{IMG}/clients/{k}.webp" width="{w}" height="{h}" style="--h:{hh}px" alt="{a}" loading="lazy" decoding="async"></li>' for k, w, h, hh, a in LOGOS)
+    # Second copy for the seamless left-scrolling loop (2026-12-23, Yufan): hidden from screen readers.
+    logos_dup = ''.join(f'<li aria-hidden="true"><img src="{IMG}/clients/{k}.webp" width="{w}" height="{h}" style="--h:{hh}px" alt="" loading="lazy" decoding="async"></li>' for k, w, h, hh, a in LOGOS)
     s05 = f'''<section class="sec" id="work" aria-labelledby="work-h">
   <div class="wrap">
     <div class="sec-head rv"><h2 class="h2" id="work-h">{t['w_h2']}</h2><p class="lede">{t['w_lede']}</p></div>
     <ul class="work-grid">{cs}</ul>
     <div class="sec-foot"><a class="btn btn-ghost" href="{cases_href}">{t['w_cta']} {ARR}</a></div>
-    <div class="logos"><p id="logos-h">{t['logos_lab']}</p><ul aria-labelledby="logos-h">{logos}</ul></div>
+    <div class="logos"><p id="logos-h">{t['logos_lab']}</p><div class="logos-mq"><ul aria-labelledby="logos-h">{logos}{logos_dup}</ul></div></div>
   </div>
 </section>'''
 
