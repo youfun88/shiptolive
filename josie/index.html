@@ -46,6 +46,7 @@
   .choice:disabled { cursor: default; color: var(--ink); }
   .choice[aria-pressed="true"] { border-color: var(--accent); background: #eaf1fa; }
   .choice.test b { display: block; }
+  .added { display: block; color: var(--muted); font-size: 14px; }
   .status { display: inline-block; margin-top: 4px; padding: 1px 9px; border-radius: 999px; font-size: 14px; font-weight: 600; }
   .status.new { color: var(--muted); background: #eef0f3; }
   .status.going { color: var(--accent); background: #e8f0fa; }
@@ -80,6 +81,8 @@
   .mapm { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -6px 0 16px; padding: 12px; background: #f2f6fc; border-radius: 10px; font-size: 16px; }
   .mapm .stop { padding: 6px 10px; background: #fff; border: 2px solid var(--accent); border-radius: 8px; font-weight: 600; }
   .mapm .dist { color: var(--muted); white-space: nowrap; }
+  .pic { margin: -6px 0 16px; text-align: center; }
+  .pic svg { width: 100%; height: auto; }
   .barm { margin: -6px 0 16px; font-size: 15px; }
   .barm .tot { text-align: center; font-weight: 700; border-bottom: 2px solid var(--ink); margin: 0 0 6px; padding-bottom: 2px; }
   .barm .row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
@@ -88,7 +91,7 @@
   .barm .seg { min-height: 34px; display: flex; align-items: center; justify-content: center; background: #cfdcec; border: 1px solid #8aa2bf; font-weight: 600; white-space: nowrap; overflow: hidden; }
   .barm .seg.b { background: #a9bfdb; }
   .barm .seg.c { background: #8aa2bf; color: #fff; }
-  .barm .seg.q { background: #fff3cf; border-color: #e0a526; }
+  .barm .seg.q { margin: 0; font-size: inherit; background: #fff3cf; border-color: #e0a526; }
   .barm .seg.gap { background: transparent; border: 2px dashed #e0a526; }
   .field {
     width: 100%; font: inherit; font-size: 20px; padding: 12px 14px; color: var(--ink); background: #fff;
@@ -1691,6 +1694,161 @@ var M_PARTS = [
   ] }
 ];
 
+/* ---------- Math Chapters 4–6: bar models, length, mass ---------- */
+// All problems are our own, on the topics of Math in Focus 2A Chapters 4 (bar models), 5 (length) and 6 (mass).
+// Pictures: bar = bar model, dial = kitchen scale, ruler = object on a ruler, bal = balance.
+function one(whole, a, b) { return bars(whole, [{ segs: [a, b] }]); }
+function cmp(big, small, gap) { return bars('', [{ name: big[0], segs: [[big[1], big[2], big[3]]] }, { name: small[0], segs: [[small[1], small[2], small[3]], [big[1] - small[1], gap, 'gap']] }]); }
+function dial(value, max, step, minor, unit) { return { value: value, max: max, step: step, minor: minor, unit: unit }; }
+var M4_PARTS = [
+  { title: 'Part 1. Parts and whole', items: [
+    N('Ms. Lee has 46 red pencils and 38 blue pencils. How many pencils does she have in all?', 84, 'pencils', { bar: one('? pencils', [46, '46'], [38, '38', 'b']), tip: 'We know both parts. Part + part = whole: 46 + 38 = 84.' }),
+    N('There are 92 children at camp. 47 are girls. How many are boys?', 45, 'boys', { bar: one('92 children', [47, '47 girls'], [45, '? boys', 'q']), tip: 'Whole − part = other part: 92 − 47 = 45.' }),
+    N('A farmer has 235 hens and 148 ducks. How many birds does the farmer have in all?', 383, 'birds', { bar: one('? birds', [235, '235 hens'], [148, '148 ducks', 'b']), tip: '235 + 148 = 383.' }),
+    N('A library got 310 new books. 125 are picture books. The rest are chapter books. How many are chapter books?', 185, 'books', { bar: one('310 books', [125, '125', 'b'], [185, '?', 'q']), tip: '“The rest” is the other part: 310 − 125 = 185.' }),
+    P('A box has 60 beads. 24 are gold and the rest are silver. Which number goes on top of the bar model, for the WHOLE bar?', ['60', '24', '36'], '60', { tip: 'The whole is all the beads: 60. Gold and silver are the two parts.' }),
+    P('A box has 60 beads. 24 are gold and the rest are silver. Which number sentence finds the silver beads?', OPS(60, 24), '60 − 24', { tip: 'Whole − part = other part: 60 − 24 = 36.' })
+  ] },
+  { title: 'Part 2. Adding on and taking away', items: [
+    N('Nina had 57 stickers. Her aunt gave her 26 more. How many stickers does she have now?', 83, 'stickers', { bar: one('? stickers', [57, '57'], [26, '26 more', 'b']), tip: 'She got more, so add on: 57 + 26 = 83.' }),
+    N('A baker made 120 muffins. He sold 75 of them. How many muffins are left?', 45, 'muffins', { bar: one('120 muffins', [75, '75 sold', 'b'], [45, '? left', 'q']), tip: 'Sold = taken away: 120 − 75 = 45.' }),
+    N('There were 164 people on a train. 58 more people got on. How many people are on the train now?', 222, 'people', { bar: one('? people', [164, '164'], [58, '58 more', 'b']), tip: 'More people got on, so add: 164 + 58 = 222.' }),
+    N('Owen had 90 marbles. He gave some to his cousin. Now he has 52. How many did he give away?', 38, 'marbles', { bar: one('90 marbles', [52, '52 now'], [38, '? gave', 'q']), tip: 'He started with 90 (the whole). 52 is the part he kept: 90 − 52 = 38.' }),
+    N('Lena had some shells. She found 15 more. Now she has 63. How many shells did she have at first?', 48, 'shells', { bar: one('63 shells', [48, '? at first', 'q'], [15, '15', 'b']), tip: '63 is the whole. Take away the 15 she found: 63 − 15 = 48. The word “more” does not always mean add!' }),
+    P('Lena had some shells. She found 15 more. Now she has 63. Which number sentence finds how many she had at first?', OPS(63, 15), '63 − 15', { tip: '63 is the whole and 15 is one part. Whole − part = other part.' })
+  ] },
+  { title: 'Part 3. Comparing: more than, fewer than', items: [
+    N('Ella read 34 pages. Finn read 52 pages. How many more pages did Finn read than Ella?', 18, 'pages', { bar: cmp(['Finn', 52, '52'], ['Ella', 34, '34', 'b'], '?'), tip: '“How many more” = the difference: 52 − 34 = 18.' }),
+    N('Sara has 65 beads. Tina has 28 more beads than Sara. How many beads does Tina have?', 93, 'beads', { bar: cmp(['Tina', 93, '?', 'q'], ['Sara', 65, '65'], '28'), tip: 'Tina has more, so her bar is longer: 65 + 28 = 93.' }),
+    N('Rob has 80 cards. Joe has 24 fewer cards than Rob. How many cards does Joe have?', 56, 'cards', { bar: cmp(['Rob', 80, '80'], ['Joe', 56, '?', 'q'], '24'), tip: 'Joe has fewer, so his bar is shorter: 80 − 24 = 56.' }),
+    N('Rosa has 71 stamps. Rosa has 19 more stamps than Eli. How many stamps does Eli have?', 52, 'stamps', { bar: cmp(['Rosa', 71, '71'], ['Eli', 52, '?', 'q'], '19'), tip: 'Rosa has more, so Eli has fewer: 71 − 19 = 52. Ask “who has more?” before you add or subtract.' }),
+    N('A blue jar has 145 beans. It has 35 fewer beans than a red jar. How many beans are in the red jar?', 180, 'beans', { bar: cmp(['red', 180, '?', 'q'], ['blue', 145, '145', 'b'], '35'), tip: 'Blue has fewer, so red has more: 145 + 35 = 180.' }),
+    P('Rosa has 71 stamps. Rosa has 19 more stamps than Eli. Whose bar is longer in the bar model?', ['Rosa', 'Eli'], 'Rosa', { tip: 'Rosa has more, so Rosa’s bar is longer.' })
+  ] },
+  { title: 'Part 4. Two-step problems', items: fixAll([
+    N('Mr. Park has 45 apples and 38 oranges. How many pieces of fruit does he have in all?', 83, 'pieces', { ask: 'Problem 1, step 1', bar: one('? fruit', [45, '45'], [38, '38', 'b']), tip: '45 + 38 = 83.' }),
+    N('Mr. Park has 45 apples and 38 oranges. He sells 27 pieces of fruit. How many pieces are left?', 56, 'pieces', { ask: 'Problem 1, step 2', bar: one('83 fruit', [27, '27 sold', 'b'], [56, '? left', 'q']), tip: 'Use your answer from step 1: 83 − 27 = 56.' }),
+    N('Ivy has 36 stickers. Jon has 15 more stickers than Ivy. How many stickers does Jon have?', 51, 'stickers', { ask: 'Problem 2, step 1', bar: cmp(['Jon', 51, '?', 'q'], ['Ivy', 36, '36'], '15'), tip: '36 + 15 = 51.' }),
+    N('Ivy has 36 stickers. Jon has 15 more stickers than Ivy. How many stickers do they have together?', 87, 'stickers', { ask: 'Problem 2, step 2', bar: one('? stickers', [36, 'Ivy 36'], [51, 'Jon 51', 'b']), tip: 'Together = Ivy + Jon: 36 + 51 = 87. (51 is only Jon’s stickers.)' }),
+    N('A bus had 50 people. 18 got off, and then 23 got on. How many people are on the bus now?', 55, 'people', { ask: 'Do both steps', tip: 'Step 1: 50 − 18 = 32. Step 2: 32 + 23 = 55.' }),
+    N('Kate had 100 beads. She used 35 for a necklace and 28 for a bracelet. How many beads are left?', 37, 'beads', { ask: 'Do both steps', bar: bars('100 beads', [{ segs: [[35, '35'], [28, '28', 'b'], [37, '?', 'q']] }]), tip: 'Step 1: 35 + 28 = 63 used. Step 2: 100 − 63 = 37.' }),
+    N('The red team has 64 points. The blue team has 17 fewer points than the red team. How many points do both teams have altogether?', 111, 'points', { ask: 'Do both steps', bar: cmp(['red', 64, '64'], ['blue', 47, '?', 'q'], '17'), tip: 'Step 1: blue has 64 − 17 = 47. Step 2: 64 + 47 = 111.' }),
+    N('A shop had 210 kites. It sold 85 on Saturday and 60 on Sunday. How many kites are left?', 65, 'kites', { ask: 'Do both steps', bar: bars('210 kites', [{ segs: [[85, '85'], [60, '60', 'b'], [65, '?', 'q']] }]), tip: 'Step 1: 85 + 60 = 145 sold. Step 2: 210 − 145 = 65.' })
+  ]) },
+  { title: 'Part 5. Read the bar model, find the mistake', items: [
+    P('Which story matches this bar model?', ['There are 70 fish. 42 are orange. How many are not orange?', 'There are 70 fish. 42 more fish come. How many now?', 'There are 42 fish. 70 more fish come. How many now?'], 'There are 70 fish. 42 are orange. How many are not orange?', { shuffle: true, bar: one('70', [42, '42'], [28, '?', 'q']), tip: '70 is the whole, 42 is a part, and we look for the other part.' }),
+    P('Which story matches this bar model?', ['Ann has 30 coins. Bo has 12 fewer coins than Ann. How many does Bo have?', 'Ann has 30 coins. Bo has 12 more coins than Ann. How many does Bo have?', 'Ann has 30 coins and Bo has 12 coins. How many in all?'], 'Ann has 30 coins. Bo has 12 fewer coins than Ann. How many does Bo have?', { shuffle: true, bar: cmp(['Ann', 30, '30'], ['Bo', 18, '?', 'q'], '12'), tip: 'Bo’s bar is shorter than Ann’s by 12, so Bo has 12 fewer.' }),
+    P('Gus has 40 shells. He has 14 more than Pam. Gus wrote 40 + 14 = 54 for Pam. What went wrong?', ['Pam has fewer than Gus, so subtract: 40 − 14 = 26.', 'He should add 14 again.', 'Nothing. 54 is right.'], 'Pam has fewer than Gus, so subtract: 40 − 14 = 26.', { shuffle: true, tip: 'Gus has more, so Pam’s number must be smaller than 40.' }),
+    P('Amy has 25 pens. Ben has 10 more than Amy. How many do they have together? Max wrote 25 + 10 = 35. What did Max forget?', ['The second step: 25 + 35 = 60 together.', 'To subtract 10.', 'Nothing. 35 is right.'], 'The second step: 25 + 35 = 60 together.', { shuffle: true, tip: '35 is only Ben’s pens. Together means Amy + Ben: 25 + 35 = 60.' })
+  ] }
+];
+
+var M5_PARTS = [
+  { title: 'Part 1. Which unit? About how long?', items: [
+    P('About how tall is a door?', ['2 meters', '2 centimeters', '20 meters'], '2 meters', { shuffle: true, tip: 'A meter is about as long as a big step. A door is about 2 of them.' }),
+    P('About how long is a new pencil?', ['7 inches', '7 feet', '7 meters'], '7 inches', { shuffle: true, tip: 'Small things are measured in inches or centimeters.' }),
+    P('Which unit is best for the length of a school hallway?', ['meters', 'centimeters', 'inches'], 'meters', { shuffle: true, tip: 'A hallway is long, so use a long unit: meters (or feet).' }),
+    P('Which unit is best for the length of a paper clip?', ['centimeters', 'meters', 'feet'], 'centimeters', { shuffle: true, tip: 'A paper clip is small, so use a small unit.' }),
+    P('Which is longer?', ['1 meter', '1 foot'], '1 meter', { tip: 'A meter is a little longer than 3 feet.' }),
+    P('Which is longer?', ['1 foot', '1 inch'], '1 foot', { tip: '1 foot is the same as 12 inches.' }),
+    P('Which is longer?', ['1 meter', '1 centimeter'], '1 meter', { tip: '1 meter is the same as 100 centimeters.' }),
+    P('What does “m” stand for in 5 m?', ['meters', 'miles', 'inches'], 'meters', { shuffle: true, tip: 'm = meters, cm = centimeters, ft = feet, in. = inches.' })
+  ] },
+  { title: 'Part 2. Read the ruler', items: [
+    N('How long is the ribbon?', 7, 'cm', { ruler: [0, 7, 10, 'cm'], tip: 'It starts at 0 and ends at 7, so it is 7 cm long.' }),
+    N('How long is the crayon?', 4, 'in.', { ruler: [0, 4, 6, 'in.'], tip: 'It starts at 0 and ends at 4, so it is 4 in. long.' }),
+    N('How long is the ribbon? Look where it starts!', 6, 'cm', { ruler: [2, 8, 10, 'cm'], tip: 'It does not start at 0. End − start: 8 − 2 = 6 cm.' }),
+    N('How long is the stick? Look where it starts!', 9, 'cm', { ruler: [3, 12, 14, 'cm'], tip: 'End − start: 12 − 3 = 9 cm.' }),
+    N('How long is the crayon? Look where it starts!', 4, 'in.', { ruler: [1, 5, 6, 'in.'], tip: 'End − start: 5 − 1 = 4 in.' })
+  ] },
+  { title: 'Part 3. Compare and order', items: [
+    P('Rope A is 12 m. Rope B is 9 m. Rope C is 15 m. Which rope is the longest?', ['Rope A', 'Rope B', 'Rope C'], 'Rope C', { tip: '15 is the greatest number, so Rope C is the longest.' }),
+    P('Rope A is 12 m. Rope B is 9 m. Rope C is 15 m. Put them in order from shortest to longest.', ['B, A, C', 'C, A, B', 'A, B, C'], 'B, A, C', { shuffle: true, tip: '9, 12, 15: that is B, A, C.' }),
+    N('Rope A is 12 m. Rope C is 15 m. How much longer is Rope C than Rope A?', 3, 'm', { bar: cmp(['Rope C', 15, '15 m'], ['Rope A', 12, '12 m', 'b'], '?'), tip: 'The difference: 15 − 12 = 3 m.' }),
+    N('A bench is 6 ft long. A wall is 21 ft long. How much shorter is the bench?', 15, 'ft', { tip: '21 − 6 = 15 ft.' }),
+    P('A shelf is 3 feet long. A box is 3 meters long. Which is longer?', ['the box', 'the shelf', 'They are the same.'], 'the box', { tip: 'The numbers are the same, but a meter is longer than a foot. Always look at the unit!' }),
+    P('The tree is taller than the shed. The shed is taller than the fence. Which one is the shortest?', ['the fence', 'the shed', 'the tree'], 'the fence', { shuffle: true, tip: 'Tree > shed > fence. The fence is the shortest.' })
+  ] },
+  { title: 'Part 4. Add and subtract lengths', items: [
+    N('A red string is 28 m long. A white string is 35 m long. How long are they together?', 63, 'm', { bar: one('? m', [28, '28 m'], [35, '35 m', 'b']), tip: '28 + 35 = 63 m.' }),
+    N('A rope is 80 m long. Dad cuts off 34 m. How long is the rope now?', 46, 'm', { bar: one('80 m', [34, '34 m cut', 'b'], [46, '? m', 'q']), tip: '80 − 34 = 46 m.' }),
+    N('A garden has 4 sides. Each side is 5 m long. How far is it all the way around?', 20, 'm', { tip: '5 + 5 + 5 + 5 = 20 m.' }),
+    N('A pool is 75 ft long. Ava swam 48 ft and stopped. How much farther is it to the other end?', 27, 'ft', { bar: one('75 ft', [48, '48 ft'], [27, '? ft', 'q']), tip: '75 − 48 = 27 ft.' }),
+    N('The green path is 130 m long. It is 45 m longer than the brown path. How long is the brown path?', 85, 'm', { bar: cmp(['green', 130, '130 m'], ['brown', 85, '? m', 'q'], '45 m'), tip: 'Green is longer, so brown is shorter: 130 − 45 = 85 m.' }),
+    N('A truck is 18 ft long. A bus is 22 ft longer than the truck. How long is the bus?', 40, 'ft', { tip: 'The bus is longer: 18 + 22 = 40 ft.' })
+  ] },
+  { title: 'Part 5. Two-step length problems', items: fixAll([
+    N('Mom has 90 m of ribbon. She uses 25 m on Monday and 38 m on Tuesday. How much ribbon does she use in all?', 63, 'm', { ask: 'Step 1', bar: bars('90 m', [{ segs: [[25, '25 m'], [38, '38 m', 'b'], [27, '', 'q']] }]), tip: '25 + 38 = 63 m.' }),
+    N('How much ribbon is left?', 27, 'm', { ask: 'Step 2', bar: bars('90 m', [{ segs: [[25, '25 m'], [38, '38 m', 'b'], [27, '? m', 'q']] }]), tip: '90 − 63 = 27 m.' }),
+    N('Path A is 40 m long. Path B is 16 m shorter than Path A. How long are both paths together?', 64, 'm', { ask: 'Do both steps', tip: 'Step 1: Path B is 40 − 16 = 24 m. Step 2: 40 + 24 = 64 m.' }),
+    N('Leo ran 150 ft, rested, and ran 125 ft more. The track is 300 ft long. How much farther must he run to finish?', 25, 'ft', { ask: 'Do both steps', tip: 'Step 1: 150 + 125 = 275 ft. Step 2: 300 − 275 = 25 ft.' })
+  ]) }
+];
+
+var M6_PARTS = [
+  { title: 'Part 1. Kilograms or grams?', items: [
+    P('Which unit is best for the mass of a big dog?', ['kilograms', 'grams'], 'kilograms', { tip: 'Heavy things are measured in kilograms (kg).' }),
+    P('Which unit is best for the mass of a grape?', ['grams', 'kilograms'], 'grams', { tip: 'Light things are measured in grams (g).' }),
+    P('Which one has a mass of about 1 gram?', ['a paper clip', 'a chair', 'a watermelon'], 'a paper clip', { shuffle: true, tip: 'One gram is very light, like a paper clip.' }),
+    P('Which one has a mass of about 1 kilogram?', ['a big bottle of water', 'a feather', 'a car'], 'a big bottle of water', { shuffle: true, tip: 'A 1-liter bottle of water is about 1 kg.' }),
+    P('About how heavy is an apple?', ['200 grams', '200 kilograms', '2 grams'], '200 grams', { shuffle: true, tip: '200 kg would be heavier than two grown-ups!' }),
+    P('Which is heavier?', ['1 kg', '1 g'], '1 kg', { tip: '1 kg is the same as 1,000 g.' }),
+    P('What does the word [[mass]] tell you?', ['how heavy something is', 'how long something is', 'how many things there are'], 'how heavy something is', { shuffle: true, tip: 'Mass tells how heavy. Length tells how long.' })
+  ] },
+  { title: 'Part 2. Read the scale', items: [
+    N('What is the mass of the bag of rice?', 3, 'kg', { dial: dial(3, 5, 1, 1, 'kg'), tip: 'The needle points to 3, so it is 3 kg.' }),
+    N('What is the mass of the pumpkin?', 7, 'kg', { dial: dial(7, 10, 1, 1, 'kg'), tip: 'The needle points to 7, so it is 7 kg.' }),
+    N('What is the mass of the orange?', 200, 'g', { dial: dial(200, 1000, 100, 100, 'g'), tip: 'The needle points to 200, so it is 200 g.' }),
+    N('What is the mass of the box of tea? Look at the small marks.', 350, 'g', { dial: dial(350, 1000, 100, 50, 'g'), tip: 'The needle is halfway between 300 and 400. Each small mark is 50 g: 300 + 50 = 350 g.' }),
+    N('What is the mass of the potatoes? Look at the small marks.', 750, 'g', { dial: dial(750, 1000, 100, 50, 'g'), tip: 'Halfway between 700 and 800: 700 + 50 = 750 g.' }),
+    N('What is the mass of the bread? Look at the small marks.', 240, 'g', { dial: dial(240, 500, 100, 20, 'g'), tip: 'There are 5 small spaces between 200 and 300, so each one is 20 g. Two marks after 200: 200 + 20 + 20 = 240 g.' }),
+    N('What is the mass of the cheese? Look at the small marks.', 380, 'g', { dial: dial(380, 500, 100, 20, 'g'), tip: 'Each small mark is 20 g. One mark before 400: 400 − 20 = 380 g.' })
+  ] },
+  { title: 'Part 3. Compare and order', items: [
+    P('Which one is heavier?', ['the book', 'the cup'], 'the book', { bal: ['book', 'cup', 1], tip: 'The heavier side goes down. The book is lower, so it is heavier.' }),
+    P('Which one is lighter?', ['the ball', 'the shoe'], 'the ball', { bal: ['ball', 'shoe', -1], tip: 'The lighter side goes up. The ball is higher, so it is lighter.' }),
+    P('What does this balance tell you?', ['The toy and the block have the same mass.', 'The toy is heavier.', 'The block is heavier.'], 'The toy and the block have the same mass.', { shuffle: true, bal: ['toy', 'block', 0], tip: 'Both sides are level, so the masses are the same.' }),
+    P('A melon is 3 kg. A turkey is 6 kg. A bag of flour is 2 kg. Put them in order from lightest to heaviest.', ['flour, melon, turkey', 'turkey, melon, flour', 'melon, flour, turkey'], 'flour, melon, turkey', { shuffle: true, tip: '2 kg, 3 kg, 6 kg.' }),
+    N('A lemon is 120 g. A tomato is 95 g. How much heavier is the lemon?', 25, 'g', { bar: cmp(['lemon', 120, '120 g'], ['tomato', 95, '95 g', 'b'], '?'), tip: 'The difference: 120 − 95 = 25 g.' }),
+    P('A bag of nuts is 900 g. A bag of beans is 2 kg. Which is heavier?', ['the beans', 'the nuts'], 'the beans', { tip: '900 is a bigger number, but look at the unit! 2 kg = 2,000 g, and that is more than 900 g.' })
+  ] },
+  { title: 'Part 4. Add and subtract mass', items: [
+    N('A bag of apples is 350 g. A bag of plums is 280 g. What is their total mass?', 630, 'g', { bar: one('? g', [350, '350 g'], [280, '280 g', 'b']), tip: 'Total = add: 350 + 280 = 630 g.' }),
+    N('A sack had 50 kg of rice. The cook used 18 kg. How much rice is left?', 32, 'kg', { bar: one('50 kg', [18, '18 kg', 'b'], [32, '? kg', 'q']), tip: '50 − 18 = 32 kg.' }),
+    N('A bowl with grapes is 640 g. The empty bowl is 250 g. What is the mass of the grapes?', 390, 'g', { bar: one('640 g', [250, 'bowl 250', 'b'], [390, 'grapes ?', 'q']), tip: 'Bowl + grapes = 640. Take away the bowl: 640 − 250 = 390 g.' }),
+    N('Tom is 31 kg. His dad is 47 kg heavier than Tom. What is his dad’s mass?', 78, 'kg', { bar: cmp(['Dad', 78, '? kg', 'q'], ['Tom', 31, '31 kg'], '47 kg'), tip: 'Dad is heavier, so add: 31 + 47 = 78 kg.' }),
+    N('A big dog is 42 kg. It is 15 kg heavier than a small dog. What is the mass of the small dog?', 27, 'kg', { bar: cmp(['big', 42, '42 kg'], ['small', 27, '? kg', 'q'], '15 kg'), tip: 'The big dog is heavier, so the small dog is less: 42 − 15 = 27 kg.' }),
+    P('A pear is 160 g. A kiwi is 75 g lighter than the pear. Which number sentence finds the mass of the kiwi?', OPS(160, 75), '160 − 75', { tip: 'The kiwi is lighter, so its number is smaller: 160 − 75 = 85 g.' })
+  ] },
+  { title: 'Part 5. Two-step mass problems', items: fixAll([
+    N('Box A is 24 kg. Box B is 9 kg lighter than Box A. What is the mass of Box B?', 15, 'kg', { ask: 'Step 1', bar: cmp(['Box A', 24, '24 kg'], ['Box B', 15, '? kg', 'q'], '9 kg'), tip: '24 − 9 = 15 kg.' }),
+    N('What is the total mass of Box A and Box B?', 39, 'kg', { ask: 'Step 2', bar: one('? kg', [24, 'A 24 kg'], [15, 'B ?', 'b']), tip: '24 + 15 = 39 kg.' }),
+    N('A baker has 900 g of flour. She uses 350 g for bread and 200 g for cookies. How much flour is left?', 350, 'g', { ask: 'Do both steps', bar: bars('900 g', [{ segs: [[350, '350 g'], [200, '200 g', 'b'], [350, '? g', 'q']] }]), tip: 'Step 1: 350 + 200 = 550 g used. Step 2: 900 − 550 = 350 g.' }),
+    N('A basket has 260 g of cherries. Mom adds 180 g more. Then we eat 150 g. How many grams of cherries are in the basket now?', 290, 'g', { ask: 'Do both steps', tip: 'Step 1: 260 + 180 = 440 g. Step 2: 440 − 150 = 290 g.' })
+  ]) }
+];
+
+var M456_TEST = fixAll([
+  N('There are 85 cars in a parking lot. 39 are white. How many are not white?', 46, 'cars', { ask: 'Chapter 4', tip: '85 − 39 = 46.' }),
+  N('Dan had 128 stamps. He got 54 more. How many stamps does he have now?', 182, 'stamps', { ask: 'Chapter 4', tip: '128 + 54 = 182.' }),
+  N('Hana has 73 buttons. She has 26 more buttons than Yuki. How many buttons does Yuki have?', 47, 'buttons', { ask: 'Chapter 4', tip: 'Hana has more, so Yuki has fewer: 73 − 26 = 47.' }),
+  P('Zoe picked 38 berries. Ian picked 14 fewer than Zoe. Which number sentence finds how many Ian picked?', OPS(38, 14), '38 − 14', { ask: 'Chapter 4', tip: 'Fewer = less, so subtract: 38 − 14 = 24.' }),
+  N('A store had 95 balloons. It sold 40 in the morning and 27 in the afternoon. How many are left?', 28, 'balloons', { ask: 'Chapter 4, two steps', tip: '40 + 27 = 67 sold. 95 − 67 = 28 left.' }),
+  N('Lily has 29 shells. May has 13 more shells than Lily. How many shells do they have altogether?', 71, 'shells', { ask: 'Chapter 4, two steps', tip: 'May: 29 + 13 = 42. Together: 29 + 42 = 71.' }),
+  P('Which unit is best for the length of a soccer field?', ['meters', 'centimeters', 'inches'], 'meters', { ask: 'Chapter 5', shuffle: true, tip: 'A soccer field is very long, so use meters.' }),
+  N('How long is the ribbon?', 8, 'cm', { ask: 'Chapter 5', ruler: [1, 9, 10, 'cm'], tip: 'End − start: 9 − 1 = 8 cm.' }),
+  P('Rope X is 24 ft, Rope Y is 42 ft, and Rope Z is 31 ft. Put them in order from longest to shortest.', ['Y, Z, X', 'X, Z, Y', 'Z, Y, X'], 'Y, Z, X', { ask: 'Chapter 5', shuffle: true, tip: '42, 31, 24: that is Y, Z, X.' }),
+  N('A pine tree is 17 m tall. An oak tree is 8 m shorter. How tall is the oak tree?', 9, 'm', { ask: 'Chapter 5', tip: '17 − 8 = 9 m.' }),
+  N('One fence is 56 ft long. Another is 37 ft long. How long are they together?', 93, 'ft', { ask: 'Chapter 5', tip: '56 + 37 = 93 ft.' }),
+  N('A wire is 70 m long. Dad cuts off 22 m, and then 19 m. How much wire is left?', 29, 'm', { ask: 'Chapter 5, two steps', tip: '22 + 19 = 41 m cut. 70 − 41 = 29 m.' }),
+  P('Which unit is best for the mass of a bicycle?', ['kilograms', 'grams', 'meters'], 'kilograms', { ask: 'Chapter 6', shuffle: true, tip: 'A bicycle is heavy, so use kilograms. Meters are for length.' }),
+  N('What is the mass on the scale?', 450, 'g', { ask: 'Chapter 6', dial: dial(450, 1000, 100, 50, 'g'), tip: 'Halfway between 400 and 500: 450 g.' }),
+  P('Which one is heavier?', ['the lamp', 'the clock'], 'the clock', { ask: 'Chapter 6', bal: ['lamp', 'clock', -1], tip: 'The heavier side goes down.' }),
+  N('A bag of corn is 480 g. A bag of peas is 325 g. How much lighter are the peas?', 155, 'g', { ask: 'Chapter 6', tip: '480 − 325 = 155 g.' }),
+  N('A jar full of honey is 820 g. The empty jar is 300 g. What is the mass of the honey?', 520, 'g', { ask: 'Chapter 6', tip: '820 − 300 = 520 g.' }),
+  N('A goat is 34 kg. A sheep is 18 kg heavier than the goat. What is their total mass?', 86, 'kg', { ask: 'Chapter 6, two steps', tip: 'Sheep: 34 + 18 = 52 kg. Total: 34 + 52 = 86 kg.' })
+]);
+
 /* ---------- Phonics Book Weeks 11–15 (the book pages, then the words in new sentences) ---------- */
 // Each week: the page's sentences with the page's own word box, then new sentences, then read it out loud.
 // Extra questions where she slipped: field/heal (Week 11), often/once/went (Week 14), spotless (Week 14), high (Week 13).
@@ -2035,49 +2193,215 @@ var W15_PARTS = [
   ]) }
 ];
 
+/* ---------- Reading vocabulary book, Lessons 4–7 (pages 11, 13, 15, 17) ---------- */
+// Page sentences first (paper order), then meanings, new sentences, spelling, and her own sentences.
+// rows: word, Chinese, meaning, page sentence, new sentences. writes: word, sample.
+function vocabParts(L) {
+  var words = L.rows.map(function (r) { return r[0]; });
+  function tip(r) { return cap(r[0]) + ': ' + r[2] + '.'; }
+  function byWord(w) { return L.rows.filter(function (r) { return r[0] === w; })[0]; }
+  var out = [
+    { title: 'Part 1. Use the word list (book page)', items: fixAll(dragList(words, L.page.map(function (p) {
+      return [p[0], p[1], null, tip(byWord(p[1]))];
+    }), 'Same as the book page. Drag the word into the sentence.')) },
+    { title: 'Part 2. What does it mean?', items: L.rows.map(function (r) {
+      return P('Which word means “' + r[2] + '”?', words, r[0], { ask: 'Pick the word that matches the meaning.', shuffle: true, tip: tip(r) });
+    }) }
+  ];
+  if (L.again) out.push({ title: 'Part 3. ' + L.again.title, items: L.again.items });
+  function add(title, items) { out.push({ title: 'Part ' + (out.length + 1) + '. ' + title, items: items }); }
+  add('The words in new sentences', dragList(words, [].concat.apply([], L.rows.map(function (r) {
+    return r[3].map(function (q) { return [q, r[0], null, tip(r)]; });
+  })), 'New sentence. Drag the word that fits. (You can also tap it.)'));
+  add('Listen and spell', L.rows.map(function (r) {
+    return { kind: 'type', spell: true, listen: true, a: r[0], zh: r[1], q: r[1], alts: [], ask: 'Tap 🔊, listen, then type the word you hear.' };
+  }));
+  add('Write your own sentences', L.writes.map(function (w) {
+    return W('Write a sentence of your own. Use the word [[' + w[0] + ']].', { end: ['.', '!', '?'], uses: [w[0]], min: 5, sample: w[1] });
+  }));
+  return out;
+}
+function spellPick(rows) {
+  return rows.map(function (r) { return P(r[0], r[1], r[1][0], { shuffle: true, tip: r[2], ask: 'Which one is spelled right?' }); });
+}
+function typeWord(rows) {
+  return rows.map(function (r) { return T(r[0], r[1], { tip: r[2], ask: 'Type the whole word. Check every letter.' }); });
+}
+
+var RV4 = vocabParts({
+  rows: [
+    ['gasp', '倒抽一口氣', 'to take a quick, loud breath because you are surprised', ['The cold water made me ___ when I jumped into the pool.', 'I heard Mom ___ when she saw the huge spider.']],
+    ['frenzy', '瘋狂', 'a time of wild, fast, excited moving', ['The hungry ducks splashed around in a ___ when we threw them corn.', 'Everyone was late, so the whole house was in a ___ this morning.']],
+    ['battleground', '戰場', 'a place where a fight happens', ['After the snowball fight, the snowy field looked like a ___.']],
+    ['feud', '長期爭吵', 'a fight or argument that goes on for a long time', ['The two families had a ___ that lasted for years.', 'The brothers ended their ___ about the top bunk and became friends again.']],
+    ['fuzz', '細絨毛', 'soft, light, fluffy hair', ['The baby chick was covered in yellow ___.']],
+    ['charge', '衝過去', 'to run forward fast', ['The bull put its head down and began to ___ at the farmer.']],
+    ['crept', '悄悄地走', 'moved slowly and quietly', ['The fox ___ up to the henhouse so no one would hear it.']],
+    ['scatter', '四散', 'to go off in many different directions', ['Blow on the dandelion, and its seeds will ___ in the wind.']]
+  ],
+  page: [
+    ['The backyard became a muddy ___ after the two dogs fought over the stick.', 'battleground'],
+    ['The playground turned into a wild ___ when someone dropped a box of free toys.', 'frenzy'],
+    ['The sudden loud noise made the puppy ___ and jump up in surprise.', 'gasp'],
+    ['If you drop your bag of marbles, they will ___ all over the floor.', 'scatter'],
+    ['The sneaky cat ___ into the kitchen without making a single sound.', 'crept'],
+    ['The green tennis ball was completely covered in soft, bright green ___.', 'fuzz'],
+    ['The two birds had a silly ___ over who got to sit on the highest tree branch.', 'feud'],
+    ['The energetic puppy began to ___ across the grass to chase the soccer ball.', 'charge']
+  ],
+  again: { title: 'frenzy and feud (the two to practice again)', items: dragList(['frenzy', 'feud'], [
+    ['The two neighbors have had a ___ about the fence for ten years.', 'feud', null, 'Feud = a long fight between people.'],
+    ['The fish swam in a ___ when the food fell in.', 'frenzy', null, 'Frenzy = wild, fast moving.'],
+    ['The shoppers ran around in a ___ to grab the last toys.', 'frenzy', null, 'Frenzy = wild, fast moving.'],
+    ['Say sorry, and the ___ with your cousin will be over.', 'feud', null, 'Feud = a long fight between people.']
+  ], 'Is it a long fight (feud) or wild, fast moving (frenzy)? Drag the word.').concat(spellPick([
+    ['wild, fast, excited moving', ['frenzy', 'frensy', 'frenzey'], 'f-r-e-n-z-y. It has a z and ends with y.'],
+    ['a long fight', ['feud', 'fued', 'feu'], 'f-e-u-d. The e comes before the u, and do not forget the d.']
+  ])).concat(typeWord([
+    ['The two teams had a f___ that lasted all year.', 'feud', 'f-e-u-d. Do not forget the d at the end.'],
+    ['The puppies ran around in a f___ when Dad came home.', 'frenzy', 'f-r-e-n-z-y.']
+  ])) },
+  writes: [['crept', 'I crept down the stairs to surprise my dad.'], ['feud', 'The two cats had a feud over the soft blanket.'], ['frenzy', 'The kids were in a frenzy when the candy fell.']]
+});
+
+var RV5 = vocabParts({
+  rows: [
+    ['amount', '數量', 'how much of something there is', ['Too much salt is bad. Add only a small ___ to the soup.']],
+    ['material', '材料', 'what something is made of', ['Glass is a ___ that breaks if you drop it.', 'This raincoat is made of a ___ that keeps water out.']],
+    ['space', '空間', 'an empty area where something can fit', ['Move over, please. There is no ___ for me on the sofa.', 'My suitcase is full. It has no ___ for my boots.']],
+    ['example', '例子', 'one thing that shows what others are like', ['A dog is one ___ of a pet.']],
+    ['easily', '輕鬆地', 'without any trouble', ['Dad is so strong that he lifted the heavy box ___.']],
+    ['forms', '形態', 'different kinds or shapes of something', ['Bikes, trains, and buses are all ___ of transportation.']],
+    ['planet', '行星', 'a very big, round thing that goes around the sun', ['We live on a ___ called Earth.']],
+    ['tasty', '好吃的', 'very good to eat', ['The noodles were so ___ that I asked for more.']]
+  ],
+  page: [
+    ['Since the puzzle only had ten big pieces, Tim finished it very ___.', 'easily'],
+    ['My mom baked sweet, chocolate cookies that tasted very ___.', 'tasty'],
+    ['Our teacher showed us an ___ of a perfect paragraph on the board.', 'example'],
+    ['Please clear some ___ on the table so we can start our art project.', 'space'],
+    ['Water can change into different ___, like hard ice or fluffy snow.', 'forms'],
+    ['We learned that Mars is a red ___ that goes around the sun.', 'planet'],
+    ['We need a large ___ of snacks for the class party because everyone is hungry.', 'amount'],
+    ['The warm, fuzzy ___ of my favorite blanket keeps me cozy at night.', 'material']
+  ],
+  again: { title: 'space and material (the two to practice again)', items: dragList(['space', 'material'], [
+    ['Wood is a strong ___ for building a house.', 'material', null, 'Material = what something is made of.'],
+    ['Is there ___ in the car for one more person?', 'space', null, 'Space = an empty area where something can fit.'],
+    ['We pushed the chairs back to make ___ for dancing.', 'space', null, 'Space = an empty area where something can fit.'],
+    ['My summer dress is made of a thin, cool ___.', 'material', null, 'Material = what something is made of.']
+  ], 'Is it an empty area (space) or what a thing is made of (material)? Drag the word.').concat(spellPick([
+    ['what something is made of', ['material', 'materiel', 'matereal'], 'm-a-t-e-r-i-a-l. Say it in parts: ma-te-ri-al.'],
+    ['an empty area', ['space', 'spase', 'spaec'], 's-p-a-c-e. The c says s.']
+  ])).concat(typeWord([
+    ['Cotton is a soft m___ for making shirts.', 'material', 'm-a-t-e-r-i-a-l. Say it in parts: ma-te-ri-al.'],
+    ['Leave a s___ between the two words.', 'space', 's-p-a-c-e.']
+  ])) },
+  writes: [['space', 'There is no space in my backpack for this big book.'], ['material', 'My jacket is made of a soft, warm material.'], ['easily', 'I can easily count to one hundred.']]
+});
+
+var RV6 = vocabParts({
+  rows: [
+    ['agency', '機構', 'a business or office that helps people with one kind of job', ['The police officer works for a government ___.', 'We called an ___ that helps families find a new home.']],
+    ['business', '生意', 'the work of making, buying, or selling things', ['My uncle has a ___ that sells bikes.']],
+    ['confidently', '有自信地', 'in a way that shows you are sure you can do it', ['Ben knew the answer, so he raised his hand and spoke ___.', 'After many lessons, Amy ___ swam across the pool all by herself.']],
+    ['eagerly', '熱切地', 'in a way that shows you really want something', ['The puppy ___ wagged its tail when it saw the treat.', 'On her birthday, Mia ___ ripped open her presents.']],
+    ['seeps', '滲出', 'flows slowly through small holes or cracks', ['Juice ___ out of the bottom of the wet paper cup.']],
+    ['mystery', '謎團', 'something that is hard to explain or understand', ['No one knows who ate the cake. It is a ___!']],
+    ['locate', '找到', 'to find where something is', ['Use the map to ___ the nearest train station.']],
+    ['ace', '頂尖的', 'very, very good at something', ['Lucy is an ___ detective who solves every case.']]
+  ],
+  page: [
+    ['We went to a travel ___ to get some help planning our summer vacation.', 'agency'],
+    ['Lily smiled and walked up to the stage ___ because she practiced her speech so many times.', 'confidently'],
+    ['When it rains, water slowly ___ through the tiny cracks in our old roof.', 'seeps'],
+    ['The kids sat by the window ___ waiting for the ice cream truck to arrive.', 'eagerly'],
+    ['Max is an ___ baseball player who hits a home run in almost every game.', 'ace'],
+    ['The new toy store downtown is finally open for ___.', 'business'],
+    ['Can you help me ___ my red marker on this messy desk?', 'locate'],
+    ['The missing keys were a big ___ until we found them hiding under the couch.', 'mystery']
+  ],
+  writes: [['locate', 'I could not locate my left shoe this morning.'], ['mystery', 'The strange noise in the attic is a mystery.'], ['eagerly', 'We eagerly waited for the movie to start.']]
+});
+
+var RV7 = vocabParts({
+  rows: [
+    ['invite', '邀請', 'to ask someone to come or to join you', ['Let’s ___ Grandma to have dinner with us.']],
+    ['scream', '尖叫', 'to make a loud, high sound with your voice', ['The scary movie made my sister ___ and cover her eyes.']],
+    ['plead', '懇求', 'to beg for something you want very much', ['I had to ___ with Dad for a long time before he said yes to a puppy.']],
+    ['musical', '音樂的', 'about music, or used to make music', ['A piano is a ___ instrument.', 'My ___ cousin can sing and play the violin.']],
+    ['shove', '用力推', 'to push someone or something hard', ['We had to ___ the heavy sofa against the wall.']],
+    ['scoots', '快速移動', 'moves or goes somewhere quickly', ['The baby sits on the floor and ___ over to her toys.', 'My brother ___ over to make room for me on the bench.']],
+    ['greedy', '貪心的', 'wanting much more than you need', ['The ___ king had a room full of gold, but he still wanted more.']],
+    ['scurry', '小步快跑', 'to run with quick, short steps', ['At night, little mice ___ across the barn floor.']]
+  ],
+  page: [
+    ['The little boy started to ___ with his mom to let him stay up five more minutes.', 'plead'],
+    ['The kids began to ___ with excitement when they saw the roller coaster.', 'scream'],
+    ['Our classroom has many ___ instruments, like drums, shakers, and triangles.', 'musical'],
+    ['The tiny ants will ___ across the sidewalk to carry away the breadcrumbs.', 'scurry'],
+    ['I want to ___ my whole class to my house for my birthday party.', 'invite'],
+    ['It is not nice to ___ your friends out of the way when you get in line.', 'shove'],
+    ['Don’t be ___ and take all the cupcakes; make sure to leave some for others.', 'greedy'],
+    ['When the bell rang, the happy student packed his bag and ___ out the door.', 'scoots']
+  ],
+  writes: [['invite', 'I will invite my best friend to the zoo.'], ['greedy', 'The greedy dog ate all the food.'], ['scurry', 'The squirrels scurry up the tall tree.']]
+});
+
+// added: the day the quiz went on the page (shown on its card). Set it for every new quiz.
 var MENU = [
-  { group: 'Math · Chapter 5 Length', top: true, tests: [
-    { id: 'm-ch5-a8', title: 'Activity 8: Real-world problems with lengths', sub: 'The workbook problems again step by step, add or subtract, taller / nearer words, the map walks, two-step problems, find the mistake', parts: M_PARTS }
+  { group: 'Reading vocabulary · Lessons 4–7', top: true, tests: [
+    { id: 'rv-l7', added: '2026-12-25', title: 'Lesson 7 vocabulary (p. 17)', sub: 'invite, scream, plead, musical, shove, scoots, greedy, scurry', parts: RV7 },
+    { id: 'rv-l6', added: '2026-12-25', title: 'Lesson 6 vocabulary (p. 15)', sub: 'agency, business, confidently, eagerly, seeps, mystery, locate, ace', parts: RV6 },
+    { id: 'rv-l5', added: '2026-12-25', title: 'Lesson 5 vocabulary (p. 13)', sub: 'amount, material, space, example, easily, forms, planet, tasty', parts: RV5 },
+    { id: 'rv-l4', added: '2026-12-25', title: 'Lesson 4 vocabulary (p. 11)', sub: 'gasp, frenzy, battleground, feud, fuzz, charge, crept, scatter', parts: RV4 }
+  ] },
+  { group: 'Math · Chapters 4–6', top: true, tests: [
+    { id: 'm-456', added: '2026-12-25', title: 'Practice test: Chapters 4–6', sub: 'A mix of bar models, length and mass, one-step and two-step problems', items: M456_TEST },
+    { id: 'm-ch6', added: '2026-12-25', title: 'Chapter 6: Mass', sub: 'Kilograms and grams, read the scale, compare, add and subtract, two-step problems', parts: M6_PARTS },
+    { id: 'm-ch5', added: '2026-12-25', title: 'Chapter 5: Length', sub: 'Meters, centimeters, feet and inches, read the ruler, compare, add and subtract, two-step problems', parts: M5_PARTS },
+    { id: 'm-ch4', added: '2026-12-25', title: 'Chapter 4: Bar models', sub: 'Parts and whole, adding on and taking away, comparing, two-step problems, find the mistake', parts: M4_PARTS },
+    { id: 'm-ch5-a8', added: '2026-12-20', title: 'Activity 8: Real-world problems with lengths', sub: 'The workbook problems again step by step, add or subtract, taller / nearer words, the map walks, two-step problems, find the mistake', parts: M_PARTS }
   ] },
   { group: 'English Workbook Plus', top: true, tests: [
-    { id: 'wbp-74', title: 'English Workbook Plus p. 74–75: was and were', sub: 'The same parts as the pages (write it correctly, proofread the poem, the storm story, writing), plus was and were in new sentences', parts: WB74_PARTS },
-    { id: 'wbp-72', title: 'English Workbook Plus p. 72–73: is and are', sub: 'The same parts as the pages (write it correctly, proofread the traffic report, the picture story, writing), plus is and are in new sentences', parts: WB72_PARTS }
+    { id: 'wbp-74', added: '2026-11-23', title: 'English Workbook Plus p. 74–75: was and were', sub: 'The same parts as the pages (write it correctly, proofread the poem, the storm story, writing), plus was and were in new sentences', parts: WB74_PARTS },
+    { id: 'wbp-72', added: '2026-11-23', title: 'English Workbook Plus p. 72–73: is and are', sub: 'The same parts as the pages (write it correctly, proofread the traffic report, the picture story, writing), plus is and are in new sentences', parts: WB72_PARTS }
   ] },
   { group: 'Social Studies · Chapter 3', tests: [
-    { id: 'ss-ch3-l1', title: 'Chapter 3 Lesson 1: Rights, Rules, and Laws', sub: 'The same parts as the worksheet (A to E), plus the words in new sentences', parts: SS3_PARTS }
+    { id: 'ss-ch3-l1', added: '2026-11-17', title: 'Chapter 3 Lesson 1: Rights, Rules, and Laws', sub: 'The same parts as the worksheet (A to E), plus the words in new sentences', parts: SS3_PARTS }
   ] },
   { group: '國語 二上 · 第七課', top: true, tests: [
-    { id: 'zh-l7-p50', title: '國語習作 第七課 第50頁：寫國字或注音', sub: '和習作一樣的兩題，加上金頭腦', parts: ZH7_P50 },
-    { id: 'zh-l7', title: '國語 第七課 不一樣的美食', sub: '課文大意、多音字、不但……還……、造詞、選擇題和聽寫', parts: ZH7_PARTS }
+    { id: 'zh-l7-p50', added: '2026-11-17', title: '國語習作 第七課 第50頁：寫國字或注音', sub: '和習作一樣的兩題，加上金頭腦', parts: ZH7_P50 },
+    { id: 'zh-l7', added: '2026-11-17', title: '國語 第七課 不一樣的美食', sub: '課文大意、多音字、不但……還……、造詞、選擇題和聽寫', parts: ZH7_PARTS }
   ] },
   { group: 'Phonics Book', top: true, tests: [
-    { id: 'ph-w15', title: 'Week 15: y says long e, y to ies', sub: 'The book pages, then the words in new sentences, then read it out loud', parts: W15_PARTS },
-    { id: 'ph-w14', title: 'Week 14: Silent letters, -ful and -less', sub: 'The book pages, often / once / went, then new sentences and read it out loud', parts: W14_PARTS },
-    { id: 'ph-w13', title: 'Week 13: Long i (igh), un- and re-', sub: 'The book pages, spelling high, then new sentences and read it out loud', parts: W13_PARTS },
-    { id: 'ph-w12', title: 'Week 12: Long o, contractions with ’ll and ’re', sub: 'The book pages, it’s or its, then new sentences and read it out loud', parts: W12_PARTS },
-    { id: 'ph-w11', title: 'Week 11: Long e, contractions', sub: 'The book pages, field or heal, then new sentences and read it out loud', parts: W11_PARTS },
-    { id: 'ph-w10', title: 'Week 10: Long a, Sight Words, Compound Words', sub: 'Drag the word into the sentence, then read it out loud', parts: W10_PARTS }
+    { id: 'ph-w15', added: '2026-12-20', title: 'Week 15: y says long e, y to ies', sub: 'The book pages, then the words in new sentences, then read it out loud', parts: W15_PARTS },
+    { id: 'ph-w14', added: '2026-12-20', title: 'Week 14: Silent letters, -ful and -less', sub: 'The book pages, often / once / went, then new sentences and read it out loud', parts: W14_PARTS },
+    { id: 'ph-w13', added: '2026-12-20', title: 'Week 13: Long i (igh), un- and re-', sub: 'The book pages, spelling high, then new sentences and read it out loud', parts: W13_PARTS },
+    { id: 'ph-w12', added: '2026-12-20', title: 'Week 12: Long o, contractions with ’ll and ’re', sub: 'The book pages, it’s or its, then new sentences and read it out loud', parts: W12_PARTS },
+    { id: 'ph-w11', added: '2026-12-20', title: 'Week 11: Long e, contractions', sub: 'The book pages, field or heal, then new sentences and read it out loud', parts: W11_PARTS },
+    { id: 'ph-w10', added: '2026-11-16', title: 'Week 10: Long a, Sight Words, Compound Words', sub: 'Drag the word into the sentence, then read it out loud', parts: W10_PARTS }
   ] },
   { group: 'Midterm', tests: [
-    { id: 'mid-rd', title: 'Grade 2 Reading Midterm', sub: 'Fall 2026 · the same 7 parts as the paper, plus the words in new sentences', parts: MID_PARTS }
+    { id: 'mid-rd', added: '2026-11-05', title: 'Grade 2 Reading Midterm', sub: 'Fall 2026 · the same 7 parts as the paper, plus the words in new sentences', parts: MID_PARTS }
   ] },
   { group: 'Social Studies', tests: [
-    { id: 'ss-ch2', title: 'Chapter 2: People, Places, and Nature', sub: 'Lessons 1–3', items: CHAPTER2 },
-    { id: 'ss-rev', title: 'Sources, Families, and the Past', sub: 'Vocabulary Review', items: REVIEW27 }
+    { id: 'ss-ch2', added: '2026-11-02', title: 'Chapter 2: People, Places, and Nature', sub: 'Lessons 1–3', items: CHAPTER2 },
+    { id: 'ss-rev', added: '2026-11-02', title: 'Sources, Families, and the Past', sub: 'Vocabulary Review', items: REVIEW27 }
   ] },
   { group: 'Grade 2 English', tests: [
-    { id: 'en-u1', title: 'Unit 1 Cumulative Review', sub: 'Sentences, questions, commands & exclamations', parts: U1_GRAMMAR.concat(U1_LISTEN) },
-    { id: 'rd-story', title: 'Reading L1–L4: Story words', sub: 'Use the word list, word meanings and spelling', parts: RD_STORY },
-    { id: 'rd-skills', title: 'Reading L1–L4: Skills', sub: "Central idea, author's purpose, compare and contrast, text evidence", parts: RD_SKILLS },
-    { id: 'en-all', title: 'Complete Review', sub: 'Nouns (Lessons 1–5) and Sentences (Lessons 1–7)', parts: C_GRAMMAR }
+    { id: 'en-u1', added: '2026-11-03', title: 'Unit 1 Cumulative Review', sub: 'Sentences, questions, commands & exclamations', parts: U1_GRAMMAR.concat(U1_LISTEN) },
+    { id: 'rd-story', added: '2026-11-03', title: 'Reading L1–L4: Story words', sub: 'Use the word list, word meanings and spelling', parts: RD_STORY },
+    { id: 'rd-skills', added: '2026-11-03', title: 'Reading L1–L4: Skills', sub: "Central idea, author's purpose, compare and contrast, text evidence", parts: RD_SKILLS },
+    { id: 'en-all', added: '2026-11-03', title: 'Complete Review', sub: 'Nouns (Lessons 1–5) and Sentences (Lessons 1–7)', parts: C_GRAMMAR }
   ] },
   { group: '國語 二上', tests: [
-    { id: 'zh-mid', title: '國語期中考 第一課到第六課', sub: '國字、部首、多音字、句型、課文和聽寫', parts: ZH_PARTS }
+    { id: 'zh-mid', added: '2026-11-04', title: '國語期中考 第一課到第六課', sub: '國字、部首、多音字、句型、課文和聽寫', parts: ZH_PARTS }
   ] }
 ];
 
 /* ---------- Zhuyin for every Chinese string on this page (one reading per character, "|"-separated) ---------- */
-var ZY = {"倒抽一口氣":"ㄉㄠˋ|ㄔㄡ|ㄧ|ㄎㄡˇ|ㄑㄧˋ","入侵":"ㄖㄨˋ|ㄑㄧㄣ","冷靜下來":"ㄌㄥˇ|ㄐㄧㄥˋ|ㄒㄧㄚˋ|ㄌㄞˊ","力氣":"ㄌㄧˋ|ㄑㄧˋ","可愛的":"ㄎㄜˇ|ㄞˋ|ㄉㄜ˙","四散":"ㄙˋ|ㄙㄢˋ","大口咀嚼":"ㄉㄚˋ|ㄎㄡˇ|ㄐㄩˇ|ㄐㄩㄝˊ","大聲吼叫":"ㄉㄚˋ|ㄕㄥ|ㄏㄡˇ|ㄐㄧㄠˋ","完美的":"ㄨㄢˊ|ㄇㄟˇ|ㄉㄜ˙","小心地":"ㄒㄧㄠˇ|ㄒㄧㄣ|ㄉㄜ˙","小跑步":"ㄒㄧㄠˇ|ㄆㄠˇ|ㄅㄨˋ","巨大的":"ㄐㄩˋ|ㄉㄚˋ|ㄉㄜ˙","彈跳":"ㄊㄢˊ|ㄊㄧㄠˋ","心情":"ㄒㄧㄣ|ㄑㄧㄥˊ","悄悄地走":"ㄑㄧㄠˇ|ㄑㄧㄠˇ|ㄉㄜ˙|ㄗㄡˇ","想吐的":"ㄒㄧㄤˇ|ㄊㄨˋ|ㄉㄜ˙","應付":"ㄧㄥˋ|ㄈㄨˋ","戰場":"ㄓㄢˋ|ㄔㄤˇ","撥弄":"ㄅㄛ|ㄋㄨㄥˋ","有蓋的洗衣籃":"ㄧㄡˇ|ㄍㄞˋ|ㄉㄜ˙|ㄒㄧˇ|ㄧ|ㄌㄢˊ","災難":"ㄗㄞ|ㄋㄢˊ","生氣地皺眉":"ㄕㄥ|ㄑㄧˋ|ㄉㄜ˙|ㄓㄡˋ|ㄇㄟˊ","瘋狂":"ㄈㄥ|ㄎㄨㄤˊ","禁止":"ㄐㄧㄣˋ|ㄓˇ","粗魯的":"ㄘㄨ|ㄌㄨˇ|ㄉㄜ˙","細絨毛":"ㄒㄧˋ|ㄖㄨㄥˊ|ㄇㄠˊ","荒謬的":"ㄏㄨㄤ|ㄇㄧㄡˋ|ㄉㄜ˙","衝過去":"ㄔㄨㄥ|ㄍㄨㄛˋ|ㄑㄩˋ","計畫":"ㄐㄧˋ|ㄏㄨㄚˋ","長期爭吵":"ㄔㄤˊ|ㄑㄧˊ|ㄓㄥ|ㄔㄠˇ","露齒笑":"ㄌㄨˋ|ㄔˇ|ㄒㄧㄠˋ","驚慌":"ㄐㄧㄥ|ㄏㄨㄤ","一些":"ㄧˋ|ㄒㄧㄝ","一個":"ㄧˊ|ㄍㄜˋ","三個":"ㄙㄢ|ㄍㄜˋ","不要放手":"ㄅㄨˊ|ㄧㄠˋ|ㄈㄤˋ|ㄕㄡˇ","世代":"ㄕˋ|ㄉㄞˋ","中文":"ㄓㄨㄥ|ㄨㄣˊ","主語（誰／什麼）":"ㄓㄨˇ|ㄩˇ||ㄕㄨㄟˊ||ㄕㄣˊ|ㄇㄜ˙|","主語／命名部分":"ㄓㄨˇ|ㄩˇ||ㄇㄧㄥˋ|ㄇㄧㄥˊ|ㄅㄨˋ|ㄈㄣˋ","乾草":"ㄍㄢ|ㄘㄠˇ","五個":"ㄨˇ|ㄍㄜˋ","人":"ㄖㄣˊ","人們":"ㄖㄣˊ|ㄇㄣ˙","什麼":"ㄕㄣˊ|ㄇㄜ˙","什麼顏色":"ㄕㄣˊ|ㄇㄜ˙|ㄧㄢˊ|ㄙㄜˋ","今天":"ㄐㄧㄣ|ㄊㄧㄢ","仔細檢視":"ㄗˇ|ㄒㄧˋ|ㄐㄧㄢˇ|ㄕˋ","低吼":"ㄉㄧ|ㄏㄡˇ","作家":"ㄗㄨㄛˋ|ㄐㄧㄚ","保持安靜":"ㄅㄠˇ|ㄔˊ|ㄢ|ㄐㄧㄥˋ","修理":"ㄒㄧㄡ|ㄌㄧˇ","做得好":"ㄗㄨㄛˋ|ㄉㄜˊ|ㄏㄠˇ","停下來":"ㄊㄧㄥˊ|ㄒㄧㄚˋ|ㄌㄞˊ","傳統":"ㄔㄨㄢˊ|ㄊㄨㄥˇ","傳記":"ㄔㄨㄢˊ|ㄐㄧˋ","全部":"ㄑㄩㄢˊ|ㄅㄨˋ","兩個":"ㄌㄧㄤˇ|ㄍㄜˋ","公民":"ㄍㄨㄥ|ㄇㄧㄣˊ","公車／公車們":"ㄍㄨㄥ|ㄔㄜ||ㄍㄨㄥ|ㄔㄜ|ㄇㄣ˙","公雞們":"ㄍㄨㄥ|ㄐㄧ|ㄇㄣ˙","刷子／刷子們":"ㄕㄨㄚ|ㄗ˙||ㄕㄨㄚ|ㄗ˙|ㄇㄣ˙","助動詞":"ㄓㄨˋ|ㄉㄨㄥˋ|ㄘˊ","動作部分":"ㄉㄨㄥˋ|ㄗㄨㄛˋ|ㄅㄨˋ|ㄈㄣˋ","動作部分（做什麼）":"ㄉㄨㄥˋ|ㄗㄨㄛˋ|ㄅㄨˋ|ㄈㄣˋ||ㄗㄨㄛˋ|ㄕㄣˊ|ㄇㄜ˙|","動物":"ㄉㄨㄥˋ|ㄨˋ","動物園":"ㄉㄨㄥˋ|ㄨˋ|ㄩㄢˊ","十個":"ㄕˊ|ㄍㄜˋ","午餐":"ㄨˇ|ㄘㄢ","參觀":"ㄘㄢ|ㄍㄨㄢ","叔叔、舅舅":"ㄕㄨ|ㄕㄨ˙||ㄐㄧㄡˋ|ㄐㄧㄡ˙","叢林":"ㄘㄨㄥˊ|ㄌㄧㄣˊ","口述歷史":"ㄎㄡˇ|ㄕㄨˋ|ㄌㄧˋ|ㄕˇ","句子":"ㄐㄩˋ|ㄗ˙","句末標點":"ㄐㄩˋ|ㄇㄛˋ|ㄅㄧㄠ|ㄉㄧㄢˇ","句號":"ㄐㄩˋ|ㄏㄠˋ","吃／吃了":"ㄔ||ㄔ|ㄌㄜ˙","同學":"ㄊㄨㄥˊ|ㄒㄩㄝˊ","名詞":"ㄇㄧㄥˊ|ㄘˊ","吠叫":"ㄈㄟˋ|ㄐㄧㄠˋ","吼叫":"ㄏㄡˇ|ㄐㄧㄠˋ","咀嚼":"ㄐㄩˇ|ㄐㄩㄝˊ","品嚐／嚐起來":"ㄆㄧㄣˇ|ㄔㄤˊ||ㄔㄤˊ|ㄑㄧˇ|ㄌㄞˊ","哞哞叫":"ㄇㄡ|ㄇㄡ|ㄐㄧㄠˋ","哪裡":"ㄋㄚˇ|ㄌㄧˇ","唱／唱（第三人稱）":"ㄔㄤˋ||ㄔㄤˋ||ㄉㄧˋ|ㄙㄢ|ㄖㄣˊ|ㄔㄥ|","啁啾叫":"ㄓㄡ|ㄐㄧㄡ|ㄐㄧㄠˋ","問號":"ㄨㄣˋ|ㄏㄠˋ","啼叫":"ㄊㄧˊ|ㄐㄧㄠˋ","喇叭":"ㄌㄚˇ|ㄅㄚ","單數":"ㄉㄢ|ㄕㄨˋ","單跳／跳躍":"ㄉㄢ|ㄊㄧㄠˋ||ㄊㄧㄠˋ|ㄩㄝˋ","嗡嗡叫":"ㄨㄥ|ㄨㄥ|ㄐㄧㄠˋ","嚎叫":"ㄏㄠˊ|ㄐㄧㄠˋ","嚐起來":"ㄔㄤˊ|ㄑㄧˇ|ㄌㄞˊ","四個":"ㄙˋ|ㄍㄜˋ","圈":"ㄑㄩㄢ","圍欄":"ㄨㄟˊ|ㄌㄢˊ","圓木":"ㄩㄢˊ|ㄇㄨˋ","圖例":"ㄊㄨˊ|ㄌㄧˋ","在上方":"ㄗㄞˋ|ㄕㄤˋ|ㄈㄤ","在下方":"ㄗㄞˋ|ㄒㄧㄚˋ|ㄈㄤ","地形":"ㄉㄧˋ|ㄒㄧㄥˊ","地方":"ㄉㄧˋ|ㄈㄤ","地球儀":"ㄉㄧˋ|ㄑㄧㄡˊ|ㄧˊ","城市":"ㄔㄥˊ|ㄕˋ","城鎮":"ㄔㄥˊ|ㄓㄣˋ","大家庭":"ㄉㄚˋ|ㄐㄧㄚ|ㄊㄧㄥˊ","大寫字母":"ㄉㄚˋ|ㄒㄧㄝˇ|ㄗˋ|ㄇㄨˇ","大聲嗡嗡叫":"ㄉㄚˋ|ㄕㄥ|ㄨㄥ|ㄨㄥ|ㄐㄧㄠˋ","大陸／大洲":"ㄉㄚˋ|ㄌㄨˋ||ㄉㄚˋ|ㄓㄡ","天氣":"ㄊㄧㄢ|ㄑㄧˋ","天氣如何":"ㄊㄧㄢ|ㄑㄧˋ|ㄖㄨˊ|ㄏㄜˊ","奉行":"ㄈㄥˋ|ㄒㄧㄥˊ","女人／女人們":"ㄋㄩˇ|ㄖㄣˊ||ㄋㄩˇ|ㄖㄣˊ|ㄇㄣ˙","女孩":"ㄋㄩˇ|ㄏㄞˊ","好消息":"ㄏㄠˇ|ㄒㄧㄠ|ㄒㄧ˙","如何":"ㄖㄨˊ|ㄏㄜˊ","媽媽":"ㄇㄚ|ㄇㄚ˙","嬰兒":"ㄧㄥ|ㄦˊ","孩子們":"ㄏㄞˊ|ㄗ˙|ㄇㄣ˙","完整的":"ㄨㄢˊ|ㄓㄥˇ|ㄉㄜ˙","家人":"ㄐㄧㄚ|ㄖㄣˊ","家庭":"ㄐㄧㄚ|ㄊㄧㄥˊ","家譜":"ㄐㄧㄚ|ㄆㄨˇ","寫作":"ㄒㄧㄝˇ|ㄗㄨㄛˋ","尊重":"ㄗㄨㄣ|ㄓㄨㄥˋ","對比（找不同）":"ㄉㄨㄟˋ|ㄅㄧˇ||ㄓㄠˇ|ㄅㄨˋ|ㄊㄨㄥˊ|","小丑":"ㄒㄧㄠˇ|ㄔㄡˇ","小塊土地／補丁":"ㄒㄧㄠˇ|ㄎㄨㄞˋ|ㄊㄨˇ|ㄉㄧˋ||ㄅㄨˇ|ㄉㄧㄥ","小孩／小孩們":"ㄒㄧㄠˇ|ㄏㄞˊ||ㄒㄧㄠˇ|ㄏㄞˊ|ㄇㄣ˙","小狗":"ㄒㄧㄠˇ|ㄍㄡˇ","小睡":"ㄒㄧㄠˇ|ㄕㄨㄟˋ","小貓們":"ㄒㄧㄠˇ|ㄇㄠ|ㄇㄣ˙","居住":"ㄐㄩ|ㄓㄨˋ","展示／展示了":"ㄓㄢˇ|ㄕˋ||ㄓㄢˇ|ㄕˋ|ㄌㄜ˙","岩石":"ㄧㄢˊ|ㄕˊ","工人":"ㄍㄨㄥ|ㄖㄣˊ","幫助我":"ㄅㄤ|ㄓㄨˋ|ㄨㄛˇ","幾點":"ㄐㄧˇ|ㄉㄧㄢˇ","床":"ㄔㄨㄤˊ","建築":"ㄐㄧㄢˋ|ㄓㄨˋ","強烈情緒":"ㄑㄧㄤˊ|ㄌㄧㄝˋ|ㄑㄧㄥˊ|ㄒㄩˋ","彩虹":"ㄘㄞˇ|ㄏㄨㄥˊ","影片":"ㄧㄥˇ|ㄆㄧㄢˋ","很多":"ㄏㄣˇ|ㄉㄨㄛ","快走":"ㄎㄨㄞˋ|ㄗㄡˇ","感嘆句":"ㄍㄢˇ|ㄊㄢˋ|ㄐㄩˋ","我喜歡那首歌":"ㄨㄛˇ|ㄒㄧˇ|ㄏㄨㄢ|ㄋㄚˋ|ㄕㄡˇ|ㄍㄜ","我很害怕":"ㄨㄛˇ|ㄏㄣˇ|ㄏㄞˋ|ㄆㄚˋ","披薩":"ㄆㄧ|ㄙㄚˋ","拉":"ㄌㄚ","拋":"ㄆㄠ","拋接雜耍":"ㄆㄠ|ㄐㄧㄝ|ㄗㄚˊ|ㄕㄨㄚˇ","拍手／拍了手":"ㄆㄞ|ㄕㄡˇ||ㄆㄞ|ㄌㄜ˙|ㄕㄡˇ","拿這條繩子":"ㄋㄚˊ|ㄓㄜˋ|ㄊㄧㄠˊ|ㄕㄥˊ|ㄗ˙","排隊":"ㄆㄞˊ|ㄉㄨㄟˋ","握住、拿著":"ㄨㄛˋ|ㄓㄨˋ||ㄋㄚˊ|ㄓㄜ˙","握手":"ㄨㄛˋ|ㄕㄡˇ","搖動":"ㄧㄠˊ|ㄉㄨㄥˋ","摩擦":"ㄇㄛˊ|ㄘㄚ","撿起":"ㄐㄧㄢˇ|ㄑㄧˇ","攀爬／爬了":"ㄆㄢ|ㄆㄚˊ||ㄆㄚˊ|ㄌㄜ˙","敘述句":"ㄒㄩˋ|ㄕㄨˋ|ㄐㄩˋ","數數":"ㄕㄨˇ|ㄕㄨˋ","文化":"ㄨㄣˊ|ㄏㄨㄚˋ","文物":"ㄨㄣˊ|ㄨˋ","日記":"ㄖˋ|ㄐㄧˋ","昂首跳躍":"ㄤˊ|ㄕㄡˇ|ㄊㄧㄠˋ|ㄩㄝˋ","明信片":"ㄇㄧㄥˊ|ㄒㄧㄣˋ|ㄆㄧㄢˋ","明天":"ㄇㄧㄥˊ|ㄊㄧㄢ","是":"ㄕˋ","是（過去）":"ㄕˋ||ㄍㄨㄛˋ|ㄑㄩˋ|","時鐘":"ㄕˊ|ㄓㄨㄥ","暴風雨":"ㄅㄠˋ|ㄈㄥ|ㄩˇ","書桌":"ㄕㄨ|ㄓㄨㄛ","有條紋的":"ㄧㄡˇ|ㄊㄧㄠˊ|ㄨㄣˊ|ㄉㄜ˙","朋友":"ㄆㄥˊ|ㄧㄡˇ","東西":"ㄉㄨㄥ|ㄒㄧ˙","松鼠":"ㄙㄨㄥ|ㄕㄨˇ","柱子":"ㄓㄨˋ|ㄗ˙","校對":"ㄒㄧㄠˋ|ㄉㄨㄟˋ","梯子":"ㄊㄧ|ㄗ˙","棒球":"ㄅㄤˋ|ㄑㄧㄡˊ","椅子":"ㄧˇ|ㄗ˙","植物":"ㄓˊ|ㄨˋ","樂隊":"ㄩㄝˋ|ㄉㄨㄟˋ","標誌":"ㄅㄧㄠ|ㄓˋ","樹":"ㄕㄨˋ","樹林":"ㄕㄨˋ|ㄌㄧㄣˊ","機器人":"ㄐㄧ|ㄑㄧˋ|ㄖㄣˊ","橡實":"ㄒㄧㄤˋ|ㄕˊ","正方形":"ㄓㄥˋ|ㄈㄤ|ㄒㄧㄥˊ","正確的／訂正":"ㄓㄥˋ|ㄑㄩㄝˋ|ㄉㄜ˙||ㄉㄧㄥˋ|ㄓㄥˋ","歷史":"ㄌㄧˋ|ㄕˇ","歷史學家":"ㄌㄧˋ|ㄕˇ|ㄒㄩㄝˊ|ㄐㄧㄚ","比較（找相同）":"ㄅㄧˇ|ㄐㄧㄠˋ||ㄓㄠˇ|ㄒㄧㄤ|ㄊㄨㄥˊ|","毛毛蟲":"ㄇㄠˊ|ㄇㄠˊ|ㄔㄨㄥˊ","氣球":"ㄑㄧˋ|ㄑㄧㄡˊ","水":"ㄕㄨㄟˇ","池塘":"ㄔˊ|ㄊㄤˊ","沙拉":"ㄕㄚ|ㄌㄚ","海洋":"ㄏㄞˇ|ㄧㄤˊ","消防演習":"ㄒㄧㄠ|ㄈㄤˊ|ㄧㄢˇ|ㄒㄧˊ","清理／清理了":"ㄑㄧㄥ|ㄌㄧˇ||ㄑㄧㄥ|ㄌㄧˇ|ㄌㄜ˙","港口":"ㄍㄤˇ|ㄎㄡˇ","游泳":"ㄧㄡˊ|ㄩㄥˇ","湖":"ㄏㄨˊ","滑動":"ㄏㄨㄚˊ|ㄉㄨㄥˋ","滴落":"ㄉㄧ|ㄌㄨㄛˋ","滾動":"ㄍㄨㄣˇ|ㄉㄨㄥˋ","漂浮":"ㄆㄧㄠ|ㄈㄨˊ","火星":"ㄏㄨㄛˇ|ㄒㄧㄥ","火箭":"ㄏㄨㄛˇ|ㄐㄧㄢˋ","火車":"ㄏㄨㄛˇ|ㄔㄜ","烏龜":"ㄨ|ㄍㄨㄟ","熊":"ㄒㄩㄥˊ","熊們":"ㄒㄩㄥˊ|ㄇㄣ˙","燈":"ㄉㄥ","爆米花":"ㄅㄠˋ|ㄇㄧˇ|ㄏㄨㄚ","爬行":"ㄆㄚˊ|ㄒㄧㄥˊ","爸爸":"ㄅㄚˋ|ㄅㄚ˙","牙醫":"ㄧㄚˊ|ㄧ","牛":"ㄋㄧㄡˊ","牽我的手":"ㄑㄧㄢ|ㄨㄛˇ|ㄉㄜ˙|ㄕㄡˇ","狐狸／狐狸們":"ㄏㄨˊ|ㄌㄧˊ||ㄏㄨˊ|ㄌㄧˊ|ㄇㄣ˙","狗":"ㄍㄡˇ","猴子":"ㄏㄡˊ|ㄗ˙","猴子們":"ㄏㄡˊ|ㄗ˙|ㄇㄣ˙","獅子":"ㄕ|ㄗ˙","獅子們":"ㄕ|ㄗ˙|ㄇㄣ˙","玉米":"ㄩˋ|ㄇㄧˇ","玩伴":"ㄨㄢˊ|ㄅㄢˋ","玩具":"ㄨㄢˊ|ㄐㄩˋ","玩這個遊戲":"ㄨㄢˊ|ㄓㄜˋ|ㄍㄜˋ|ㄧㄡˊ|ㄒㄧˋ","玩／玩了":"ㄨㄢˊ||ㄨㄢˊ|ㄌㄜ˙","玻璃杯／玻璃杯們":"ㄅㄛ|ㄌㄧˊ|ㄅㄟ||ㄅㄛ|ㄌㄧˊ|ㄅㄟ|ㄇㄣ˙","球":"ㄑㄧㄡˊ","球門／目標":"ㄑㄧㄡˊ|ㄇㄣˊ||ㄇㄨˋ|ㄅㄧㄠ","環顧四周":"ㄏㄨㄢˊ|ㄍㄨˋ|ㄙˋ|ㄓㄡ","生長／長大了":"ㄕㄥ|ㄓㄤˇ||ㄓㄤˇ|ㄉㄚˋ|ㄌㄜ˙","用力拉":"ㄩㄥˋ|ㄌㄧˋ|ㄌㄚ","田野":"ㄊㄧㄢˊ|ㄧㄝˇ","男人／男人們":"ㄋㄢˊ|ㄖㄣˊ||ㄋㄢˊ|ㄖㄣˊ|ㄇㄣ˙","男孩":"ㄋㄢˊ|ㄏㄞˊ","畫、油漆／畫了":"ㄏㄨㄚˋ||ㄧㄡˊ|ㄑㄧ||ㄏㄨㄚˋ|ㄌㄜ˙","畫底線":"ㄏㄨㄚˋ|ㄉㄧˇ|ㄒㄧㄢˋ","疑問句":"ㄧˊ|ㄨㄣˋ|ㄐㄩˋ","發光":"ㄈㄚ|ㄍㄨㄤ","盒子／盒子們":"ㄏㄜˊ|ㄗ˙||ㄏㄜˊ|ㄗ˙|ㄇㄣ˙","盡可能快":"ㄐㄧㄣˇ|ㄎㄜˇ|ㄋㄥˊ|ㄎㄨㄞˋ","監護人":"ㄐㄧㄢ|ㄏㄨˋ|ㄖㄣˊ","盤子／盤子們":"ㄆㄢˊ|ㄗ˙||ㄆㄢˊ|ㄗ˙|ㄇㄣ˙","相對位置":"ㄒㄧㄤ|ㄉㄨㄟˋ|ㄨㄟˋ|ㄓˋ","看／正在看":"ㄎㄢˋ||ㄓㄥˋ|ㄗㄞˋ|ㄎㄢˋ","看／看了":"ㄎㄢˋ||ㄎㄢˋ|ㄌㄜ˙","睡覺":"ㄕㄨㄟˋ|ㄐㄧㄠˋ","知更鳥":"ㄓ|ㄍㄥ|ㄋㄧㄠˇ","石頭":"ㄕˊ|ㄊㄡˊ","社區":"ㄕㄜˋ|ㄑㄩ","祈使句／命令句":"ㄑㄧˊ|ㄕˇ|ㄐㄩˋ||ㄇㄧㄥˋ|ㄌㄧㄥˋ|ㄐㄩˋ","祖先":"ㄗㄨˇ|ㄒㄧㄢ","移民":"ㄧˊ|ㄇㄧㄣˊ","稍後":"ㄕㄠ|ㄏㄡˋ","種子":"ㄓㄨㄥˇ|ㄗ˙","窗戶":"ㄔㄨㄤ|ㄏㄨˋ","符號／標誌":"ㄈㄨˊ|ㄏㄠˋ||ㄅㄧㄠ|ㄓˋ","第一手資料":"ㄉㄧˋ|ㄧ|ㄧˋ|ㄗ|ㄌㄧㄠˋ","第二手資料":"ㄉㄧˋ|ㄦˋ|ㄕㄡˇ|ㄗ|ㄌㄧㄠˋ","紅蘿蔔":"ㄏㄨㄥˊ|ㄌㄨㄛˊ|ㄅㄛˊ","紡／織":"ㄈㄤˇ||ㄓ","絕對位置":"ㄐㄩㄝˊ|ㄉㄨㄟˋ|ㄨㄟˋ|ㄓˋ","綿羊":"ㄇㄧㄢˊ|ㄧㄤˊ","繩子":"ㄕㄥˊ|ㄗ˙","羅盤玫瑰":"ㄌㄨㄛˊ|ㄆㄢˊ|ㄇㄟˊ|ㄍㄨㄟ","美式足球":"ㄇㄟˇ|ㄕˋ|ㄗㄨˊ|ㄑㄧㄡˊ","翅膀":"ㄔˋ|ㄅㄤˇ","老師":"ㄌㄠˇ|ㄕ","聽規則":"ㄊㄧㄥ|ㄍㄨㄟ|ㄗㄜˊ","自傳":"ㄗˋ|ㄔㄨㄢˊ","舞者":"ㄨˇ|ㄓㄜˇ","船":"ㄔㄨㄢˊ","花":"ㄏㄨㄚ","花園":"ㄏㄨㄚ|ㄩㄢˊ","花栗鼠":"ㄏㄨㄚ|ㄌㄧˋ|ㄕㄨˇ","英吋":"ㄧㄥ|ㄘㄨㄣˋ","草":"ㄘㄠˇ","落下":"ㄌㄨㄛˋ|ㄒㄧㄚˋ","落下／擺設":"ㄌㄨㄛˋ|ㄒㄧㄚˋ||ㄅㄞˇ|ㄕㄜˋ","葉子":"ㄧㄝˋ|ㄗ˙","藝術家":"ㄧˋ|ㄕㄨˋ|ㄐㄧㄚ","蛋":"ㄉㄢˋ","蜂蜜":"ㄈㄥ|ㄇㄧˋ","蜘蛛":"ㄓ|ㄓㄨ","蜘蛛網":"ㄓ|ㄓㄨ|ㄨㄤˇ","蜜蜂":"ㄇㄧˋ|ㄈㄥ","蜜蜂們":"ㄇㄧˋ|ㄈㄥ|ㄇㄣ˙","街道":"ㄐㄧㄝ|ㄉㄠˋ","製作":"ㄓˋ|ㄗㄨㄛˋ","複數":"ㄈㄨˋ|ㄕㄨˋ","誰":"ㄕㄨㄟˊ","護理師":"ㄏㄨˋ|ㄌㄧˇ|ㄕ","豆子":"ㄉㄡˋ|ㄗ˙","豬":"ㄓㄨ","貓":"ㄇㄠ","貓熊":"ㄇㄠ|ㄒㄩㄥˊ","負責任的":"ㄈㄨˋ|ㄗㄜˊ|ㄖㄣˋ|ㄉㄜ˙","走路／走了":"ㄗㄡˇ|ㄌㄨˋ||ㄗㄡˇ|ㄌㄜ˙","走開":"ㄗㄡˇ|ㄎㄞ","起飛":"ㄑㄧˇ|ㄈㄟ","超過一個":"ㄔㄠ|ㄍㄨㄛˋ|ㄧˊ|ㄍㄜˋ","跑／跑了":"ㄆㄠˇ||ㄆㄠˇ|ㄌㄜ˙","跟隨":"ㄍㄣ|ㄙㄨㄟˊ","跟隨／跟隨了":"ㄍㄣ|ㄙㄨㄟˊ||ㄍㄣ|ㄙㄨㄟˊ|ㄌㄜ˙","跳步":"ㄊㄧㄠˋ|ㄅㄨˋ","跳躍":"ㄊㄧㄠˋ|ㄩㄝˋ","跳躍／跳躍了":"ㄊㄧㄠˋ|ㄩㄝˋ||ㄊㄧㄠˋ|ㄩㄝˋ|ㄌㄜ˙","跳／跳（第三人稱）":"ㄊㄧㄠˋ||ㄊㄧㄠˋ||ㄉㄧˋ|ㄙㄢ|ㄖㄣˊ|ㄔㄥ|","躲藏":"ㄉㄨㄛˇ|ㄘㄤˊ","農場":"ㄋㄨㄥˊ|ㄔㄤˇ","農夫":"ㄋㄨㄥˊ|ㄈㄨ","這裡":"ㄓㄜˋ|ㄌㄧˇ","遊戲":"ㄧㄡˊ|ㄒㄧˋ","遊行":"ㄧㄡˊ|ㄒㄧㄥˊ","運球":"ㄩㄣˋ|ㄑㄧㄡˊ","遷移／移居":"ㄑㄧㄢ|ㄧˊ||ㄧˊ|ㄐㄩ","那裡":"ㄋㄚˋ|ㄌㄧˇ","醫師":"ㄧ|ㄕ","鈴":"ㄌㄧㄥˊ","長椅／長椅們":"ㄔㄤˊ|ㄧˇ||ㄔㄤˊ|ㄧˇ|ㄇㄣ˙","門":"ㄇㄣˊ","門廊":"ㄇㄣˊ|ㄌㄤˊ","開花":"ㄎㄞ|ㄏㄨㄚ","降落":"ㄐㄧㄤˋ|ㄌㄨㄛˋ","雙胞胎":"ㄕㄨㄤ|ㄅㄠ|ㄊㄞ","雨滴":"ㄩˇ|ㄉㄧ","電影":"ㄉㄧㄢˋ|ㄧㄥˇ","青蛙":"ㄑㄧㄥ|ㄨㄚ","音樂":"ㄧㄣ|ㄩㄝˋ","響鈴":"ㄒㄧㄤˇ|ㄌㄧㄥˊ","飛":"ㄈㄟ","飛機／噴射機":"ㄈㄟ|ㄐㄧ||ㄆㄣ|ㄕㄜˋ|ㄐㄧ","飛行員":"ㄈㄟ|ㄒㄧㄥˊ|ㄩㄢˊ","食物":"ㄕˊ|ㄨˋ","餵食":"ㄨㄟˋ|ㄕˊ","馬":"ㄇㄚˇ","馬戲團":"ㄇㄚˇ|ㄒㄧˋ|ㄊㄨㄢˊ","騎乘":"ㄑㄧˊ|ㄔㄥˊ","驚嘆號":"ㄐㄧㄥ|ㄊㄢˋ|ㄏㄠˋ","鬍鬚":"ㄏㄨˊ|ㄒㄩ","魚":"ㄩˊ","鳥":"ㄋㄧㄠˇ","鳴喇叭":"ㄇㄧㄥˊ|ㄌㄚˇ|ㄅㄚ","鴨子":"ㄧㄚ|ㄗ˙","麵包":"ㄇㄧㄢˋ|ㄅㄠ","麵包師":"ㄇㄧㄢˋ|ㄅㄠ|ㄕ","點心":"ㄉㄧㄢˇ|ㄒㄧㄣ","鼓":"ㄍㄨˇ"};
+var ZY = {"數量":"ㄕㄨˋ|ㄌㄧㄤˋ","材料":"ㄘㄞˊ|ㄌㄧㄠˋ","空間":"ㄎㄨㄥ|ㄐㄧㄢ","例子":"ㄌㄧˋ|ㄗ˙","輕鬆地":"ㄑㄧㄥ|ㄙㄨㄥ|ㄉㄜ˙","形態":"ㄒㄧㄥˊ|ㄊㄞˋ","行星":"ㄒㄧㄥˊ|ㄒㄧㄥ","好吃的":"ㄏㄠˇ|ㄔ|ㄉㄜ˙","機構":"ㄐㄧ|ㄍㄡˋ","生意":"ㄕㄥ|ㄧˋ","有自信地":"ㄧㄡˇ|ㄗˋ|ㄒㄧㄣˋ|ㄉㄜ˙","熱切地":"ㄖㄜˋ|ㄑㄧㄝˋ|ㄉㄜ˙","滲出":"ㄕㄣˋ|ㄔㄨ","謎團":"ㄇㄧˊ|ㄊㄨㄢˊ","找到":"ㄓㄠˇ|ㄉㄠˋ","頂尖的":"ㄉㄧㄥˇ|ㄐㄧㄢ|ㄉㄜ˙","邀請":"ㄧㄠ|ㄑㄧㄥˇ","尖叫":"ㄐㄧㄢ|ㄐㄧㄠˋ","懇求":"ㄎㄣˇ|ㄑㄧㄡˊ","音樂的":"ㄧㄣ|ㄩㄝˋ|ㄉㄜ˙","用力推":"ㄩㄥˋ|ㄌㄧˋ|ㄊㄨㄟ","快速移動":"ㄎㄨㄞˋ|ㄙㄨˋ|ㄧˊ|ㄉㄨㄥˋ","貪心的":"ㄊㄢ|ㄒㄧㄣ|ㄉㄜ˙","小步快跑":"ㄒㄧㄠˇ|ㄅㄨˋ|ㄎㄨㄞˋ|ㄆㄠˇ","倒抽一口氣":"ㄉㄠˋ|ㄔㄡ|ㄧ|ㄎㄡˇ|ㄑㄧˋ","入侵":"ㄖㄨˋ|ㄑㄧㄣ","冷靜下來":"ㄌㄥˇ|ㄐㄧㄥˋ|ㄒㄧㄚˋ|ㄌㄞˊ","力氣":"ㄌㄧˋ|ㄑㄧˋ","可愛的":"ㄎㄜˇ|ㄞˋ|ㄉㄜ˙","四散":"ㄙˋ|ㄙㄢˋ","大口咀嚼":"ㄉㄚˋ|ㄎㄡˇ|ㄐㄩˇ|ㄐㄩㄝˊ","大聲吼叫":"ㄉㄚˋ|ㄕㄥ|ㄏㄡˇ|ㄐㄧㄠˋ","完美的":"ㄨㄢˊ|ㄇㄟˇ|ㄉㄜ˙","小心地":"ㄒㄧㄠˇ|ㄒㄧㄣ|ㄉㄜ˙","小跑步":"ㄒㄧㄠˇ|ㄆㄠˇ|ㄅㄨˋ","巨大的":"ㄐㄩˋ|ㄉㄚˋ|ㄉㄜ˙","彈跳":"ㄊㄢˊ|ㄊㄧㄠˋ","心情":"ㄒㄧㄣ|ㄑㄧㄥˊ","悄悄地走":"ㄑㄧㄠˇ|ㄑㄧㄠˇ|ㄉㄜ˙|ㄗㄡˇ","想吐的":"ㄒㄧㄤˇ|ㄊㄨˋ|ㄉㄜ˙","應付":"ㄧㄥˋ|ㄈㄨˋ","戰場":"ㄓㄢˋ|ㄔㄤˇ","撥弄":"ㄅㄛ|ㄋㄨㄥˋ","有蓋的洗衣籃":"ㄧㄡˇ|ㄍㄞˋ|ㄉㄜ˙|ㄒㄧˇ|ㄧ|ㄌㄢˊ","災難":"ㄗㄞ|ㄋㄢˊ","生氣地皺眉":"ㄕㄥ|ㄑㄧˋ|ㄉㄜ˙|ㄓㄡˋ|ㄇㄟˊ","瘋狂":"ㄈㄥ|ㄎㄨㄤˊ","禁止":"ㄐㄧㄣˋ|ㄓˇ","粗魯的":"ㄘㄨ|ㄌㄨˇ|ㄉㄜ˙","細絨毛":"ㄒㄧˋ|ㄖㄨㄥˊ|ㄇㄠˊ","荒謬的":"ㄏㄨㄤ|ㄇㄧㄡˋ|ㄉㄜ˙","衝過去":"ㄔㄨㄥ|ㄍㄨㄛˋ|ㄑㄩˋ","計畫":"ㄐㄧˋ|ㄏㄨㄚˋ","長期爭吵":"ㄔㄤˊ|ㄑㄧˊ|ㄓㄥ|ㄔㄠˇ","露齒笑":"ㄌㄨˋ|ㄔˇ|ㄒㄧㄠˋ","驚慌":"ㄐㄧㄥ|ㄏㄨㄤ","一些":"ㄧˋ|ㄒㄧㄝ","一個":"ㄧˊ|ㄍㄜˋ","三個":"ㄙㄢ|ㄍㄜˋ","不要放手":"ㄅㄨˊ|ㄧㄠˋ|ㄈㄤˋ|ㄕㄡˇ","世代":"ㄕˋ|ㄉㄞˋ","中文":"ㄓㄨㄥ|ㄨㄣˊ","主語（誰／什麼）":"ㄓㄨˇ|ㄩˇ||ㄕㄨㄟˊ||ㄕㄣˊ|ㄇㄜ˙|","主語／命名部分":"ㄓㄨˇ|ㄩˇ||ㄇㄧㄥˋ|ㄇㄧㄥˊ|ㄅㄨˋ|ㄈㄣˋ","乾草":"ㄍㄢ|ㄘㄠˇ","五個":"ㄨˇ|ㄍㄜˋ","人":"ㄖㄣˊ","人們":"ㄖㄣˊ|ㄇㄣ˙","什麼":"ㄕㄣˊ|ㄇㄜ˙","什麼顏色":"ㄕㄣˊ|ㄇㄜ˙|ㄧㄢˊ|ㄙㄜˋ","今天":"ㄐㄧㄣ|ㄊㄧㄢ","仔細檢視":"ㄗˇ|ㄒㄧˋ|ㄐㄧㄢˇ|ㄕˋ","低吼":"ㄉㄧ|ㄏㄡˇ","作家":"ㄗㄨㄛˋ|ㄐㄧㄚ","保持安靜":"ㄅㄠˇ|ㄔˊ|ㄢ|ㄐㄧㄥˋ","修理":"ㄒㄧㄡ|ㄌㄧˇ","做得好":"ㄗㄨㄛˋ|ㄉㄜˊ|ㄏㄠˇ","停下來":"ㄊㄧㄥˊ|ㄒㄧㄚˋ|ㄌㄞˊ","傳統":"ㄔㄨㄢˊ|ㄊㄨㄥˇ","傳記":"ㄔㄨㄢˊ|ㄐㄧˋ","全部":"ㄑㄩㄢˊ|ㄅㄨˋ","兩個":"ㄌㄧㄤˇ|ㄍㄜˋ","公民":"ㄍㄨㄥ|ㄇㄧㄣˊ","公車／公車們":"ㄍㄨㄥ|ㄔㄜ||ㄍㄨㄥ|ㄔㄜ|ㄇㄣ˙","公雞們":"ㄍㄨㄥ|ㄐㄧ|ㄇㄣ˙","刷子／刷子們":"ㄕㄨㄚ|ㄗ˙||ㄕㄨㄚ|ㄗ˙|ㄇㄣ˙","助動詞":"ㄓㄨˋ|ㄉㄨㄥˋ|ㄘˊ","動作部分":"ㄉㄨㄥˋ|ㄗㄨㄛˋ|ㄅㄨˋ|ㄈㄣˋ","動作部分（做什麼）":"ㄉㄨㄥˋ|ㄗㄨㄛˋ|ㄅㄨˋ|ㄈㄣˋ||ㄗㄨㄛˋ|ㄕㄣˊ|ㄇㄜ˙|","動物":"ㄉㄨㄥˋ|ㄨˋ","動物園":"ㄉㄨㄥˋ|ㄨˋ|ㄩㄢˊ","十個":"ㄕˊ|ㄍㄜˋ","午餐":"ㄨˇ|ㄘㄢ","參觀":"ㄘㄢ|ㄍㄨㄢ","叔叔、舅舅":"ㄕㄨ|ㄕㄨ˙||ㄐㄧㄡˋ|ㄐㄧㄡ˙","叢林":"ㄘㄨㄥˊ|ㄌㄧㄣˊ","口述歷史":"ㄎㄡˇ|ㄕㄨˋ|ㄌㄧˋ|ㄕˇ","句子":"ㄐㄩˋ|ㄗ˙","句末標點":"ㄐㄩˋ|ㄇㄛˋ|ㄅㄧㄠ|ㄉㄧㄢˇ","句號":"ㄐㄩˋ|ㄏㄠˋ","吃／吃了":"ㄔ||ㄔ|ㄌㄜ˙","同學":"ㄊㄨㄥˊ|ㄒㄩㄝˊ","名詞":"ㄇㄧㄥˊ|ㄘˊ","吠叫":"ㄈㄟˋ|ㄐㄧㄠˋ","吼叫":"ㄏㄡˇ|ㄐㄧㄠˋ","咀嚼":"ㄐㄩˇ|ㄐㄩㄝˊ","品嚐／嚐起來":"ㄆㄧㄣˇ|ㄔㄤˊ||ㄔㄤˊ|ㄑㄧˇ|ㄌㄞˊ","哞哞叫":"ㄇㄡ|ㄇㄡ|ㄐㄧㄠˋ","哪裡":"ㄋㄚˇ|ㄌㄧˇ","唱／唱（第三人稱）":"ㄔㄤˋ||ㄔㄤˋ||ㄉㄧˋ|ㄙㄢ|ㄖㄣˊ|ㄔㄥ|","啁啾叫":"ㄓㄡ|ㄐㄧㄡ|ㄐㄧㄠˋ","問號":"ㄨㄣˋ|ㄏㄠˋ","啼叫":"ㄊㄧˊ|ㄐㄧㄠˋ","喇叭":"ㄌㄚˇ|ㄅㄚ","單數":"ㄉㄢ|ㄕㄨˋ","單跳／跳躍":"ㄉㄢ|ㄊㄧㄠˋ||ㄊㄧㄠˋ|ㄩㄝˋ","嗡嗡叫":"ㄨㄥ|ㄨㄥ|ㄐㄧㄠˋ","嚎叫":"ㄏㄠˊ|ㄐㄧㄠˋ","嚐起來":"ㄔㄤˊ|ㄑㄧˇ|ㄌㄞˊ","四個":"ㄙˋ|ㄍㄜˋ","圈":"ㄑㄩㄢ","圍欄":"ㄨㄟˊ|ㄌㄢˊ","圓木":"ㄩㄢˊ|ㄇㄨˋ","圖例":"ㄊㄨˊ|ㄌㄧˋ","在上方":"ㄗㄞˋ|ㄕㄤˋ|ㄈㄤ","在下方":"ㄗㄞˋ|ㄒㄧㄚˋ|ㄈㄤ","地形":"ㄉㄧˋ|ㄒㄧㄥˊ","地方":"ㄉㄧˋ|ㄈㄤ","地球儀":"ㄉㄧˋ|ㄑㄧㄡˊ|ㄧˊ","城市":"ㄔㄥˊ|ㄕˋ","城鎮":"ㄔㄥˊ|ㄓㄣˋ","大家庭":"ㄉㄚˋ|ㄐㄧㄚ|ㄊㄧㄥˊ","大寫字母":"ㄉㄚˋ|ㄒㄧㄝˇ|ㄗˋ|ㄇㄨˇ","大聲嗡嗡叫":"ㄉㄚˋ|ㄕㄥ|ㄨㄥ|ㄨㄥ|ㄐㄧㄠˋ","大陸／大洲":"ㄉㄚˋ|ㄌㄨˋ||ㄉㄚˋ|ㄓㄡ","天氣":"ㄊㄧㄢ|ㄑㄧˋ","天氣如何":"ㄊㄧㄢ|ㄑㄧˋ|ㄖㄨˊ|ㄏㄜˊ","奉行":"ㄈㄥˋ|ㄒㄧㄥˊ","女人／女人們":"ㄋㄩˇ|ㄖㄣˊ||ㄋㄩˇ|ㄖㄣˊ|ㄇㄣ˙","女孩":"ㄋㄩˇ|ㄏㄞˊ","好消息":"ㄏㄠˇ|ㄒㄧㄠ|ㄒㄧ˙","如何":"ㄖㄨˊ|ㄏㄜˊ","媽媽":"ㄇㄚ|ㄇㄚ˙","嬰兒":"ㄧㄥ|ㄦˊ","孩子們":"ㄏㄞˊ|ㄗ˙|ㄇㄣ˙","完整的":"ㄨㄢˊ|ㄓㄥˇ|ㄉㄜ˙","家人":"ㄐㄧㄚ|ㄖㄣˊ","家庭":"ㄐㄧㄚ|ㄊㄧㄥˊ","家譜":"ㄐㄧㄚ|ㄆㄨˇ","寫作":"ㄒㄧㄝˇ|ㄗㄨㄛˋ","尊重":"ㄗㄨㄣ|ㄓㄨㄥˋ","對比（找不同）":"ㄉㄨㄟˋ|ㄅㄧˇ||ㄓㄠˇ|ㄅㄨˋ|ㄊㄨㄥˊ|","小丑":"ㄒㄧㄠˇ|ㄔㄡˇ","小塊土地／補丁":"ㄒㄧㄠˇ|ㄎㄨㄞˋ|ㄊㄨˇ|ㄉㄧˋ||ㄅㄨˇ|ㄉㄧㄥ","小孩／小孩們":"ㄒㄧㄠˇ|ㄏㄞˊ||ㄒㄧㄠˇ|ㄏㄞˊ|ㄇㄣ˙","小狗":"ㄒㄧㄠˇ|ㄍㄡˇ","小睡":"ㄒㄧㄠˇ|ㄕㄨㄟˋ","小貓們":"ㄒㄧㄠˇ|ㄇㄠ|ㄇㄣ˙","居住":"ㄐㄩ|ㄓㄨˋ","展示／展示了":"ㄓㄢˇ|ㄕˋ||ㄓㄢˇ|ㄕˋ|ㄌㄜ˙","岩石":"ㄧㄢˊ|ㄕˊ","工人":"ㄍㄨㄥ|ㄖㄣˊ","幫助我":"ㄅㄤ|ㄓㄨˋ|ㄨㄛˇ","幾點":"ㄐㄧˇ|ㄉㄧㄢˇ","床":"ㄔㄨㄤˊ","建築":"ㄐㄧㄢˋ|ㄓㄨˋ","強烈情緒":"ㄑㄧㄤˊ|ㄌㄧㄝˋ|ㄑㄧㄥˊ|ㄒㄩˋ","彩虹":"ㄘㄞˇ|ㄏㄨㄥˊ","影片":"ㄧㄥˇ|ㄆㄧㄢˋ","很多":"ㄏㄣˇ|ㄉㄨㄛ","快走":"ㄎㄨㄞˋ|ㄗㄡˇ","感嘆句":"ㄍㄢˇ|ㄊㄢˋ|ㄐㄩˋ","我喜歡那首歌":"ㄨㄛˇ|ㄒㄧˇ|ㄏㄨㄢ|ㄋㄚˋ|ㄕㄡˇ|ㄍㄜ","我很害怕":"ㄨㄛˇ|ㄏㄣˇ|ㄏㄞˋ|ㄆㄚˋ","披薩":"ㄆㄧ|ㄙㄚˋ","拉":"ㄌㄚ","拋":"ㄆㄠ","拋接雜耍":"ㄆㄠ|ㄐㄧㄝ|ㄗㄚˊ|ㄕㄨㄚˇ","拍手／拍了手":"ㄆㄞ|ㄕㄡˇ||ㄆㄞ|ㄌㄜ˙|ㄕㄡˇ","拿這條繩子":"ㄋㄚˊ|ㄓㄜˋ|ㄊㄧㄠˊ|ㄕㄥˊ|ㄗ˙","排隊":"ㄆㄞˊ|ㄉㄨㄟˋ","握住、拿著":"ㄨㄛˋ|ㄓㄨˋ||ㄋㄚˊ|ㄓㄜ˙","握手":"ㄨㄛˋ|ㄕㄡˇ","搖動":"ㄧㄠˊ|ㄉㄨㄥˋ","摩擦":"ㄇㄛˊ|ㄘㄚ","撿起":"ㄐㄧㄢˇ|ㄑㄧˇ","攀爬／爬了":"ㄆㄢ|ㄆㄚˊ||ㄆㄚˊ|ㄌㄜ˙","敘述句":"ㄒㄩˋ|ㄕㄨˋ|ㄐㄩˋ","數數":"ㄕㄨˇ|ㄕㄨˋ","文化":"ㄨㄣˊ|ㄏㄨㄚˋ","文物":"ㄨㄣˊ|ㄨˋ","日記":"ㄖˋ|ㄐㄧˋ","昂首跳躍":"ㄤˊ|ㄕㄡˇ|ㄊㄧㄠˋ|ㄩㄝˋ","明信片":"ㄇㄧㄥˊ|ㄒㄧㄣˋ|ㄆㄧㄢˋ","明天":"ㄇㄧㄥˊ|ㄊㄧㄢ","是":"ㄕˋ","是（過去）":"ㄕˋ||ㄍㄨㄛˋ|ㄑㄩˋ|","時鐘":"ㄕˊ|ㄓㄨㄥ","暴風雨":"ㄅㄠˋ|ㄈㄥ|ㄩˇ","書桌":"ㄕㄨ|ㄓㄨㄛ","有條紋的":"ㄧㄡˇ|ㄊㄧㄠˊ|ㄨㄣˊ|ㄉㄜ˙","朋友":"ㄆㄥˊ|ㄧㄡˇ","東西":"ㄉㄨㄥ|ㄒㄧ˙","松鼠":"ㄙㄨㄥ|ㄕㄨˇ","柱子":"ㄓㄨˋ|ㄗ˙","校對":"ㄒㄧㄠˋ|ㄉㄨㄟˋ","梯子":"ㄊㄧ|ㄗ˙","棒球":"ㄅㄤˋ|ㄑㄧㄡˊ","椅子":"ㄧˇ|ㄗ˙","植物":"ㄓˊ|ㄨˋ","樂隊":"ㄩㄝˋ|ㄉㄨㄟˋ","標誌":"ㄅㄧㄠ|ㄓˋ","樹":"ㄕㄨˋ","樹林":"ㄕㄨˋ|ㄌㄧㄣˊ","機器人":"ㄐㄧ|ㄑㄧˋ|ㄖㄣˊ","橡實":"ㄒㄧㄤˋ|ㄕˊ","正方形":"ㄓㄥˋ|ㄈㄤ|ㄒㄧㄥˊ","正確的／訂正":"ㄓㄥˋ|ㄑㄩㄝˋ|ㄉㄜ˙||ㄉㄧㄥˋ|ㄓㄥˋ","歷史":"ㄌㄧˋ|ㄕˇ","歷史學家":"ㄌㄧˋ|ㄕˇ|ㄒㄩㄝˊ|ㄐㄧㄚ","比較（找相同）":"ㄅㄧˇ|ㄐㄧㄠˋ||ㄓㄠˇ|ㄒㄧㄤ|ㄊㄨㄥˊ|","毛毛蟲":"ㄇㄠˊ|ㄇㄠˊ|ㄔㄨㄥˊ","氣球":"ㄑㄧˋ|ㄑㄧㄡˊ","水":"ㄕㄨㄟˇ","池塘":"ㄔˊ|ㄊㄤˊ","沙拉":"ㄕㄚ|ㄌㄚ","海洋":"ㄏㄞˇ|ㄧㄤˊ","消防演習":"ㄒㄧㄠ|ㄈㄤˊ|ㄧㄢˇ|ㄒㄧˊ","清理／清理了":"ㄑㄧㄥ|ㄌㄧˇ||ㄑㄧㄥ|ㄌㄧˇ|ㄌㄜ˙","港口":"ㄍㄤˇ|ㄎㄡˇ","游泳":"ㄧㄡˊ|ㄩㄥˇ","湖":"ㄏㄨˊ","滑動":"ㄏㄨㄚˊ|ㄉㄨㄥˋ","滴落":"ㄉㄧ|ㄌㄨㄛˋ","滾動":"ㄍㄨㄣˇ|ㄉㄨㄥˋ","漂浮":"ㄆㄧㄠ|ㄈㄨˊ","火星":"ㄏㄨㄛˇ|ㄒㄧㄥ","火箭":"ㄏㄨㄛˇ|ㄐㄧㄢˋ","火車":"ㄏㄨㄛˇ|ㄔㄜ","烏龜":"ㄨ|ㄍㄨㄟ","熊":"ㄒㄩㄥˊ","熊們":"ㄒㄩㄥˊ|ㄇㄣ˙","燈":"ㄉㄥ","爆米花":"ㄅㄠˋ|ㄇㄧˇ|ㄏㄨㄚ","爬行":"ㄆㄚˊ|ㄒㄧㄥˊ","爸爸":"ㄅㄚˋ|ㄅㄚ˙","牙醫":"ㄧㄚˊ|ㄧ","牛":"ㄋㄧㄡˊ","牽我的手":"ㄑㄧㄢ|ㄨㄛˇ|ㄉㄜ˙|ㄕㄡˇ","狐狸／狐狸們":"ㄏㄨˊ|ㄌㄧˊ||ㄏㄨˊ|ㄌㄧˊ|ㄇㄣ˙","狗":"ㄍㄡˇ","猴子":"ㄏㄡˊ|ㄗ˙","猴子們":"ㄏㄡˊ|ㄗ˙|ㄇㄣ˙","獅子":"ㄕ|ㄗ˙","獅子們":"ㄕ|ㄗ˙|ㄇㄣ˙","玉米":"ㄩˋ|ㄇㄧˇ","玩伴":"ㄨㄢˊ|ㄅㄢˋ","玩具":"ㄨㄢˊ|ㄐㄩˋ","玩這個遊戲":"ㄨㄢˊ|ㄓㄜˋ|ㄍㄜˋ|ㄧㄡˊ|ㄒㄧˋ","玩／玩了":"ㄨㄢˊ||ㄨㄢˊ|ㄌㄜ˙","玻璃杯／玻璃杯們":"ㄅㄛ|ㄌㄧˊ|ㄅㄟ||ㄅㄛ|ㄌㄧˊ|ㄅㄟ|ㄇㄣ˙","球":"ㄑㄧㄡˊ","球門／目標":"ㄑㄧㄡˊ|ㄇㄣˊ||ㄇㄨˋ|ㄅㄧㄠ","環顧四周":"ㄏㄨㄢˊ|ㄍㄨˋ|ㄙˋ|ㄓㄡ","生長／長大了":"ㄕㄥ|ㄓㄤˇ||ㄓㄤˇ|ㄉㄚˋ|ㄌㄜ˙","用力拉":"ㄩㄥˋ|ㄌㄧˋ|ㄌㄚ","田野":"ㄊㄧㄢˊ|ㄧㄝˇ","男人／男人們":"ㄋㄢˊ|ㄖㄣˊ||ㄋㄢˊ|ㄖㄣˊ|ㄇㄣ˙","男孩":"ㄋㄢˊ|ㄏㄞˊ","畫、油漆／畫了":"ㄏㄨㄚˋ||ㄧㄡˊ|ㄑㄧ||ㄏㄨㄚˋ|ㄌㄜ˙","畫底線":"ㄏㄨㄚˋ|ㄉㄧˇ|ㄒㄧㄢˋ","疑問句":"ㄧˊ|ㄨㄣˋ|ㄐㄩˋ","發光":"ㄈㄚ|ㄍㄨㄤ","盒子／盒子們":"ㄏㄜˊ|ㄗ˙||ㄏㄜˊ|ㄗ˙|ㄇㄣ˙","盡可能快":"ㄐㄧㄣˇ|ㄎㄜˇ|ㄋㄥˊ|ㄎㄨㄞˋ","監護人":"ㄐㄧㄢ|ㄏㄨˋ|ㄖㄣˊ","盤子／盤子們":"ㄆㄢˊ|ㄗ˙||ㄆㄢˊ|ㄗ˙|ㄇㄣ˙","相對位置":"ㄒㄧㄤ|ㄉㄨㄟˋ|ㄨㄟˋ|ㄓˋ","看／正在看":"ㄎㄢˋ||ㄓㄥˋ|ㄗㄞˋ|ㄎㄢˋ","看／看了":"ㄎㄢˋ||ㄎㄢˋ|ㄌㄜ˙","睡覺":"ㄕㄨㄟˋ|ㄐㄧㄠˋ","知更鳥":"ㄓ|ㄍㄥ|ㄋㄧㄠˇ","石頭":"ㄕˊ|ㄊㄡˊ","社區":"ㄕㄜˋ|ㄑㄩ","祈使句／命令句":"ㄑㄧˊ|ㄕˇ|ㄐㄩˋ||ㄇㄧㄥˋ|ㄌㄧㄥˋ|ㄐㄩˋ","祖先":"ㄗㄨˇ|ㄒㄧㄢ","移民":"ㄧˊ|ㄇㄧㄣˊ","稍後":"ㄕㄠ|ㄏㄡˋ","種子":"ㄓㄨㄥˇ|ㄗ˙","窗戶":"ㄔㄨㄤ|ㄏㄨˋ","符號／標誌":"ㄈㄨˊ|ㄏㄠˋ||ㄅㄧㄠ|ㄓˋ","第一手資料":"ㄉㄧˋ|ㄧ|ㄧˋ|ㄗ|ㄌㄧㄠˋ","第二手資料":"ㄉㄧˋ|ㄦˋ|ㄕㄡˇ|ㄗ|ㄌㄧㄠˋ","紅蘿蔔":"ㄏㄨㄥˊ|ㄌㄨㄛˊ|ㄅㄛˊ","紡／織":"ㄈㄤˇ||ㄓ","絕對位置":"ㄐㄩㄝˊ|ㄉㄨㄟˋ|ㄨㄟˋ|ㄓˋ","綿羊":"ㄇㄧㄢˊ|ㄧㄤˊ","繩子":"ㄕㄥˊ|ㄗ˙","羅盤玫瑰":"ㄌㄨㄛˊ|ㄆㄢˊ|ㄇㄟˊ|ㄍㄨㄟ","美式足球":"ㄇㄟˇ|ㄕˋ|ㄗㄨˊ|ㄑㄧㄡˊ","翅膀":"ㄔˋ|ㄅㄤˇ","老師":"ㄌㄠˇ|ㄕ","聽規則":"ㄊㄧㄥ|ㄍㄨㄟ|ㄗㄜˊ","自傳":"ㄗˋ|ㄔㄨㄢˊ","舞者":"ㄨˇ|ㄓㄜˇ","船":"ㄔㄨㄢˊ","花":"ㄏㄨㄚ","花園":"ㄏㄨㄚ|ㄩㄢˊ","花栗鼠":"ㄏㄨㄚ|ㄌㄧˋ|ㄕㄨˇ","英吋":"ㄧㄥ|ㄘㄨㄣˋ","草":"ㄘㄠˇ","落下":"ㄌㄨㄛˋ|ㄒㄧㄚˋ","落下／擺設":"ㄌㄨㄛˋ|ㄒㄧㄚˋ||ㄅㄞˇ|ㄕㄜˋ","葉子":"ㄧㄝˋ|ㄗ˙","藝術家":"ㄧˋ|ㄕㄨˋ|ㄐㄧㄚ","蛋":"ㄉㄢˋ","蜂蜜":"ㄈㄥ|ㄇㄧˋ","蜘蛛":"ㄓ|ㄓㄨ","蜘蛛網":"ㄓ|ㄓㄨ|ㄨㄤˇ","蜜蜂":"ㄇㄧˋ|ㄈㄥ","蜜蜂們":"ㄇㄧˋ|ㄈㄥ|ㄇㄣ˙","街道":"ㄐㄧㄝ|ㄉㄠˋ","製作":"ㄓˋ|ㄗㄨㄛˋ","複數":"ㄈㄨˋ|ㄕㄨˋ","誰":"ㄕㄨㄟˊ","護理師":"ㄏㄨˋ|ㄌㄧˇ|ㄕ","豆子":"ㄉㄡˋ|ㄗ˙","豬":"ㄓㄨ","貓":"ㄇㄠ","貓熊":"ㄇㄠ|ㄒㄩㄥˊ","負責任的":"ㄈㄨˋ|ㄗㄜˊ|ㄖㄣˋ|ㄉㄜ˙","走路／走了":"ㄗㄡˇ|ㄌㄨˋ||ㄗㄡˇ|ㄌㄜ˙","走開":"ㄗㄡˇ|ㄎㄞ","起飛":"ㄑㄧˇ|ㄈㄟ","超過一個":"ㄔㄠ|ㄍㄨㄛˋ|ㄧˊ|ㄍㄜˋ","跑／跑了":"ㄆㄠˇ||ㄆㄠˇ|ㄌㄜ˙","跟隨":"ㄍㄣ|ㄙㄨㄟˊ","跟隨／跟隨了":"ㄍㄣ|ㄙㄨㄟˊ||ㄍㄣ|ㄙㄨㄟˊ|ㄌㄜ˙","跳步":"ㄊㄧㄠˋ|ㄅㄨˋ","跳躍":"ㄊㄧㄠˋ|ㄩㄝˋ","跳躍／跳躍了":"ㄊㄧㄠˋ|ㄩㄝˋ||ㄊㄧㄠˋ|ㄩㄝˋ|ㄌㄜ˙","跳／跳（第三人稱）":"ㄊㄧㄠˋ||ㄊㄧㄠˋ||ㄉㄧˋ|ㄙㄢ|ㄖㄣˊ|ㄔㄥ|","躲藏":"ㄉㄨㄛˇ|ㄘㄤˊ","農場":"ㄋㄨㄥˊ|ㄔㄤˇ","農夫":"ㄋㄨㄥˊ|ㄈㄨ","這裡":"ㄓㄜˋ|ㄌㄧˇ","遊戲":"ㄧㄡˊ|ㄒㄧˋ","遊行":"ㄧㄡˊ|ㄒㄧㄥˊ","運球":"ㄩㄣˋ|ㄑㄧㄡˊ","遷移／移居":"ㄑㄧㄢ|ㄧˊ||ㄧˊ|ㄐㄩ","那裡":"ㄋㄚˋ|ㄌㄧˇ","醫師":"ㄧ|ㄕ","鈴":"ㄌㄧㄥˊ","長椅／長椅們":"ㄔㄤˊ|ㄧˇ||ㄔㄤˊ|ㄧˇ|ㄇㄣ˙","門":"ㄇㄣˊ","門廊":"ㄇㄣˊ|ㄌㄤˊ","開花":"ㄎㄞ|ㄏㄨㄚ","降落":"ㄐㄧㄤˋ|ㄌㄨㄛˋ","雙胞胎":"ㄕㄨㄤ|ㄅㄠ|ㄊㄞ","雨滴":"ㄩˇ|ㄉㄧ","電影":"ㄉㄧㄢˋ|ㄧㄥˇ","青蛙":"ㄑㄧㄥ|ㄨㄚ","音樂":"ㄧㄣ|ㄩㄝˋ","響鈴":"ㄒㄧㄤˇ|ㄌㄧㄥˊ","飛":"ㄈㄟ","飛機／噴射機":"ㄈㄟ|ㄐㄧ||ㄆㄣ|ㄕㄜˋ|ㄐㄧ","飛行員":"ㄈㄟ|ㄒㄧㄥˊ|ㄩㄢˊ","食物":"ㄕˊ|ㄨˋ","餵食":"ㄨㄟˋ|ㄕˊ","馬":"ㄇㄚˇ","馬戲團":"ㄇㄚˇ|ㄒㄧˋ|ㄊㄨㄢˊ","騎乘":"ㄑㄧˊ|ㄔㄥˊ","驚嘆號":"ㄐㄧㄥ|ㄊㄢˋ|ㄏㄠˋ","鬍鬚":"ㄏㄨˊ|ㄒㄩ","魚":"ㄩˊ","鳥":"ㄋㄧㄠˇ","鳴喇叭":"ㄇㄧㄥˊ|ㄌㄚˇ|ㄅㄚ","鴨子":"ㄧㄚ|ㄗ˙","麵包":"ㄇㄧㄢˋ|ㄅㄠ","麵包師":"ㄇㄧㄢˋ|ㄅㄠ|ㄕ","點心":"ㄉㄧㄢˇ|ㄒㄧㄣ","鼓":"ㄍㄨˇ"};
 
 /* ---------- Engine ---------- */
 var app = document.getElementById('app');
@@ -2201,6 +2525,43 @@ function barModel(b) {
     box.appendChild(row);
   });
   return box;
+}
+
+/* ---------- Math pictures: kitchen scale, ruler, balance ---------- */
+function svg(w, h, label, inner) {
+  var box = el('div', 'pic');
+  box.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + label + '" style="max-width:' + w + 'px">' + inner + '</svg>';
+  return box;
+}
+function svgLine(x1, y1, x2, y2, w, c) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (c || '#26323f') + '" stroke-width="' + w + '" stroke-linecap="round"/>'; }
+function svgText(x, y, t, size) { return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" font-weight="600" text-anchor="middle" dominant-baseline="central" fill="#26323f">' + t + '</text>'; }
+function dialModel(d) {
+  var C = 150, out = '<circle cx="150" cy="150" r="142" fill="#fff" stroke="#8aa2bf" stroke-width="6"/>';
+  function at(v, r) { var a = v / d.max * 2 * Math.PI; return [C + r * Math.sin(a), C - r * Math.cos(a)]; }
+  for (var v = 0; v < d.max; v += d.minor) {
+    var big = v % d.step === 0, p = at(v, 132), q = at(v, big ? 114 : 122);
+    out += svgLine(p[0], p[1], q[0], q[1], big ? 4 : 2);
+    if (big) { var t = at(v, 94); out += svgText(t[0], t[1], v, 18); }
+  }
+  var n = at(d.value, 118);
+  out += svgText(C, Math.abs(d.value / d.max - 0.5) < 0.25 ? 108 : 195, d.unit, 24) + svgLine(C, C, n[0], n[1], 5, '#c8372d') + '<circle cx="150" cy="150" r="9" fill="#c8372d"/>';
+  return svg(300, 300, 'A scale that shows ' + d.unit, out);
+}
+function rulerModel(r) {
+  var W = 560, u = (W - 40) / r[2], x = function (v) { return 20 + v * u; }, out = '';
+  out += '<rect x="' + x(r[0]) + '" y="14" width="' + (r[1] - r[0]) * u + '" height="26" rx="5" fill="#f0b429" stroke="#a87708" stroke-width="2"/>';
+  [r[0], r[1]].forEach(function (v) { out += '<line x1="' + x(v) + '" y1="42" x2="' + x(v) + '" y2="58" stroke="#a87708" stroke-width="2" stroke-dasharray="4 3"/>'; });
+  out += '<rect x="4" y="58" width="' + (W - 8) + '" height="66" rx="5" fill="#f2f6fc" stroke="#8aa2bf" stroke-width="2"/>';
+  for (var i = 0; i <= r[2]; i++) out += svgLine(x(i), 59, x(i), 78, 3) + svgText(x(i), 94, i, 18);
+  return svg(W, 128, 'An object above a ruler marked in ' + r[3], out + svgText(W - 24, 114, r[3], 15));
+}
+// b: left name, right name, tilt (1 = left side down, -1 = right side down, 0 = level)
+function balanceModel(b) {
+  var L = 90 + 26 * b[2], R = 90 - 26 * b[2], out = '<path d="M200 90 L172 200 H228 Z" fill="#cfdcec" stroke="#8aa2bf" stroke-width="3"/>' + svgLine(80, L, 320, R, 7, '#5b7795');
+  [[80, L, b[0]], [320, R, b[1]]].forEach(function (s) {
+    out += '<rect x="' + (s[0] - 46) + '" y="' + (s[1] - 46) + '" width="92" height="38" rx="6" fill="#fff3cf" stroke="#e0a526" stroke-width="2"/>' + svgText(s[0], s[1] - 27, s[2], 19) + svgLine(s[0] - 58, s[1] - 4, s[0] + 58, s[1] - 4, 6, '#5b7795');
+  });
+  return svg(400, 206, 'A balance with the ' + b[0] + ' and the ' + b[1], out);
 }
 
 /* ---------- Grading ---------- */
@@ -2334,6 +2695,10 @@ function count(t) {
   return t.parts.reduce(function (n, p) { return n + p.items.length; }, 0);
 }
 
+function dateText(d) {
+  var p = d.split('-');
+  return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][p[1] - 1] + ' ' + Number(p[2]) + ', ' + p[0];
+}
 function menu() {
   hush();
   cur = null;
@@ -2348,6 +2713,7 @@ function menu() {
       var txt = el('span');
       txt.appendChild(el('b', '', t.title));
       txt.appendChild(el('span', 'meta', t.sub + ' · ' + count(t) + ' questions' + (t.parts ? ' · ' + t.parts.length + ' parts' : '')));
+      if (t.added) txt.appendChild(el('span', 'added', 'Added ' + dateText(t.added)));
       var pl0 = !t.parts && places()[t.id];
       if (pl0 && answered(pl0) === pl0.ids.length) {
         var r0 = pl0.ids.filter(function (id, k) { return grade(t.items[id], pl0.picks[k]).ok; }).length;
@@ -2502,6 +2868,9 @@ function stem(item) {
   wrap.appendChild(p);
   if (item.map) wrap.appendChild(mapModel(item.map));
   if (item.bar) wrap.appendChild(barModel(item.bar));
+  if (item.dial) wrap.appendChild(dialModel(item.dial));
+  if (item.ruler) wrap.appendChild(rulerModel(item.ruler));
+  if (item.bal) wrap.appendChild(balanceModel(item.bal));
   if (item.spell) {
     var h = el('div', 'hint', item.a.split('').map(function (c) { return /[A-Za-z]/.test(c) ? '_' : c === ' ' ? ' ' : c; }).join(' '));
     h.setAttribute('aria-hidden', 'true');
@@ -2614,7 +2983,7 @@ function answerArea(item, card) {
   var wrapT = el('div', 'typed');
   var f = el(kind === 'write' ? 'textarea' : 'input', 'field');
   if (kind === 'write') f.rows = 3; else f.type = 'text';
-  if (item.num) { f.setAttribute('inputmode', 'numeric'); f.placeholder = 'Number of ' + (item.unit === 'ft' ? 'feet' : 'inches'); wrapT.classList.add('numrow'); }
+  if (item.num) { f.setAttribute('inputmode', 'numeric'); f.placeholder = 'Number of ' + ({ ft: 'feet', 'in.': 'inches', m: 'meters', cm: 'centimeters', kg: 'kilograms', g: 'grams' }[item.unit] || item.unit); wrapT.classList.add('numrow'); }
   f.setAttribute('autocapitalize', 'off');
   f.setAttribute('autocomplete', 'off');
   f.setAttribute('autocorrect', 'off');
