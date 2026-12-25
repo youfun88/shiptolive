@@ -459,11 +459,20 @@ def site_ld(lang, path, title, desc):
 ORG_REF = {"@type": "Organization", "@id": BASE + "/#org", "name": "夏裕科技股份有限公司", "url": BASE + "/"}  # Service.provider on inner pages
 
 
-def document(lang, *, path, other_path, title, desc, css, body, js, preload='', ld=None):
+def document(lang, *, path, other_path, title, desc, css, body, js, preload='', ld=None, paired=True):
     """Full HTML document. path/other_path are site paths (e.g. /new/crm/). Preview pages are noindex, nofollow;
     live mode (cutover) drops the robots tag, as the live v2 pages do. x-default = the zh page, as on live."""
     url = BASE + path
     zh_path, en_path = (path, other_path) if lang == 'zh' else (other_path, path)
+    # paired=False: the page has no translation (other_path is just the other language's hub), so list only
+    # itself, as the v2 pages did; pointing hreflang at a hub fails the reciprocal check.
+    if paired:
+        alternates = (f'<link rel="alternate" hreflang="zh-Hant" href="{BASE + zh_path}">\n'
+                      f'<link rel="alternate" hreflang="en" href="{BASE + en_path}">\n'
+                      f'<link rel="alternate" hreflang="x-default" href="{BASE + zh_path}">')
+    else:
+        alternates = (f'<link rel="alternate" hreflang="{NAV[lang]["lang"]}" href="{url}">\n'
+                      f'<link rel="alternate" hreflang="x-default" href="{url}">')
     ld_tag = f'\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":"))}</script>' if ld else ''
     return f'''<!doctype html>
 <html lang="{NAV[lang]['lang']}">
@@ -473,9 +482,7 @@ def document(lang, *, path, other_path, title, desc, css, body, js, preload='', 
 <title>{title}</title>
 <meta name="description" content="{desc}">
 {'' if LIVE_MODE else '<meta name="robots" content="noindex, nofollow">' + chr(10)}<link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="zh-Hant" href="{BASE + zh_path}">
-<link rel="alternate" hreflang="en" href="{BASE + en_path}">
-<link rel="alternate" hreflang="x-default" href="{BASE + zh_path}">
+{alternates}
 <meta name="theme-color" content="#131C26">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">

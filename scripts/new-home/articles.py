@@ -295,7 +295,7 @@ def render(lang, a, arts):
             raise SystemExit(f'articles.py: {a["slug"]}: data-promo-until {bad} is not the /line-ai/ offer end {PROMO_END}')
         js += '\n' + PROMO_JS
     return path, document(lang, path=path, other_path=other_path, title=a['title'], desc=esc(a['description']), css=css,
-                          body=full, js=js, ld=ld)
+                          body=full, js=js, ld=ld, paired=bool(a.get('pair')))
 
 
 def pages(only=()):
