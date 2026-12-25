@@ -38,7 +38,7 @@ def main():
         for lang in common.LANGS:
             out = ROOT / common.href(lang, slug).strip('/') / 'index.html'
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(m.render(lang))
+            out.write_text(m.render(lang).replace(common.BAR_TOKEN, common.ENGINE_BAR[lang]))
             print('wrote', out)
     # articles (articles.py): all of them, or only the slugs named; 'articles' = all articles, no pages
     if not ONLY or 'articles' in ONLY or ONLY & ART_SLUGS:

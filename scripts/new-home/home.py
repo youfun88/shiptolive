@@ -148,7 +148,7 @@ def render(lang):
         <div class="btns"><a class="btn btn-primary" href="{contact}">{t['b_proj']} {ARR}</a><a class="btn btn-ghost" href="#services" data-focus="services-h">{t['b_svc']}</a></div>
       </div>
       <figure class="hv" style="margin:0">
-        <div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>admin.shiptolive.com</span></div>{img(W + f'/hero-eng-{lang}-desktop.webp', 1200, 750, t['hv_alt'], lazy=False, high=True, srcset=W + f'/hero-eng-{lang}-card.webp 640w, ' + W + f'/hero-eng-{lang}-desktop.webp 1200w', sizes='(max-width: 1023px) 88vw, 620px')}</div>
+        <div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{ENGINE_BAR[lang]}</span></div>{img(W + f'/hero-eng-{lang}-desktop.webp', 1200, 750, t['hv_alt'], lazy=False, high=True, srcset=W + f'/hero-eng-{lang}-card.webp 640w, ' + W + f'/hero-eng-{lang}-desktop.webp 1200w', sizes='(max-width: 1023px) 88vw, 620px')}</div>
         <div class="phone">{img(W + f'/hero-chat-{lang}-phone.webp', 480, 1069, '', lazy=False, sizes='(max-width: 767px) 27vw, 180px')}</div>
         <figcaption class="demo-tag">{t['hv_note']}</figcaption>
       </figure>
@@ -170,7 +170,7 @@ def render(lang):
       <div class="btns"><a class="btn btn-primary" href="{check}">{t['e_b1']} {ARR}</a><a class="btn btn-ghost" href="{engine}">{t['e_b2']}</a></div>
     </div>
     <figure class="rv">
-      <div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>admin.shiptolive.com</span></div>{img(W + '/eng2-desktop.webp', 1200, 750, t['e_alt'], srcset=W + '/eng2-card.webp 640w, ' + W + '/eng2-desktop.webp 1200w', sizes='(max-width: 1023px) 92vw, 680px')}</div>
+      <div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{ENGINE_BAR[lang]}</span></div>{img(W + '/eng2-desktop.webp', 1200, 750, t['e_alt'], srcset=W + '/eng2-card.webp 640w, ' + W + '/eng2-desktop.webp 1200w', sizes='(max-width: 1023px) 92vw, 680px')}</div>
       <figcaption class="demo-tag">{t['e_note']}</figcaption>
     </figure>
   </div>

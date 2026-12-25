@@ -276,7 +276,11 @@ def shot(key, alt, sizes='(max-width: 767px) 92vw, 640px', big=False, **kw):
     return img(src, *wh, alt, srcset=f'{W}/{key}-card.webp 640w, {W}/{key}-desktop.webp 1200w', sizes=sizes, **kw)
 
 
-def frame(inner, bar='admin.shiptolive.com', cls=''):
+ENGINE_BAR = {'zh': '夏裕 AI 曝光引擎', 'en': 'Ship to Live AI Visibility Engine'}  # mockup bar label (Yufan 12-25: no admin URL)
+BAR_TOKEN = '@@ENGINE_BAR@@'
+
+
+def frame(inner, bar=BAR_TOKEN, cls=''):
     """Browser-window frame around a screenshot. cls='w90' leaves room for a phone() overlay in the hero."""
     return f'<div class="frame{" " + cls if cls else ""}"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{bar}</span></div>{inner}</div>'
 
