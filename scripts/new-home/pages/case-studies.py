@@ -18,7 +18,9 @@ C = {
   sub='用技術解決真實的商業問題。', lede='探索我們如何將商業需求轉化為網站、系統與數位產品。',
   b1='預約專案諮詢', b2='預約免費諮詢',
   hero_alt='Jeanify：聖地牙哥房地產經紀人 Jean Riley 的網站首頁，由夏裕科技設計建置',
-  filter='作品分類', chips=[('web', '網站'), ('systems', '軟體系統'), ('apps', 'App')],
+  filter='作品分類', chips=[('ai', 'AI SEO'), ('web', '網站'), ('systems', '軟體系統'), ('apps', 'App')],
+  ai_h2='AI SEO', ai_lede='客人問 AI 推薦時，會不會說出您的名字。以下是實際案例。', go_ai='看完整案例',
+  ai=[('客戶專案・AI SEO', '笨蛋工作室（台北、台中密室逃脫）', 'AI 點名率從 53% 提高到 73%，同業第一。ChatGPT 從沒提到，到「台北密室逃脫推薦」排第一。', '笨蛋工作室 Stupid Particle 標誌')],
   web_h2='網站', web_lede='以下是我們設計建置、目前仍在線上的網站。點開可以直接看。', go_web='查看網站',
   web=[
    ('客戶專案・網站', 'Jeanify（Jean Riley）', '聖地牙哥房地產經紀人網站。', 'https://www.soldbyjean.com/', 'jean', 'Jeanify：聖地牙哥房地產經紀人 Jean Riley 的網站首頁'),
@@ -52,7 +54,9 @@ C = {
   sub='Technology That Solves Real Business Problems.', lede='Explore how we turn business needs into websites, systems and digital products.',
   b1='Discuss Your Project', b2='Book a free consultation',
   hero_alt='Jeanify: home page of San Diego Realtor Jean Riley, designed and built by Ship to Live',
-  filter='Categories', chips=[('web', 'Websites'), ('systems', 'Software systems'), ('apps', 'Apps')],
+  filter='Categories', chips=[('ai', 'AI SEO'), ('web', 'Websites'), ('systems', 'Software systems'), ('apps', 'Apps')],
+  ai_h2='AI SEO', ai_lede='Whether AI says your name when customers ask for a recommendation. A real case.', go_ai='Read the case study',
+  ai=[('Client project · AI SEO', 'Stupid Particle (escape rooms, Taipei and Taichung)', 'AI mention rate up from 53% to 73%, #1 among competitors. ChatGPT went from not mentioning it to listing it first for Taipei.', 'Stupid Particle (笨蛋工作室) logo')],
   web_h2='Websites', web_lede='Live sites we designed and built. Open any of them to look around.', go_web='Visit website',
   web=[
    ('Client project · Website', 'Jeanify (Jean Riley)', 'San Diego real estate website.', 'https://www.soldbyjean.com/', 'jean', 'Jeanify: home page of San Diego Realtor Jean Riley'),
@@ -86,6 +90,9 @@ CSS = '''
 .case .vis .phv{position:relative;height:100%;background:linear-gradient(180deg,#EEF1F4,#F8F9FB)}
 .case .vis .phv img{position:absolute;top:6%;left:50%;transform:translateX(-50%);width:auto;height:88%;object-fit:contain;border-radius:14px;border:4px solid #0B1118;background:#0B1118}
 .cs-logos{margin-top:0;padding-top:0;border-top:0}
+.case .vis .lgv{height:100%;display:grid;place-items:center;background:linear-gradient(180deg,#FFF4EE,#FFFFFF)}
+.case .vis .lgv img{width:170px!important;height:64px!important;max-width:none;object-fit:contain;margin:0 auto}
+.case .vis .lgv .num{display:block;margin-top:10px;font-size:15px;font-weight:750;color:var(--color-action)}
 '''
 
 
@@ -112,13 +119,15 @@ def render(lang):
         return shot(k, alt, sizes=sz)
     apps = case_grid([case_card(cat, n, d, app_vis(k, alt), hr, c['go_app'], t['demo'] if demo else '') for cat, n, d, hr, k, alt, demo in c['apps']], cols=2)
 
-    logos = ''.join(f'<li><img src="{IMG}/clients/{k}.webp" width="{w}" height="{h}" style="--h:{hh}px" alt="{a}" loading="lazy" decoding="async"></li>' for k, w, h, hh, a in H.LOGOS)
+    logos = ''.join(f'<li><img src="{IMG}/clients/{k}.webp" width="{w}" height="{h}" style="--h:{hh}px" alt="{a}" loading="lazy" decoding="async"></li>' for k, w, h, hh, a in H.LOGOS if k not in ('talentsmart', 'leadx', 'tb'))  # docstring: no Travis / TalentSmartEQ / LEADx here
     logo_wall = f'<div class="logos cs-logos rv"><ul>{logos}</ul></div>'
     faq_html, faq_ld = faq_section(lang, c['faq'])
     hh = H.T[lang]
 
+    ai = case_grid([case_card(cat, n, d, f'<div class="lgv"><div style="text-align:center"><img src="{IMG}/clients/stupid.webp" width="350" height="132" alt="{alt}" loading="lazy" decoding="async"><span class="num">53% → 73%</span></div></div>', href(lang, 'case-stupidparticle'), c['go_ai']) for cat, n, d, alt in c['ai']], cols=2, feature_first=True)
     sections = [
         filt,
+        section('ai', c['ai_h2'], ai, lede=c['ai_lede']),
         section('web', c['web_h2'], web, lede=c['web_lede'], muted=True, foot=btn(c['web_more'][0], u(c['web_more'][1]), 'ghost', arrow=True)),
         section('systems', c['sys_h2'], systems),
         section('apps', c['apps_h2'], apps, muted=True),

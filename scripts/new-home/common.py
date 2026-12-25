@@ -26,7 +26,7 @@ LANGS = ('zh', 'en')
 NEW = {
     'home': '', 'software': 'software/', 'website': 'website/', 'crm': 'crm/', 'system-integration': 'system-integration/',
     'ai-solutions': 'ai-solutions/', 'seo-aeo-geo': 'seo-aeo-geo/', 'ai-visibility-engine': 'ai-visibility-engine/',
-    'products': 'products/', 'case-studies': 'case-studies/', 'about': 'about/', 'ai-search': 'ai-search/',
+    'products': 'products/', 'case-studies': 'case-studies/', 'case-stupidparticle': 'case-studies/stupidparticle/', 'about': 'about/', 'ai-search': 'ai-search/',
 }
 LIVE = {
     'privacy': '/privacy/', 'line-ai': '/line-ai/', 'facebook-ai': '/facebook-ai/',
