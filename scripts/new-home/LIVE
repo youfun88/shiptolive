@@ -1,0 +1,4 @@
+Redesign cutover ran 2026-12-25 (scripts/new-home/cutover.py).
+While this file exists: scripts/new-home/build.py builds the real paths (live mode) by default and refuses --preview;
+scripts/v2/build.py skips home, software, website, crm, seo-aeo-geo, ai-visibility-engine, line-ai, about,
+the /ai-search/ hubs and every article. Rollback: git revert the cutover commit (content/CUTOVER.md).
