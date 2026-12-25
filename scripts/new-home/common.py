@@ -27,9 +27,10 @@ NEW = {
     'home': '', 'software': 'software/', 'website': 'website/', 'crm': 'crm/', 'system-integration': 'system-integration/',
     'ai-solutions': 'ai-solutions/', 'seo-aeo-geo': 'seo-aeo-geo/', 'ai-visibility-engine': 'ai-visibility-engine/',
     'products': 'products/', 'case-studies': 'case-studies/', 'about': 'about/', 'ai-search': 'ai-search/',
+    'line-ai': 'line-ai/',  # LINE AI product page (pages/line_ai.py); its articles (/line-ai/guide/ ...) stay article copies
 }
 LIVE = {
-    'privacy': '/privacy/', 'line-ai': '/line-ai/', 'facebook-ai': '/facebook-ai/',
+    'privacy': '/privacy/', 'facebook-ai': '/facebook-ai/',
     'instagram-ai': '/instagram-ai/', 'geo-guide': '/geo-guide/', 'qa-writing': '/line-ai/qa-writing/', 'web-design-company': '/website/web-design-company/',
     'page-design': '/website/page-design/', 'what-is-ai-seo': '/ai-search/what-is-ai-seo/',
 }
@@ -199,7 +200,7 @@ NAV = {
  'zh': dict(
   lang='zh-Hant', other_lab='EN', other_full='English version', other_lang='en',
   brand='夏裕科技', brand_sub='SHIP TO LIVE', home_lab='夏裕科技 首頁', skip='跳到主要內容', menu='選單', home='首頁', crumbs='頁面路徑',
-  n_svc='服務與解決方案', n_prod='自主研發產品', n_case='成功案例', n_ins='技術觀點', n_about='關於我們', n_contact='聯絡我們',
+  n_svc='服務與解決方案', n_prod='自主研發產品', n_case='客戶案例', n_ins='技術觀點', n_about='關於我們', n_contact='聯絡我們',
   p_engine='夏裕 AI 曝光引擎', p_engine_s='AI 搜尋分析與品牌能見度管理平台', p_tally_s='律師與顧問的工時與請款系統', p_tada_s='社群互動的習慣養成 App', p_all='產品總覽',
   check='免費 AI 曝光檢測', other_svc='其他服務',
   f_company='夏裕科技股份有限公司 Ship to Live', f_lines=['統一編號 90173045', '總部：台北・服務台灣與歐美', '母公司：QY LLC（美國加州聖地牙哥）'],
@@ -686,11 +687,12 @@ def project_form(lang, h2, intro, selected, placeholder, sid='contact', extra=''
 </section>'''
 
 
-def page_hero(crumbs_html, h1, en, sub, lede, buttons, visual='', caption='', eyebrow=''):
+def page_hero(crumbs_html, h1, en, sub, lede, buttons, visual='', caption='', eyebrow='', extra=''):
     """Inner-page hero (dark band). buttons: [(label, url, kind)]. visual: html for the right column.
-    lede: a string or a list of strings (one <p class="sub2"> each). eyebrow: small line above the H1."""
+    lede: a string or a list of strings (one <p class="sub2"> each). eyebrow: small line above the H1.
+    extra: html under the buttons (e.g. a price line or a demo card)."""
     en_line = f'<p class="h1-en" lang="en">{en}</p>' if en else ''
-    bs = ''.join(btn(l, u, k) for l, u, k in buttons)
+    bs = ''.join(btn(*b) for b in buttons)  # (label, url, kind) or (label, url, kind, arrow)
     cap = f'<figcaption class="demo-tag">{caption}</figcaption>' if caption else ''
     vis = f'<figure class="ph-vis">{visual}{cap}</figure>' if visual else ''
     ledes = [lede] if isinstance(lede, str) else list(lede)
@@ -703,7 +705,7 @@ def page_hero(crumbs_html, h1, en, sub, lede, buttons, visual='', caption='', ey
       <div>
         {eb}<h1 id="h1">{h1}</h1>{en_line}
         <p class="sub">{sub}</p>{lp}
-        <div class="btns">{bs}</div>
+        <div class="btns">{bs}</div>{extra}
       </div>
       {vis}
     </div>
@@ -712,15 +714,16 @@ def page_hero(crumbs_html, h1, en, sub, lede, buttons, visual='', caption='', ey
 
 
 def inner_page(lang, slug, *, title, desc, crumbs, h1, sub, sections, en='', lede='', buttons=(), visual='', caption='',
-               ld=(), css='', preload='', eyebrow=''):
+               ld=(), css='', preload='', eyebrow='', hero_extra=''):
     """Render a complete inner page and return the HTML document.
     crumbs: [(label, url_or_None), ...] after Home, last = this page. sections: list of html strings.
     ld: extra JSON-LD objects (BreadcrumbList is added for you). css: extra CSS for this page only.
-    preload: extra <link rel=preload ...> lines for the hero image. lede: string or list of paragraphs. eyebrow: line above the H1."""
+    preload: extra <link rel=preload ...> lines for the hero image. lede: string or list of paragraphs. eyebrow: line above the H1.
+    hero_extra: html under the hero buttons."""
     other = 'en' if lang == 'zh' else 'zh'
     path, other_path = href(lang, slug), href(other, slug)
     crumbs_html, crumb_ld = breadcrumb(lang, crumbs)
-    body = page_hero(crumbs_html, h1, en, sub, lede, list(buttons), visual, caption, eyebrow) + '\n' + '\n'.join(sections)
+    body = page_hero(crumbs_html, h1, en, sub, lede, list(buttons), visual, caption, eyebrow, hero_extra) + '\n' + '\n'.join(sections)
     full_css = minify_css(read('home.css') + read('pages.css') + (read('forms.css') if 'data-form=' in body else '') + css)
     js = read('home.js') + ('\n' + read('forms.js') if 'data-form=' in body else '')
     return document(lang, path=path, other_path=other_path, title=title, desc=desc, css=full_css, body=body, js=js,

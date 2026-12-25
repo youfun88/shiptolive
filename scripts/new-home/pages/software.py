@@ -35,7 +35,7 @@ C = {
    dict(key='tadapop', cat='自有產品', name='Tadapop', desc='和朋友一起養成習慣的 App（iPhone、iPad 與 Android）。', alt='Tadapop：和朋友一起養成習慣的 App', url=TADAPOP_URL, go='前往網站'),
    dict(key='tadapop-admin', cat='內部系統', name='Tadapop 營運後台', desc='App 的即時營運後台：用戶、挑戰、回報與閃退，一個畫面看完。', alt='Tadapop 營運後台：用戶、挑戰、回報與閃退'),
   ],
-  work_more=('查看所有成功案例', '@case-studies'), work_prod=('自主研發產品總覽', '@products'),
+  work_more=('查看所有客戶案例', '@case-studies'), work_prod=('自主研發產品總覽', '@products'),
   how_h2='服務特色', how_lede='先談清楚、分段交付、能沿用的就不重做。',
   how=[
    dict(h='先把需求談清楚', p='規劃功能、開發方式及費用，確認後再開始。'),

@@ -1,4 +1,4 @@
-"""/new/case-studies/ and /en/new/case-studies/: 成功案例 / Case Studies (spec 4 S05, 5).
+"""/new/case-studies/ and /en/new/case-studies/: 客戶案例 / Case Studies (spec 4 S05, 5).
 Copy: content/case-studies.md. Only work already public on the live site (/website/#work, /software/#work).
 Spec v1.2 5.3: the AI 應用 group (our own LINE account as a case) is removed for now, with its filter chip.
 Labels: 客戶專案 (client), 網站作品 (Azure Waves + SHX, neutral until Yufan confirms), 自有產品, 內部系統.
@@ -12,15 +12,16 @@ SLUG = 'case-studies'
 
 C = {
  'zh': dict(
-  title='成功案例：網站、軟體系統與 App｜夏裕科技',
+  title='客戶案例：網站、軟體系統與 App｜夏裕科技',
   desc='夏裕科技設計建置的網站，以及自主開發的軟體系統與 App。網站作品都還在線上，可以直接打開看。',
-  crumb='成功案例', h1='成功案例', en='Case Studies',
+  crumb='客戶案例', h1='客戶案例', en='Case Studies',
   sub='用技術解決真實的商業問題。', lede='探索我們如何將商業需求轉化為網站、系統與數位產品。',
   b1='預約專案諮詢', b2='預約免費諮詢',
-  hero_alt='Jeanify：聖地牙哥房地產經紀人 Jean Riley 的網站首頁，由夏裕科技設計建置',
+  hero_alt='Travis Bradberry 個人網站的電腦版與手機版畫面，由夏裕科技設計建置',
   filter='作品分類', chips=[('web', '網站'), ('systems', '軟體系統'), ('apps', 'App')],
   web_h2='網站', web_lede='以下是我們設計建置、目前仍在線上的網站。點開可以直接看。', go_web='查看網站',
   web=[
+   ('客戶專案・網站', 'Travis Bradberry', '暢銷書《Emotional Intelligence 2.0》共同作者 Travis Bradberry 博士的新書官網，含電子報訂閱。', 'https://www.travisbradberry.com/', 'tb', 'Travis Bradberry 博士新書官網首頁'),
    ('客戶專案・網站', 'Jeanify（Jean Riley）', '聖地牙哥房地產經紀人網站。', 'https://www.soldbyjean.com/', 'jean', 'Jeanify：聖地牙哥房地產經紀人 Jean Riley 的網站首頁'),
    ('網站作品', 'Azure Waves Realty', '聖地牙哥物業管理公司網站。', 'https://www.azwrealty.com/', 'azw', 'Azure Waves Realty 網站首頁'),
    ('網站作品', 'SHX 夏裕企業顧問', 'ESG 企業訓練網站。', 'https://www.shxtraining.com/', 'shx', 'SHX 夏裕企業顧問：ESG 企業訓練網站首頁'),
@@ -51,10 +52,11 @@ C = {
   crumb='Case Studies', h1='Case Studies', en='',
   sub='Technology That Solves Real Business Problems.', lede='Explore how we turn business needs into websites, systems and digital products.',
   b1='Discuss Your Project', b2='Book a free consultation',
-  hero_alt='Jeanify: home page of San Diego Realtor Jean Riley, designed and built by Ship to Live',
+  hero_alt='Desktop and phone views of the Travis Bradberry website, designed and built by Ship to Live',
   filter='Categories', chips=[('web', 'Websites'), ('systems', 'Software systems'), ('apps', 'Apps')],
   web_h2='Websites', web_lede='Live sites we designed and built. Open any of them to look around.', go_web='Visit website',
   web=[
+   ('Client project · Website', 'Travis Bradberry', 'Book site for Dr. Travis Bradberry, coauthor of the bestseller Emotional Intelligence 2.0, with newsletter sign-up.', 'https://www.travisbradberry.com/', 'tb', 'Home page of Dr. Travis Bradberry\'s book site'),
    ('Client project · Website', 'Jeanify (Jean Riley)', 'San Diego real estate website.', 'https://www.soldbyjean.com/', 'jean', 'Jeanify: home page of San Diego Realtor Jean Riley'),
    ('Website', 'Azure Waves Realty', 'San Diego property management website.', 'https://www.azwrealty.com/', 'azw', 'Azure Waves Realty website home page'),
    ('Website', 'SHX Corporate Consulting', 'ESG corporate training website.', 'https://www.shxtraining.com/', 'shx', 'SHX Corporate Consulting: ESG corporate training website home page'),
@@ -93,7 +95,7 @@ def render(lang):
     c, t = C[lang], NAV[lang]
     u = lambda v: url(lang, v)
     sz = '(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 600px'
-    hero_vis = frame(img(f'{W}/jean-desktop.webp', 1200, 750, c['hero_alt'], lazy=False, high=True, srcset=f'{W}/jean-card.webp 640w, {W}/jean-desktop.webp 1200w', sizes='(max-width: 1023px) 86vw, 560px'), bar='soldbyjean.com')
+    hero_vis = frame(img(f'{W}/tb-desktop.webp', 1200, 750, c['hero_alt'], lazy=False, high=True, srcset=f'{W}/tb-card.webp 640w, {W}/tb-desktop.webp 1200w', sizes='(max-width: 1023px) 86vw, 560px'), bar='travisbradberry.com')
     chips = ''.join(f'<li><a href="#{k}">{n}</a></li>' for k, n in c['chips'])
     filt = f'<nav class="cs-filter" aria-label="{c["filter"]}"><div class="wrap"><ul><li><b>{c["filter"]}</b></li>{chips}</ul></div></nav>'
 
@@ -131,4 +133,4 @@ def render(lang):
                       h1=c['h1'], en=c['en'], sub=c['sub'], lede=c['lede'],
                       buttons=[(c['b1'], href(lang, 'contact'), 'primary'), (c['b2'], CAL, 'ghost')],
                       visual=hero_vis, sections=sections, ld=[faq_ld], css=CSS,
-                      preload=f'<link rel="preload" as="image" href="{W}/jean-desktop.webp" imagesrcset="{W}/jean-card.webp 640w, {W}/jean-desktop.webp 1200w" imagesizes="(max-width: 1023px) 86vw, 560px" fetchpriority="high">\n')
+                      preload=f'<link rel="preload" as="image" href="{W}/tb-desktop.webp" imagesrcset="{W}/tb-card.webp 640w, {W}/tb-desktop.webp 1200w" imagesizes="(max-width: 1023px) 86vw, 560px" fetchpriority="high">\n')

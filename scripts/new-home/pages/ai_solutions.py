@@ -1,6 +1,7 @@
 """/new/ai-solutions/ and /en/new/ai-solutions/: AI 應用與智慧客服 / AI Solutions & Intelligent Support (service 5, overview).
 Copy deck: content/ai-solutions.md. Prices and status exactly as the live LINE / Facebook / Instagram pages show them
-(scripts/v2/bodies/{zh,en}/{line-ai,facebook-ai,instagram-ai}.html); every plan detail links out to those live pages.
+(scripts/v2/bodies/{zh,en}/{line-ai,facebook-ai,instagram-ai}.html). LINE links go to the preview product page /new/line-ai/
+(pages/line_ai.py, via common.preview); Facebook / Instagram details link out to the live pages.
 No year-end NT$699 line here (the live pages carry it with their own countdown).
 Spec v1.2 5.3: the 「AI 會做什麼？不會做什麼？」 section and the 「我們自己的 LINE」 demo section (and its /line-ai/demo/ link)
 are removed for now; the privacy line (no passwords / card / ID numbers) lives in the FAQ.
@@ -10,8 +11,8 @@ from pages.ai_visibility_engine import AI_CSS, il, live, faq_items
 
 SLUG = 'ai-solutions'
 
-CSS = AI_CSS + """
-/* LINE chat illustration (sample chat) */
+LC_CSS = """
+/* LINE chat illustration (sample chat); also used by pages/line_ai.py */
 .lc{margin:0 auto;max-width:360px;background:#fff;color:var(--color-text);border-radius:26px;border:6px solid #0B1118;box-shadow:0 30px 70px rgba(0,0,0,.35);overflow:hidden}
 .lc-top{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#fff;border-bottom:1px solid var(--color-border);font-size:15px}
 .lc-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#FFE3D4;color:var(--color-action);font-weight:800;font-size:14px}
@@ -26,6 +27,9 @@ CSS = AI_CSS + """
 .lc-r.a .lc-m{background:#fff;border-bottom-left-radius:4px}
 .lc-note{justify-self:center;font-size:12px;font-weight:650;color:#1E7A45;background:#E3F3E8;border-radius:999px;padding:3px 10px}
 .lc-in{padding:10px 14px;font-size:13px;color:#9AA7B4;border-top:1px solid var(--color-border)}
+"""
+
+CSS = AI_CSS + LC_CSS + """
 /* channel cards */
 .chs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
 .ch{display:flex;flex-direction:column;height:100%;padding:26px 24px 22px;border-radius:var(--r);background:var(--color-surface);border:1px solid var(--color-border)}

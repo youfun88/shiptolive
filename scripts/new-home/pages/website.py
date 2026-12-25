@@ -1,6 +1,6 @@
 """/new/website/ and /en/new/website/: 網站設計與數位平台 / Web & Digital Platforms (spec 5).
 Copy reused from the live page (scripts/v2/bodies/{zh,en}/website.html) and the CMS line from /crm/.
-The live page's Travis Bradberry hero and work card are left out on purpose (house rule).
+Hero and first work card: the Travis Bradberry site (Yufan, 2026-12-25; alt and caption from the live page).
 """
 from common import *
 
@@ -18,8 +18,8 @@ C = {
   fit=['還沒有網站，或網站太舊。', '手機上不好讀、速度慢、自己改不動。', '要服務海外客戶，需要中英文網站。', '網站內容常常要更新，想讓員工自己改。'],
   items_after=('需要會員登入、預約等功能時，搭配客製化軟體開發', '@software'),
   cta1='洽詢網站建置服務', cta2='預約免費諮詢',
-  hero_alt='Azure Waves Realty 網站首頁，由夏裕科技設計建置',
-  hero_cap='我們做的網站：Azure Waves Realty 物業管理公司網站',
+  hero_alt='Travis Bradberry 個人網站的電腦版與手機版畫面，由夏裕科技設計建置',
+  hero_cap='我們做的網站：Travis Bradberry 個人網站',
   items_h2='服務項目', items_lede='新網站、改版、多語言與後台，上線後也有人顧。',
   items=[
    dict(icon='web', h='企業網站建置', p='依照品牌形象與服務需求，設計適合的企業網站，清楚呈現產品、服務及聯絡資訊。'),
@@ -31,13 +31,14 @@ C = {
   ],
   work_h2='網站作品', work_lede='以下是我們設計建置、目前仍在線上的網站。點開可以直接看。',
   work=[
+   dict(key='tb', cat='客戶專案・網站', name='Travis Bradberry', desc='暢銷書《Emotional Intelligence 2.0》共同作者 Travis Bradberry 博士的新書官網，含電子報訂閱。', alt='Travis Bradberry 博士新書官網首頁', url='https://www.travisbradberry.com/', go='查看網站'),
    dict(key='jean', cat='客戶專案・網站', name='Jeanify（Jean Riley）', desc='聖地牙哥房地產經紀人網站。', alt='Jeanify：聖地牙哥房地產經紀人 Jean Riley 的網站', url='https://www.soldbyjean.com/', go='查看網站'),
    dict(key='azw', cat='客戶專案・網站', name='Azure Waves Realty', desc='聖地牙哥物業管理公司網站。', alt='Azure Waves Realty：聖地牙哥物業管理公司網站', url='https://www.azwrealty.com/', go='查看網站'),
    dict(key='shx', cat='客戶專案・網站', name='SHX 夏裕企業顧問', desc='ESG 企業訓練網站。', alt='SHX 夏裕企業顧問：ESG 企業訓練網站', url='https://www.shxtraining.com/', go='查看網站'),
    dict(key='tadapop', cat='自有產品・官網', name='Tadapop', desc='習慣挑戰 App 官網（英文）。', alt='Tadapop：和朋友一起養成習慣的 App 官網', url=TADAPOP_URL, go='查看網站'),
    dict(key='tally', cat='自有產品・官網', name='Tally', desc='計時與請款 App 官網（英文）。', alt='Tally：律師與顧問的計時與請款 App 官網', url=TALLY_URL, go='查看網站'),
   ],
-  work_more=('看全部成功案例', '@case-studies'),
+  work_more=('看全部客戶案例', '@case-studies'),
   steps_h2='網站怎麼做：從需求到上線',
   steps=[
    ('需求與內容', 'Content', '了解您的服務、客戶與想傳達的內容，整理頁面架構與文案方向。'),
@@ -70,8 +71,8 @@ C = {
   fit=['No website yet, or an old one.', 'Hard to read on phones, slow, and hard to edit.', 'You serve overseas customers and need Chinese and English.', 'Content changes often and your team wants to update it themselves.'],
   items_after=('Need member logins or booking? Pair it with custom software development', '@software'),
   cta1='Discuss your website', cta2='Book a free consultation',
-  hero_alt='Azure Waves Realty home page, designed and built by Ship to Live',
-  hero_cap='A site we built: Azure Waves Realty, a San Diego property management website',
+  hero_alt='Desktop and phone views of the Travis Bradberry website, designed and built by Ship to Live',
+  hero_cap='A site we built: the Travis Bradberry website',
   items_h2='What we do', items_lede='New sites, redesigns, multilingual sites and an admin your team can use, with care after launch.',
   items=[
    dict(icon='web', h='Company websites', p='A site designed around your brand and services that clearly presents what you offer and how to reach you.'),
@@ -83,6 +84,7 @@ C = {
   ],
   work_h2='Websites we built', work_lede='Live sites we designed and built. Open any of them to look around.',
   work=[
+   dict(key='tb', cat='Client project · Website', name='Travis Bradberry', desc='Book site for Dr. Travis Bradberry, coauthor of the bestseller Emotional Intelligence 2.0, with newsletter sign-up.', alt="Home page of Dr. Travis Bradberry's book site", url='https://www.travisbradberry.com/', go='Visit website'),
    dict(key='jean', cat='Client project · Website', name='Jeanify (Jean Riley)', desc='San Diego real estate website.', alt='Jeanify: website of San Diego Realtor Jean Riley', url='https://www.soldbyjean.com/', go='Visit website'),
    dict(key='azw', cat='Client project · Website', name='Azure Waves Realty', desc='San Diego property management website.', alt='Azure Waves Realty: San Diego property management website', url='https://www.azwrealty.com/', go='Visit website'),
    dict(key='shx', cat='Client project · Website', name='SHX Corporate Consulting', desc='ESG corporate training website.', alt='SHX Corporate Consulting: ESG corporate training website', url='https://www.shxtraining.com/', go='Visit website'),
@@ -118,8 +120,8 @@ C = {
 def render(lang):
     c, t = C[lang], NAV[lang]
     u = lambda v: url(lang, v)
-    hero_vis = frame(img(f'{W}/azw-desktop.webp', 1200, 750, c['hero_alt'], lazy=False, high=True,
-                         srcset=f'{W}/azw-card.webp 640w, {W}/azw-desktop.webp 1200w', sizes='(max-width: 1023px) 92vw, 600px'), bar='azwrealty.com')
+    hero_vis = frame(img(f'{W}/tb-desktop.webp', 1200, 750, c['hero_alt'], lazy=False, high=True,
+                         srcset=f'{W}/tb-card.webp 640w, {W}/tb-desktop.webp 1200w', sizes='(max-width: 1023px) 92vw, 600px'), bar='travisbradberry.com')
     items = cap_grid([dict(it, link=(it['link'][0], u(it['link'][1]))) if it.get('link') else it for it in c['items']])
     work = case_grid([case_card(w['cat'], w['name'], w['desc'],
                                 shot(w['key'], w['alt'], big=(i == 0), sizes='(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 720px'),
@@ -142,4 +144,4 @@ def render(lang):
                       h1=c['h1'], en=c['en'], sub=c['sub'], lede=c['lede'],
                       buttons=[(c['cta1'], '#contact', 'primary'), (c['cta2'], CAL, 'ghost')],
                       visual=hero_vis, caption=c['hero_cap'], sections=sections, ld=[svc_ld, faq_ld],
-                      preload=f'<link rel="preload" as="image" href="{W}/azw-desktop.webp" imagesrcset="{W}/azw-card.webp 640w, {W}/azw-desktop.webp 1200w" imagesizes="(max-width: 1023px) 92vw, 600px" fetchpriority="high">\n')
+                      preload=f'<link rel="preload" as="image" href="{W}/tb-desktop.webp" imagesrcset="{W}/tb-card.webp 640w, {W}/tb-desktop.webp 1200w" imagesizes="(max-width: 1023px) 92vw, 600px" fetchpriority="high">\n')

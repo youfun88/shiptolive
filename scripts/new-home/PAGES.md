@@ -30,7 +30,7 @@ Commit the module and the generated `new/<slug>/index.html` + `en/new/<slug>/ind
 
 ## Add a page
 
-1. Pick the slug from `NEW` in `common.py` (all page-map routes are already there: software, website, crm, system-integration, ai-solutions, seo-aeo-geo, ai-visibility-engine, products, case-studies, about, ai-search). The slug decides the path: `/new/<slug>/` and `/en/new/<slug>/`.
+1. Pick the slug from `NEW` in `common.py` (all page-map routes are already there: software, website, crm, system-integration, ai-solutions, seo-aeo-geo, ai-visibility-engine, products, case-studies, about, ai-search, line-ai). The slug decides the path: `/new/<slug>/` and `/en/new/<slug>/`.
 2. Create `pages/<slug>.py`. Copy `pages/software.py` as a starting point. Shape:
 
 ```python
@@ -67,6 +67,7 @@ Nothing else needs editing: header, footer, the home and every other page alread
 
 - Always link through the route map: `href(lang, key, anchor='')`, or `url(lang, '@key#anchor')` for links stored in content dicts.
 - `contact` is special: `href(lang, 'contact')` = the project form on the preview home, `/new/#contact` (`/en/new/#contact`). Use `'@contact'` for every 聯絡我們 / 討論您的專案 / 預約專案諮詢 link that should land on the home form; a page with its own form can use `'#contact'`.
+- `line-ai` is a NEW page (pages/line_ai.py): its copy, prices and pricing markup are read from the live body `scripts/v2/bodies/<lang>/line-ai.html` at build time, so edit the live body and rebuild both. `/line-ai/<article>/` paths stay article copies; `/line-ai/demo/`, `/terms/`, `/refund/` stay live.
 - `NEW` = preview pages. `LIVE` = live paths (privacy, `/line-ai/`, `/facebook-ai/`, `/instagram-ai/`, `/geo-guide/`, article URLs); a LIVE key whose page has a preview copy (articles) resolves to the copy through `preview()`. Need another live target? Add a key to `LIVE`.
 - Live paths written straight into content (e.g. `/ai-search/geo-cost/`) must go through `preview()` (or `url()`), never into `href=` raw.
 - External links (`https://...`) open in a new tab automatically (`ext()`).
@@ -110,7 +111,7 @@ Free AI check form (engine page): copy the live `#check` markup from `scripts/v2
 ## Rules (from the brief, spec and FACTS.md)
 
 - Copy comes from the live pages, `content/<slug>.md` decks and `content/FACTS.md`. No new prices, counts, results, reviews, cases or features.
-- Say 「AI SEO」, never 「AI 搜尋優化」 in visible copy. No em dashes. Never WU LAW, Queenie, gohike / 山行接駁, Travis (TalentSmartEQ, LEADx). Founded 2022.
+- Say 「AI SEO」, never 「AI 搜尋優化」 in visible copy. No em dashes. Never WU LAW, Queenie, gohike / 山行接駁. Travis Bradberry: shown as a website case (website hero, first case card) since 2026-12-25 on Yufan's OK; no traffic or results numbers, nobody else credited. Founded 2022.
 - Demo screens carry 示意資料 / Sample data. Real screenshots only.
 - Consult button: 「預約免費諮詢」 / "Book a free consultation" (length not stated until FACTS C1 is decided).
 - zh and en change together.
@@ -119,5 +120,5 @@ Free AI check form (engine page): copy the live `#check` markup from `scripts/v2
 
 - Build, serve, open the page zh + en at 1440 and 390 wide; check 360 / 768 / 1024 for horizontal overflow.
 - Every internal link on `/new/*` must resolve (no 404 inside `/new/`); anchors must exist.
-- `grep -iE 'travis|talentsmart|leadx|wu ?law|queenie|gohike|山行|AI 搜尋優化|—'` over the generated HTML returns nothing.
+- `grep -iE 'wu ?law|queenie|gohike|山行|AI 搜尋優化|—'` over the generated HTML returns nothing.
 - Home stays as it is unless you mean to change it: diff `new/index.html` before and after.
