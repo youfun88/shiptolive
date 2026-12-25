@@ -33,8 +33,8 @@ C = {
   work=[
    dict(key='tb', cat='客戶專案・網站', name='Travis Bradberry', desc='暢銷書《Emotional Intelligence 2.0》共同作者 Travis Bradberry 博士的新書官網，含電子報訂閱。', alt='Travis Bradberry 博士新書官網首頁', url='https://www.travisbradberry.com/', go='查看網站'),
    dict(key='jean', cat='客戶專案・網站', name='Jeanify（Jean Riley）', desc='聖地牙哥房地產經紀人網站。', alt='Jeanify：聖地牙哥房地產經紀人 Jean Riley 的網站', url='https://www.soldbyjean.com/', go='查看網站'),
-   dict(key='azw', cat='客戶專案・網站', name='Azure Waves Realty', desc='聖地牙哥物業管理公司網站。', alt='Azure Waves Realty：聖地牙哥物業管理公司網站', url='https://www.azwrealty.com/', go='查看網站'),
-   dict(key='shx', cat='客戶專案・網站', name='SHX 夏裕企業顧問', desc='ESG 企業訓練網站。', alt='SHX 夏裕企業顧問：ESG 企業訓練網站', url='https://www.shxtraining.com/', go='查看網站'),
+   dict(key='azw', cat='網站作品', name='Azure Waves Realty', desc='聖地牙哥物業管理公司網站。', alt='Azure Waves Realty：聖地牙哥物業管理公司網站', url='https://www.azwrealty.com/', go='查看網站'),
+   dict(key='shx', cat='網站作品', name='SHX 夏裕企業顧問', desc='ESG 企業訓練網站。', alt='SHX 夏裕企業顧問：ESG 企業訓練網站', url='https://www.shxtraining.com/', go='查看網站'),
    dict(key='tadapop', cat='自有產品・官網', name='Tadapop', desc='習慣挑戰 App 官網（英文）。', alt='Tadapop：和朋友一起養成習慣的 App 官網', url=TADAPOP_URL, go='查看網站'),
    dict(key='tally', cat='自有產品・官網', name='Tally', desc='計時與請款 App 官網（英文）。', alt='Tally：律師與顧問的計時與請款 App 官網', url=TALLY_URL, go='查看網站'),
   ],
@@ -86,8 +86,8 @@ C = {
   work=[
    dict(key='tb', cat='Client project · Website', name='Travis Bradberry', desc='Book site for Dr. Travis Bradberry, coauthor of the bestseller Emotional Intelligence 2.0, with newsletter sign-up.', alt="Home page of Dr. Travis Bradberry's book site", url='https://www.travisbradberry.com/', go='Visit website'),
    dict(key='jean', cat='Client project · Website', name='Jeanify (Jean Riley)', desc='San Diego real estate website.', alt='Jeanify: website of San Diego Realtor Jean Riley', url='https://www.soldbyjean.com/', go='Visit website'),
-   dict(key='azw', cat='Client project · Website', name='Azure Waves Realty', desc='San Diego property management website.', alt='Azure Waves Realty: San Diego property management website', url='https://www.azwrealty.com/', go='Visit website'),
-   dict(key='shx', cat='Client project · Website', name='SHX Corporate Consulting', desc='ESG corporate training website.', alt='SHX Corporate Consulting: ESG corporate training website', url='https://www.shxtraining.com/', go='Visit website'),
+   dict(key='azw', cat='Website', name='Azure Waves Realty', desc='San Diego property management website.', alt='Azure Waves Realty: San Diego property management website', url='https://www.azwrealty.com/', go='Visit website'),
+   dict(key='shx', cat='Website', name='SHX Corporate Consulting', desc='ESG corporate training website.', alt='SHX Corporate Consulting: ESG corporate training website', url='https://www.shxtraining.com/', go='Visit website'),
    dict(key='tadapop', cat='Our product · Website', name='Tadapop', desc='Habit challenge app website.', alt='Tadapop: website of a habit app you use with friends', url=TADAPOP_URL, go='Visit website'),
    dict(key='tally', cat='Our product · Website', name='Tally', desc='Time tracking and invoicing app website.', alt='Tally: website of a time tracking and invoicing app for lawyers and consultants', url=TALLY_URL, go='Visit website'),
   ],

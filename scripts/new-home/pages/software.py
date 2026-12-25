@@ -72,7 +72,7 @@ C = {
   lede="Build business applications, mobile apps and management systems tailored to your operations. Whether it's a new system, connecting the tools you already use, or fixing an aging one, we find the approach that fits.",
   fit_h2='When custom software makes sense',
   fit=["Off-the-shelf software doesn't fit, so your process bends around it.", 'The same data gets typed into several places.', 'You want an app where customers book and manage their membership.', "An old system still runs, but it's getting harder to maintain."],
-  cta1='Discuss your project', cta2='Book a free consultation',
+  cta1='Discuss Your Project', cta2='Book a free consultation',
   hero_alt='An online contract signing system built by Ship to Live: signatures, company seals and a signing record (sample data)',
   hero_cap='Software we built: an online contract signing system and the Tally app (sample data)',
   items_h2='What we build', items_lede='New systems, existing systems, apps and workflow automation, with the approach that fits your situation.',

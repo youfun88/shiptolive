@@ -10,20 +10,20 @@ SLUG = 'home'
 
 T = {
  'zh': dict(
-  title='夏裕科技 Ship to Live｜客製化軟體開發、企業系統整合、網站建置與 AI SEO',
+  title='夏裕科技 Ship to Live｜AI SEO（GEO／AEO）、客製化軟體開發、系統整合與網站建置',
   desc='夏裕科技是一間具自主研發能力的資訊軟體公司，提供客製化軟體開發、網站與 App 建置、企業系統整合、流程自動化及 AI SEO 服務，協助台灣與國際企業實現數位轉型與商業成長。',
   kicker='SOFTWARE · DIGITAL SOLUTIONS · AI',
   h1='<span class="nb">以科技驅動</span><span class="nb">企業成長。</span>',
   sub='從客製化軟體、網站建置、企業系統整合，到 AI 應用與數位成長，打造符合企業需求的完整科技解決方案。',
   b_proj='討論您的專案', b_svc='探索服務',
   hv_alt='夏裕 AI 曝光引擎後台（電腦版）：AI 點名比例、各 AI 助理結果、從 AI 來的客人；手機版是 AI 客服幫客人完成預約（範例公司，示意資料）', hv_note='畫面為示意資料',
-  entries=[('軟體與系統開發', '#svc-software', I_CODE), ('網站與數位平台', '#svc-web', I_WEB), ('系統整合與自動化', '#svc-integration', I_LINK), ('AI 應用與搜尋優化', '#svc-ai', I_AI)],
+  entries=[('軟體與系統開發', '#svc-software', I_CODE), ('網站與數位平台', '#svc-web', I_WEB), ('系統整合與自動化', '#svc-integration', I_LINK), ('AI 應用與 AI SEO', '#svc-ai', I_AI)],
   e_tag='自主研發旗艦產品', e_h2='夏裕 AI 曝光引擎', e_q='當客戶開始問 AI，您的品牌會被推薦嗎？',
   e_desc='掌握品牌在 ChatGPT、Gemini 等 AI 搜尋平台的能見度，了解競爭對手表現，找出網站優化方向。',
   e_feats=['AI 品牌曝光檢測', '競爭同業分析', '網站優化建議', '持續追蹤與成效報告'],
   e_b1='免費 AI 曝光檢測', e_b2='了解 AI 曝光引擎',
   e_alt='夏裕 AI 曝光引擎的每月檢測後台：被點名與被引用次數、各次檢測趨勢與各 AI 助理結果（範例公司，示意資料）', e_note='畫面為示意資料，以「範例公司」呈現',
-  s_h2='專為企業打造的科技解決方案', s_lede='從數位平台到企業營運系統，以技術支持每一階段的商業發展。', s_cta='了解服務',
+  s_h2='專為企業打造的科技解決方案', s_lede='從數位平台到企業營運系統，以技術支援每一階段的商業發展。', s_cta='了解服務',
   v_alts=['Tadapop App 營運後台：用戶、挑戰、回報與閃退狀況', 'Azure Waves Realty 網站首頁，由夏裕科技設計建置', None, None, None, 'AI 曝光引擎的聲量占比趨勢圖，範例公司與匿名同業比較（示意資料）'],
   p_h2='我們不只開發軟體，也打造自己的產品。', p_lede='從產品構想、系統架構、介面設計到正式上線，我們將技術轉化為實際運作的數位產品。',
   p_flag='旗艦產品', p_cta='探索產品', p_all_cta='查看所有產品',
@@ -35,7 +35,7 @@ T = {
   w_h2='用技術解決真實的商業問題。', w_lede='探索我們如何將商業需求轉化為網站、系統與數位產品。', w_cta='查看更多作品', w_go='查看網站', w_go_int='了解軟體開發',
   cases=[
    ('客戶專案・網站', 'Jeanify（Jean Riley）', '聖地牙哥房地產經紀人網站，房源、社區介紹與聯絡入口集中在一個品牌網站。', 'https://www.soldbyjean.com/', 'jean', 'Jeanify：聖地牙哥房地產經紀人 Jean Riley 的網站首頁'),
-   ('客戶專案・網站', 'SHX 夏裕企業顧問', 'ESG 企業訓練網站，課程與顧問服務清楚分類。', 'https://www.shxtraining.com/', 'shx', 'SHX 夏裕企業顧問：ESG 企業訓練網站首頁'),
+   ('網站作品', 'SHX 夏裕企業顧問', 'ESG 企業訓練網站，課程與顧問服務清楚分類。', 'https://www.shxtraining.com/', 'shx', 'SHX 夏裕企業顧問：ESG 企業訓練網站首頁'),
    ('內部系統・軟體', '線上合約簽署系統', '線上簽名、用印與簽署紀錄，雙方簽完自動寄出完整合約。', '@software#work', 'con', '線上合約簽署系統：甲乙雙方簽名與用印畫面（示意資料）'),
   ],
   logos_lab='合作客戶',
@@ -57,19 +57,21 @@ T = {
   a_h='有新的科技專案構想？', a_p='無論是網站、App、企業系統或數位轉型，讓我們一起討論最適合您的解決方案。', a_b='預約專案諮詢',
   # S10 contact form: copy from the live home #contact (scripts/v2/bodies/zh/home.html)
   c_h2='聯絡我們', c_intro='<b>有網站、系統或 AI SEO 的需求嗎？</b><br>歡迎告訴我們您的需求。無論是建立新網站、開發企業系統，或想了解品牌在 AI 搜尋中的表現，都可以與我們討論。',
-  c_note='送出後，我們會在 1–2 個工作天內回覆。想申請免費 AI 曝光檢測？請改用<a class="tlink" href="{check}">免費 AI 曝光檢測表單</a>。',
+  c_note='想申請免費 AI 曝光檢測？請改用<a class="tlink" href="{check}">免費 AI 曝光檢測表單</a>。',
   c_ph='您的網站或系統現況、想解決的問題、希望的時程',
+  c_steps=[('送出需求', '說說網站或系統現況、想解決的問題'), ('1–2 個工作天內回覆', '我們看完需求後主動聯絡您'), ('免費諮詢，確認方案', '確認內容、時程與費用後再開始')],
+  c_line='加 LINE 好友，直接聊', c_msg='用 Facebook Messenger 問我們',
   b_h='想知道 AI 會不會推薦您？', b_p='取得免費 AI 曝光檢測報告，了解品牌目前的曝光狀況及優先改善方向。', b_b='免費 AI 曝光檢測',
  ),
  'en': dict(
-  title='Ship to Live | Software Development, Digital Solutions & AI Technology',
+  title='Ship to Live | AI Search Optimization, Software & Websites',
   desc='Ship to Live is a Taipei-based software and technology company delivering custom software development, web and mobile solutions, system integration, automation, and AI-powered digital growth services.',
   kicker='SOFTWARE · DIGITAL SOLUTIONS · AI',
   h1='Technology That Drives Business Forward.',
   sub='From custom software, websites and business system integration to AI solutions and digital growth, we build technology around your business needs.',
   b_proj='Discuss Your Project', b_svc='Explore Our Services',
   hv_alt='Ship to Live AI Visibility Engine on desktop: how often AI names you, results by assistant and customers from AI; on the phone, an AI assistant completing a booking (sample company, sample data)', hv_note='Sample data shown',
-  entries=[('Software & Systems', '#svc-software', I_CODE), ('Web & Digital Platforms', '#svc-web', I_WEB), ('Integration & Automation', '#svc-integration', I_LINK), ('AI & Search Optimization', '#svc-ai', I_AI)],
+  entries=[('Software & Systems', '#svc-software', I_CODE), ('Web & Digital Platforms', '#svc-web', I_WEB), ('Integration & Automation', '#svc-integration', I_LINK), ('AI Solutions & AI SEO', '#svc-ai', I_AI)],
   e_tag='In-house Flagship Product', e_h2='Ship to Live AI Visibility Engine', e_q='When customers ask AI, will they discover your brand?',
   e_desc="Understand your brand's visibility across AI search platforms, compare competitors and identify opportunities to improve your website.",
   e_feats=['Brand Visibility Analysis', 'Competitor Insights', 'Website Recommendations', 'Ongoing Monitoring & Reports'],
@@ -87,7 +89,7 @@ T = {
   w_h2='Technology That Solves Real Business Problems.', w_lede='Explore how we turn business needs into websites, systems and digital products.', w_cta='View More Work', w_go='Visit website', w_go_int='About custom software',
   cases=[
    ('Client project · Website', 'Jeanify (Jean Riley)', 'A San Diego real estate website that brings listings, neighborhood guides and contact into one brand site.', 'https://www.soldbyjean.com/', 'jean', 'Jeanify: home page of San Diego Realtor Jean Riley'),
-   ('Client project · Website', 'SHX Corporate Consulting', 'An ESG corporate training website with courses and consulting services clearly organized.', 'https://www.shxtraining.com/', 'shx', 'SHX Corporate Consulting: ESG corporate training website home page'),
+   ('Website', 'SHX Corporate Consulting', 'An ESG corporate training website with courses and consulting services clearly organized.', 'https://www.shxtraining.com/', 'shx', 'SHX Corporate Consulting: ESG corporate training website home page'),
    ('Internal system · Software', 'Online contract signing', 'Online signatures, company seals and a signing record; the full contract is emailed once both sides sign.', '@software#work', 'con', 'Online contract signing system: both parties sign and apply seals (sample data)'),
   ],
   logos_lab='Clients',
@@ -109,8 +111,10 @@ T = {
   a_h='Have a Technology Project in Mind?', a_p="Whether you're planning a website, an app or a new business system, let's discuss the right solution for you.", a_b='Discuss Your Project',
   # S10 contact form: copy from the live home #contact (scripts/v2/bodies/en/home.html)
   c_h2='Contact us', c_intro="<b>Need a website, a system, or better AI search visibility?</b><br>Tell us what you need. Whether it's a new website, a business system, or a look at how your brand shows up in AI search, we're happy to talk it through.",
-  c_note='We reply in 1 to 2 business days. Want the free AI visibility check? Please use the <a class="tlink" href="{check}">free AI visibility check form</a>.',
+  c_note='Want the free AI visibility check? Please use the <a class="tlink" href="{check}">free AI visibility check form</a>.',
   c_ph='Your current website or system, the problem you want to solve, and your timeline',
+  c_steps=[('Send your request', 'Tell us about your site or system and what you want to solve'), ('We reply in 1 to 2 business days', 'We read your request and get back to you'), ('Free call to agree on a plan', 'We confirm scope, timeline and cost before starting')],
+  c_line='Chat with us on LINE', c_msg='Message us on Messenger',
   b_h='Curious Whether AI Can Find Your Brand?', b_p='Get a free AI visibility check and understand your current visibility and next steps.', b_b='Free AI Visibility Check',
  ),
 }
@@ -120,6 +124,21 @@ LOGOS = [('jeanify', 299, 132, 54, 'Jeanify (Jean Riley, San Diego Realtor)'), (
          ('tiva', 576, 132, 46, '台灣智匯願景協會 TIVA'), ('realgifts', 651, 107, 30, 'RealGifts'), ('leadx', 509, 108, 24, 'LEADx'),
          ('shx', 353, 132, 44, 'SHX 夏裕企業顧問'), ('giftme', 442, 132, 36, 'gift.me'), ('tb', 952, 132, 38, 'Travis Bradberry'),
          ('stupid', 350, 132, 46, '笨蛋工作室 Stupid Particle')]
+
+
+# Home contact extras: the 3 reply steps and the LINE / Messenger buttons (home only, so kept out of forms.css)
+CONTACT_CSS = """
+.reply{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.reply li{display:grid;grid-template-columns:32px 1fr;column-gap:12px;align-items:start}
+.reply i{grid-row:span 2;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--color-brand);color:var(--color-action);font-style:normal;font-weight:750;font-size:14px}
+.reply b{font-size:16px;font-weight:700;line-height:1.4;padding-top:4px}
+.reply span{font-size:15px;color:var(--color-muted-text);line-height:1.5}
+.ct-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.contact-g .aside .ct-links .btn{margin-top:0}
+.ct-links svg{width:22px;height:22px;flex:none}
+.ct-line svg{color:#06A245}
+.ct-msg svg{color:#0866FF}
+"""
 
 
 def render(lang):
@@ -134,7 +153,7 @@ def render(lang):
     cases_href = href(lang, 'case-studies')
     products_href = href(lang, 'products')
     ins_hub = href(lang, 'ai-search')
-    css = minify_css(read('home.css') + read('forms.css'))
+    css = minify_css(read('home.css') + read('forms.css') + CONTACT_CSS)
 
     # S01
     entries = ''.join(f'<a class="entry" href="{h}"><span class="ic">{i}</span><span>{n}</span><span class="arr" aria-hidden="true">→</span></a>' for n, h, i in t['entries'])
@@ -279,7 +298,12 @@ def render(lang):
     s09 = dual_cta(lang)  # common.py; same pair is reused on inner pages
 
     # S10 project form (target of every 聯絡我們 / 預約專案諮詢 link: href(lang, 'contact') -> /new/#contact)
-    s10 = project_form(lang, t['c_h2'], t['c_intro'], None, t['c_ph'], note=f'<p class="note-s">{t["c_note"].format(check=check)}</p>')
+    # live home: the 3 "what happens next" steps, then LINE and Messenger next to the email
+    steps_html = ''.join(f'<li><i aria-hidden="true">{i}</i><b>{h}</b><span>{p}</span></li>' for i, (h, p) in enumerate(t['c_steps'], 1))
+    links = (f'<p class="ct-links"><a class="btn btn-ghost ct-line" href="{LINE_URL}" target="_blank" rel="noopener">{LINE_ICON}{t["c_line"]}</a>'
+             f'<a class="btn btn-ghost ct-msg" href="{MSG_URL}" target="_blank" rel="noopener">{MSG_ICON}{t["c_msg"]}</a></p>')
+    s10 = project_form(lang, t['c_h2'], t['c_intro'], None, t['c_ph'], links=links,
+                       note=f'<ol class="reply">{steps_html}</ol><p class="note-s">{t["c_note"].format(check=check)}</p>')
 
     preload = f'<link rel="preload" as="image" href="{W}/hero-eng-{lang}-desktop.webp" imagesrcset="{W}/hero-eng-{lang}-card.webp 640w, {W}/hero-eng-{lang}-desktop.webp 1200w" imagesizes="(max-width: 1023px) 88vw, 620px" fetchpriority="high">\n'
     body = '\n'.join([s01, s02, s03, s04, s05, s06, s07, s08, s09, s10])

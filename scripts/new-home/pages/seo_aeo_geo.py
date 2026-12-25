@@ -3,8 +3,11 @@ Copy deck: content/seo-aeo-geo.md. Method, #pricing (plans, conditions, price FA
 (scripts/v2/bodies/{zh,en}/seo-aeo-geo.html); FAQPage JSON-LD is built from the visible FAQ. Only edits: no
 「AI 搜尋優化」 in visible copy, consult buttons say 「預約免費諮詢」, the 5-step loop links to the engine page, and the
 「除了 AI SEO…」 FAQ lists the six services (deck, pending Yufan).
-Time-limited: the price FAQ 「NT$699 年底優惠適用 AI SEO 嗎？」 must be removed on 2027-01-01.
+Time-limited: the FAQ about the NT$699 year-end offer shows only while the offer runs (common.PROMO_ATTR / PROMO_JS)
+and is left out of the FAQPage JSON-LD. The article count (N_ARTS) is counted from the live hub at build time.
 """
+import importlib
+
 from common import *
 from pages.ai_visibility_engine import AI_CSS, il, live, faq_items
 
@@ -149,11 +152,11 @@ C = {
   how_p1='客戶問 AI「台北有哪些好吃的中餐餐廳？」，AI 會即時讀幾十個網站，再挑幾家寫進回答。它挑的標準很單純：<strong>網站讀得到、問題答得清楚、別的地方也提到您。</strong>所以要同時顧好三件事：',
   spec3=[('SEO', '搜尋引擎優化', '提升您在 Google 搜尋的排名。'), ('AEO', '答案引擎優化', '讓網站內容被 Google AI 摘要、AI 模式引用為來源。'), ('GEO', '生成式引擎優化', '提高被 ChatGPT、Gemini 等 AI 推薦的機會。')],
   how_p2='三件事一步帶動下一步：內容寫清楚，Google 和 AI 更容易找到、引用、推薦您；網站流量增加，預約和詢價也跟著來。這條鏈要持續做才會轉起來，所以我們做了夏裕 AI 曝光引擎。',
-  how_p3='想先弄懂基本觀念，可以看{給中小企業的 AI SEO（GEO）指南|/geo-guide/}，或到{AI SEO 知識庫|@ai-search}看 35 篇教學與產業做法。',
+  how_p3='想先弄懂基本觀念，可以看{給中小企業的 AI SEO（GEO）指南|/geo-guide/}，或到{AI SEO 知識庫|@ai-search}看 N_ARTS 篇教學與產業做法。',
   ladder_h3='從 SEO 走到被 AI 推薦：您在哪一階？',
   ladder=[('網站技術健康', 'Google 收錄得到、速度快、手機好讀。'), ('SEO 內容', '為客戶會搜尋的問題寫文章與服務頁。'), ('mark', '↑ 多數企業停在這裡'),
           ('主題完整', '同一個主題的常見問題都答到，AI 才會把您當成專家。'), ('結構化資料', 'Schema、FAQ 標記，讓 AI 讀得懂公司、服務與答案。'),
-          ('外部提及', '名錄、平台文章與合作網站一致地提到您。'), ('top', '被 AI 提到、引用，並每月追蹤', '用同一組問題每月檢測提及率與引用率，持續改善。'), ('us', '↑ 夏裕科技帶您到這裡')],
+          ('外部提及', '名錄、平台文章與合作網站一致地提到您。'), ('top', '被 AI 提到、引用', '每月用同一組問題檢測提及率與引用率，持續改善。'), ('us', '↑ 夏裕科技帶您到這裡')],
   eng_h2='我們怎麼做：夏裕 AI 曝光引擎',
   eng_p='自己開發的系統，用您客戶會問的問題，每月詢問 ChatGPT、Gemini、Claude、Perplexity，記錄誰被推薦、找出原因，再改善網站；網站本身每天檢查。',
   metrics=[dict(icon='', h='<span class="you-tag">提及率</span>：AI 有沒有說出您的名字', p='同一組客戶問題中，AI 回答提到您公司的比例，並和同業並排比較。'),
@@ -205,7 +208,7 @@ C = {
         ('NT$699 年底優惠適用 AI SEO 嗎？', '不適用。NT$699 是 LINE 官方帳號 AI 客服（入門、輕量、標準方案）和 Facebook／Instagram AI 客服的年底優惠：2026/12/31 23:59（台灣時間）前訂閱或預約，前 12 個月月費 NT$699（未稅）、免設定費，第 13 個月起恢復該方案的原價。AI SEO 方案的價格以本頁為準。', None),
         ('價格會因地區不同嗎？', '英文頁面上的美元價格是給台灣以外的客戶；台灣客戶一律以新台幣計價，AI SEO 以本頁的新台幣價格為準（未稅）。', None)],
    end=('先做免費 AI 曝光檢測，再決定方案', '@ai-visibility-engine#check')),
-  faq_lede='合作、費用與成效的常見問題。想先了解觀念，可以看 {AI SEO 知識庫|@ai-search} 的 35 篇教學。',
+  faq_lede='合作、費用與成效的常見問題。想先了解觀念，可以看 {AI SEO 知識庫|@ai-search} 的 N_ARTS 篇教學。',
   faq=[
    ('SEO、AEO、GEO 有什麼不同？', 'SEO 是提升在 Google 搜尋的排名；AEO（答案引擎優化）是讓網站內容被 Google AI 摘要等答案引用；GEO（生成式引擎優化）是提高被 ChatGPT、Gemini 等 AI 推薦的機會。三者需要一起做。', None),
    ('AI SEO 是什麼？跟 AEO、GEO 一樣嗎？', 'AI SEO 是讓 ChatGPT、Gemini 和 Google AI 摘要等 AI 搜尋，在回答客戶問題時提到並引用您的公司。說法不太統一：AEO 偏重讓 AI 摘要直接引用您的答案，GEO 偏重讓 ChatGPT 這類生成式 AI 推薦您，AI SEO 通常是兩者的統稱，也包含傳統 SEO 的基本功。夏裕科技的 AI SEO 服務三者一起做：先檢測 AI 怎麼回答您客戶的問題，再補網站內容、結構化資料和外部資料。', None),
@@ -234,7 +237,7 @@ C = {
                    ('/ai-search/choose-geo-agency/', '台北 AI SEO 公司怎麼選？簽約前要問的 10 個問題', '比較服務商時，這些問題能幫您看出差別。'),
                    ('/ai-search/geo-cost/', 'AI SEO（GEO）費用怎麼算？', '影響報價的因素，以及簽約前該確認的事。'),
                    ('/ai-search/geo-results-timeline/', 'GEO 多久見效？要追蹤哪些指標', '為什麼以月為單位，以及每月該看哪些數字。')],
-             all='看全部 35 篇文章'),
+             all='看全部 N_ARTS 篇文章'),
   cta_h2='想知道 AI 會不會推薦 <span class="you-tag">您的公司</span>？', cta_p='提供網站網址與主要服務城市，1–2 個工作天內回覆檢測報告。',
   cta_b1='免費 AI 曝光檢測', cta_b2='預約免費諮詢',
   ld_name='AI SEO（AEO／GEO 優化）', ld_type='AI SEO',
@@ -249,7 +252,7 @@ C = {
   lede=['SEO basics, AI visibility and tracking, done together so more of the right customers find you.',
         '<strong>AI search optimization (AEO/GEO) gets ChatGPT, Gemini and Google AI Overviews to mention and recommend your company when customers ask.</strong> More people now ask AI who to hire, and AI usually names only a few businesses.',
         'Ship to Live (夏裕科技) is an AI search optimization (GEO/AEO) agency headquartered in Taipei, for small and mid-sized businesses in Taiwan, Europe and North America. We built the Ship to Live AI Visibility Engine to show you whether AI mentions your brand, which competitors it recommends, and what on your website is worth improving.'],
-  b1='Get a free AI visibility check', b2='Book a free consultation',
+  b1='Free AI Visibility Check', b2='Book a free consultation',
   sx=dict(label='Example: a customer asks an AI assistant, and the answer names your company and cites your website', top='AI answer', tag='Example', q='What are the best Chinese restaurants in Taipei?',
           you='Your company', cite='✓ Cited', rivals=['Rival A', 'Rival B'], src='Sources', srcs=['Your website', 'Directories', 'Articles'],
           cap='Example only. AI answers change and nothing here is a guaranteed result.'),
@@ -304,24 +307,26 @@ C = {
   start_g=['See where you stand (free)', 'Working together'],
   start=[('Free AI visibility check', 'Send your website and main city. Within 1–2 business days you get a report: whether AI names you, who it recommends instead, and what to fix first.', ('Request the free AI visibility check', '@ai-visibility-engine#check')),
          ('A short call', 'We go through the results together and agree on goals and the right approach.', ('Book a time', CAL)),
-         ('Choose a plan', 'Pick a plan that fits your goals and budget. We go through what it includes and confirm the quote on the call.', None),
+         ('Choose a plan', 'Pick a plan that fits your goals and budget. We go through what it includes and confirm the quote on the call.', ('See the plans (Chinese page)', 'ZH_PRICING')),
          ('Sign online', 'You sign the contract online. Once both sides have signed, the full contract is emailed to you.', None),
          ('Invoice and payment', 'After signing we send an invoice with payment details. Once payment is received, we start.', None),
          ('Setup and first report', 'Your dashboard is live within 1–2 business days of payment, and the first diagnosis report arrives within 3–5 days.', ('Read the FAQ', '#faq'))],
   price=None,
+  guar=('Delivery guarantee (every plan)', 'If a monthly check report, article or fix is not delivered that month because of us, you don’t pay for that month.'),
+  guar_note='No one can guarantee that AI will recommend you. What we guarantee is that the agreed work is done on time, measured and improved every month, with the changes recorded in your dashboard.',
   faq_h2='Questions',
   faq_lede='Common questions about working together, cost and results. For the basics, start with our {plain-language GEO guide|/geo-guide/} or {what AI SEO means|/ai-search/what-is-ai-seo/}.',
   faq=[
    ('What is the difference between SEO, AEO and GEO?', 'SEO improves your ranking in Google Search. AEO (answer engine optimization) gets your content cited in answers such as Google AI Overviews. GEO (generative engine optimization) raises the chance that ChatGPT, Gemini and other AI tools recommend you. They work best together.', None),
    ('Why not just ask ChatGPT myself?', "A single chat is shaped by your name, location and chat history, so you don't see what customers see. The engine uses a fresh chat and the same set of questions every time, in Chinese and English, so results can be compared over time.", None),
    ('Will my website content change without my approval?', 'No. Any change that publishes content on your site goes to you for approval first.', None),
-   ('Can you guarantee AI will recommend us?', 'No one can guarantee that a given platform will recommend you or that rankings will rise. We measure, find the reasons, improve your content, and track the change in your dashboard.', None),
+   ('Can you guarantee AI will recommend us?', 'No one can guarantee that a given platform will recommend you or that rankings will rise, and AI answers can differ every time. What we guarantee is delivery: if a monthly check report, article or fix is not delivered that month because of us, you don’t pay for that month. For results, we keep measuring, find the reasons, improve your content, and track the change in your dashboard.', None),
    ('How much does AI search optimization cost?', "Ship to Live (夏裕科技) AI SEO starts at NT$3,900 a month before tax with the Monitor plan. Grow and Scale are quoted after a short call, where we go through what each plan includes. Every plan starts with the free AI visibility check, so you see how ChatGPT and Gemini answer your customers' questions before deciding how much to do.", ('See the plans (Chinese page)', 'ZH_PRICING')),
    ('What does the entry plan (Monitor) include?', 'Monitor is the entry AI SEO plan, from NT$3,900 a month before tax. Each month we check whether ChatGPT, Gemini and other AI tools mention you, which competitors they recommend and which sites they cite, and you see the results in your own dashboard with a monthly summary and a list of fixes. We go through the details on a 10-minute call.', None),
    ('Why is the minimum 6 months, and what happens after that?', 'AI answers take months to change: after your site improves, Google and the AI tools have to read it again, and then the same questions are compared month by month. Six months is the shortest period that gives a fair test. For a shorter start, Monitor can also be paid month to month (give notice before the next billing period to stop), and Grow and Scale need at least 3 months. If neither side gives written notice of non-renewal 30 days before the 6 months end, the contract renews month to month on the same terms; to stop, tell us in writing at least 30 days before the end.', None),
    ('Are there any extra fees on top of the monthly fee?', 'A Taiwan tax invoice (統一發票) adds 5% VAT. For an existing website there may be a one-time setup fee. The monthly fee does not cover domains, special plugins, paid stock assets, large copywriting jobs or complex custom features. Every fee is spelled out in the quote, and work starts only with your OK.', None),
-   ('Does the NT$699 year-end offer apply to AI SEO?', "No. NT$699 is the year-end offer for LINE Official Account AI customer service (Starter, Light and Standard plans) and Facebook/Instagram AI customer service: subscribe or reserve by 31 December 2026, 23:59 Taiwan time, and the first 12 months are NT$699 a month before tax with no setup fee; from month 13 the plan's regular price applies. AI SEO prices are the ones on this page.", None),
-   ('Do prices differ by region?', 'US$ prices on our English pages are for clients outside Taiwan. Clients in Taiwan always pay in NT$; for AI SEO that means the NT$ prices on our pricing page (before tax).', None),
+   ('Does the NT$699 year-end offer apply to AI SEO?', "No. NT$699 is the year-end offer for LINE Official Account AI customer service (Starter, Light and Standard plans) and Facebook/Instagram AI customer service: subscribe or reserve by 31 December 2026, 23:59 Taiwan time, and the first 12 months are NT$699 a month before tax with no setup fee; from month 13 the plan's regular price applies. AI SEO starts at NT$3,900 a month before tax, as in the cost answer above.", None),
+   ('Do prices differ by region?', 'US$ prices on our English pages are for clients outside Taiwan. Clients in Taiwan always pay in NT$; for AI SEO that is from NT$3,900 a month before tax.', ('See the plans (Chinese page)', 'ZH_PRICING')),
    ('How does working together start, and how do I pay?', 'Choose a plan and sign the contract online. After signing you receive an invoice with payment details. Once payment is received we start: your dashboard is live within 1–2 business days and the first diagnosis report arrives within 3–5 days. The free check and the 10-minute call before that cost nothing.', None),
    ('How long until we see results?', 'Search and AI visibility build over months. The system checks the AI platforms every month and your website every day, and sends a monthly report, so every number can be compared with where you started.', None),
    ("How do I get my company into Google's AI Overviews?", "The page first has to be indexed by Google and eligible to show a search snippet. After that it comes down to normal SEO basics and content that answers customers' questions directly. Google says no special AI file or markup is needed. Start by letting Google crawl the site, linking your service pages so they are easy to find, putting key information in text, and giving each question its own direct answer.", None),
@@ -339,15 +344,26 @@ C = {
   ],
   learn=None,
   cta_h2='Will AI recommend <span class="you-tag">your company</span>?', cta_p='Send your website and main city. We reply with a check report within 1–2 business days.',
-  cta_b1='Get a free AI visibility check', cta_b2='Book a free consultation',
+  cta_b1='Free AI Visibility Check', cta_b2='Book a free consultation',
   ld_name='AI Search Optimization (AEO/GEO)', ld_type='AI search optimization',
   ld_desc='Checks brand visibility on AI search platforms such as ChatGPT and Gemini with the Ship to Live AI Visibility Engine, then improves your website with AEO/GEO optimization, competitor analysis, content improvements and tracking.',
  ),
 }
 
 
+def _promo_faq(html, ents):
+    """The NT$699 year-end FAQ: visible only while the offer runs (PROMO_JS), never in the JSON-LD."""
+    html = re.sub(r'<details([^>]*)><summary>([^<]*NT\$699[^<]*)</summary>', lambda m: f'<details{m.group(1)} {PROMO_ATTR}><summary>{m.group(2)}</summary>', html)
+    return html, [e for e in ents if 'NT$699' not in e['name']]
+
+
 def render(lang):
     c, t = C[lang], NAV[lang]
+    # article count = the articles the zh hub links today (same list the hub page shows)
+    n_arts = str(len({h for _, _, arts in importlib.import_module('pages.ai-search').live_hub('zh')[0] for h, _, _ in arts}))
+    c = {k: (v.replace('N_ARTS', n_arts) if isinstance(v, str) else v) for k, v in c.items()}
+    if c.get('learn'):
+        c['learn'] = dict(c['learn'], all=c['learn']['all'].replace('N_ARTS', n_arts))
 
     def lk(v):  # route keys, live article paths (/ai-search/...), anchors and external links
         if v == 'ZH_PRICING':
@@ -357,7 +373,6 @@ def render(lang):
         return live(lang, v)
 
     def rich(s):  # '{label|target}' -> inline link
-        import re
         return re.sub(r'\{([^{}|]+)\|([^{}]+)\}', lambda m: il(m.group(1), lk(m.group(2))), s)
 
     # hero visual: AI answer illustration
@@ -436,7 +451,9 @@ def render(lang):
     sections += [
         section('why-us', c['why_h2'], cap_grid(c['why'], cols=2), lede=c['why_lede'], muted=not c['video']),
         section('proof', c['proof_h2'], proof, muted=bool(c['video'])),
-        section('start', c['start_h2'], start, lede=c['start_lede'], muted=not c['video']),
+        section('start', c['start_h2'], start + (f'<div class="ps-guar rv"><b>{c["guar"][0]}</b>{c["guar"][1]}</div>'
+                                                  f'<ul class="ps-notes rv"><li>{c["guar_note"]}</li></ul>' if c.get('guar') else ''),
+                lede=c['start_lede'], muted=not c['video']),
     ]
     faq_ents = []
     if c['price']:
@@ -447,7 +464,7 @@ def render(lang):
             pr = f'<p class="pr"><b>{pl["price"]}</b>{pl["unit"]}</p>' if pl.get('unit') else f'<p class="pr"><b class="q">{pl["price"]}</b></p>'
             l, hr, k = pl['btn']
             cards.append(f'<article class="plan{" hot" if tag else ""}" id="{pl["id"]}">{tag}<h3>{pl["h"]} <small lang="en">{pl["en"]}</small></h3><p class="for">{pl["for_"]}</p>{pr}<p class="buy">{btn(l, hr, k, arrow=False)}</p></article>')
-        pfaq, ents = faq_items(p['faq'], open_first=False)
+        pfaq, ents = _promo_faq(*faq_items(p['faq'], open_first=False))
         faq_ents += ents
         price = (f'<div class="plans rv" role="group" aria-label="{p["aria"]}">{"".join(cards)}</div>'
                  f'<p class="ps-call rv">{p["call"]}</p><div class="btns rv" style="margin-top:14px">{btn(p["call_btn"], CAL, "ghost")}</div>'
@@ -456,7 +473,7 @@ def render(lang):
                  f'<h3 class="h3-sub rv" id="pricing-faq">{p["faq_h3"]}</h3>{pfaq}'
                  f'<p class="rv" style="margin-top:32px">{btn(p["end"][0], url(lang, p["end"][1]))}</p>')
         sections.append(section('pricing', p['h2'], price, lede=p['lede'], muted=bool(c['video'])))
-    main_faq, ents = faq_items([(q, rich(a), (mm[0], lk(mm[1])) if mm else None) for q, a, mm in c['faq']])
+    main_faq, ents = _promo_faq(*faq_items([(q, rich(a), (mm[0], lk(mm[1])) if mm else None) for q, a, mm in c['faq']]))
     faq_ents = ents + faq_ents
     sections.append(section('faq', c.get('faq_h2') or '常見問題', main_faq, lede=rich(c['faq_lede']), muted=not c['video']))
     if c['learn']:

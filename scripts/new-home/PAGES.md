@@ -115,7 +115,9 @@ Free AI check form (engine page): copy the live `#check` markup from `scripts/v2
 - Copy comes from the live pages, `content/<slug>.md` decks and `content/FACTS.md`. No new prices, counts, results, reviews, cases or features.
 - Say 「AI SEO」, never 「AI 搜尋優化」 in visible copy. No em dashes. Never gohike / 山行接駁. WU LAW / Queenie: only the plain website card on case-studies (Yufan 2026-12-25); no logo, results or AI screenshots anywhere. Travis Bradberry: shown as a website case (website hero, first case card) since 2026-12-25 on Yufan's OK; no traffic or results numbers, nobody else credited. Founded 2022.
 - Demo screens carry 示意資料 / Sample data. Real screenshots only.
-- Consult button: 「預約免費諮詢」 / "Book a free consultation" (length not stated until FACTS C1 is decided).
+- Consult button: 「預約免費諮詢」 / "Book a free consultation" (length not stated until FACTS C1 is decided). Free check button: 「免費 AI 曝光檢測」 / "Free AI Visibility Check". Project button: 「討論您的專案」 (or 「預約專案諮詢」) / "Discuss Your Project".
+- AI SEO price outside /seo-aeo-geo/ (articles too): only 「每月 NT$3,900 起（未稅）」; plan contents and contract length are discussed on the call.
+- Time-limited offers (the NT$699 LINE AI year-end offer): never in meta or JSON-LD. In visible copy, put the attribute `PROMO_ATTR` (common.py, `data-promo-until="<the /line-ai/ data-promo-end>"`) on the element; `PROMO_JS` (added automatically by `inner_page()` and `articles.py`) removes it after the offer ends, or swaps in a `<template data-norm>` placed right after it. In article sources write the same attribute literally; the build stops if the date differs from /line-ai/.
 - zh and en change together.
 
 ## Verify

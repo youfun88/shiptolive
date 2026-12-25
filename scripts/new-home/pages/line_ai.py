@@ -397,7 +397,11 @@ def render(lang):
             items.append((q, _fix(m.group(1)), (m.group(3), preview(m.group(2)))))
         else:
             items.append((q, _fix(ans), None))
-    faq_html, ents = faq_items(items)
+    # The year-end NT$699 sentence in the price answer shows only while the offer runs (common.PROMO_JS) and stays
+    # out of the FAQPage JSON-LD, so neither goes stale after the offer ends.
+    promo_re = re.compile(r'(年底限時優惠：[^。]*NT\$699[^。]*。|NT\$ year-end offer:[^.]*NT\$699[^.]*\.\s?)')
+    faq_html, _ = faq_items([(q, promo_re.sub(lambda m: f'<span {PROMO_ATTR}>{m.group(1)}</span>', a), mm) for q, a, mm in items])
+    _, ents = faq_items([(q, promo_re.sub('', a), mm) for q, a, mm in items])
     sections.append(section('faq', _one(r'<h2[^>]*>(.*?)</h2>', s, 'FAQ H2'), faq_html,
                             lede=_fix(_one(r'<p class="faq-lead rv">(.*?)</p>', s, 'FAQ lead')), muted=True))
 
@@ -406,6 +410,8 @@ def render(lang):
     cta_h = _one(r'<h3 id="cta-h">(.*?)</h3>', s, 'CTA heading')
     cta_p = _one(r'</h3><p>(.*?)</p>', s, 'CTA text')
     (u1, l1), (u2, l2) = _all(r'<a class="pill[^"]*" href="([^"]+)"[^>]*>(.*?)</a>', s, 'CTA buttons')[:2]
+    if u2 == CAL:  # same consult button label as every other page (預約免費諮詢 / Book a free consultation)
+        l2 = FORM[lang]['book']
     sections.append(cta_band(cta_h, cta_p, (l1, preview(u1)), (l2, preview(u2))))
     s = _sec(body, 'contact')
     c_line = _one(r'<p class="line-row">.*?</svg>(.*?)</a>', s, 'contact LINE button')
@@ -428,7 +434,9 @@ def render(lang):
     ld = [_ld_urls(n, lang) for n in meta['ld'] if n.get('@type') in ('Service', 'VideoObject')]
     ld.append({'@type': 'FAQPage', 'mainEntity': ents})
     ai_name = service(lang, 'ai-solutions')[2]
-    return inner_page(lang, SLUG, title=esc(meta['title']), desc=esc(meta['description']),
+    # meta description: drop the dated year-end clause (static text can't expire); the regular 「月費 NT$1,190 起」 stays.
+    desc = re.sub(r'；\d{4}/\d{1,2}/\d{1,2} 前訂閱[^。]*NT\$699[^。]*。', '。', meta['description'])
+    return inner_page(lang, SLUG, title=esc(meta['title']), desc=esc(desc),
                       crumbs=[(t['n_svc'], None), (ai_name, href(lang, 'ai-solutions')), (esc(meta['crumb']), None)],
                       h1=h1, en=l['h1_en'], sub=sub, lede=lede,
                       buttons=[line_btn(line_lab), (price_lab, '#pricing', 'ghost')],

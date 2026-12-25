@@ -1,7 +1,7 @@
 """/new/case-studies/ and /en/new/case-studies/: 客戶案例 / Case Studies (spec 4 S05, 5).
 Copy: content/case-studies.md. Only work already public on the live site (/website/#work, /software/#work).
 Spec v1.2 5.3: the AI 應用 group (our own LINE account as a case) is removed for now, with its filter chip.
-Labels: 客戶專案 (client), 網站作品 (Azure Waves + SHX, neutral until Yufan confirms), 自有產品, 內部系統.
+Labels: 客戶專案 (client), 網站作品 (Azure Waves + SHX, neutral until Yufan confirms; same label on /website/ and the home), 自有產品, 內部系統.
 No Travis / TalentSmartEQ / LEADx, no results numbers, no 「為什麼沒有成效數字？」 FAQ (REVIEW must-fix).
 Logo wall = same set as the home (home.LOGOS).
 """
@@ -43,7 +43,7 @@ C = {
   ],
   logos_h2='合作客戶',
   faq=[
-   ('這些作品可以直接看嗎？', '可以。網站作品都還在線上，點開就能看；自有產品附官網連結。系統畫面因為含客戶資料，以示意資料呈現。'),
+   ('這些作品可以直接看嗎？', '可以。網站作品都還在線上，點開就能看；自有產品附官網連結。系統畫面以示意資料呈現，不含真實客戶資料。'),
    ('我的產業不在這裡，也能做嗎？', '可以。我們依照企業實際需求，設計及開發網站、系統與 App。先把需求談清楚，確認範圍、時程與費用後再開始，依專案報價。'),
   ],
  ),
@@ -79,7 +79,7 @@ C = {
   ],
   logos_h2='Clients',
   faq=[
-   ('Can I see the work?', 'Yes. The websites are live, so you can open them. Our own products link to their sites. System screens use sample data because the real ones contain client information.'),
+   ('Can I see the work?', 'Yes. The websites are live, so you can open them. Our own products link to their sites. System screens use sample data, with no real client data.'),
    ("My industry isn't here. Can you still help?", 'Yes. We design and build websites, systems and apps around your needs. We agree on scope, timeline and cost first, and quote per project.'),
   ],
  ),
