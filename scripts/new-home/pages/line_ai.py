@@ -278,6 +278,7 @@ CSS = AI_CSS + AS.LC_CSS + """
   .la-ent{padding:24px 20px}
   .la-launch{padding:18px}
   .qa-t .tbl td:last-child{white-space:normal}
+  .vs .tbl td{width:100%}
 }
 """
 
