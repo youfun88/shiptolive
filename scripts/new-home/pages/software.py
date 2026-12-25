@@ -156,7 +156,7 @@ def render(lang):
         project_form(lang, c['form_h2'], c['form_intro'], 'software', c['form_ph'],
                      extra=related(lang, ['crm', 'system-integration', 'website'])),
     ]
-    svc_ld = {'@type': 'Service', 'name': c['h1'], 'serviceType': 'Custom software development', 'url': BASE + href(lang, SLUG),
+    svc_ld = {'@type': 'Service', '@id': BASE + href(lang, SLUG) + '#service', 'name': c['h1'], 'serviceType': 'Custom software development', 'url': BASE + href(lang, SLUG),
               'provider': ORG_REF}
     return inner_page(lang, SLUG, title=c['title'], desc=c['desc'], crumbs=[(c['crumbs'][0], None), (c['crumbs'][1], None)],
                       h1=c['h1'], en=c['en'], sub=c['sub'], lede=c['lede'],

@@ -4,7 +4,7 @@
 Page copy does NOT live here. The only text in this file is site-wide UI: nav/footer labels (NAV), the six services
 (SERVICES, also used by the home cards and the nav) and the project form labels (FORM).
 """
-import html, json, pathlib, re
+import html, json, os, pathlib, re
 
 HERE = pathlib.Path(__file__).parent
 BASE = 'https://www.shiptolive.com'
@@ -18,6 +18,14 @@ LI_URL = 'https://www.linkedin.com/company/shiptolive/'
 TALLY_URL = 'https://www.tallybillable.com/'
 TADAPOP_URL = 'https://tadapop.app/'
 LANGS = ('zh', 'en')
+
+# ---------------------------------------------------------------- build mode
+# preview (default before cutover): pages live under /new/ and /en/new/, noindex, nofollow.
+# live (cutover): the same pages at the real paths (/, /software/, /en/about/ ...), indexable.
+# build.py --live / --preview sets STL_BUILD_MODE; without it the mode follows the LIVE marker file next to this
+# module, which scripts/new-home/cutover.py writes at cutover. See content/CUTOVER.md.
+LIVE_MARKER = HERE / 'LIVE'
+LIVE_MODE = os.environ.get('STL_BUILD_MODE', 'live' if LIVE_MARKER.exists() else 'preview') == 'live'
 
 # ---------------------------------------------------------------- routes
 # Every internal link goes through href(lang, key). Keys in NEW are preview pages (/new/... and /en/new/...);
@@ -57,7 +65,9 @@ LIVE_HUBS = {'/ai-search/': 'ai-search', '/en/ai-search/': 'ai-search'}  # live 
 def preview(u):
     """Live internal URL -> its preview copy (/new/... or /en/new/...) when the preview has that page, else unchanged.
     '/ai-search/geo-cost/#price' -> '/new/ai-search/geo-cost/#price'; '/line-ai/' and '/privacy/' stay live.
-    At cutover this becomes the identity and the same links point at the real paths."""
+    In live mode (cutover) this is the identity: the same links point at the real paths."""
+    if LIVE_MODE:
+        return u
     if not u.startswith('/') or u.startswith('//') or re.match(r'/(en/)?new/', u) or u.startswith('/assets/'):
         return u
     m = re.match(r'([^#?]*)(.*)', u)
@@ -83,7 +93,7 @@ def href(lang, key, anchor=''):
     if key == 'contact':  # project form on the preview home (S10). At cutover this becomes /#contact with everything else.
         key, anchor = 'home', anchor or 'contact'
     if key in NEW:
-        u = f'{pre}/new/{NEW[key]}'
+        u = f'{pre}/{NEW[key]}' if LIVE_MODE else f'{pre}/new/{NEW[key]}'
     elif key in LIVE:
         u = preview(pre + LIVE[key])  # article keys (qa-writing, page-design...) resolve to their /new/ copy
     else:
@@ -433,7 +443,8 @@ ORG_REF = {"@type": "Organization", "@id": BASE + "/#org", "name": "夏裕科技
 
 
 def document(lang, *, path, other_path, title, desc, css, body, js, preload='', ld=None):
-    """Full HTML document. path/other_path are site paths (e.g. /new/crm/). Preview pages are always noindex, nofollow."""
+    """Full HTML document. path/other_path are site paths (e.g. /new/crm/). Preview pages are noindex, nofollow;
+    live mode (cutover) drops the robots tag, as the live v2 pages do. x-default = the zh page, as on live."""
     url = BASE + path
     zh_path, en_path = (path, other_path) if lang == 'zh' else (other_path, path)
     ld_tag = f'\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":"))}</script>' if ld else ''
@@ -444,10 +455,10 @@ def document(lang, *, path, other_path, title, desc, css, body, js, preload='', 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="robots" content="noindex, nofollow">
-<link rel="canonical" href="{url}">
+{'' if LIVE_MODE else '<meta name="robots" content="noindex, nofollow">' + chr(10)}<link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="zh-Hant" href="{BASE + zh_path}">
 <link rel="alternate" hreflang="en" href="{BASE + en_path}">
+<link rel="alternate" hreflang="x-default" href="{BASE + zh_path}">
 <meta name="theme-color" content="#131C26">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -482,7 +493,8 @@ addEventListener('load',function(){{setTimeout(function(){{var s=document.create
 # All take plain strings / lists so a page module can fill them straight from a content dict.
 
 def breadcrumb(lang, items):
-    """items after Home: [(label, url_or_None), ...]; the last one is the current page. Returns (html, BreadcrumbList)."""
+    """items after Home: [(label, url_or_None), ...]; the last one is the current page. Returns (html, BreadcrumbList).
+    A crumb with no URL is shown but left out of the JSON-LD (Google needs `item` on every non-last ListItem)."""
     allitems = [(NAV[lang]['home'], href(lang, 'home'))] + list(items)
     parts = []
     for i, (lab, u) in enumerate(allitems):
@@ -492,9 +504,10 @@ def breadcrumb(lang, items):
             parts.append(f'<li><a href="{u}">{lab}</a></li>')
         else:
             parts.append(f'<li>{lab}</li>')
+    ld_items = [(lab, u) for i, (lab, u) in enumerate(allitems) if u or i == len(allitems) - 1]
     ld = {'@type': 'BreadcrumbList', 'itemListElement': [
         dict({'@type': 'ListItem', 'position': i + 1, 'name': strip_tags(lab)}, **({'item': BASE + u} if u else {}))
-        for i, (lab, u) in enumerate(allitems)]}
+        for i, (lab, u) in enumerate(ld_items)]}
     return f'<nav class="crumbs" aria-label="{NAV[lang]["crumbs"]}"><ol>{"".join(parts)}</ol></nav>', ld
 
 
@@ -726,6 +739,9 @@ def inner_page(lang, slug, *, title, desc, crumbs, h1, sub, sections, en='', led
     hero_extra: html under the hero buttons."""
     other = 'en' if lang == 'zh' else 'zh'
     path, other_path = href(lang, slug), href(other, slug)
+    crumbs = list(crumbs)
+    if crumbs and not crumbs[-1][1]:  # current page: shown as plain text, but its ListItem gets the page URL
+        crumbs[-1] = (crumbs[-1][0], path)
     crumbs_html, crumb_ld = breadcrumb(lang, crumbs)
     body = page_hero(crumbs_html, h1, en, sub, lede, list(buttons), visual, caption, eyebrow, hero_extra) + '\n' + '\n'.join(sections)
     full_css = minify_css(read('home.css') + read('pages.css') + (read('forms.css') if 'data-form=' in body else '') + css)

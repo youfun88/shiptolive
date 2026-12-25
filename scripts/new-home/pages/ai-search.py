@@ -57,10 +57,37 @@ def _text(s):
     return _html.unescape(re.sub(r'<[^>]+>', '', s)).strip()
 
 
+_V2_TMP = []
+
+
+def _v2_root():
+    """Where to read the v2 hubs (and the en website guides) from. Before the cutover: the repo, as always.
+    After it, /ai-search/ holds this page, so the v2 hubs and articles are rendered into a temp dir first
+    (scripts/v2/articles.run with the cutover guard lifted for this one in-memory run; nothing in the repo is written)."""
+    if 'class="h2 hub-cat"' in (ROOT / 'ai-search' / 'index.html').read_text():
+        return ROOT
+    if not _V2_TMP:
+        import contextlib, importlib.util, io, sys, tempfile
+        tmp = tempfile.TemporaryDirectory(prefix='stl-v2hub-')
+        argv, sys.argv = sys.argv, ['build.py', tmp.name]
+        try:
+            spec = importlib.util.spec_from_file_location('v2_build_for_hub', ROOT / 'scripts' / 'v2' / 'build.py')
+            b = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(b)
+        finally:
+            sys.argv = argv
+        b.NEW_HOME_LIVE = False
+        with contextlib.redirect_stdout(io.StringIO()):
+            V2A.run(b)
+        _V2_TMP.append(tmp)
+    return pathlib.Path(_V2_TMP[0].name)
+
+
 def live_hub(lang):
     """Groups, start path and FAQ from the live hub HTML. Returns (groups, start, faqs).
     groups: [(cat_key, group_name, [(href, title, summary)])]"""
-    path = ROOT / ('ai-search/index.html' if lang == 'zh' else 'en/ai-search/index.html')
+    src = _v2_root()
+    path = src / ('ai-search/index.html' if lang == 'zh' else 'en/ai-search/index.html')
     s = path.read_text()
     groups = []
     for name, ul in re.findall(r'<h2 class="h2 hub-cat">(.*?)</h2>\s*<ul class="aindex">(.*?)</ul>', s, re.S):
@@ -80,7 +107,7 @@ def live_hub(lang):
     if lang == 'en' and not any(k == 'web' for k, _, _ in groups):
         arts = []
         for u in EN_WEB:
-            p = (ROOT / u.strip('/') / 'index.html').read_text()
+            p = (src / u.strip('/') / 'index.html').read_text()
             h1 = _text(re.search(r'<h1[^>]*>(.*?)</h1>', p, re.S).group(1))
             d = _html.unescape(re.search(r'<meta name="description" content="(.*?)"', p).group(1))
             arts.append((u, h1, d))

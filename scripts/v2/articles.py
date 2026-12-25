@@ -295,6 +295,9 @@ HUB_FAQ = [
 
 
 def run(b):
+    if getattr(b, 'NEW_HOME_LIVE', False):  # cutover done: scripts/new-home/build.py writes every article and both hubs
+        print('articles: skipped (redesign is live; python3 scripts/new-home/build.py . articles rebuilds them)')
+        return
     run_en(b)
     src = b.HERE / 'bodies' / 'zh' / 'articles'
     if not src.exists():

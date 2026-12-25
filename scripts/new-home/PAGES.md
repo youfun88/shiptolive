@@ -2,6 +2,8 @@
 
 Preview of the new shiptolive.com layout under `/new/` (zh) and `/en/new/` (en). Everything is noindex, nofollow, not in sitemap.xml or llms.txt, and not linked from live pages.
 
+Going live is one command, `python3 scripts/new-home/cutover.py` (not run yet; Yufan decides when). See `content/CUTOVER.md`. It builds the same pages with `build.py --live` (real paths, no noindex), turns `/new/` into redirect stubs, updates sitemap.xml, llms.txt and robots.txt, and writes the `LIVE` marker. Once `scripts/new-home/LIVE` exists, `build.py .` builds live by default and `scripts/v2/build.py` no longer writes the routes or articles this generator owns.
+
 ```
 scripts/new-home/
   build.py      finds home.py + pages/*.py and writes <path>/index.html for zh and en
@@ -77,7 +79,7 @@ Nothing else needs editing: header, footer, the home and every other page alread
 - Source: the live article files `scripts/v2/bodies/<zh|en>/articles/*.html` (front-matter + body), loaded once into `common.ARTICLE_SRC`. Edit an article there, then run both builds (`scripts/v2/build.py` for live, this one for the preview). Never edit the article text here.
 - Output: `preview(live path)`, e.g. `/ai-search/geo-cost/` -> `/new/ai-search/geo-cost/`, `/en/line-ai/guide/` -> `/en/new/line-ai/guide/`.
 - Page: dark hero (首頁 / 技術觀點 / title, category, H1, dek, dates, reading time), TOC rail (sticky on desktop, collapsed on phones), body unchanged except internal links, related articles (same picks as live), `dual_cta`. JSON-LD: BreadcrumbList + Article at the preview URL + the article's own `ld` (FAQPage, HowTo) with site URLs moved to the preview.
-- `preview(u)` in common.py maps a live internal URL to its preview copy when one exists (home, the NEW pages, the article hubs, every article); anything else (/line-ai/, /privacy/, /geo-guide/...) stays live. `href()` for LIVE keys and `url()` for plain paths go through it, so a link to an article from any page lands on the preview copy. At cutover make `preview()` return `u`.
+- `preview(u)` in common.py maps a live internal URL to its preview copy when one exists (home, the NEW pages, the article hubs, every article); anything else (/line-ai/, /privacy/, /geo-guide/...) stays live. `href()` for LIVE keys and `url()` for plain paths go through it, so a link to an article from any page lands on the preview copy. In live mode (`common.LIVE_MODE`: `build.py --live` or the `LIVE` marker) `preview()` returns `u` and `href()` drops the `/new` prefix, so the same code writes the real site.
 
 ## Helpers (common.py)
 

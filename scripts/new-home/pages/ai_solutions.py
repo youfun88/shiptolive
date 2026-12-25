@@ -182,7 +182,7 @@ def render(lang):
         project_form(lang, c['form_h2'], c['form_intro'] + f' {il(c["form_more"][0], L(c["form_more"][1]))}', 'ai-solutions', c['form_ph'],
                      extra=related(lang, ['system-integration', 'software', 'seo-aeo-geo']), muted=False),
     ]
-    svc_ld = {'@type': 'Service', 'name': strip_tags(c['h1']).replace('&amp;', '&'), 'serviceType': c['ld_type'], 'url': BASE + href(lang, SLUG),
+    svc_ld = {'@type': 'Service', '@id': BASE + href(lang, SLUG) + '#service', 'name': strip_tags(c['h1']).replace('&amp;', '&'), 'serviceType': c['ld_type'], 'url': BASE + href(lang, SLUG),
               'provider': ORG_REF}
     return inner_page(lang, SLUG, title=c['title'], desc=c['desc'], crumbs=[(c['crumbs'][0], None), (c['crumbs'][1], None)],
                       h1=c['h1'], en=c['en'], sub=c['sub'], lede=c['lede'],

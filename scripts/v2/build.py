@@ -38,6 +38,12 @@ PAGES = {  # slug -> (zh path, en path)
     'about': ('/about/', '/en/about/'),
     'privacy': ('/privacy/', '/en/privacy/'),  # en only (2026-12-19): /en/privacy/ uses the shared template; zh /privacy/ is still hand-written
 }
+# Cutover guard. Once scripts/new-home/cutover.py has run, it leaves scripts/new-home/LIVE behind and the redesign generator
+# (scripts/new-home/build.py) owns these routes, every article page and both /ai-search/ hubs. v2 then builds only
+# line-demo, line-terms, line-refund, facebook-ai, instagram-ai, privacy and the all.css/all.js bundle.
+# bodies/ stays the source for both: after editing line-ai.html or an article, run both builds.
+NEW_HOME_LIVE = (HERE.parent / 'new-home' / 'LIVE').exists()
+NEW_HOME_OWNS = {'home', 'website', 'software', 'seo-aeo-geo', 'engine', 'line-ai', 'crm', 'articles', 'about'}
 L = {
     'zh': dict(htmllang='zh-Hant', brand='夏裕科技', brand_sub='SHIP TO LIVE', place='TAIPEI · SAN DIEGO', home='首頁', services='服務項目',
                web='網站建置與數位行銷', web_s='企業網站、SEO、多語言網站', sw='客製化軟體開發', sw_s='企業系統、App、系統整合',
@@ -301,6 +307,8 @@ addEventListener('load',function(){{setTimeout(function(){{var s=document.create
 
 
 def build(lang, slug):
+    if NEW_HOME_LIVE and slug in NEW_HOME_OWNS:  # never put the old layout back over a redesign page
+        sys.exit(f'v2 build: {p(lang, slug)} belongs to scripts/new-home since the cutover; run python3 scripts/new-home/build.py .')
     src = HERE / 'bodies' / lang / f'{slug}.html'
     if not src.exists():
         return None
@@ -342,8 +350,13 @@ def bundle():
 
 if __name__ == '__main__':
     bundle()
+    if NEW_HOME_LIVE:
+        print(f'redesign is live (scripts/new-home/LIVE): v2 skips {", ".join(sorted(NEW_HOME_OWNS))} and every article; '
+              'rebuild those with: python3 scripts/new-home/build.py .')
     for lang in ('zh', 'en'):
         for slug in PAGES:
+            if NEW_HOME_LIVE and slug in NEW_HOME_OWNS:
+                continue
             o = build(lang, slug)
             print(('wrote ' + str(o)) if o else f'skip {lang}/{slug} (no body)')
     import articles

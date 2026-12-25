@@ -129,7 +129,7 @@ def render(lang):
         cta_band(c['cta_h'], c['cta_p'], (c['cta1'], href(lang, 'contact')), (c['cta2'], CAL)),
     ]
     apps = [
-        {'@type': 'SoftwareApplication', 'name': '夏裕 AI 曝光引擎' if lang == 'zh' else 'Ship to Live AI Visibility Engine', 'applicationCategory': 'BusinessApplication',
+        {'@type': 'SoftwareApplication', '@id': BASE + href(lang, 'ai-visibility-engine') + '#product', 'name': '夏裕 AI 曝光引擎' if lang == 'zh' else 'Ship to Live AI Visibility Engine', 'applicationCategory': 'BusinessApplication',
          'operatingSystem': 'Web', 'url': BASE + href(lang, 'ai-visibility-engine'), 'description': c['eng_one']},
         {'@type': 'SoftwareApplication', 'name': 'Tally', 'applicationCategory': 'BusinessApplication', 'operatingSystem': 'iOS, macOS, Web', 'url': TALLY_URL, 'description': c['tally_one']},
         {'@type': 'SoftwareApplication', 'name': 'Tadapop', 'applicationCategory': 'LifestyleApplication', 'operatingSystem': 'iOS, iPadOS, Android', 'url': TADAPOP_URL, 'description': c['tada_one']},

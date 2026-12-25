@@ -466,7 +466,7 @@ def render(lang):
                                 foot=btn(L['all'], href(lang, 'ai-search'), 'ghost', arrow=True)))
     sections.append(cta_band(c['cta_h2'], c['cta_p'], (c['cta_b1'], href(lang, 'ai-visibility-engine', 'check')), (c['cta_b2'], CAL), ai=True))
 
-    svc_ld = {'@type': 'Service', 'name': c['ld_name'], 'serviceType': c['ld_type'], 'url': BASE + href(lang, SLUG), 'description': c['ld_desc'],
+    svc_ld = {'@type': 'Service', '@id': BASE + href(lang, SLUG) + '#service', 'name': c['ld_name'], 'serviceType': c['ld_type'], 'url': BASE + href(lang, SLUG), 'description': c['ld_desc'],
               'areaServed': [{'@type': 'Country', 'name': 'Taiwan'}, {'@type': 'Place', 'name': 'Europe'}, {'@type': 'Place', 'name': 'North America'}],
               'provider': ORG_REF}
     return inner_page(lang, SLUG, eyebrow=c['eyebrow'], title=c['title'], desc=c['desc'], crumbs=[(c['crumbs'][0], None), (c['crumbs'][1], None)],

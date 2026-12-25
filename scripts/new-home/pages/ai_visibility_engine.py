@@ -275,7 +275,7 @@ def render(lang):
         faq_sec,
         cta,
     ]
-    app_ld = {'@type': 'SoftwareApplication', 'name': c['ld_name'], 'alternateName': c['ld_alt'], 'applicationCategory': 'BusinessApplication',
+    app_ld = {'@type': 'SoftwareApplication', '@id': BASE + href(lang, SLUG) + '#product', 'name': c['ld_name'], 'alternateName': c['ld_alt'], 'applicationCategory': 'BusinessApplication',
               'operatingSystem': 'Web', 'url': BASE + href(lang, SLUG), 'description': c['ld_desc'], 'featureList': c['ld_feats'],
               'publisher': ORG_REF}
     return inner_page(lang, SLUG, eyebrow=c['eyebrow'], title=c['title'], desc=c['desc'], crumbs=[(c['crumbs'][0], None), (c['crumbs'][1], None)],
