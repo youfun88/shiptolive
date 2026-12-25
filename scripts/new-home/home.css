@@ -135,7 +135,7 @@ h2[tabindex="-1"]:focus{outline:none}
 .kicker{font-size:13px;font-weight:700;letter-spacing:.18em;color:#FFB38A;margin-bottom:20px}
 .hero h1{font-size:clamp(36px,4.6vw,64px);line-height:1.12;font-weight:800;letter-spacing:-.01em;color:#fff}
 .hero h1 .nb{display:inline-block}
-:lang(en) .hero h1{font-size:clamp(36px,4.2vw,58px);letter-spacing:-.025em}
+:lang(en) .hero h1{font-size:clamp(32px,3.4vw,46px);line-height:1.15;letter-spacing:-.02em}
 .hero .sub{margin-top:22px;font-size:clamp(16px,1.45vw,18.5px);line-height:1.75;color:var(--on-dark-muted);max-width:34em}
 .hero .btns{margin-top:32px}
 .hv{position:relative;padding:0 0 40px 0}
