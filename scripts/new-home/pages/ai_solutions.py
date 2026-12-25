@@ -16,7 +16,7 @@ LC_CSS = """
 .lc{margin:0 auto;max-width:360px;background:#fff;color:var(--color-text);border-radius:26px;border:6px solid #0B1118;box-shadow:0 30px 70px rgba(0,0,0,.35);overflow:hidden}
 .lc-top{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#fff;border-bottom:1px solid var(--color-border);font-size:15px}
 .lc-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#FFE3D4;color:var(--color-action);font-weight:800;font-size:14px}
-.lc-oa{margin-left:auto;font-size:11.5px;font-weight:700;color:#06A245;background:#E6F8EE;border-radius:999px;padding:1px 8px}
+.lc-oa{margin-left:auto;font-size:11.5px;font-weight:700;color:#047D35;background:#E6F8EE;border-radius:999px;padding:1px 8px}
 .lc-body{background:#8CABD9;padding:14px 12px;display:grid;gap:10px;font-size:14px;line-height:1.55}
 .lc-day{justify-self:center;font-size:11.5px;color:#fff;background:rgba(0,0,0,.18);border-radius:999px;padding:1px 10px}
 .lc-r{display:flex;align-items:flex-end;gap:6px}

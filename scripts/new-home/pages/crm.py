@@ -192,7 +192,7 @@ CSS = """
 .cms-ok{color:#1E7A45;font-weight:700;font-size:13px}
 .cms-ph{position:absolute;right:0;bottom:0;width:30%;background:#fff;border:5px solid #0B1118;border-radius:20px;padding:22px 10px 12px;box-shadow:0 24px 50px rgba(0,0,0,.45);color:var(--color-text)}
 .cms-ph b{display:block;font-size:12.5px;line-height:1.35}
-.cms-ph h4{margin:0 0 8px;font-size:13px}
+.cms-ph .cms-t{display:block;margin:0 0 8px;font-size:13px;font-weight:700}
 .cms-ph .c{display:grid;gap:4px;padding:8px;border:1px solid var(--color-border);border-radius:8px;margin-top:6px}
 .cms-ph .c i{display:block;aspect-ratio:16/9;border-radius:5px;background:#FFE3D4}
 .cms-ph .c:nth-of-type(2) i{background:#E3EEF7}
@@ -208,7 +208,7 @@ def mock(m):
     app = (f'<div class="cms-app"><ul class="cms-side">{side}</ul><div class="cms-main"><div class="cms-lbl">{m["l1"]}</div><div class="cms-in">{m["v1"]}</div>'
            f'<div class="cms-lbl">{m["l2"]}</div><div class="cms-in m">{m["v2"]}</div><div class="cms-img"><span></span><span></span><span></span></div>'
            f'<div class="cms-act"><span class="cms-pub">{m["pub"]}</span><span class="cms-ok">{m["done"]}</span></div></div></div>')
-    return f'<div class="cms" aria-hidden="true">{frame(app, bar=m["bar"])}<div class="cms-ph"><h4>{m["site"]}</h4>{cards}</div></div>'
+    return f'<div class="cms" aria-hidden="true">{frame(app, bar=m["bar"])}<div class="cms-ph"><b class="cms-t">{m["site"]}</b>{cards}</div></div>'
 
 
 def _rows(rows, pick):

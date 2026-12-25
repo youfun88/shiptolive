@@ -330,6 +330,10 @@ def header(lang, home_path, other_path):
     engine, products, cases, ins, about = (href(lang, k) for k in ('ai-visibility-engine', 'products', 'case-studies', 'ai-search', 'about'))
     contact, check = href(lang, 'contact'), href(lang, 'ai-visibility-engine', 'check')
     ol = t['other_lang']
+    # the accessible name must contain the visible text (EN / 中文): the full name is the label when it starts with
+    # the visible text, else it is added as sr-only text after the visible text
+    lang_lab = (f' aria-label="{t["other_full"]}">{t["other_lab"]}' if t['other_full'].startswith(t['other_lab'])
+                else f'>{t["other_lab"]}<span class="sr-only"> ({t["other_full"]})</span>')
     svc_links = ''.join(f'<a href="{href(lang, k)}">{n}<small>{en}</small></a>' if zh else f'<a href="{href(lang, k)}">{n}</a>' for k, _, n, en, _, _ in SERVICES[lang])
     prod_menu = (f'<a class="m-feat" href="{engine}"><img src="{W}/eng2-card.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><span><b>{t["p_engine"]}</b><small>{t["p_engine_s"]}</small></span></a>'
                  f'<a href="{TALLY_URL}" target="_blank" rel="noopener">Tally<small>{t["p_tally_s"]}</small></a>'
@@ -338,17 +342,17 @@ def header(lang, home_path, other_path):
     return f'''<a class="skip" href="#main">{t['skip']}</a>
 <header class="hdr" id="top">
   <div class="wrap">
-    <a class="brand" href="{home_path}" aria-label="{t['home_lab']}">{MARK}<span>{t['brand']}<small>{t['brand_sub']}</small></span></a>
+    <a class="brand" href="{home_path}">{MARK}<span>{t['brand']}<span class="sr-only"> </span><small>{t['brand_sub']}</small></span><span class="sr-only"> {t['home']}</span></a>
     <nav class="nav" aria-label="{t['menu']}">
       <div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-svc">{t['n_svc']}{CARET}</button><div class="menu menu-svc" id="dd-svc">{svc_links}</div></div>
       <div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-prod">{t['n_prod']}{CARET}</button><div class="menu" id="dd-prod">{prod_menu}</div></div>
       <a href="{cases}">{t['n_case']}</a>
       <a href="{ins}">{t['n_ins']}</a>
       <a href="{about}">{t['n_about']}</a>
-      <a class="lang" href="{other_path}" lang="{ol}" hreflang="{ol}" aria-label="{t['other_full']}">{t['other_lab']}</a>
+      <a class="lang" href="{other_path}" lang="{ol}" hreflang="{ol}"{lang_lab}</a>
       <a class="btn btn-primary" href="{contact}">{t['n_contact']}</a>
     </nav>
-    <a class="m-lang" href="{other_path}" lang="{ol}" hreflang="{ol}" aria-label="{t['other_full']}">{t['other_lab']}</a>
+    <a class="m-lang" href="{other_path}" lang="{ol}" hreflang="{ol}"{lang_lab}</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="{t['menu']}"><span></span></button>
   </div>
 </header>
@@ -386,7 +390,7 @@ def footer(lang, other_path):
     <div class="legal"><span>© 2026 {t['f_company']}</span><a href="{other_path}" lang="{t['other_lang']}">{t['f_lang']}</a></div>
   </div>
 </footer>
-<a class="line-fab" href="{LINE_URL}" target="_blank" rel="noopener" aria-label="{t['fab']}">{LINE_ICON}</a>'''
+<aside aria-label="LINE"><a class="line-fab" href="{LINE_URL}" target="_blank" rel="noopener" aria-label="{t['fab']}">{LINE_ICON}</a></aside>'''
 
 
 # ---------------------------------------------------------------- organization JSON-LD
@@ -647,7 +651,7 @@ def cta_band(h, p, primary, secondary=None, ai=False, sid='cta'):
 def table(head, rows, caption=''):
     """Comparison table that stacks into cards on phones. head: column labels. rows: lists of cells; the first cell
     is the row header (may contain html, e.g. '<span class="pick">推薦</span>')."""
-    th = ''.join(f'<th scope="col">{h}</th>' for h in head)
+    th = ''.join(f'<th scope="col">{h}</th>' if h else '<td></td>' for h in head)
     body = ''.join('<tr><th scope="row">' + r[0] + '</th>' + ''.join(f'<td data-l="{strip_tags(h)}">{c}</td>' for h, c in zip(head[1:], r[1:])) + '</tr>' for r in rows)
     cap = f'<caption class="sr-only">{caption}</caption>' if caption else ''
     return f'<div class="tbl-wrap rv"><table class="tbl">{cap}<thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'

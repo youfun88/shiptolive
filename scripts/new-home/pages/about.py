@@ -104,7 +104,7 @@ CSS = '''
 .rd-pts b{color:var(--color-text)}
 .rd-pts li span{font-weight:500;color:var(--color-muted-text)}
 .team .founder{background:var(--color-ink);border-color:var(--color-ink);color:#fff}
-.team .founder .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--color-brand);color:#fff;font-weight:800;font-size:18px;margin-bottom:14px}
+.team .founder .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--color-action);color:#fff;font-weight:800;font-size:18px;margin-bottom:14px}
 .team .founder h3{color:#fff}
 .team .founder .role{font-size:14px;font-weight:700;color:#FFB38A;margin-top:2px}
 .team .founder p{color:var(--on-dark-muted)}

@@ -32,7 +32,7 @@ T = {
    ('Tally', '專為律師及專業顧問打造的工時與請款系統', 'https://www.tallybillable.com/', 'Tally 官網：給律師與顧問的計時與請款 App'),
    ('Tadapop', '結合社群互動與目標管理的習慣養成 App', 'https://tadapop.app/', 'Tadapop 官網：和朋友一起養成習慣的 App'),
   ],
-  w_h2='用技術解決真實的商業問題。', w_lede='探索我們如何將商業需求轉化為網站、系統與數位產品。', w_cta='查看更多作品', w_go='查看網站', w_go_int='了解軟體開發',
+  w_h2='<span class="nb">用技術解決</span><span class="nb">真實的商業問題。</span>', w_lede='探索我們如何將商業需求轉化為網站、系統與數位產品。', w_cta='查看更多作品', w_go='查看網站', w_go_int='了解軟體開發',
   cases=[
    ('客戶專案・網站', 'Jeanify（Jean Riley）', '聖地牙哥房地產經紀人網站，房源、社區介紹與聯絡入口集中在一個品牌網站。', 'https://www.soldbyjean.com/', 'jean', 'Jeanify：聖地牙哥房地產經紀人 Jean Riley 的網站首頁'),
    ('網站作品', 'SHX 夏裕企業顧問', 'ESG 企業訓練網站，課程與顧問服務清楚分類。', 'https://www.shxtraining.com/', 'shx', 'SHX 夏裕企業顧問：ESG 企業訓練網站首頁'),
@@ -44,7 +44,7 @@ T = {
         (I_FULL, '完整技術服務', '從需求分析、介面設計、開發部署到後續維護，提供完整技術支援。'),
         (I_TEAM, '跨領域專業團隊', '結合軟體工程、AI 技術、系統架構、視覺設計及數位行銷。'),
         (I_GLOBE, '國際化服務經驗', '以台北為基地，提供中英文服務，支援台灣及歐美市場的客戶。')],
-  pr_h2='從想法到上線，讓每一步更清楚。',
+  pr_h2='<span class="nb">從想法到上線，</span><span class="nb">讓每一步更清楚。</span>',
   steps=[('需求分析與專案規劃', 'Discovery & Planning', '了解目標及現有系統，確認專案範圍。'),
          ('系統架構與介面設計', 'Architecture & Design', '規劃功能、資料及使用體驗。'),
          ('軟體開發與系統整合', 'Development & Integration', '分階段開發、驗證與確認進度。'),

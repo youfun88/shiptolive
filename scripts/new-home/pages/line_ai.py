@@ -75,6 +75,15 @@ def _ld_urls(node, lang):
     return node
 
 
+CTA_JS = '''<script>(function(){var c=document.getElementById('cta');if(!c||!c.querySelector('[data-off]'))return;
+var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;
+function off(){[].forEach.call(c.querySelectorAll('[data-off]'),function(el){var t=el.getAttribute('data-off');
+if(el.tagName==='A'){var arr=el.querySelector('.arr');el.textContent=t+' ';if(arr)el.appendChild(arr);el.setAttribute('href',el.getAttribute('data-off-href'));}else el.textContent=t;});}
+if(!window.fetch){off();return;}
+fetch('https://admin.shiptolive.com/api/subscribe/status',{credentials:'omit'}).then(function(r){return r.ok?r.json():null;})
+.then(function(s){if(!s||s[en?'en':'zh']!==true)off();}).catch(off);})();</script>'''
+
+
 def line_btn(label):
     return (LINE_ICON + label, LINE_URL, 'line', False)
 
@@ -85,8 +94,8 @@ def _btn(b):
 
 # ---------------------------------------------------------------- page CSS (page-only, like the other modules)
 CSS = AI_CSS + AS.LC_CSS + """
-.btn-line{background:#06A245;color:#fff}
-.btn-line:hover{background:#058A3B}
+.btn-line{background:#05893B;color:#fff}
+.btn-line:hover{background:#047D35}
 .btn-line svg{width:22px;height:22px;flex:none}
 .page-hero h1 .nb{display:inline-block}
 .page-hero .la-from{margin-top:22px;display:inline-flex;padding:8px 16px;border-radius:var(--r-pill);background:rgba(231,98,41,.16);border:1px solid rgba(255,179,138,.35);color:#FFD2BA;font-size:14.5px;font-weight:650;line-height:1.5}
@@ -139,7 +148,7 @@ CSS = AI_CSS + AS.LC_CSS + """
 .em-log{display:grid;gap:10px;padding:14px;border-radius:12px;background:var(--color-muted-surface);border:1px solid var(--color-border)}
 .em-log p{font-size:14.5px}
 .em-log b{display:block;font-size:12px;color:var(--color-muted-text);margin-bottom:2px}
-.em-btn{justify-self:start;background:#06A245;color:#fff;font-weight:650;font-size:14px;border-radius:var(--r-pill);padding:8px 16px}
+.em-btn{justify-self:start;background:#05893B;color:#fff;font-weight:650;font-size:14px;border-radius:var(--r-pill);padding:8px 16px}
 .em figcaption{margin-top:14px;background:rgba(255,255,255,.08);color:var(--on-dark-muted);border-color:var(--on-dark-border)}
 /* process */
 .kb{margin-top:clamp(28px,3.5vw,40px);display:grid;gap:4px;padding:18px 22px;border-radius:14px;background:#FFF8F4;border:1px solid #F3C9B3}
@@ -210,6 +219,7 @@ CSS = AI_CSS + AS.LC_CSS + """
 .la-plan{position:relative;display:flex;flex-direction:column;padding:30px 24px 24px;border-radius:20px;background:var(--color-surface);border:1px solid var(--color-border);box-shadow:var(--shadow);transition:box-shadow .2s var(--ease)}
 .la-plan.hot{border:2px solid var(--color-brand)}
 .la-plan.fit,.la-oa.fit{box-shadow:0 0 0 4px rgba(184,76,29,.35),var(--shadow-hover)}
+.la-ent.fit{box-shadow:0 0 0 4px var(--color-action),var(--shadow-hover)}
 .la-tag{position:absolute;top:-14px;left:24px;font-size:13px;font-weight:700;color:#fff;background:var(--color-action);border-radius:var(--r-pill);padding:3px 12px}
 .la-plan h3{font-size:22px;font-weight:800}
 .la-for{margin-top:6px;font-size:15px;line-height:1.55;color:var(--color-muted-text)}
@@ -412,7 +422,18 @@ def render(lang):
     (u1, l1), (u2, l2) = _all(r'<a class="pill[^"]*" href="([^"]+)"[^>]*>(.*?)</a>', s, 'CTA buttons')[:2]
     if u2 == CAL:  # same consult button label as every other page (預約免費諮詢 / Book a free consultation)
         l2 = FORM[lang]['book']
-    sections.append(cta_band(cta_h, cta_p, (l1, preview(u1)), (l2, preview(u2))))
+    cta = cta_band(cta_h, cta_p, (l1, preview(u1)), (l2, preview(u2)))
+    # The plan buttons keep their fallback (「即將開放，先填表洽詢」 -> #contact) when the subscribe status check fails or
+    # online sign-up is closed. If the closing CTA promises online sign-up, give it matching fallback text and link
+    # (the same fallback label, the sentence about online sign-up dropped), switched in by CTA_JS.
+    fb = re.search(r'<a [^>]*data-sub="[^"]*"[^>]*>([^<]+)</a>', body)
+    if fb and u1 == '#pricing':
+        p_off = ''.join(x for x in re.split(r'(?<=[。.])', cta_p) if x and '訂閱' not in x and 'subscribe' not in x.lower())
+        cta = cta.replace(f'<p>{cta_p}</p>', f'<p data-off="{esc(p_off)}">{cta_p}</p>', 1)
+        cta = cta.replace(f'<a class="btn btn-primary" href="{preview(u1)}">',
+                          f'<a class="btn btn-primary" href="{preview(u1)}" data-off="{esc(fb.group(1).strip())}" data-off-href="#contact">', 1)
+        cta += CTA_JS
+    sections.append(cta)
     s = _sec(body, 'contact')
     c_line = _one(r'<p class="line-row">.*?</svg>(.*?)</a>', s, 'contact LINE button')
     sections.append(f'''<section class="sec muted" id="contact" aria-labelledby="contact-h">

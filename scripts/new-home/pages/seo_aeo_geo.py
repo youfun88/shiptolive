@@ -89,7 +89,7 @@ CSS = AI_CSS + """
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
 .plan{position:relative;display:flex;flex-direction:column;padding:28px 24px 24px;border-radius:20px;background:var(--color-surface);border:1px solid var(--color-border)}
 .plan.hot{border:2px solid var(--color-brand);box-shadow:var(--shadow-hover)}
-.plan .tag{position:absolute;top:-13px;left:24px;background:var(--color-brand);color:#fff;font-size:12.5px;font-weight:750;border-radius:999px;padding:3px 12px}
+.plan .tag{position:absolute;top:-13px;left:24px;background:var(--color-action);color:#fff;font-size:12.5px;font-weight:750;border-radius:999px;padding:3px 12px}
 .plan h3{font-size:22px;font-weight:800}
 .plan h3 small{font-size:14px;font-weight:600;color:var(--color-muted-text);margin-left:6px}
 .plan .for{margin-top:8px;color:var(--color-muted-text);font-size:15.5px;min-height:3.2em}
@@ -418,11 +418,11 @@ def render(lang):
     cards = ''.join(f'<div{" class=on" if i == 1 else ""}><span>{a}</span><b>{b}</b><small>{s}</small></div>' for i, (a, b, s) in enumerate(m['cards']))
     rows = ''.join(f'<tr><td>{a}</td><td><b>{b}</b> / 15</td><td><b>{cc}</b> / 15</td><td class="up">{d}</td></tr>' for a, b, cc, d in m['rows'])
     th = ''.join(f'<th>{h}</th>' for h in m['head'])
-    chart = (f'<figure class="mc rv" role="img" aria-label="{m["label"]}">' + frame(
+    chart = (f'<figure class="mc rv"><div role="img" aria-label="{m["label"]}">' + frame(
         f'<div class="mc-b" aria-hidden="true"><p class="mc-t">{m["t"]} <span class="mc-badge">{m["badge"]}</span></p>'
         f'<div class="mc-sum"><p>{m["sum"]}</p><small>{m["small"]}</small></div><div class="mc-cards">{cards}</div>{svg}'
         f'<table class="mc-tbl"><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>', bar=m['bar'])
-        + f'<figcaption class="demo-tag">{m["cap"]}</figcaption></figure>')
+        + f'</div><figcaption class="demo-tag">{m["cap"]}</figcaption></figure>')
     proof_txt = ''.join(f'<p>{p}</p>' for p in c['proof_p'])
     proof = (split(f'<div class="prose">{proof_txt}</div><div class="btns" style="margin-top:24px">'
                    + ''.join(btn(l, url(lang, v), k) for l, v, k in c['proof_b']) + '</div>', chart)

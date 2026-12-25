@@ -13,6 +13,8 @@
 .fld input,.fld textarea,.fld select{font:inherit;font-size:16px;font-weight:400;color:var(--color-text);background:#fff;border:1.5px solid #9AA7B4;border-radius:10px;padding:11px 14px;min-height:48px;width:100%}
 .fld textarea{resize:vertical;min-height:120px}
 .fld input:focus,.fld textarea:focus,.fld select:focus{outline:3px solid var(--focus);outline-offset:1px;border-color:var(--focus)}
+.fld [aria-invalid="true"],.fld [aria-invalid="true"]:focus{border-color:#B3261E;background:#FFF8F7}
+.fld-err{font-size:14px;font-weight:600;line-height:1.45;color:#B3261E}
 .need{border:0;margin:0;padding:0;min-width:0}
 .need legend{font-size:15px;font-weight:650;margin-bottom:10px;padding:0}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
