@@ -22,6 +22,7 @@ C = {
   web_h2='網站', web_lede='以下是我們設計建置、目前仍在線上的網站。點開可以直接看。', go_web='查看網站',
   web=[
    ('客戶專案・網站', 'Travis Bradberry', '暢銷書《Emotional Intelligence 2.0》共同作者 Travis Bradberry 博士的新書官網，含電子報訂閱。', 'https://www.travisbradberry.com/', 'tb', 'Travis Bradberry 博士新書官網首頁'),
+   ('客戶專案・網站', 'WU LAW INTL', '法律事務所網站，中英雙語。', 'https://wulawintl.com/', 'wulaw', 'WU LAW INTL 法律事務所網站首頁'),
    ('客戶專案・網站', 'Jeanify（Jean Riley）', '聖地牙哥房地產經紀人網站。', 'https://www.soldbyjean.com/', 'jean', 'Jeanify：聖地牙哥房地產經紀人 Jean Riley 的網站首頁'),
    ('網站作品', 'Azure Waves Realty', '聖地牙哥物業管理公司網站。', 'https://www.azwrealty.com/', 'azw', 'Azure Waves Realty 網站首頁'),
    ('網站作品', 'SHX 夏裕企業顧問', 'ESG 企業訓練網站。', 'https://www.shxtraining.com/', 'shx', 'SHX 夏裕企業顧問：ESG 企業訓練網站首頁'),
@@ -57,6 +58,7 @@ C = {
   web_h2='Websites', web_lede='Live sites we designed and built. Open any of them to look around.', go_web='Visit website',
   web=[
    ('Client project · Website', 'Travis Bradberry', 'Book site for Dr. Travis Bradberry, coauthor of the bestseller Emotional Intelligence 2.0, with newsletter sign-up.', 'https://www.travisbradberry.com/', 'tb', 'Home page of Dr. Travis Bradberry\'s book site'),
+   ('Client project · Website', 'WU LAW INTL', 'Law firm website in English and Chinese.', 'https://wulawintl.com/', 'wulaw-en', 'WU LAW INTL law firm website home page'),
    ('Client project · Website', 'Jeanify (Jean Riley)', 'San Diego real estate website.', 'https://www.soldbyjean.com/', 'jean', 'Jeanify: home page of San Diego Realtor Jean Riley'),
    ('Website', 'Azure Waves Realty', 'San Diego property management website.', 'https://www.azwrealty.com/', 'azw', 'Azure Waves Realty website home page'),
    ('Website', 'SHX Corporate Consulting', 'ESG corporate training website.', 'https://www.shxtraining.com/', 'shx', 'SHX Corporate Consulting: ESG corporate training website home page'),
