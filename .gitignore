@@ -7,3 +7,7 @@
 
 # logs / temp
 *.log
+
+# python
+__pycache__/
+*.pyc
