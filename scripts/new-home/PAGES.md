@@ -111,7 +111,7 @@ Free AI check form (engine page): copy the live `#check` markup from `scripts/v2
 ## Rules (from the brief, spec and FACTS.md)
 
 - Copy comes from the live pages, `content/<slug>.md` decks and `content/FACTS.md`. No new prices, counts, results, reviews, cases or features.
-- Say 「AI SEO」, never 「AI 搜尋優化」 in visible copy. No em dashes. Never WU LAW, Queenie, gohike / 山行接駁. Travis Bradberry: shown as a website case (website hero, first case card) since 2026-12-25 on Yufan's OK; no traffic or results numbers, nobody else credited. Founded 2022.
+- Say 「AI SEO」, never 「AI 搜尋優化」 in visible copy. No em dashes. Never gohike / 山行接駁. WU LAW / Queenie: only the plain website card on case-studies (Yufan 2026-12-25); no logo, results or AI screenshots anywhere. Travis Bradberry: shown as a website case (website hero, first case card) since 2026-12-25 on Yufan's OK; no traffic or results numbers, nobody else credited. Founded 2022.
 - Demo screens carry 示意資料 / Sample data. Real screenshots only.
 - Consult button: 「預約免費諮詢」 / "Book a free consultation" (length not stated until FACTS C1 is decided).
 - zh and en change together.
