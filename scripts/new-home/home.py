@@ -16,7 +16,7 @@ T = {
   h1='<span class="nb">以科技驅動</span><span class="nb">企業成長。</span>',
   sub='從客製化軟體、網站建置、企業系統整合，到 AI 應用與數位成長，打造符合企業需求的完整科技解決方案。',
   b_proj='討論您的專案', b_svc='探索服務',
-  hv_alt='夏裕科技開發的線上合約簽署系統（電腦版）與 Tally 計時 App（手機版）畫面', hv_note='畫面為示意資料',
+  hv_alt='夏裕 AI 曝光引擎後台（電腦版）：AI 點名比例、各 AI 助理結果、從 AI 來的客人；手機版是 AI 客服幫客人完成預約（範例公司，示意資料）', hv_note='畫面為示意資料',
   entries=[('軟體與系統開發', '#svc-software', I_CODE), ('網站與數位平台', '#svc-web', I_WEB), ('系統整合與自動化', '#svc-integration', I_LINK), ('AI 應用與搜尋優化', '#svc-ai', I_AI)],
   e_tag='自主研發旗艦產品', e_h2='夏裕 AI 曝光引擎', e_q='當客戶開始問 AI，您的品牌會被推薦嗎？',
   e_desc='掌握品牌在 ChatGPT、Gemini 等 AI 搜尋平台的能見度，了解競爭對手表現，找出網站優化方向。',
@@ -68,7 +68,7 @@ T = {
   h1='Technology That Drives Business Forward.',
   sub='From custom software, websites and business system integration to AI solutions and digital growth, we build technology around your business needs.',
   b_proj='Discuss Your Project', b_svc='Explore Our Services',
-  hv_alt='Screens built by Ship to Live: an online contract signing system on desktop and the Tally time tracking app on a phone', hv_note='Sample data shown',
+  hv_alt='Ship to Live AI Visibility Engine on desktop: how often AI names you, results by assistant and customers from AI; on the phone, an AI assistant completing a booking (sample company, sample data)', hv_note='Sample data shown',
   entries=[('Software & Systems', '#svc-software', I_CODE), ('Web & Digital Platforms', '#svc-web', I_WEB), ('Integration & Automation', '#svc-integration', I_LINK), ('AI & Search Optimization', '#svc-ai', I_AI)],
   e_tag='In-house Flagship Product', e_h2='Ship to Live AI Visibility Engine', e_q='When customers ask AI, will they discover your brand?',
   e_desc="Understand your brand's visibility across AI search platforms, compare competitors and identify opportunities to improve your website.",
@@ -148,8 +148,8 @@ def render(lang):
         <div class="btns"><a class="btn btn-primary" href="{contact}">{t['b_proj']} {ARR}</a><a class="btn btn-ghost" href="#services" data-focus="services-h">{t['b_svc']}</a></div>
       </div>
       <figure class="hv" style="margin:0">
-        <div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>admin.shiptolive.com</span></div>{img(W + '/con-desktop.webp', 1200, 750, t['hv_alt'], lazy=False, high=True, srcset=W + '/con-card.webp 640w, ' + W + '/con-desktop.webp 1200w', sizes='(max-width: 1023px) 88vw, 620px')}</div>
-        <div class="phone">{img(W + '/tally-phone.webp', 480, 1069, '', lazy=False, sizes='(max-width: 767px) 27vw, 180px')}</div>
+        <div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>admin.shiptolive.com</span></div>{img(W + f'/hero-eng-{lang}-desktop.webp', 1200, 750, t['hv_alt'], lazy=False, high=True, srcset=W + f'/hero-eng-{lang}-card.webp 640w, ' + W + f'/hero-eng-{lang}-desktop.webp 1200w', sizes='(max-width: 1023px) 88vw, 620px')}</div>
+        <div class="phone">{img(W + f'/hero-chat-{lang}-phone.webp', 480, 1069, '', lazy=False, sizes='(max-width: 767px) 27vw, 180px')}</div>
         <figcaption class="demo-tag">{t['hv_note']}</figcaption>
       </figure>
     </div>
@@ -281,7 +281,7 @@ def render(lang):
     # S10 project form (target of every 聯絡我們 / 預約專案諮詢 link: href(lang, 'contact') -> /new/#contact)
     s10 = project_form(lang, t['c_h2'], t['c_intro'], None, t['c_ph'], note=f'<p class="note-s">{t["c_note"].format(check=check)}</p>')
 
-    preload = f'<link rel="preload" as="image" href="{W}/con-desktop.webp" imagesrcset="{W}/con-card.webp 640w, {W}/con-desktop.webp 1200w" imagesizes="(max-width: 1023px) 88vw, 620px" fetchpriority="high">\n'
+    preload = f'<link rel="preload" as="image" href="{W}/hero-eng-{lang}-desktop.webp" imagesrcset="{W}/hero-eng-{lang}-card.webp 640w, {W}/hero-eng-{lang}-desktop.webp 1200w" imagesizes="(max-width: 1023px) 88vw, 620px" fetchpriority="high">\n'
     body = '\n'.join([s01, s02, s03, s04, s05, s06, s07, s08, s09, s10])
     return document(lang, path=path, other_path=other_path, title=t['title'], desc=t['desc'], css=css, body=body,
                     js=read('home.js') + '\n' + read('forms.js'), preload=preload,
