@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eee9e3">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home/home.css?v=7">
+<title>Tadapop Video Research: YouTube Demand | Ship to Live 夏裕科技</title>
+<meta name="description" content="對標選題 for Tadapop, a habit tracker you use with friends: which YouTube searches have proven demand, which to skip, and the first video we're making from it.">
+<link rel="canonical" href="https://www.shiptolive.com/ai-video/tadapop-video-research/">
+<link rel="alternate" hreflang="en" href="https://www.shiptolive.com/ai-video/tadapop-video-research/">
+<link rel="alternate" hreflang="x-default" href="https://www.shiptolive.com/ai-video/tadapop-video-research/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ship to Live">
+<meta property="og:title" content="Tadapop Video Research: What's Popular on YouTube">
+<meta property="og:description" content="對標選題 for Tadapop, a habit tracker you use with friends: which YouTube searches have proven demand, which to skip, and the first video we're making from it.">
+<meta property="og:url" content="https://www.shiptolive.com/ai-video/tadapop-video-research/">
+<meta property="og:image" content="https://www.shiptolive.com/assets/img/og-en.png?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Tadapop Video Research: What's Popular on YouTube",
+  "inLanguage": "en",
+  "author": {"@type": "Person", "name": "Yufan Chen"},
+  "publisher": {"@type": "Organization", "name": "Ship to Live", "url": "https://www.shiptolive.com"},
+  "datePublished": "2026-10-11",
+  "mainEntityOfPage": "https://www.shiptolive.com/ai-video/tadapop-video-research/",
+  "about": {"@type": "SoftwareApplication", "name": "Tadapop", "applicationCategory": "LifestyleApplication"},
+  "isPartOf": {"@type": "WebPage", "name": "AI Video in 30 Days", "url": "https://www.shiptolive.com/ai-video/"}
+}
+</script>
+<style>
+:root {
+  --bg:#f6f4ef; --surface:#ffffff; --ink:#16151a; --muted:#5d5a63; --line:#dcd7cb;
+  --accent:#e4572e; --accent-soft:#fbe3da; --good:#2a7f62; --good-soft:#e2f1ea;
+  --warn-soft:#fbf1d9; --code-bg:#efece4; --shadow:none;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 "Inter", "Noto Sans TC", system-ui, sans-serif;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 80px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+.crumb { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+.crumb a { color: var(--muted); }
+.kicker { font: 500 12px/1 "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
+h1, h2, h3 { font-family: "Bricolage Grotesque", "Noto Sans TC", Georgia, serif; font-weight: 600; line-height: 1.2; }
+h1 { font-size: clamp(36px, 7vw, 60px); font-weight: 800; margin: 0 0 16px; letter-spacing: -.01em; }
+h1 em, h2 em { color: var(--accent); font-style: normal; }
+h2 { font-size: 28px; margin: 56px 0 12px; }
+h3 { font-size: 19px; margin: 0 0 6px; }
+.zh { font-family: "Noto Sans TC", sans-serif; font-weight: 500; }
+.lede { font-size: 18px; color: var(--muted); margin: 0 0 28px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); }
+.stat b { display: block; font-family: "Bricolage Grotesque", serif; font-size: 24px; }
+.stat span { font-size: 13px; color: var(--muted); }
+.callout { background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 20px 0; }
+.callout.good { background: var(--good-soft); border-color: var(--good); }
+.callout.warn { background: var(--warn-soft); border-color: #ca8a04; }
+.callout p { margin: 0; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); }
+.card .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--code-bg); color: var(--muted); margin-bottom: 8px; }
+.card.win { border-color: var(--good); }
+.card.win .tag { background: var(--good-soft); color: var(--good); }
+.card ul { margin: 8px 0 0; padding-left: 18px; }
+.card li { margin: 2px 0; }
+.big { font-family: "Bricolage Grotesque", serif; font-size: 30px; font-weight: 600; }
+.tools { display: grid; gap: 12px; margin: 20px 0; counter-reset: tool; }
+.tool { display: grid; grid-template-columns: 40px 1fr; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); }
+.tool::before { counter-increment: tool; content: counter(tool); width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 600; display: grid; place-items: center; }
+.tool p { margin: 4px 0 0; }
+.tool .how { font-size: 15px; color: var(--muted); }
+.table-wrap { overflow-x: auto; margin: 20px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 520px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 13px; color: var(--muted); font-weight: 600; background: var(--code-bg); }
+tr:last-child td { border-bottom: 0; }
+ol.steps { padding-left: 20px; }
+ol.steps li { margin: 8px 0; }
+code { background: var(--code-bg); padding: 1px 6px; border-radius: 5px; font-size: 14px; }
+.checklist { list-style: none; padding: 0; margin: 16px 0; }
+.checklist li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.checklist input { margin-top: 5px; accent-color: var(--accent); width: 18px; height: 18px; flex: none; }
+.score { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.back { display: inline-block; margin-top: 40px; font-weight: 500; }
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+@media (max-width: 560px) {
+  .stats { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .stat { padding: 10px; }
+  .stat b { font-size: 19px; }
+  .compare { grid-template-columns: 1fr; }
+  .tool { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .stats { grid-template-columns: 1fr; }
+  .stats > * { min-width: 0; }
+  table { display: block; overflow-x: auto; max-width: 100%; }
+}
+</style>
+<style>
+tr.win td { background: var(--good-soft); }
+.idea-list { counter-reset: idea; list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 10px; }
+.idea-list li { counter-increment: idea; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 14px 52px; position: relative; }
+.idea-list li::before { content: counter(idea); position: absolute; left: 14px; top: 14px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 600; display: grid; place-items: center; font-size: 14px; }
+.idea-list li.chosen { border: 2px solid var(--good); }
+.idea-list .pick { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--good-soft); color: var(--good); margin-left: 6px; }
+.arc { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 16px 0; font-size: 13px; text-align: center; }
+.arc span { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 4px; }
+@media (max-width: 560px) { .arc { grid-template-columns: repeat(3, 1fr); } }
+</style>
+<link rel="stylesheet" href="/assets/home/article.css?v=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5W92T6J80C"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5W92T6J80C');
+</script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "夏裕科技 Xiayu Technology", "item": "https://www.shiptolive.com/en/" },
+    { "@type": "ListItem", "position": 2, "name": "AI Video in 30 Days", "item": "https://www.shiptolive.com/ai-video/" },
+    { "@type": "ListItem", "position": 3, "name": "Tadapop video research", "item": "https://www.shiptolive.com/ai-video/tadapop-video-research/" }
+  ]
+}
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Tadapop?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tadapop is a habit tracker you use with friends. You compete on streaks and points on a private leaderboard and post proof check-ins."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which YouTube search is the best opening for Tadapop?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "\"habit tracker with friends.\" When checked on October 11, 2026, the top video had 412K views on a channel with 260 subscribers. The phrase describes exactly what Tadapop is, and few channels own it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which YouTube searches show proven demand for a habit tracker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Out of 16 search phrases checked in YouTube autocomplete, 12 had view counts pulled with the Topic Finder. The strongest for Tadapop: \"best habit tracker app\" (1.0M views on a 4K-subscriber channel), \"75 hard challenge\" (2.2M, and 1.6M on a 68K-subscriber channel), \"30 day challenge self improvement\" (2.2M, and 1.3M on a 17K-subscriber channel), \"21 day habit challenge\" (1.8M, and 949K on a 22K-subscriber channel), and 30天挑戰 (2.3M)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which habit searches are worth skipping?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "\"how to build habits\" has 17M views, but TED and channels with millions of subscribers own it. \"accountability partner app\" has only 30K views at the top: a good concept, a bad title. \"streak\" and 自律 suggest videos about other things."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you read YouTube results for a topic?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sort by upload date as well as relevance, because videos from the last 12 months show current demand. Compare views to subscribers: far more views than subscribers means the topic did the work, not the channel. Then look for the same topic winning for several creators, not one lucky video."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What video is Tadapop making first?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "\"I did a 30-day challenge with my friends. Loser pays.\" It combines the challenge trend, which has millions of views, with Tadapop's friends-and-leaderboard twist, and it works as 30天挑戰 in Chinese too."
+      }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/v2/legacy-type.css?v=2">
+<script src="https://admin.shiptolive.com/stl-track.js" data-site="shiptolive" defer></script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zwgr2nrmix");</script>
+</head>
+ <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr hdr-legacy">
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="Ship to Live Home"><b><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="16" width="38" height="12" rx="6" fill="currentColor"/><rect x="6" y="36" width="31" height="12" rx="6" fill="currentColor"/><circle cx="49" cy="42" r="7.5" fill="#d7612a"/></svg>Ship to Live</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/en/seo-aeo-geo/">AI Search</a>
+      <a href="/en/website/">Websites</a>
+      <a href="/en/software/">Software</a><a href="/en/line-ai/">LINE AI</a><a href="/en/crm/">CMS &amp; CRM</a>
+      <a href="/en/ai-visibility-engine/">AI Visibility Engine</a>
+      <a href="/en/about/">About</a>
+    </nav>
+    <a class="lang" href="/" hreflang="zh-Hant" lang="zh-Hant" aria-label="中文版">中文</a>
+    <a class="pill sm" href="/en/ai-visibility-engine/#check" style="background:#b8501d;border-color:#b8501d;color:#fff"><span class="cta-l">Free AI visibility check</span><span class="cta-s">Free AI check</span></a>
+  </div>
+</header>
+<main class="wrap" id="main">
+<nav class="crumb"><a href="/ai-video/">AI Video in 30 Days</a> › Tadapop video research</nav>
+<p class="kicker">Ship to Live · Learning Log</p>
+<h1>What's popular for <em>Tadapop</em></h1>
+<p class="lede"><span class="zh">對標選題</span> for my own app. Tadapop is a habit tracker you use with friends: you compete on streaks and points on a private leaderboard and post proof check-ins. Before filming anything, I checked which YouTube searches already have proven demand.</p>
+
+<div class="stats">
+  <div class="stat"><b>16</b><span>search phrases checked in YouTube autocomplete</span></div>
+  <div class="stat"><b>12</b><span>with real view counts pulled</span></div>
+  <div class="stat"><b>412K</b><span>views on a 260-sub channel for my exact niche</span></div>
+</div>
+
+<h2>Search these on <em>YouTube</em></h2>
+<p>Real numbers from the Topic Finder, October 11, 2026. Best first.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Search</th><th>Top video</th><th>Why it matters for Tadapop</th></tr></thead>
+<tbody><tr class="win"><td><b>habit tracker with friends</b></td><td>412K views on a <b>260-sub</b> channel</td><td>Exactly what Tadapop is. Few channels own the phrase. <b>Best opening.</b></td></tr><tr><td><b>best habit tracker app</b></td><td>1.0M views on a <b>4K-sub</b> channel</td><td>App comparison videos do very well, even from small channels.</td></tr><tr><td><b>75 hard challenge</b></td><td>2.2M; 1.6M on a 68K-sub channel</td><td>A huge, current trend. Fits "do it with friends, with proof check-ins".</td></tr><tr><td><b>30 day challenge self improvement</b></td><td>2.2M; 1.3M on a 17K-sub channel</td><td>Strong and current. Challenges are Tadapop's core format.</td></tr><tr><td><b>21 day habit challenge</b></td><td>1.8M; 949K on a 22K-sub channel</td><td>Shorter challenges that small channels win.</td></tr><tr><td><b><span class="zh">30天挑戰</span></b></td><td>2.3M (<span class="zh">速食30天挑戰</span>)</td><td>Big in Chinese. "30-day challenge + what changed" works.</td></tr><tr><td><b>habit tracker app</b></td><td>1.9M; "I Tracked My Habits for 365 Days" 548K</td><td>Personal-results stories beat feature tours.</td></tr></tbody>
+</table></div>
+
+<div class="callout warn"><p><strong>Skip these.</strong> <b>"how to build habits"</b>: 17M views, but owned by TED and channels with millions of subscribers. <b>"accountability partner app"</b>: only 30K views at the top; a good concept, a bad title. <b>"streak"</b> and <b><span class="zh">自律</span></b>: the suggestions are about other things.</p></div>
+
+<h2>How to read the <em>results</em></h2>
+<ol class="steps">
+  <li>Sort by <strong>upload date</strong> as well as relevance. Videos from the last 12 months show current demand.</li>
+  <li>Compare <strong>views to subscribers</strong>. Far more views than subscribers means the topic did the work, not the channel.</li>
+  <li>Look for the same topic winning for <strong>several creators</strong>, not one lucky video.</li>
+</ol>
+
+<h2>Video <em>ideas</em> from the numbers</h2>
+<ol class="idea-list">
+  <li class="chosen"><strong>"I did a 30-day challenge with my friends. Loser pays."</strong> <span class="pick">Making this first</span><br>Promo version with our AI host Chloe: <a href="/ai-video/tadapop-promo/habit-tracker-with-friends/">the Veo kit</a>. The challenge trend (millions of views) plus Tadapop's friends-and-leaderboard twist. Works as <span class="zh">30天挑戰</span> in Chinese too.</li>
+  <li><strong>"75 Hard with friends: we tracked it with proof check-ins."</strong><br>Rides the 75 Hard trend.</li>
+  <li><strong>"The habit tracker you use with friends."</strong> A short demo for a phrase almost nobody owns yet.</li>
+  <li><strong>Get into the "best habit tracker app" roundups.</strong> Several of those reviewers are small channels that would likely answer an email.</li>
+</ol>
+
+<h2>Writing video 1: let AI <em>interview</em> me</h2>
+<p>Same method as the class (<a href="/ai-video/how-to-pick-video-topics/#secrets">Secret 4</a>): answer 8 questions out loud, answer the follow-ups, get a one-line arc and five beats, then a 1-minute script read straight off the teleprompter. The questions follow the story arc:</p>
+<div class="arc"><span>Where I am now</span><span>Setback</span><span>Turning point</span><span>Second setback</span><span>Second turning point</span><span>Lesson</span></div>
+<p id="script-status" class="score">Script in progress. It will be added here once the interview is done.</p>
+
+<section id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Which YouTube topics work for a habit tracker app?</h2>
+  <p class="sub">Short answers, taken from the research on this page.</p>
+  <div class="faq-list">
+      <details open>
+        <summary><span class="i">01</span><span>What is Tadapop?</span><span class="pm" aria-hidden="true"></span></summary>
+        <p>Tadapop is a habit tracker you use with friends. You compete on streaks and points on a private leaderboard and post proof check-ins.</p>
+      </details>
+      <details>
+        <summary><span class="i">02</span><span>Which YouTube search is the best opening for Tadapop?</span><span class="pm" aria-hidden="true"></span></summary>
+        <p>"habit tracker with friends." When checked on October 11, 2026, the top video had 412K views on a channel with 260 subscribers. The phrase describes exactly what Tadapop is, and few channels own it.</p>
+      </details>
+      <details>
+        <summary><span class="i">03</span><span>Which YouTube searches show proven demand for a habit tracker?</span><span class="pm" aria-hidden="true"></span></summary>
+        <p>Out of 16 search phrases checked in YouTube autocomplete, 12 had view counts pulled with the Topic Finder. The strongest for Tadapop: "best habit tracker app" (1.0M views on a 4K-subscriber channel), "75 hard challenge" (2.2M, and 1.6M on a 68K-subscriber channel), "30 day challenge self improvement" (2.2M, and 1.3M on a 17K-subscriber channel), "21 day habit challenge" (1.8M, and 949K on a 22K-subscriber channel), and <span class="zh">30天挑戰</span> (2.3M).</p>
+      </details>
+      <details>
+        <summary><span class="i">04</span><span>Which habit searches are worth skipping?</span><span class="pm" aria-hidden="true"></span></summary>
+        <p>"how to build habits" has 17M views, but TED and channels with millions of subscribers own it. "accountability partner app" has only 30K views at the top: a good concept, a bad title. "streak" and <span class="zh">自律</span> suggest videos about other things.</p>
+      </details>
+      <details>
+        <summary><span class="i">05</span><span>How do you read YouTube results for a topic?</span><span class="pm" aria-hidden="true"></span></summary>
+        <p>Sort by upload date as well as relevance, because videos from the last 12 months show current demand. Compare views to subscribers: far more views than subscribers means the topic did the work, not the channel. Then look for the same topic winning for several creators, not one lucky video.</p>
+      </details>
+      <details>
+        <summary><span class="i">06</span><span>What video is Tadapop making first?</span><span class="pm" aria-hidden="true"></span></summary>
+        <p>"I did a 30-day challenge with my friends. Loser pays." It combines the challenge trend, which has millions of views, with Tadapop's friends-and-leaderboard twist, and it works as <span class="zh">30天挑戰</span> in Chinese too.</p>
+      </details>
+  </div>
+</section>
+
+<a class="back" href="/ai-video/">← Back to AI Video in 30 Days</a>
+<footer>Ship to Live · Learning Log · Numbers from YouTube via the Topic Finder, October 11, 2026.</footer>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <p class="mono"><b>Ship to Live 夏裕科技</b><br>Taiwan: 夏裕科技股份有限公司 · 統一編號 90173045<br>Headquartered in Taipei, serving Taiwan, Europe and North America</p>
+      <nav aria-label="Footer">
+        <a href="/en/seo-aeo-geo/">AI search optimization</a><a href="/en/about/">About</a><a href="/ai-video/">AI video</a><a href="mailto:yufan@shiptolive.com">yufan@shiptolive.com</a><a href="/business-card/?lang=en">Business card</a>
+      </nav>
+      <p class="mono">© 2026 Ship to Live 夏裕科技</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/home/home.js?v=2" defer></script>
+<script src="/assets/booking.js" defer></script>
+</body>
+</html>

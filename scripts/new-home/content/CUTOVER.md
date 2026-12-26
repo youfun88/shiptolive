@@ -97,6 +97,6 @@ It refuses to run if `scripts/new-home/LIVE` exists (already done) or the git tr
 
 ## 7. Later (not blockers)
 
-- Restyle geo-guide, LINE demo/terms/refund, facebook-ai, instagram-ai and privacy into the new design.
+- Done 2026-12-25: facebook-ai and instagram-ai ported; geo-guide, LINE demo/terms/refund, privacy, ideas and the ai-video pages wrapped in the new header and footer (see PAGES.md). Later: full restyles of the wrapped pages.
 - Audit should-fix items not done yet: S2 (single-language articles emit a hreflang to the other hub), S3 (per-article og:image, og:type=article), S4 (twitter:card, og:locale), S6 (add crm, system-integration, ai-solutions to the home OfferCatalog).
 - Optionally `Disallow: /new/` and `/en/new/` for AI crawlers until the stubs go.

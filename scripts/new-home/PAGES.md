@@ -65,6 +65,13 @@ def render(lang):                    # returns the full HTML document
 
 Nothing else needs editing: header, footer, the home and every other page already link to `/new/<slug>/` through `href()`.
 
+## Pages ported from the old layouts (2026-12-25)
+
+- `/facebook-ai/`, `/instagram-ai/` (+en): full new-design pages, `pages/facebook_ai.py` and `pages/instagram_ai.py` through `pages/_meta_ai.py`. Like `line_ai.py`, every word, price, the NT$699 offer markup (`data-promo`, `<template data-norm>`, `data-promo-end`) and the `data-fb-reserve` buttons are read from `scripts/v2/bodies/<lang>/{facebook,instagram}-ai.html` at build time; the page loads `x-line-sub.js`, `x-fb.js` and `x-fb.css`. The /instagram-ai/ mascot motion layer (x-ig-b) is not carried over.
+- `/line-ai/demo|terms|refund/`, `/privacy/`, `/geo-guide/` (+en), `/ideas/`, `/ai-video/how-to-pick-video-topics/`, `/ai-video/tadapop-video-research/`: the old body word for word inside the new header and footer, `pages/wrapped.py` + `legacy.py`. Old CSS is scoped to `.lgc`, new CSS skips `.lgc`. Sources: v2 bodies (edit in `scripts/v2/bodies/`) or the hand-written copies in `scripts/new-home/legacy/*.html` (edit there). `ideas` and the ai-video pages are English-only at root paths (`NEW_LANGS`, `ROOT_PATH_EN`).
+- Left alone on purpose: `/start/*` (ad landers), `/ai-check/`, `/ig/`, `/ai-video/` and tadapop-promo pages (noindex, standalone), client demos.
+- `build.py` now always writes into this repo: run it with no arguments or with route keys (`build.py facebook-ai privacy`). `scripts/v2/build.py` builds only the all.css/all.js bundle.
+
 ## Links
 
 - Always link through the route map: `href(lang, key, anchor='')`, or `url(lang, '@key#anchor')` for links stored in content dicts.

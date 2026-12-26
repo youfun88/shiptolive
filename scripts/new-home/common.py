@@ -48,10 +48,19 @@ NEW = {
     'ai-solutions': 'ai-solutions/', 'seo-aeo-geo': 'seo-aeo-geo/', 'ai-visibility-engine': 'ai-visibility-engine/',
     'products': 'products/', 'case-studies': 'case-studies/', 'about': 'about/', 'ai-search': 'ai-search/',
     'line-ai': 'line-ai/',  # LINE AI product page (pages/line_ai.py); its articles (/line-ai/guide/ ...) stay article copies
+    # Ported from the old layouts on 2026-12-25 (after the cutover): full new-design pages ...
+    'facebook-ai': 'facebook-ai/', 'instagram-ai': 'instagram-ai/',  # pages/facebook_ai.py, pages/instagram_ai.py
+    # ... and old bodies shown unchanged inside the new header and footer (pages/wrapped.py, legacy.py)
+    'privacy': 'privacy/', 'geo-guide': 'geo-guide/',
+    'line-demo': 'line-ai/demo/', 'line-terms': 'line-ai/terms/', 'line-refund': 'line-ai/refund/',
+    'ideas': 'ideas/', 'ai-video-topics': 'ai-video/how-to-pick-video-topics/', 'ai-video-research': 'ai-video/tadapop-video-research/',
 }
+# Routes that exist in one language only (build.py writes only these languages; the page has no twin).
+# ideas and the two ai-video pages are English pages at the root path (no /en/ prefix), as they always were.
+NEW_LANGS = {'ideas': ('en',), 'ai-video-topics': ('en',), 'ai-video-research': ('en',)}
+ROOT_PATH_EN = {'ideas', 'ai-video-topics', 'ai-video-research'}  # English pages served without the /en prefix
 LIVE = {
-    'privacy': '/privacy/', 'facebook-ai': '/facebook-ai/',
-    'instagram-ai': '/instagram-ai/', 'geo-guide': '/geo-guide/', 'qa-writing': '/line-ai/qa-writing/', 'web-design-company': '/website/web-design-company/',
+    'qa-writing': '/line-ai/qa-writing/', 'web-design-company': '/website/web-design-company/',
     'page-design': '/website/page-design/', 'what-is-ai-seo': '/ai-search/what-is-ai-seo/',
 }
 
@@ -104,6 +113,8 @@ def href(lang, key, anchor=''):
     pre = '' if lang == 'zh' else '/en'
     if key == 'contact':  # project form on the preview home (S10). At cutover this becomes /#contact with everything else.
         key, anchor = 'home', anchor or 'contact'
+    if key in ROOT_PATH_EN:
+        pre = ''
     if key in NEW:
         u = f'{pre}/{NEW[key]}' if LIVE_MODE else f'{pre}/new/{NEW[key]}'
     elif key in LIVE:
@@ -459,20 +470,19 @@ def site_ld(lang, path, title, desc):
 ORG_REF = {"@type": "Organization", "@id": BASE + "/#org", "name": "夏裕科技股份有限公司", "url": BASE + "/"}  # Service.provider on inner pages
 
 
-def document(lang, *, path, other_path, title, desc, css, body, js, preload='', ld=None, paired=True):
+def document(lang, *, path, other_path, title, desc, css, body, js, preload='', ld=None, paired=True, og=None, single=False, foot_js=''):
     """Full HTML document. path/other_path are site paths (e.g. /new/crm/). Preview pages are noindex, nofollow;
-    live mode (cutover) drops the robots tag, as the live v2 pages do. x-default = the zh page, as on live."""
+    live mode (cutover) drops the robots tag, as the live v2 pages do. x-default = the zh page, as on live.
+    og: og:image path (default /assets/img/og-<lang>.png?v=1). single=True: a page with no twin in the other language
+    (hreflang = this page + x-default; other_path is only the header language link). foot_js: extra html before </body>."""
     url = BASE + path
     zh_path, en_path = (path, other_path) if lang == 'zh' else (other_path, path)
-    # paired=False: the page has no translation (other_path is just the other language's hub), so list only
-    # itself, as the v2 pages did; pointing hreflang at a hub fails the reciprocal check.
-    if paired:
-        alternates = (f'<link rel="alternate" hreflang="zh-Hant" href="{BASE + zh_path}">\n'
-                      f'<link rel="alternate" hreflang="en" href="{BASE + en_path}">\n'
-                      f'<link rel="alternate" hreflang="x-default" href="{BASE + zh_path}">')
-    else:
-        alternates = (f'<link rel="alternate" hreflang="{NAV[lang]["lang"]}" href="{url}">\n'
-                      f'<link rel="alternate" hreflang="x-default" href="{url}">')
+    # paired=False / single=True: the page has no translation (other_path is just the header language link), so list
+    # only itself, as the v2 pages did; pointing hreflang at another page fails the reciprocal check.
+    alts = (f'<link rel="alternate" hreflang="{NAV[lang]["lang"]}" href="{url}">\n<link rel="alternate" hreflang="x-default" href="{url}">' if (single or not paired) else
+            f'<link rel="alternate" hreflang="zh-Hant" href="{BASE + zh_path}">\n<link rel="alternate" hreflang="en" href="{BASE + en_path}">\n'
+            f'<link rel="alternate" hreflang="x-default" href="{BASE + zh_path}">')
+    og_img = BASE + (og or f'/assets/img/og-{lang}.png?v=1')
     ld_tag = f'\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":"))}</script>' if ld else ''
     return f'''<!doctype html>
 <html lang="{NAV[lang]['lang']}">
@@ -482,7 +492,7 @@ def document(lang, *, path, other_path, title, desc, css, body, js, preload='', 
 <title>{title}</title>
 <meta name="description" content="{desc}">
 {'' if LIVE_MODE else '<meta name="robots" content="noindex, nofollow">' + chr(10)}<link rel="canonical" href="{url}">
-{alternates}
+{alts}
 <meta name="theme-color" content="#131C26">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -491,7 +501,7 @@ def document(lang, *, path, other_path, title, desc, css, body, js, preload='', 
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}/assets/img/og-{lang}.png?v=1">
+<meta property="og:image" content="{og_img}">
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-5W92T6J80C');
 addEventListener('load',function(){{setTimeout(function(){{var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-5W92T6J80C';document.head.appendChild(s);}},1500);}});</script>
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -508,7 +518,7 @@ addEventListener('load',function(){{setTimeout(function(){{var s=document.create
 {footer(lang, other_path)}
 <script>{js}</script>
 <script src="/assets/booking.js" defer></script>
-</body>
+{foot_js}</body>
 </html>
 '''
 
@@ -756,7 +766,7 @@ def page_hero(crumbs_html, h1, en, sub, lede, buttons, visual='', caption='', ey
 
 
 def inner_page(lang, slug, *, title, desc, crumbs, h1, sub, sections, en='', lede='', buttons=(), visual='', caption='',
-               ld=(), css='', preload='', eyebrow='', hero_extra=''):
+               ld=(), css='', preload='', eyebrow='', hero_extra='', og=None, foot_js=''):
     """Render a complete inner page and return the HTML document.
     crumbs: [(label, url_or_None), ...] after Home, last = this page. sections: list of html strings.
     ld: extra JSON-LD objects (BreadcrumbList is added for you). css: extra CSS for this page only.
@@ -773,4 +783,4 @@ def inner_page(lang, slug, *, title, desc, crumbs, h1, sub, sections, en='', led
     js = read('home.js') + ('\n' + read('forms.js') if 'data-form=' in body else '')
     js += ('\n' + PROMO_JS) if 'data-promo-until=' in body else ''
     return document(lang, path=path, other_path=other_path, title=title, desc=desc, css=full_css, body=body, js=js,
-                    preload=preload, ld={'@context': 'https://schema.org', '@graph': [crumb_ld] + list(ld)})
+                    preload=preload, ld={'@context': 'https://schema.org', '@graph': [crumb_ld] + list(ld)}, og=og, foot_js=foot_js)

@@ -6,9 +6,10 @@ then every article (articles.py) at its live path under /new/ and /en/new/.
 A page module needs SLUG (a key of common.NEW) and render(lang) -> full HTML string.
 Preview mode: every page is noindex, nofollow; not in sitemap.xml or llms.txt; not linked from live pages.
 
-Run from the repo root:  python3 scripts/new-home/build.py .            (all pages)
-                         python3 scripts/new-home/build.py . crm about  (only these slugs, plus nothing else)
-                         python3 scripts/new-home/build.py . articles   (only the articles; or name article slugs)
+Run (from anywhere):     python3 scripts/new-home/build.py              (all pages)
+                         python3 scripts/new-home/build.py crm about    (only these route keys)
+                         python3 scripts/new-home/build.py articles     (only the articles; or name article slugs)
+The output root is always this repo. The old form `build.py . crm` still works (a leading repo path is dropped).
 
 Mode: preview (pages under /new/ and /en/new/, noindex) or live (the same pages at the real paths, indexable).
   --live      force live mode     (scripts/new-home/cutover.py uses this)
@@ -30,8 +31,14 @@ if FLAGS:
 sys.path.insert(0, str(HERE))
 import common  # noqa: E402
 
-ROOT = pathlib.Path(ARGS[0] if ARGS else '.')
-ONLY = set(ARGS[1:])
+# The site root is the repo this script lives in. A first argument that is that directory (the old `build.py .` form) is
+# accepted and dropped; any other argument is a route key or article slug. (Audit B4: `build.py case-studies` once made
+# case-studies/ the output root and wrote a stray copy of the whole site into it.)
+REPO = HERE.parent.parent.resolve()
+if ARGS and pathlib.Path(ARGS[0]).is_dir() and pathlib.Path(ARGS[0]).resolve() == REPO:
+    ARGS = ARGS[1:]
+ROOT = REPO
+ONLY = set(ARGS)
 
 
 def modules():
@@ -44,17 +51,23 @@ def modules():
 
 def main():
     print(f'mode: {"live (real paths, indexable)" if common.LIVE_MODE else "preview (/new/, noindex)"}  root: {ROOT}')
+    known = set(common.NEW) | ART_SLUGS | {'articles'}
+    if ONLY - known:
+        sys.exit(f'build.py: unknown route key(s) {", ".join(sorted(ONLY - known))}. Run with no arguments, or with keys of common.NEW / article slugs.')
     for m in modules():
-        slug = m.SLUG
-        if slug not in common.NEW:
-            sys.exit(f'{m.__name__}: SLUG {slug!r} is not a route in common.NEW')
-        if ONLY and slug not in ONLY:
-            continue
-        for lang in common.LANGS:
-            out = ROOT / common.href(lang, slug).strip('/') / 'index.html'
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(m.render(lang).replace(common.BAR_TOKEN, common.ENGINE_BAR[lang]))
-            print('wrote', out)
+        # A module renders one route (SLUG + render(lang)) or several (SLUGS + render(lang, slug)), e.g. pages/wrapped.py.
+        slugs = list(getattr(m, 'SLUGS', [m.SLUG] if hasattr(m, 'SLUG') else []))
+        for slug in slugs:
+            if slug not in common.NEW:
+                sys.exit(f'{m.__name__}: SLUG {slug!r} is not a route in common.NEW')
+            if ONLY and slug not in ONLY:
+                continue
+            for lang in common.NEW_LANGS.get(slug, common.LANGS):
+                out = ROOT / common.href(lang, slug).strip('/') / 'index.html'
+                out.parent.mkdir(parents=True, exist_ok=True)
+                doc = m.render(lang, slug) if hasattr(m, 'SLUGS') else m.render(lang)
+                out.write_text(doc.replace(common.BAR_TOKEN, common.ENGINE_BAR[lang]))
+                print('wrote', out)
     # articles (articles.py): all of them, or only the slugs named; 'articles' = all articles, no pages
     if not ONLY or 'articles' in ONLY or ONLY & ART_SLUGS:
         import articles

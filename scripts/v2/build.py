@@ -39,11 +39,15 @@ PAGES = {  # slug -> (zh path, en path)
     'privacy': ('/privacy/', '/en/privacy/'),  # en only (2026-12-19): /en/privacy/ uses the shared template; zh /privacy/ is still hand-written
 }
 # Cutover guard. Once scripts/new-home/cutover.py has run, it leaves scripts/new-home/LIVE behind and the redesign generator
-# (scripts/new-home/build.py) owns these routes, every article page and both /ai-search/ hubs. v2 then builds only
-# line-demo, line-terms, line-refund, facebook-ai, instagram-ai, privacy and the all.css/all.js bundle.
+# (scripts/new-home/build.py) owns these routes, every article page and both /ai-search/ hubs. Since 2026-12-25 it also
+# owns line-demo, line-terms, line-refund, facebook-ai, instagram-ai and privacy; v2 then builds only the all.css/all.js bundle
+# (the wrapped pages read assets/v2/all.css). bodies/ stays the source: after editing a body here, run scripts/new-home/build.py.
 # bodies/ stays the source for both: after editing line-ai.html or an article, run both builds.
 NEW_HOME_LIVE = (HERE.parent / 'new-home' / 'LIVE').exists()
-NEW_HOME_OWNS = {'home', 'website', 'software', 'seo-aeo-geo', 'engine', 'line-ai', 'crm', 'articles', 'about'}
+NEW_HOME_OWNS = {'home', 'website', 'software', 'seo-aeo-geo', 'engine', 'line-ai', 'crm', 'articles', 'about',
+                 # 2026-12-25: new-home also owns these now (facebook_ai.py, instagram_ai.py, and wrapped.py, which shows
+                 # these same bodies inside the new header and footer). v2 only builds the all.css/all.js bundle.
+                 'line-demo', 'line-terms', 'line-refund', 'facebook-ai', 'instagram-ai', 'privacy'}
 L = {
     'zh': dict(htmllang='zh-Hant', brand='夏裕科技', brand_sub='SHIP TO LIVE', place='TAIPEI · SAN DIEGO', home='首頁', services='服務項目',
                web='網站建置與數位行銷', web_s='企業網站、SEO、多語言網站', sw='客製化軟體開發', sw_s='企業系統、App、系統整合',

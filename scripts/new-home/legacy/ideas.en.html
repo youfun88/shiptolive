@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>What to Build Next: 2026 App Ideas | Ship to Live 夏裕科技</title>
+  <meta name="description" content="Research on what people are searching for on Google and the App Store in 2026, and three app ideas that could get users quickly." />
+  <meta name="author" content="Yufan Chen" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="theme-color" content="#eee9e3" />
+  <link rel="canonical" href="https://www.shiptolive.com/ideas/" />
+<link rel="alternate" hreflang="en" href="https://www.shiptolive.com/ideas/">
+<link rel="alternate" hreflang="x-default" href="https://www.shiptolive.com/ideas/">
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Ship to Live 夏裕科技" />
+  <meta property="og:title" content="What to Build Next: 2026 App Ideas | Ship to Live 夏裕科技" />
+  <meta property="og:description" content="What people are searching for in 2026, and three app ideas that could get users quickly." />
+  <meta property="og:url" content="https://www.shiptolive.com/ideas/" />
+  <meta property="og:image" content="https://www.shiptolive.com/assets/img/og-en.png?v=1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/home/home.css?v=7" />
+  <link rel="stylesheet" href="/assets/home/pages.css?v=8" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "What to Build Next: 2026 App Ideas",
+    "description": "Research on what people are searching for on Google and the App Store in 2026, and three app ideas that could get users quickly.",
+    "inLanguage": "en",
+    "author": {"@type": "Person", "name": "Yufan Chen"},
+    "publisher": {"@type": "Organization", "name": "Ship to Live 夏裕科技", "url": "https://www.shiptolive.com/"},
+    "datePublished": "2026-10-11",
+    "dateModified": "2026-11-08",
+    "mainEntityOfPage": "https://www.shiptolive.com/ideas/",
+    "image": "https://www.shiptolive.com/assets/img/og-en.png?v=1"
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5W92T6J80C"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5W92T6J80C');
+  </script>
+  <style>
+    /* Page-only styles. Charts stay monochrome: ink marks the bar we're pointing at, grey is everything else. */
+    :root { --bar: #b3ada4; --bar-hi: var(--ink); --card: #f7f4ef; }
+    .stat-row { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--ink); display: grid; grid-template-columns: 1fr 1fr; }
+    .stat-row li { padding: 18px 16px 20px 0; border-bottom: 1px solid var(--hair); }
+    .stat-row li:nth-child(even) { border-left: 1px solid var(--hair); padding-left: 16px; }
+    .stat-row strong { display: block; font-family: "Inter", var(--sans); font-weight: 500; font-size: clamp(34px, 6vw, 56px); letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .stat-row span { display: block; margin-top: 8px; font-size: 14px; color: var(--ink-2); line-height: 1.45; }
+
+    .chart-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 28px; }
+    .chart { border: 1px solid var(--hair); background: var(--card); padding: 24px; margin: 0; min-width: 0; }
+    .chart h3 { font-size: 18px; letter-spacing: -.02em; line-height: 1.3; font-weight: 600; }
+    .chart .note { margin-top: 6px; font-size: 13px; color: var(--ink-3); }
+    .chart .take { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--hair); font-size: 15px; color: var(--ink-2); }
+    .chart .take strong { color: var(--ink); }
+
+    .bars { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; }
+    .bar { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 12px; font-size: 14px; }
+    .bar-label { color: var(--ink-2); line-height: 1.25; }
+    .bar-track { position: relative; height: 18px; }
+    .bar-fill { position: absolute; left: 0; top: 0; bottom: 0; width: var(--w); background: var(--bar); transition: opacity .15s ease; }
+    .bar.hi .bar-fill { background: var(--bar-hi); }
+    .bar.hi .bar-label { color: var(--ink); font-weight: 600; }
+    .bar-val { font-family: var(--mono); font-size: 13px; color: var(--ink); text-align: right; }
+    .bars:hover .bar-fill { opacity: .45; }
+    .bars .bar:hover .bar-fill { opacity: 1; }
+    .pair .bar-track { height: 26px; display: grid; gap: 2px; }
+    .pair .bar-fill { position: static; height: 12px; }
+    .pair .bar-fill.ai { background: var(--bar-hi); }
+    .pair .bar-vals { display: grid; gap: 2px; font-family: var(--mono); font-size: 12px; text-align: right; line-height: 12px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; font-size: 13px; color: var(--ink-2); }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i { width: 12px; height: 12px; background: var(--bar); display: inline-block; }
+    .legend i.ai { background: var(--bar-hi); }
+    .div .bar-track { --zero: 11.9%; }
+    .div .bar-track::before { content: ''; position: absolute; left: var(--zero); top: -4px; bottom: -4px; width: 1px; background: var(--ink); }
+    .div .bar-fill { left: var(--zero); }
+    .div .bar.neg .bar-fill { left: calc(var(--zero) - var(--w)); }
+    .rising { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 0; }
+    .rising li { display: flex; justify-content: space-between; gap: 12px; font-size: 14.5px; padding: 10px 0; border-bottom: 1px solid var(--hair); color: var(--ink-2); }
+    .rising li:last-child { border-bottom: 0; }
+    .rising b { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+    .matrix { margin: 18px auto 0; width: 100%; max-width: 720px; height: auto; display: block; }
+    .matrix text { font-family: var(--sans); }
+    .caveat { margin-top: 18px; font-size: 14px; color: var(--ink-3); max-width: 70ch; }
+
+    .ideas { display: grid; gap: 0; margin-top: 28px; border-top: 1px solid var(--ink); }
+    .idea { padding: 28px 0 32px; border-bottom: 1px solid var(--hair); display: grid; gap: 20px; }
+    .idea:last-of-type { border-bottom-color: var(--ink); }
+    .idea .n { font-family: "Inter", var(--sans); font-weight: 500; font-size: 44px; line-height: .9; letter-spacing: -.05em; color: var(--accent); }
+    .idea h3 { font-size: clamp(24px, 5vw, 32px); letter-spacing: -.025em; line-height: 1.15; margin-top: 10px; }
+    .idea p { margin-top: 12px; color: var(--ink-2); font-size: 16px; max-width: 36em; }
+    .idea .tags { margin-top: 16px; }
+    .idea .pill { margin-top: 20px; }
+    .why h4 { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: .03em; color: var(--ink-2); margin: 0; }
+    .why ul { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--ink); }
+    .why li { font-size: 14.5px; color: var(--ink-2); padding: 9px 0 9px 20px; position: relative; line-height: 1.5; border-bottom: 1px solid var(--hair); }
+    .why li::before { content: ""; position: absolute; left: 2px; top: 1.1em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .flow { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--ink); display: grid; }
+    .flow li { padding: 18px 0 20px; border-bottom: 1px solid var(--hair); }
+    .flow li:last-child { border-bottom-color: var(--ink); }
+    .flow .k { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+    .flow h3 { margin-top: 6px; font-size: 18px; letter-spacing: -.02em; }
+    .flow p { margin-top: 6px; font-size: 15px; color: var(--ink-2); }
+    .sources { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--ink); font-size: 14.5px; }
+    .sources li { padding: 10px 0; border-bottom: 1px solid var(--hair); }
+    .sources li:last-child { border-bottom-color: var(--ink); }
+    .sources a { color: var(--ink-2); text-underline-offset: 3px; }
+    .sources a:hover { color: var(--ink); }
+    @media (min-width: 720px) {
+      .chart-grid { grid-template-columns: 1fr 1fr; }
+      .chart.wide { grid-column: 1 / -1; }
+      .flow { grid-template-columns: 1fr 1fr; column-gap: 24px; }
+      .sources { columns: 2; column-gap: 32px; }
+      .sources li { break-inside: avoid; }
+    }
+    @media (min-width: 960px) {
+      .stat-row { grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--ink); }
+      .stat-row li, .stat-row li:nth-child(even) { border-bottom: 0; padding: 22px 20px 26px; border-left: 1px solid var(--hair); }
+      .stat-row li:first-child { border-left: 0; padding-left: 0; }
+      .idea { grid-template-columns: 48px minmax(0, 1.2fr) minmax(0, .8fr); column-gap: 24px; padding: 36px 0 40px; }
+      .idea .n { font-size: 56px; }
+      .idea h3 { margin-top: 0; }
+      .flow { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 959px) { .idea .n { grid-column: 1 / -1; } }
+    @media (max-width: 560px) { .bar { grid-template-columns: 7.2em minmax(0, 1fr) 3.8em; gap: 8px; font-size: 13px; } .chart { padding: 18px; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "夏裕科技 Xiayu Technology", "item": "https://www.shiptolive.com/en/" },
+    { "@type": "ListItem", "position": 2, "name": "What to build next", "item": "https://www.shiptolive.com/ideas/" }
+  ]
+}
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What app should I build in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our short answer: build a free web tool that answers something people already search for, then grow it into an app. Our research points to three ideas, best first: a photo app that tells you what's wrong at home, starting with mold and water damage; a GLP-1 companion for protein, strength and coming off the drug; and pages of niche calculators and converters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which app categories are growing fastest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In Peekly's August 2026 data, ranked by median 7-day growth in new reviews on the App Store and Google Play: House & Home (+63.6%), Maps & Navigation (+54.7%), Art & Design (+51.2%), Photo & Video (+50.8%) and Health & Fitness (+50.2%). Reviews stand in for downloads, so treat this as a signal, not a count."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should a new app be an AI app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AI alone won't keep people. AI apps earn 41% more per payer in their first year ($30.16 vs $21.37), but fewer keep paying: after 12 months, 6.1% of monthly subscribers to AI apps are still paying vs 9.5% for other apps, and 21.1% vs 30.7% on annual plans (RevenueCat). And 61.4% of Photo & Video subscription apps already use AI. Pick a category where AI is rare, with a reason to come back, like reminders, tracking or a recurring problem."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why start a home app with mold and water damage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because those searches are growing. Google searches for \"water damage\" are up 222% and \"mold in house\" up 65% from 2021 to 2026, while \"dishwasher not draining\" fell 30% (Google Trends, US). The fastest-rising mold searches are about health, like \"symptoms of mold toxicity\", so the first question to answer is \"Is this mold, and could it be making me sick?\""
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which idea are you testing first?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The GLP-1 companion. The first test is the free GLP-1 protein calculator, with a waitlist for the plan behind it. If 100 or more people sign up in 2 to 3 weeks, we build the app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I check demand for an app idea before building it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In one afternoon. Look up the idea's search terms in Google Trends with the \"Rising\" filter on. Type the keywords into App Store search, note what autocomplete suggests, and read the 1 to 3 star reviews of the top 3 apps. Count how often the same question comes up each week on Reddit. Then put up a single working page and see whether people find it and use it before you build the app."
+      }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/v2/legacy-type.css?v=2">
+<script src="https://admin.shiptolive.com/stl-track.js" data-site="shiptolive" defer></script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zwgr2nrmix");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr hdr-legacy">
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="Ship to Live Home"><b><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="16" width="38" height="12" rx="6" fill="currentColor"/><rect x="6" y="36" width="31" height="12" rx="6" fill="currentColor"/><circle cx="49" cy="42" r="7.5" fill="#d7612a"/></svg>Ship to Live</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/en/seo-aeo-geo/">AI Search</a>
+      <a href="/en/website/">Websites</a>
+      <a href="/en/software/">Software</a><a href="/en/line-ai/">LINE AI</a><a href="/en/crm/">CMS &amp; CRM</a>
+      <a href="/en/ai-visibility-engine/">AI Visibility Engine</a>
+      <a href="/en/about/">About</a>
+    </nav>
+    <a class="lang" href="/" hreflang="zh-Hant" lang="zh-Hant" aria-label="中文版">中文</a>
+    <a class="pill sm" href="/en/ai-visibility-engine/#check" style="background:#b8501d;border-color:#b8501d;color:#fff"><span class="cta-l">Free AI visibility check</span><span class="cta-s">Free AI check</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="phero" aria-labelledby="h1">
+  <div class="wrap g12">
+    <p class="idx mono"><span>Research | 夏裕科技</span><span>October 2026</span></p>
+    <h1 id="h1">What should we build&nbsp;next?</h1>
+    <p class="lede">What people are searching for on Google and the App Store in 2026, what the data says about getting users, and three ideas worth testing. The short answer: build a free web tool that answers something people already search for, then grow it into an app.</p>
+    <div class="ctas">
+      <a class="pill" href="/glp1-protein-calculator/">Try the protein calculator <span class="arr" aria-hidden="true">→</span></a>
+      <span class="mono" style="color:var(--ink-2)">Idea 02, testing now</span>
+    </div>
+    <ul class="stat-row" style="grid-column:1/-1">
+      <li class="rv"><strong>+232%</strong><span>Year-over-year revenue growth for generative AI apps (Sensor Tower)</span></li>
+      <li class="rv d1"><strong>25B+</strong><span>Google Lens searches a month. Searching by photo is one of the fastest-growing kinds of search</span></li>
+      <li class="rv d2"><strong>$4.5B</strong><span>Record in-app spending on Health &amp; Fitness in 2025, while downloads stayed flat</span></li>
+      <li class="rv d2"><strong>~3%</strong><span>Share of subscription revenue earned by apps launched in 2025 or later. New apps start far behind</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="growing" aria-labelledby="g-h">
+  <div class="wrap">
+    <div class="rule" aria-hidden="true"></div>
+    <h2 class="state rv" id="g-h">Where are people showing up, and where is it already&nbsp;crowded?</h2>
+    <p class="sub">Growth alone isn't enough. We want a category that's growing and where AI isn't everywhere yet.</p>
+    <div class="chart-grid">
+      <figure class="chart rv">
+        <h3>Fastest-growing app categories</h3>
+        <p class="note">Median 7-day growth in how fast new reviews arrive, App Store + Google Play, August 2026 (Peekly). Reviews stand in for downloads, so treat this as a signal, not a count.</p>
+        <ul class="bars" aria-label="Category growth">
+          <li class="bar hi" title="House & Home: +63.6%"><span class="bar-label">House &amp; Home</span><span class="bar-track"><span class="bar-fill" style="--w:100%"></span></span><span class="bar-val">+63.6%</span></li>
+          <li class="bar" title="Maps & Navigation: +54.7%"><span class="bar-label">Maps &amp; Navigation</span><span class="bar-track"><span class="bar-fill" style="--w:86%"></span></span><span class="bar-val">+54.7%</span></li>
+          <li class="bar" title="Art & Design: +51.2%"><span class="bar-label">Art &amp; Design</span><span class="bar-track"><span class="bar-fill" style="--w:80.5%"></span></span><span class="bar-val">+51.2%</span></li>
+          <li class="bar" title="Photo & Video: +50.8%"><span class="bar-label">Photo &amp; Video</span><span class="bar-track"><span class="bar-fill" style="--w:79.9%"></span></span><span class="bar-val">+50.8%</span></li>
+          <li class="bar" title="Health & Fitness: +50.2%"><span class="bar-label">Health &amp; Fitness</span><span class="bar-track"><span class="bar-fill" style="--w:78.9%"></span></span><span class="bar-val">+50.2%</span></li>
+        </ul>
+        <p class="take"><strong>House &amp; Home leads</strong>, and it's not a category the big AI apps are going after.</p>
+      </figure>
+      <figure class="chart rv">
+        <h3>How crowded AI already is, by category</h3>
+        <p class="note">Share of subscription apps in each category that use AI (RevenueCat).</p>
+        <ul class="bars" aria-label="AI share by category">
+          <li class="bar" title="Photo & Video: 61.4%"><span class="bar-label">Photo &amp; Video</span><span class="bar-track"><span class="bar-fill" style="--w:100%"></span></span><span class="bar-val">61.4%</span></li>
+          <li class="bar" title="Productivity: 41.1%"><span class="bar-label">Productivity</span><span class="bar-track"><span class="bar-fill" style="--w:66.9%"></span></span><span class="bar-val">41.1%</span></li>
+          <li class="bar" title="Business: 19.1%"><span class="bar-label">Business</span><span class="bar-track"><span class="bar-fill" style="--w:31.1%"></span></span><span class="bar-val">19.1%</span></li>
+          <li class="bar hi" title="Travel: 12.3%"><span class="bar-label">Travel</span><span class="bar-track"><span class="bar-fill" style="--w:20%"></span></span><span class="bar-val">12.3%</span></li>
+          <li class="bar hi" title="Gaming: 6.2%"><span class="bar-label">Gaming</span><span class="bar-track"><span class="bar-fill" style="--w:10.1%"></span></span><span class="bar-val">6.2%</span></li>
+        </ul>
+        <p class="take"><strong>Skip another AI photo app.</strong> Six in ten already use AI. The room is in categories where AI is rare.</p>
+      </figure>
+      <figure class="chart wide rv">
+        <h3>AI apps make money fast but lose subscribers faster</h3>
+        <p class="note">Share of subscribers still paying after 12 months (RevenueCat). AI apps do earn 41% more per payer in year one ($30.16 vs $21.37).</p>
+        <ul class="bars pair" aria-label="12-month retention, AI vs non-AI">
+          <li class="bar" title="Monthly plans: AI 6.1%, non-AI 9.5%"><span class="bar-label">Monthly plans</span><span class="bar-track"><span class="bar-fill ai" style="width:19.9%"></span><span class="bar-fill" style="width:30.9%"></span></span><span class="bar-vals"><span>6.1%</span><span>9.5%</span></span></li>
+          <li class="bar" title="Annual plans: AI 21.1%, non-AI 30.7%"><span class="bar-label">Annual plans</span><span class="bar-track"><span class="bar-fill ai" style="width:68.7%"></span><span class="bar-fill" style="width:100%"></span></span><span class="bar-vals"><span>21.1%</span><span>30.7%</span></span></li>
+        </ul>
+        <div class="legend"><span><i class="ai"></i>AI apps</span><span><i></i>Non-AI apps</span></div>
+        <p class="take"><strong>AI alone won't keep people.</strong> The idea needs a reason to come back, like reminders, tracking or a recurring problem.</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="trends" aria-labelledby="t-h">
+  <div class="wrap">
+    <div class="rule" aria-hidden="true"></div>
+    <h2 class="state rv" id="t-h">What does the search data say about the&nbsp;ideas?</h2>
+    <p class="sub">Pulled from Google Trends on October 11, 2026: US web searches, October 2021 to now. It confirmed the home idea, narrowed it to mold and water damage, and showed GLP-1 is bigger than we assumed.</p>
+    <div class="chart-grid">
+      <figure class="chart rv">
+        <h3>Home problems people search for: 2021 vs 2026</h3>
+        <p class="note">Change in average Google search interest, 2021 vs 2026 so far (Jan to Oct). US, web search.</p>
+        <ul class="bars div" aria-label="Change in search interest">
+          <li class="bar hi" title="water damage: +222%"><span class="bar-label">water damage</span><span class="bar-track"><span class="bar-fill" style="--w:88.1%"></span></span><span class="bar-val">+222%</span></li>
+          <li class="bar" title="home repair: +114%"><span class="bar-label">home repair</span><span class="bar-track"><span class="bar-fill" style="--w:45.2%"></span></span><span class="bar-val">+114%</span></li>
+          <li class="bar hi" title="mold in house: +65%"><span class="bar-label">mold in house</span><span class="bar-track"><span class="bar-fill" style="--w:25.8%"></span></span><span class="bar-val">+65%</span></li>
+          <li class="bar" title="water heater leaking: +6%"><span class="bar-label">water heater leaking</span><span class="bar-track"><span class="bar-fill" style="--w:2.4%"></span></span><span class="bar-val">+6%</span></li>
+          <li class="bar neg" title="dishwasher not draining: -30%"><span class="bar-label">dishwasher not draining</span><span class="bar-track"><span class="bar-fill" style="--w:11.9%"></span></span><span class="bar-val">&minus;30%</span></li>
+        </ul>
+        <p class="take"><strong>Water damage and mold are growing; appliance fixes are not.</strong> Idea 01 should start with mold and water damage.</p>
+      </figure>
+      <figure class="chart rv">
+        <h3>Fastest-rising searches around mold</h3>
+        <p class="note">Google's "rising" related searches for "mold in house", past 5 years, US.</p>
+        <ul class="rising">
+          <li>10 warning signs of mold toxicity <b>Breakout</b></li>
+          <li>signs of sickness from mold in house <b>+2,250%</b></li>
+          <li>symptoms of mold toxicity <b>+350%</b></li>
+          <li>signs of mold exposure <b>+190%</b></li>
+          <li>mold remediation near me <b>+180%</b></li>
+        </ul>
+        <p class="take"><strong>People are worried about their health, not only the repair.</strong> "Is this mold, and could it be making me sick?" is the question to answer first.</p>
+      </figure>
+      <figure class="chart wide rv">
+        <h3>GLP-1 search interest is far bigger than the home searches</h3>
+        <p class="note">Average search interest in 2026 (Jan to Oct) for "zepbound" (a GLP-1 weight-loss drug) vs. the home searches, all in one Google Trends comparison so they share a scale (100 = the busiest week in the comparison). US, web search.</p>
+        <ul class="bars" aria-label="2026 search interest on a shared scale">
+          <li class="bar hi" title="zepbound: 87"><span class="bar-label">zepbound</span><span class="bar-track"><span class="bar-fill" style="--w:100%"></span></span><span class="bar-val">87</span></li>
+          <li class="bar" title="water damage: 38"><span class="bar-label">water damage</span><span class="bar-track"><span class="bar-fill" style="--w:43.7%"></span></span><span class="bar-val">38</span></li>
+          <li class="bar" title="home repair: 30"><span class="bar-label">home repair</span><span class="bar-track"><span class="bar-fill" style="--w:34.5%"></span></span><span class="bar-val">30</span></li>
+          <li class="bar" title="mold in house: 4"><span class="bar-label">mold in house</span><span class="bar-track"><span class="bar-fill" style="--w:4.6%"></span></span><span class="bar-val">4</span></li>
+          <li class="bar" title="plant identifier: 2"><span class="bar-label">plant identifier</span><span class="bar-track"><span class="bar-fill" style="--w:2.3%"></span></span><span class="bar-val">2</span></li>
+        </ul>
+        <p class="take"><strong>"zepbound" went from 4 in 2023 to 87 in 2026.</strong> Rising related searches include "wegovy side effects", "glp-1 cost" and "tirzepatide". That makes idea 02 a much bigger market than idea 01, though GLP-1 tracking apps already exist, so it will be harder to stand out.</p>
+      </figure>
+    </div>
+    <p class="caveat">Google Trends shows relative interest, not search counts, and 2026 covers January to October only. Some rising searches for broad terms like "home repair" are local ads and quiz questions, so we only quote the rising searches that are clearly real people.</p>
+  </div>
+</section>
+
+<section class="sec" id="ideas" aria-labelledby="i-h">
+  <div class="wrap">
+    <div class="rule" aria-hidden="true"></div>
+    <h2 class="state rv" id="i-h">Which three ideas are worth testing&nbsp;first?</h2>
+    <p class="sub">Picked for how quickly they could reach people through search, not just how big the market is.</p>
+    <div class="ideas">
+      <article class="idea rv">
+        <span class="n" aria-hidden="true">01</span>
+        <div>
+          <span class="badge">Fastest growing</span>
+          <h3>Snap a photo, find out what's wrong at home</h3>
+          <p>Take a photo of a leaking water heater, a mold spot, or a part you can't name. The app tells you what it is, how serious it is, roughly what it costs to fix, and whether to do it yourself or call a pro.</p>
+          <p>Start with mold and water damage, the two problems with the fastest-growing searches, and answer the health worry first. Then grow into free web pages, one per problem, and a paid home-maintenance tracker with reminders.</p>
+          <ul class="tags"><li>House &amp; Home</li><li>Photo search</li><li>SEO pages</li><li>Web first, then app</li></ul>
+        </div>
+        <div class="why">
+          <h4>Why it fits</h4>
+          <ul>
+            <li>Fastest-growing category in the data</li>
+            <li>Google searches for "water damage" are up 222% and "mold in house" up 65% since 2021</li>
+            <li>Rides the shift to searching by photo (25B+ Lens searches a month)</li>
+            <li>Few AI apps here yet</li>
+            <li>Every problem is its own search, so each page can bring in Google traffic</li>
+            <li>The maintenance tracker gives people a reason to come back</li>
+          </ul>
+        </div>
+      </article>
+      <article class="idea rv">
+        <span class="n" aria-hidden="true">02</span>
+        <div>
+          <span class="badge live">Testing now</span>
+          <h3>A GLP-1 companion for muscle and life after the drug</h3>
+          <p>About 1 in 9 US adults now takes a GLP-1 like Zepbound or Wegovy. There are already plenty of apps for logging shots. The two problems they mostly leave alone: 15&ndash;45% of the weight lost can be lean mass, including muscle, and in one major trial people regained about two-thirds of it within a year of stopping.</p>
+          <p>So the app focuses on those: a daily protein target, short strength workouts, and a 12-week plan for coming off the drug. The first test is a free protein calculator with a waitlist for that plan. 100+ sign-ups in 2&ndash;3 weeks means we build it.</p>
+          <ul class="tags"><li>Health &amp; Fitness</li><li>Subscription</li><li>Daily habit</li><li>Live test</li></ul>
+          <a class="pill" href="/glp1-protein-calculator/">Try the protein calculator <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <div class="why">
+          <h4>Why it fits</h4>
+          <ul>
+            <li>Searches for "zepbound" rose from 4 to 87 since 2023, more than double "home repair"</li>
+            <li>Record $4.5B in-app spending; people already pay</li>
+            <li>Daily tracking builds the habit AI apps lack</li>
+            <li>Users gather in big, easy-to-find communities (r/Zepbound alone has about 211k weekly visitors)</li>
+          </ul>
+        </div>
+      </article>
+      <article class="idea rv">
+        <span class="n" aria-hidden="true">03</span>
+        <div>
+          <span class="badge">Fast but small</span>
+          <h3>Hundreds of niche calculator and converter pages</h3>
+          <p>Generate a page for each specific question in one niche. It's the quickest way to get Google traffic, but each visitor is worth little, so it works best as a way to bring people to idea 01 or 02.</p>
+          <ul class="tags"><li>Utility</li><li>SEO</li><li>Ships in days</li></ul>
+        </div>
+        <div class="why">
+          <h4>Why it fits</h4>
+          <ul>
+            <li>People search these when they need an answer right now</li>
+            <li>Cheap to build on our existing web stack</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <figure class="chart rv" style="margin-top:16px">
+      <h3>Speed to first users vs. money per user</h3>
+      <p class="note">Our own estimate, not measured data. Top-right is best.</p>
+      <svg class="matrix" viewBox="0 0 640 360" role="img" aria-label="Idea 01 is fast and earns well, idea 02 is slower but earns the most, idea 03 is fastest but earns the least.">
+        <rect x="70" y="20" width="550" height="290" fill="#e7e2da"/>
+        <line x1="345" y1="20" x2="345" y2="310" stroke="#d6d0c6" stroke-width="1"/>
+        <line x1="70" y1="165" x2="620" y2="165" stroke="#d6d0c6" stroke-width="1"/>
+        <text x="345" y="345" text-anchor="middle" font-size="13" fill="#57524b">Speed to first users →</text>
+        <text x="24" y="165" text-anchor="middle" font-size="13" fill="#57524b" transform="rotate(-90 24 165)">Money per user →</text>
+        <text x="608" y="40" text-anchor="end" font-size="12" fill="#6b655d">Best</text>
+        <g><title>01 Home fix-it: fast through search, earns from a tracker subscription</title><circle cx="470" cy="95" r="12" fill="#161513"/><text x="470" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="#efebe6">01</text><text x="490" y="99" font-size="13.5" font-weight="600" fill="#161513">Home fix-it</text></g>
+        <g><title>02 Health niche: slower to reach people, highest willingness to pay</title><circle cx="230" cy="62" r="12" fill="#d7612a"/><text x="230" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#efebe6">02</text><text x="250" y="66" font-size="13.5" font-weight="600" fill="#161513">Health niche</text></g>
+        <g><title>03 Utility pages: fastest traffic, lowest value per visitor</title><circle cx="560" cy="262" r="12" fill="#161513"/><text x="560" y="266" text-anchor="middle" font-size="11" font-weight="700" fill="#efebe6">03</text><text x="540" y="266" text-anchor="end" font-size="13.5" font-weight="600" fill="#161513">Utility pages</text></g>
+      </svg>
+    </figure>
+    <p class="caveat">Skipped on purpose: general chatbots (big players win), short-drama video apps (need a content studio and ad budget), and finance (regulation and trust slow everything down).</p>
+  </div>
+</section>
+
+<section class="sec" id="check" aria-labelledby="c-h">
+  <div class="wrap">
+    <div class="rule" aria-hidden="true"></div>
+    <h2 class="state rv" id="c-h">How do you check demand in one&nbsp;afternoon?</h2>
+    <ol class="flow">
+      <li class="rv"><span class="k">01</span><h3>Google Trends</h3><p>Look up the idea's search terms with the "Rising" filter on. Are they growing?</p></li>
+      <li class="rv"><span class="k">02</span><h3>App Store search</h3><p>Type the keywords and note what autocomplete suggests. Read the 1–3 star reviews of the top 3 apps.</p></li>
+      <li class="rv"><span class="k">03</span><h3>Reddit</h3><p>Count how often the same question comes up each week in r/HomeImprovement or r/fixit.</p></li>
+      <li class="rv"><span class="k">04</span><h3>Ship one page</h3><p>Put up a single working page and see whether people find it and use it before building the app.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap g12">
+    <div class="rule" aria-hidden="true"></div>
+    <div class="lhs"><h2 class="state rv" id="faq-h">What do people ask about picking an app to build?</h2></div>
+    <div class="faq-list">
+      <details open>
+        <summary><span class="i">01</span><span>What app should I build in 2026?</span><span class="pm" aria-hidden="true"></span></summary>
+        <p>Our short answer: build a free web tool that answers something people already search for, then grow it into an app. Our research points to three ideas, best first: a photo app that tells you what's wrong at home, starting with mold and water damage; a GLP-1 companion for protein, strength and coming off the drug; and pages of niche calculators and converters.</p>
+      </details>
+      <details>
+        <summary><span class="i">02</span><span>Which app categories are growing fastest?</span><span class="pm" aria-hidden="true"></span></summary>
+        <p>In Peekly's August 2026 data, ranked by median 7-day growth in new reviews on the App Store and Google Play: House &amp; Home (+63.6%), Maps &amp; Navigation (+54.7%), Art &amp; Design (+51.2%), Photo &amp; Video (+50.8%) and Health &amp; Fitness (+50.2%). Reviews stand in for downloads, so treat this as a signal, not a count.</p>
+      </details>
+      <details>
+        <summary><span class="i">03</span><span>Should a new app be an AI app?</span><span class="pm" aria-hidden="true"></span></summary>
+        <p>AI alone won't keep people. AI apps earn 41% more per payer in their first year ($30.16 vs $21.37), but fewer keep paying: after 12 months, 6.1% of monthly subscribers to AI apps are still paying vs 9.5% for other apps, and 21.1% vs 30.7% on annual plans (RevenueCat). And 61.4% of Photo &amp; Video subscription apps already use AI. Pick a category where AI is rare, with a reason to come back, like reminders, tracking or a recurring problem.</p>
+      </details>
+      <details>
+        <summary><span class="i">04</span><span>Why start a home app with mold and water damage?</span><span class="pm" aria-hidden="true"></span></summary>
+        <p>Because those searches are growing. Google searches for "water damage" are up 222% and "mold in house" up 65% from 2021 to 2026, while "dishwasher not draining" fell 30% (Google Trends, US). The fastest-rising mold searches are about health, like "symptoms of mold toxicity", so the first question to answer is "Is this mold, and could it be making me sick?"</p>
+      </details>
+      <details>
+        <summary><span class="i">05</span><span>Which idea are you testing first?</span><span class="pm" aria-hidden="true"></span></summary>
+        <p>The GLP-1 companion. The first test is the free GLP-1 protein calculator, with a waitlist for the plan behind it. If 100 or more people sign up in 2 to 3 weeks, we build the app. <a class="link" href="/glp1-protein-calculator/">Try the protein calculator</a></p>
+      </details>
+      <details>
+        <summary><span class="i">06</span><span>How can I check demand for an app idea before building it?</span><span class="pm" aria-hidden="true"></span></summary>
+        <p>In one afternoon. Look up the idea's search terms in Google Trends with the "Rising" filter on. Type the keywords into App Store search, note what autocomplete suggests, and read the 1 to 3 star reviews of the top 3 apps. Count how often the same question comes up each week on Reddit. Then put up a single working page and see whether people find it and use it before you build the app.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="sources" aria-labelledby="s-h">
+  <div class="wrap">
+    <div class="rule" aria-hidden="true"></div>
+    <h2 class="state rv" id="s-h">Where do the numbers come&nbsp;from?</h2>
+    <p class="sub">Most figures come from Sensor Tower, Adjust and RevenueCat reports, as quoted by the articles below. Some are blog estimates, so treat them as direction, not proof.</p>
+    <ul class="sources">
+      <li><a href="https://trends.google.com/trends/explore?date=today%205-y&amp;geo=US&amp;q=zepbound,home%20repair,water%20damage,mold%20in%20house,plant%20identifier" rel="noopener">Google Trends: US search interest, Oct 2021 to Oct 2026</a></li>
+      <li><a href="https://peekly.app/reports/fastest-growing-app-categories" rel="noopener">Peekly: Fastest-growing app categories (Aug 2026)</a></li>
+      <li><a href="https://stealwhatworks.com/blogs/news/app-categories-growing-fastest-now" rel="noopener">Stealwhatworks: Which app categories are growing fastest</a></li>
+      <li><a href="https://business.google.com/en-all/think/search-and-video/search-trends-marketing-takeaways/" rel="noopener">Think with Google: Search trends</a></li>
+      <li><a href="https://www.yotpo.com/blog/google-trends-seo-strategy/" rel="noopener">Yotpo: Google Trends in 2026</a></li>
+      <li><a href="https://bigideasdb.com/profitable-mobile-app-ideas-2026" rel="noopener">BigIdeasDB: Profitable mobile app ideas 2026</a></li>
+      <li><a href="https://thebotpost.com/startups/indie-ai-apps-making-real-money" rel="noopener">The Bot Post: Indie AI apps making money</a></li>
+      <li><a href="https://fungies.io/indie-developer-market-analysis-2026/" rel="noopener">Fungies: Indie developer market 2026</a></li>
+      <li><a href="https://youcouldshipthis.com/blog/indie-app-revenue-realistic-expectations" rel="noopener">You Could Ship This: Realistic indie app revenue</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <p class="mono"><b>Ship to Live 夏裕科技</b><br>Taiwan: 夏裕科技股份有限公司 · 統一編號 90173045<br>Headquartered in Taipei, serving Taiwan, Europe and North America</p>
+      <nav aria-label="Footer">
+        <a href="/en/seo-aeo-geo/">AI search optimization</a><a href="/en/about/">About</a><a href="mailto:yufan@shiptolive.com">yufan@shiptolive.com</a><a href="/business-card/?lang=en">Business card</a><a href="/en/privacy/">Privacy</a><a href="/" hreflang="zh-Hant" lang="zh-Hant">中文</a>
+      </nav>
+      <p class="mono">© 2026 Ship to Live 夏裕科技</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/home/home.js?v=2" defer></script>
+<script src="/assets/booking.js" defer></script>
+</body>
+</html>
