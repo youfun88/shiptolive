@@ -1,0 +1,119 @@
+<!--
+slug: line-ai-clinics
+pair: /en/line-ai/clinics/
+section: line
+path: /line-ai/clinics/
+title: 診所 LINE 官方帳號可以 AI 自動回覆病患嗎？掛號與轉真人｜夏裕科技
+description: 診所的 LINE 官方帳號，最常被問門診時間、掛號、自費項目、要帶什麼和停車。本文說明哪些問題可以交給 AI 回覆、臨時停診怎麼更新、病情和急症為什麼一定要轉真人，附診所問答範例表。
+h1: 診所的 LINE 官方帳號，可以用 AI 自動回覆病患嗎？哪些問題一定要交給真人
+dek: 可以。門診時間和醫師班表、怎麼掛號、初診要帶什麼、自費項目的收費方式、地址和停車，答案固定，交給 AI 回覆最省櫃台的時間；臨時停診寫進今日公告，AI 當天就照新資料回答。病情、用藥、檢查結果、急症和客訴，AI 不回答，一律轉給醫師或櫃台。
+category: LINE AI 客服導入
+order: 55
+date: 2026-12-26
+hero: /assets/v2/img/ai-search/line-ai-clinics.webp
+hero_sm: /assets/v2/img/ai-search/line-ai-clinics-sm.webp
+og: /assets/v2/img/ai-search/line-ai-clinics-og.jpg
+hero_alt: 診所候診區，藍綠色沙發沿牆排列，右邊是木條紋的櫃台
+hero_credit: Photo by Benyamin Bohlouli on Unsplash
+hero_credit_url: https://unsplash.com/@benyamin_bohlouli?utm_source=ship_to_live&utm_medium=referral
+ld: [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "診所的 LINE 官方帳號可以用 AI 自動回覆病患嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。門診時間和醫師班表、怎麼掛號、初診要帶什麼、自費項目的收費方式、地址和停車這類答案固定的問題，AI 照診所提供的資料回答。病情、用藥、檢查結果、急症和客訴，AI 不自己回答，會通知醫師或櫃台接手。"}}, {"@type": "Question", "name": "病患在 LINE 問病情或用藥，AI 會回答嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不會。病情、用藥、要不要回診、檢查結果怎麼看，都需要醫師的專業判斷，AI 會回覆病患已通知診所，再由醫師或護理人員回覆。AI 也讀不到病歷和掛號紀錄，只讀診所提供、可以公開的資料。"}}, {"@type": "Question", "name": "LINE 官方帳號內建的 AI 聊天機器人，診所可以用嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。LINE 說明醫療、法律、金融等業別可能無法使用內建的 AI 聊天機器人。夏裕科技的 LINE AI 客服方案，診所可以使用；AI 只回答診所寫好的資料，需要醫療判斷的問題轉給真人。"}}, {"@type": "Question", "name": "臨時停診或醫師請假，AI 會知道嗎？", "acceptedAnswer": {"@type": "Answer", "text": "會，只要更新資料。用夏裕科技的方案，在「今日公告」寫一句「今天下午王醫師停診」，AI 回答時會參考。醫師班表常變的診所，可以把班表放在 Google 試算表，輕量以上方案可以讀取，櫃台改表格，AI 照最新的班表回答。"}}, {"@type": "Question", "name": "診所用 LINE AI 自動回覆，一個月要多少錢？", "acceptedAnswer": {"@type": "Answer", "text": "AI 回覆病患傳來的訊息，用的是 LINE 免費的回應訊息，不另外付 LINE 費用；常常群發通知給全部病患，才需要看 LINE 官方帳號的月費方案。夏裕科技的 LINE AI 客服月費 NT$1,190 起（未稅），按月計費、隨時可以取消。要讓 AI 讀 Google 試算表的醫師班表，選輕量以上；問題多、要每月補強問答，或想讓 AI 用診所的語氣回覆，選標準。目前的優惠和各方案內容，請看方案與價格。"}}]}]
+-->
+<div class="tldr">
+  <b>重點整理</b>
+  <ul>
+    <li>病患最常問六類：<strong>門診時間與醫師班表、怎麼掛號、初診要帶什麼、自費項目的收費方式、地址與停車、看診大概要多久</strong>。答案固定，AI 可以先回覆。</li>
+    <li>臨時停診、醫師請假：寫進<strong>今日公告</strong>，AI 當天就照新資料回答；班表常變，放 <strong>Google 試算表</strong>。</li>
+    <li>一定要轉真人：<strong>病情、用藥、檢查結果、急症、客訴</strong>。AI 讀不到病歷，也不做醫療判斷。</li>
+    <li>LINE 內建的 AI 聊天機器人，LINE 說明醫療業別可能無法使用；先確認再規劃。</li>
+  </ul>
+</div>
+
+<nav class="toc" aria-label="目錄">
+  <b>本文目錄</b>
+  <ol>
+    <li><a href="#questions">病患在 LINE 上最常問診所什麼？</a></li>
+    <li><a href="#ai">哪些問題可以交給 AI 回覆？</a></li>
+    <li><a href="#booking">掛號、看診進度和臨時停診，AI 怎麼回答？</a></li>
+    <li><a href="#handoff">病情、用藥和急症，為什麼一定要轉真人？</a></li>
+    <li><a href="#builtin">LINE 內建的 AI 聊天機器人，診所可以用嗎？</a></li>
+    <li><a href="#sample">診所問答範例表</a></li>
+    <li><a href="#faq">常見問題</a></li>
+  </ol>
+</nav>
+
+<h2 id="questions">病患在 LINE 上最常問診所什麼？</h2>
+<p>診所的 LINE 訊息，常在門診時間外湧進來：病患晚上想到要看診，就先傳一句問問。櫃台隔天一早要先回完這些，才能開始接電話和掛號。內容大多是這幾類：</p>
+<ul>
+  <li><strong>門診時間：</strong>「週六下午有看診嗎？」「李醫師哪幾天有門診？」</li>
+  <li><strong>掛號：</strong>「可以線上掛號嗎？」「現場掛號要多早到？」</li>
+  <li><strong>初診：</strong>「第一次去要帶什麼？」「有健保嗎？」</li>
+  <li><strong>自費項目：</strong>「這個療程是自費嗎？怎麼收費？」</li>
+  <li><strong>地址、交通、停車：</strong>「附近有停車場嗎？」「捷運站走過去多久？」</li>
+  <li><strong>看診時間：</strong>「看一次大概要多久？」「要先預約嗎？」</li>
+</ul>
+<p>這些問題，答案大部分已經寫在診所的網站、門診表或櫃台的公告上。把它們整理成問答，就是自動回覆的第一步。</p>
+
+<h2 id="ai">診所的哪些 LINE 問題可以交給 AI 回覆？</h2>
+<p>判斷方法：<strong>答案對每位病患都一樣的，交給 AI；要看這位病患的身體狀況才能回答的，交給醫師或護理人員。</strong></p>
+<table>
+  <thead><tr><th>問題</th><th>交給誰</th><th>原因</th></tr></thead>
+  <tbody>
+    <tr><td>門診時間、醫師班表</td><td>AI</td><td>門診表上寫好的資料；臨時變動用今日公告更新。</td></tr>
+    <tr><td>怎麼掛號、初診要帶什麼</td><td>AI</td><td>固定流程，寫清楚就不會答錯。</td></tr>
+    <tr><td>自費項目的收費方式</td><td>AI 照收費表說明</td><td>照診所公告的收費表回答；費用要看診後才能確定的，AI 說明這一點。</td></tr>
+    <tr><td>地址、交通、停車</td><td>AI</td><td>答案每次都一樣。</td></tr>
+    <tr><td>預約或改約時間</td><td>AI 給掛號連結或電話，改約轉櫃台</td><td>空檔要看掛號系統，改約牽涉其他病患的時段。</td></tr>
+    <tr><td>症狀、用藥、要不要回診、檢查結果</td><td>醫師或護理人員</td><td>需要醫療判斷，AI 不回答。</td></tr>
+    <tr><td>客訴、收費爭議</td><td>負責人</td><td>牽涉個別病患的情況，要由人處理。</td></tr>
+  </tbody>
+</table>
+<p>醫療相關的說明有法規限制，問答裡只寫事實（時間、地點、流程、收費方式），不寫保證效果或比較優劣的說法；不確定能不能寫的，以衛生主管機關的規定為準。三種 LINE 自動回覆做法的完整比較，請看<a href="/line-ai/guide/">LINE AI 客服怎麼選、怎麼導入</a>。</p>
+
+<h2 id="booking">掛號、看診進度和臨時停診，AI 怎麼回答？</h2>
+<ul>
+  <li><strong>掛號：</strong>多數診所已經有線上掛號系統或電話掛號。AI 告訴病患掛號方式，附上掛號連結或電話，不自己幫病患掛號，這樣不會和掛號系統衝突。要 AI 直接查掛號空檔，需要串接預約系統，屬於<a href="/line-ai/#pricing">加購項目</a>。</li>
+  <li><strong>看診進度：</strong>「現在看到幾號？」AI 不知道即時號碼，除非串接叫號系統。診所如果有線上看診進度頁，把網址寫進問答，AI 會把連結給病患。</li>
+  <li><strong>臨時停診、醫師請假：</strong>用夏裕科技的方案，在「今日公告」寫一句「今天下午王醫師停診，其他醫師照常」，AI 回答時會參考。記得同時更新網站和 Google 商家檔案，AI 只回答來問的人。</li>
+  <li><strong>醫師班表常變：</strong>放一張 Google 試算表，一列一個時段，寫日期、時段和看診醫師。櫃台改表格，AI 回答時讀最新的班表。輕量以上方案可以讀 Google 試算表。</li>
+</ul>
+
+<h2 id="handoff">病情、用藥和急症，為什麼一定要轉真人？</h2>
+<p>這些情況，AI 回覆病患「已通知診所，醫師或護理人員會盡快回覆您」，並通知負責人接手：</p>
+<ul>
+  <li><strong>症狀和病情：</strong>「我這樣要看哪一科？」「這樣嚴重嗎？」需要醫療判斷。</li>
+  <li><strong>用藥：</strong>「藥吃完了可以繼續吃嗎？」「這兩種藥可以一起吃嗎？」</li>
+  <li><strong>檢查結果、要不要回診。</strong></li>
+  <li><strong>客訴、收費爭議，或病患說「我要找真人」。</strong></li>
+  <li><strong>資料裡沒有的問題。</strong>AI 不猜，也不承諾資料裡沒有的事。</li>
+</ul>
+<p><strong>急症要另外寫清楚。</strong>在問答裡加一題：病患提到胸痛、呼吸困難、大量出血等緊急狀況時，請立即撥打 119 或到最近的急診，不要等 LINE 回覆。LINE 的訊息不是隨時有人在看，這一句一定要放。</p>
+<p>AI 只讀診所提供、可以公開的資料，讀不到病歷、掛號紀錄和病患的個人資料。需要櫃台回電時，只請病患留下姓名和聯絡電話，病情細節等真人回覆時再談。用夏裕科技的方案，轉真人時負責人會收到一封附上對話內容的 Email，櫃台或護理人員用手機的 LINE 官方帳號 App 或電腦上的 chat.line.biz 直接回覆病患。</p>
+
+<h2 id="builtin">LINE 內建的 AI 聊天機器人，診所可以用嗎？</h2>
+<p>不一定。LINE 官方帳號內建的 AI 聊天機器人（β），LINE 說明醫療、法律、金融等業別可能無法使用。規劃之前，先在 LINE 官方帳號後台確認您的帳號能不能開啟。</p>
+<p>LINE 免費的關鍵字自動回應，診所一樣可以用：病患打到「門診時間」「停車」這類關鍵字，就回一段固定文字。問題少、病患用詞固定的診所，這樣就夠了。病患的問法很多，或想讓 AI 依網站和檔案回答、需要時轉真人，才需要第三方的 AI 客服。夏裕科技的 LINE AI 客服方案，診所可以使用。</p>
+
+<h2 id="sample">診所問答範例表</h2>
+<p>下面是一家範例診所的問答（示範資料，不是真實診所），可以照這個格式整理您自己的：</p>
+<table>
+  <thead><tr><th>問題</th><th>標準答案</th><th>轉真人？</th></tr></thead>
+  <tbody>
+    <tr><td>週六下午有看診嗎？</td><td>週六只有上午診 9:00–12:00，下午和週日休診。</td><td>否</td></tr>
+    <tr><td>可以線上掛號嗎？</td><td>可以，請用診所網站的線上掛號，或在門診時間打電話掛號。</td><td>否</td></tr>
+    <tr><td>第一次去要帶什麼？</td><td>請帶健保卡；有其他醫院的檢查報告或正在吃的藥，也可以一起帶來。</td><td>否</td></tr>
+    <tr><td>洗牙要自費嗎？</td><td>健保每半年給付一次洗牙；其他自費項目的收費請看診所公告的收費表，實際費用由醫師看診後說明。</td><td>否</td></tr>
+    <tr><td>今天李醫師有門診嗎？</td><td>（AI 讀今日公告或試算表）今天下午李醫師停診，上午門診照常。</td><td>否</td></tr>
+    <tr><td>牙齦一直流血，要緊嗎？</td><td>這需要醫師判斷，已通知診所，護理人員會回覆您；如果出血很多或止不住，請直接到急診。</td><td>是・醫師</td></tr>
+    <tr><td>上次的費用好像算錯了</td><td>已通知負責人，會在 LINE 回覆您。</td><td>是・負責人</td></tr>
+  </tbody>
+</table>
+<p>用 Excel、Google 試算表或一份文件整理都可以。想直接試試看，可以在<a href="/line-ai/demo/">免費示範頁</a>選「牙醫診所」，產生一份範例問答，拿體驗碼用 LINE 問 AI，不用留資料。問答的寫法，請看<a href="/line-ai/qa-writing/">LINE AI 客服的 Q&amp;A 怎麼寫</a>。想讓病患用 ChatGPT、Google 搜尋找診所時也找得到您，請看<a href="/ai-search/clinics/">診所怎麼讓 AI 推薦</a>。</p>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">常見問題</h2>
+  <details><summary>診所的 LINE 官方帳號可以用 AI 自動回覆病患嗎？</summary><p>可以。門診時間和醫師班表、怎麼掛號、初診要帶什麼、自費項目的收費方式、地址和停車這類答案固定的問題，AI 照診所提供的資料回答。病情、用藥、檢查結果、急症和客訴，AI 不自己回答，會通知醫師或櫃台接手。</p></details>
+  <details><summary>病患在 LINE 問病情或用藥，AI 會回答嗎？</summary><p>不會。病情、用藥、要不要回診、檢查結果怎麼看，都需要醫師的專業判斷，AI 會回覆病患已通知診所，再由醫師或護理人員回覆。AI 也讀不到病歷和掛號紀錄，只讀診所提供、可以公開的資料。</p></details>
+  <details><summary>LINE 官方帳號內建的 AI 聊天機器人，診所可以用嗎？</summary><p>不一定。LINE 說明醫療、法律、金融等業別可能無法使用內建的 AI 聊天機器人。夏裕科技的 LINE AI 客服方案，診所可以使用；AI 只回答診所寫好的資料，需要醫療判斷的問題轉給真人。</p></details>
+  <details><summary>臨時停診或醫師請假，AI 會知道嗎？</summary><p>會，只要更新資料。用夏裕科技的方案，在「今日公告」寫一句「今天下午王醫師停診」，AI 回答時會參考。醫師班表常變的診所，可以把班表放在 Google 試算表，輕量以上方案可以讀取，櫃台改表格，AI 照最新的班表回答。</p></details>
+  <details><summary>診所用 LINE AI 自動回覆，一個月要多少錢？</summary><p>AI 回覆病患傳來的訊息，用的是 LINE 免費的回應訊息，不另外付 LINE 費用；常常群發通知給全部病患，才需要看 LINE 官方帳號的月費方案。夏裕科技的 LINE AI 客服月費 NT$1,190 起（未稅），按月計費、隨時可以取消。要讓 AI 讀 Google 試算表的醫師班表，選輕量以上；問題多、要每月補強問答，或想讓 AI 用診所的語氣回覆，選標準。目前的優惠和各方案內容，請看<a href="/line-ai/#pricing">方案與價格</a>。</p></details>
+</section>

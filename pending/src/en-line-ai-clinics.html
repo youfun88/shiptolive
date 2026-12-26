@@ -1,0 +1,119 @@
+<!--
+slug: line-ai-clinics
+section: line
+path: /en/line-ai/clinics/
+pair: /line-ai/clinics/
+title: Can a Clinic's LINE Auto-Reply to Patients? | Ship to Live
+description: Patients ask clinics about opening hours, booking, self-pay fees, what to bring and parking on LINE. What AI can answer, how to post a cancelled session, and what staff must handle.
+h1: Can a clinic use AI to answer patients on LINE? And which questions must a person answer?
+dek: Yes. Clinic hours and which doctor is in, how to book, what to bring on a first visit, how self-pay fees work, and the address and parking are fixed answers, so the AI can reply and save the front desk time. Post a cancelled session in today's notices and the AI answers with it the same day. Symptoms, medication, test results, emergencies and complaints always go to a doctor or the front desk.
+category: Setup guide
+order: 55
+date: 2026-12-26
+hero: /assets/v2/img/ai-search/line-ai-clinics.webp
+hero_sm: /assets/v2/img/ai-search/line-ai-clinics-sm.webp
+og: /assets/v2/img/ai-search/line-ai-clinics-og.jpg
+hero_alt: A clinic waiting area with teal sofas along the walls and a wood-slatted reception counter on the right
+hero_credit: Photo by Benyamin Bohlouli on Unsplash
+hero_credit_url: https://unsplash.com/@benyamin_bohlouli?utm_source=ship_to_live&utm_medium=referral
+ld: [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a clinic's LINE Official Account use AI to answer patients?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Questions with fixed answers, such as clinic hours and which doctor is in, how to book, what to bring on a first visit, how self-pay fees work, and the address and parking, the AI answers from the information the clinic provides. Symptoms, medication, test results, emergencies and complaints it does not answer itself: it notifies a doctor or the front desk to take over."}}, {"@type": "Question", "name": "If a patient asks about symptoms or medication on LINE, will the AI answer?", "acceptedAnswer": {"@type": "Answer", "text": "No. Symptoms, medication, whether to come back and what a test result means all need a doctor's judgment, so the AI tells the patient the clinic has been notified, and a doctor or nurse replies. The AI also cannot read medical records or booking history; it only reads information the clinic provides and is happy to make public."}}, {"@type": "Question", "name": "Can a clinic use the AI chatbot built into LINE Official Accounts?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. LINE says its built-in AI chatbot may not be available for some industries, such as medical, legal or finance. Ship to Live's LINE AI plans work for clinics: the AI answers only from what the clinic has written, and questions that need medical judgment go to a person."}}, {"@type": "Question", "name": "Will the AI know about a cancelled session or a doctor who is off?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, once you update it. On Ship to Live's plans, write one line in today's notices, such as \"Dr. Wang has no clinic this afternoon\", and the AI takes it into account. If the doctor roster changes often, keep it in a Google Sheet: Light and higher plans can read it, the front desk edits the sheet, and the AI answers from the latest roster."}}, {"@type": "Question", "name": "How much does LINE AI auto-reply cost for a clinic?", "acceptedAnswer": {"@type": "Answer", "text": "Replies to messages patients send use LINE's free reply messages, so answering costs nothing extra on LINE; only frequent broadcasts to all patients need a paid LINE Official Account plan. Ship to Live's LINE AI plans start at $39 a month (Starter, no setup fee), billed monthly, cancel any time. To have the AI read the doctor roster from a Google Sheet, choose Light ($79 a month) or above; with many questions, monthly Q&A updates or replies in the clinic's own tone, choose Standard. Current offers and plan details are on the plans and prices section."}}]}]
+-->
+<div class="tldr">
+  <b>Key points</b>
+  <ul>
+    <li>Patients ask about six things most: <strong>clinic hours and which doctor is in, how to book, what to bring on a first visit, how self-pay fees work, the address and parking, and how long a visit takes</strong>. These have fixed answers, so the AI can reply first.</li>
+    <li>A cancelled session or a doctor off sick: write it in <strong>today's notices</strong> and the AI answers with it the same day; if the roster changes often, keep it in a <strong>Google Sheet</strong>.</li>
+    <li>Always handed to a person: <strong>symptoms, medication, test results, emergencies and complaints</strong>. The AI can't read medical records and makes no medical judgments.</li>
+    <li>LINE says its built-in AI chatbot may not be available for medical businesses; check before you plan around it.</li>
+  </ul>
+</div>
+
+<nav class="toc" aria-label="Contents">
+  <b>On this page</b>
+  <ol>
+    <li><a href="#questions">What do patients ask a clinic on LINE?</a></li>
+    <li><a href="#ai">Which questions can the AI answer?</a></li>
+    <li><a href="#booking">How does the AI handle booking, queue numbers and cancelled sessions?</a></li>
+    <li><a href="#handoff">Why must symptoms, medication and emergencies go to a person?</a></li>
+    <li><a href="#builtin">Can a clinic use LINE's built-in AI chatbot?</a></li>
+    <li><a href="#sample">Sample clinic Q&amp;A</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ol>
+</nav>
+
+<h2 id="questions">What do patients ask a clinic on LINE?</h2>
+<p>Clinic messages on LINE tend to arrive outside clinic hours: a patient decides in the evening to see a doctor and sends a quick question first. The next morning the front desk has to answer all of them before the phones and walk-ins start. Most are one of these:</p>
+<ul>
+  <li><strong>Hours:</strong> "Are you open on Saturday afternoon?" "Which days is Dr. Lee in?"</li>
+  <li><strong>Booking:</strong> "Can I book online?" "How early should I come for a walk-in number?"</li>
+  <li><strong>First visit:</strong> "What should I bring the first time?" "Do you take National Health Insurance?"</li>
+  <li><strong>Self-pay items:</strong> "Is this treatment self-pay? How is it priced?"</li>
+  <li><strong>Address, transport, parking:</strong> "Is there parking nearby?" "How far is it from the MRT station?"</li>
+  <li><strong>Visit length:</strong> "How long does a visit take?" "Do I need an appointment?"</li>
+</ul>
+<p>Most of these answers are already on the clinic's website, the clinic hours sheet or a notice at the front desk. Writing them up as questions and answers is the first step to auto-replies.</p>
+
+<h2 id="ai">Which of a clinic's LINE questions can the AI answer?</h2>
+<p>The test: <strong>if the answer is the same for every patient, the AI can give it; if it depends on this patient's health, a doctor or nurse should.</strong></p>
+<table>
+  <thead><tr><th>Question</th><th>Who answers</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>Clinic hours, doctor roster</td><td>AI</td><td>Already on the hours sheet; same-day changes go in today's notices.</td></tr>
+    <tr><td>How to book, what to bring on a first visit</td><td>AI</td><td>A fixed process; written clearly, it won't be answered wrong.</td></tr>
+    <tr><td>How self-pay fees work</td><td>AI, from your fee list</td><td>Answered from the fee list the clinic publishes; where the cost depends on the examination, the AI says so.</td></tr>
+    <tr><td>Address, transport, parking</td><td>AI</td><td>The same answer every time.</td></tr>
+    <tr><td>Booking or changing an appointment</td><td>AI gives the booking link or number; changes go to the front desk</td><td>Open slots live in the booking system, and changes affect other patients' times.</td></tr>
+    <tr><td>Symptoms, medication, follow-up visits, test results</td><td>Doctor or nurse</td><td>These need medical judgment; the AI does not answer.</td></tr>
+    <tr><td>Complaints, billing disputes</td><td>Owner</td><td>They depend on the individual patient, so a person handles them.</td></tr>
+  </tbody>
+</table>
+<p>Medical information is regulated, so keep the Q&amp;A to facts (times, place, process, how fees work) and leave out promises of results or comparisons with other clinics; where you are unsure what you may say, the health authority's rules decide. For a full comparison of the three ways to auto-reply on LINE, see <a href="/en/line-ai/guide/">how to choose and set up LINE AI customer service</a>.</p>
+
+<h2 id="booking">How does the AI handle booking, queue numbers and cancelled sessions?</h2>
+<ul>
+  <li><strong>Booking:</strong> most clinics already book online or by phone. The AI tells the patient how to book and gives the booking link or phone number, without booking for them, so it never clashes with your booking system. For the AI to look up open slots itself, it has to connect to your booking system, which is an <a href="/en/line-ai/#pricing">add-on</a>.</li>
+  <li><strong>Queue numbers:</strong> the AI doesn't know which number is being seen right now unless it is connected to your queue system. If the clinic has an online queue page, put its address in the Q&amp;A and the AI sends patients the link.</li>
+  <li><strong>Cancelled sessions, a doctor off sick:</strong> on Ship to Live's plans, write one line in today's notices, such as "Dr. Wang has no clinic this afternoon; other doctors as usual", and the AI takes it into account. Update your website and Google Business Profile too: the AI only answers the people who ask.</li>
+  <li><strong>A roster that changes often:</strong> keep a Google Sheet with one row per session: date, session and doctor. The front desk edits the sheet and the AI reads the latest roster when it answers. Light and higher plans can read Google Sheets.</li>
+</ul>
+
+<h2 id="handoff">Why must symptoms, medication and emergencies go to a person?</h2>
+<p>In these cases the AI tells the patient "the clinic has been notified, and a doctor or nurse will reply soon", and notifies the owner:</p>
+<ul>
+  <li><strong>Symptoms:</strong> "Which department should I see?" "Is this serious?" These need medical judgment.</li>
+  <li><strong>Medication:</strong> "I've run out, can I keep taking it?" "Can I take these two together?"</li>
+  <li><strong>Test results and whether to come back.</strong></li>
+  <li><strong>Complaints, billing disputes, or a patient who says "I want to talk to a person".</strong></li>
+  <li><strong>Anything not in your information.</strong> The AI doesn't guess or promise anything that isn't there.</li>
+</ul>
+<p><strong>Write emergencies up separately.</strong> Add a Q&amp;A item: when a patient mentions chest pain, difficulty breathing, heavy bleeding or another emergency, tell them to call 119 or go to the nearest emergency room now, not wait for a LINE reply. Nobody watches LINE every minute, so this line must be there.</p>
+<p>The AI only reads information the clinic provides and is happy to make public; it cannot read medical records, booking history or patients' personal details. When the front desk needs to call back, ask the patient only for a name and phone number, and leave the medical details for when a person replies. On Ship to Live's plans, a hand-off sends the owner an email with the conversation, and the front desk or a nurse replies to the patient from the LINE Official Account app on a phone or from chat.line.biz on a computer.</p>
+
+<h2 id="builtin">Can a clinic use LINE's built-in AI chatbot?</h2>
+<p>Not always. LINE says the AI chatbot built into LINE Official Accounts (beta) may not be available for some industries, such as medical, legal or finance. Before you plan around it, check in your LINE Official Account settings whether your account can turn it on.</p>
+<p>LINE's free keyword auto-replies work for clinics too: when a patient types a keyword such as "hours" or "parking", LINE sends a fixed reply. For a clinic with few questions that patients phrase the same way, that is enough. When patients ask in many different ways, or you want the AI to answer from your website and files and hand off to a person when needed, you need a third-party AI assistant. Ship to Live's LINE AI plans work for clinics.</p>
+
+<h2 id="sample">Sample clinic Q&amp;A</h2>
+<p>Here is the Q&amp;A for a sample clinic (demo data, not a real clinic). Use the same layout for your own:</p>
+<table>
+  <thead><tr><th>Question</th><th>Standard answer</th><th>Hand to a person?</th></tr></thead>
+  <tbody>
+    <tr><td>Are you open on Saturday afternoon?</td><td>On Saturdays we only see patients in the morning, 9:00–12:00. We are closed Saturday afternoon and Sunday.</td><td>No</td></tr>
+    <tr><td>Can I book online?</td><td>Yes, use the online booking on our website, or call during clinic hours.</td><td>No</td></tr>
+    <tr><td>What should I bring the first time?</td><td>Please bring your National Health Insurance card. If you have test reports from another hospital or take any medicine, bring those too.</td><td>No</td></tr>
+    <tr><td>Is a dental cleaning self-pay?</td><td>National Health Insurance covers one cleaning every six months. Fees for other self-pay items are on our published fee list, and the doctor explains the actual cost after the examination.</td><td>No</td></tr>
+    <tr><td>Is Dr. Lee in today?</td><td>(AI reads today's notices or the sheet) Dr. Lee has no clinic this afternoon; the morning session runs as usual.</td><td>No</td></tr>
+    <tr><td>My gums keep bleeding. Is it serious?</td><td>A doctor needs to look at this. The clinic has been notified and a nurse will reply. If the bleeding is heavy or won't stop, please go straight to an emergency room.</td><td>Yes, doctor</td></tr>
+    <tr><td>I think my last bill was wrong</td><td>The owner has been notified and will reply on LINE.</td><td>Yes, owner</td></tr>
+  </tbody>
+</table>
+<p>Excel, a Google Sheet or a document all work. To try it now, pick "Dental clinic" on the <a href="/en/line-ai/demo/">free demo page</a> to generate sample Q&amp;A, get a code and ask the AI on LINE. No sign-up. For how to write the answers, see <a href="/en/line-ai/qa-writing/">how to write Q&amp;A for a LINE AI assistant</a>. To make sure patients find you when they ask ChatGPT or Google for a clinic, see <a href="/en/ai-search/clinics/">how a clinic gets recommended by AI</a>.</p>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">FAQ</h2>
+  <details><summary>Can a clinic's LINE Official Account use AI to answer patients?</summary><p>Yes. Questions with fixed answers, such as clinic hours and which doctor is in, how to book, what to bring on a first visit, how self-pay fees work, and the address and parking, the AI answers from the information the clinic provides. Symptoms, medication, test results, emergencies and complaints it does not answer itself: it notifies a doctor or the front desk to take over.</p></details>
+  <details><summary>If a patient asks about symptoms or medication on LINE, will the AI answer?</summary><p>No. Symptoms, medication, whether to come back and what a test result means all need a doctor's judgment, so the AI tells the patient the clinic has been notified, and a doctor or nurse replies. The AI also cannot read medical records or booking history; it only reads information the clinic provides and is happy to make public.</p></details>
+  <details><summary>Can a clinic use the AI chatbot built into LINE Official Accounts?</summary><p>Not always. LINE says its built-in AI chatbot may not be available for some industries, such as medical, legal or finance. Ship to Live's LINE AI plans work for clinics: the AI answers only from what the clinic has written, and questions that need medical judgment go to a person.</p></details>
+  <details><summary>Will the AI know about a cancelled session or a doctor who is off?</summary><p>Yes, once you update it. On Ship to Live's plans, write one line in today's notices, such as "Dr. Wang has no clinic this afternoon", and the AI takes it into account. If the doctor roster changes often, keep it in a Google Sheet: Light and higher plans can read it, the front desk edits the sheet, and the AI answers from the latest roster.</p></details>
+  <details><summary>How much does LINE AI auto-reply cost for a clinic?</summary><p>Replies to messages patients send use LINE's free reply messages, so answering costs nothing extra on LINE; only frequent broadcasts to all patients need a paid LINE Official Account plan. Ship to Live's LINE AI plans start at $39 a month (Starter, no setup fee), billed monthly, cancel any time. To have the AI read the doctor roster from a Google Sheet, choose Light ($79 a month) or above; with many questions, monthly Q&amp;A updates or replies in the clinic's own tone, choose Standard. Current offers and plan details are on <a href="/en/line-ai/#pricing">plans and prices</a>.</p></details>
+</section>
