@@ -28,7 +28,7 @@ LANGS = ('zh', 'en')
 LIVE_MARKER = HERE / 'LIVE'
 LIVE_MODE = os.environ.get('STL_BUILD_MODE', 'live' if LIVE_MARKER.exists() else 'preview') == 'live'
 
-# Year-end LINE AI offer (NT$699): the same end time as the live /line-ai/ countdown, read from its data-promo-end so the
+# Limited-time LINE AI offer (was the year-end offer; extended to 2027-01-31 on 2026-12-26) (NT$699): the same end time as the live /line-ai/ countdown, read from its data-promo-end so the
 # two never disagree. Mark promo-only copy with PROMO_ATTR (data-promo-until="<end>"); PROMO_JS, added by inner_page() and
 # articles.py when a page has such an element, removes it once that time has passed (or swaps in a <template data-norm>
 # right after it), the same revert x-line-sub.js does for [data-promo] on /line-ai/. Keep promo text out of meta and JSON-LD.

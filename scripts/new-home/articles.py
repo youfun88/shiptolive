@@ -289,7 +289,7 @@ def render(lang, a, arts):
     full = hero + '\n' + main + '\n' + rel_sec + '\n' + dual_cta(lang)
     css = minify_css(read('home.css') + read('pages.css') + CSS)
     js = read('home.js') + '\n' + JS
-    if 'data-promo-until=' in full:  # year-end offer copy in the article source: hidden after the offer ends (common.PROMO_JS)
+    if 'data-promo-until=' in full:  # limited-time offer copy in the article source: hidden after the offer ends (common.PROMO_JS)
         bad = set(re.findall(r'data-promo-until="([^"]*)"', full)) - {PROMO_END}
         if bad:
             raise SystemExit(f'articles.py: {a["slug"]}: data-promo-until {bad} is not the /line-ai/ offer end {PROMO_END}')

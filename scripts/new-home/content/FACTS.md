@@ -80,7 +80,7 @@ Names on the new site: 1 客製化軟體開發 · 2 網站設計與數位平台 
 | LINE AI name | LINE 官方帳號＋AI 24 小時客服 | /line-ai/ |
 | LINE AI prices (NT$, 未稅) | 入門 NT$1,190／月，免設定費（自己設定）；輕量 NT$2,490／月 + 首次設定 NT$9,900；標準 NT$4,900／月 + 首次設定 NT$19,900；企業 NT$9,900／月起（12 個月合約）. 「月費 NT$1,190 起」. All monthly, 隨時可以取消. | /line-ai/ |
 | LINE AI USD (en pages) | Starter US$39; Light US$79 + US$299 setup; Standard US$159 + US$599; Enterprise from US$319. "From $39 a month". | /en/line-ai/ |
-| Year-end offer | 2026/12/31 23:59（台灣時間）前訂閱入門／輕量／標準 or 預約 FB/IG：前 12 個月 NT$699、免設定費，第 13 個月起原價. **Expires in 9 days.** New pages should not hard-code it (see C5). | /line-ai/, /facebook-ai/ |
+| Limited-time offer (限時優惠; was 年底限時優惠, extended 2026-12-26) | 2027/1/31 23:59（台灣時間）前訂閱入門／輕量／標準 or 預約 FB/IG：前 12 個月 NT$699、免設定費，第 13 個月起原價. **Ends 2027-01-31.** New pages should not hard-code it (see C5). | /line-ai/, /facebook-ai/ |
 | LINE AI demo | 免費示範 at /line-ai/demo/ (選行業、體驗碼、不用留資料). Never call it 「免費試用」. | /line-ai/ |
 | LINE AI setup | 客人最常問的約 10 題 Q&A；收到後 2 天內完成設定和測試 | /line-ai/ |
 | FB AI | Facebook 粉專＋AI 24 小時客服. NT$790／月（未稅），含每月 300 位月活躍聯絡人；超過每 100 位 +NT$450；首次設定 NT$3,000（只收一次, waived in offer). Status: **目前開放預約**，Meta 審核通過後依預約順序開通，開通後下個月 1 日才計費. | /facebook-ai/ |

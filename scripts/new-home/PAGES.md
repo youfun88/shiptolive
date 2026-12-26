@@ -124,7 +124,7 @@ Free AI check form (engine page): copy the live `#check` markup from `scripts/v2
 - Demo screens carry 示意資料 / Sample data. Real screenshots only.
 - Consult button: 「預約免費諮詢」 / "Book a free consultation" (length not stated until FACTS C1 is decided). Free check button: 「免費 AI 曝光檢測」 / "Free AI Visibility Check". Project button: 「討論您的專案」 (or 「預約專案諮詢」) / "Discuss Your Project".
 - AI SEO price outside /seo-aeo-geo/ (articles too): only 「每月 NT$3,900 起（未稅）」; plan contents and contract length are discussed on the call.
-- Time-limited offers (the NT$699 LINE AI year-end offer): never in meta or JSON-LD. In visible copy, put the attribute `PROMO_ATTR` (common.py, `data-promo-until="<the /line-ai/ data-promo-end>"`) on the element; `PROMO_JS` (added automatically by `inner_page()` and `articles.py`) removes it after the offer ends, or swaps in a `<template data-norm>` placed right after it. In article sources write the same attribute literally; the build stops if the date differs from /line-ai/.
+- Time-limited offers (the NT$699 LINE AI limited-time offer, until 2027-01-31): never in meta or JSON-LD. In visible copy, put the attribute `PROMO_ATTR` (common.py, `data-promo-until="<the /line-ai/ data-promo-end>"`) on the element; `PROMO_JS` (added automatically by `inner_page()` and `articles.py`) removes it after the offer ends, or swaps in a `<template data-norm>` placed right after it. In article sources write the same attribute literally; the build stops if the date differs from /line-ai/.
 - zh and en change together.
 
 ## Verify

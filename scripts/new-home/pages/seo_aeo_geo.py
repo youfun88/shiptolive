@@ -3,7 +3,7 @@ Copy deck: content/seo-aeo-geo.md. Method, #pricing (plans, conditions, price FA
 (scripts/v2/bodies/{zh,en}/seo-aeo-geo.html); FAQPage JSON-LD is built from the visible FAQ. Only edits: no
 「AI 搜尋優化」 in visible copy, consult buttons say 「預約免費諮詢」, the 5-step loop links to the engine page, and the
 「除了 AI SEO…」 FAQ lists the six services (deck, pending Yufan).
-Time-limited: the FAQ about the NT$699 year-end offer shows only while the offer runs (common.PROMO_ATTR / PROMO_JS)
+Time-limited: the FAQ about the NT$699 limited-time offer shows only while the offer runs (common.PROMO_ATTR / PROMO_JS)
 and is left out of the FAQPage JSON-LD. The article count (N_ARTS) is counted from the live hub at build time.
 """
 import importlib
@@ -205,7 +205,7 @@ C = {
    faq=[('入門方案（監測）包含什麼？', '監測方案是 AI SEO 的入門方案，每月 NT$3,900 起（未稅）：每月檢測 ChatGPT、Gemini 等 AI 有沒有提到您、推薦了哪些同業、引用了哪些網站，結果放在專屬成效後台，每月再附一份摘要與修正清單。詳細內容在 10 分鐘通話中說明。', None),
         ('為什麼至少要簽 6 個月？6 個月後呢？', 'AI 的回答要幾個月才會明顯改變：網站改好後，要等 Google 和 AI 重新讀取，再用同一組問題逐月比較，6 個月是能公平看出變化的最短時間。想先少簽一點，監測方案也可以月繳，下一期開始前通知就能停；成長和進階最少 3 個月。6 個月期滿前 30 天，雙方都沒有以書面表示不續約，合約就以相同條件按月續約；不想續約，請在期滿前 30 天以書面通知我們。', None),
         ('除了月費，還有額外費用嗎？', '需要統一發票另加 5% 營業稅。已經有網站的話，開始時可能有一次性啟動設定費。月費不含網域、特殊外掛、付費素材、大量文案撰寫與複雜客製功能。所有費用都在報價時先說清楚，您同意後才開始。', None),
-        ('NT$699 年底優惠適用 AI SEO 嗎？', '不適用。NT$699 是 LINE 官方帳號 AI 客服（入門、輕量、標準方案）和 Facebook／Instagram AI 客服的年底優惠：2026/12/31 23:59（台灣時間）前訂閱或預約，前 12 個月月費 NT$699（未稅）、免設定費，第 13 個月起恢復該方案的原價。AI SEO 方案的價格以本頁為準。', None),
+        ('NT$699 限時優惠適用 AI SEO 嗎？', '不適用。NT$699 是 LINE 官方帳號 AI 客服（入門、輕量、標準方案）和 Facebook／Instagram AI 客服的限時優惠：2027/1/31 23:59（台灣時間）前訂閱或預約，前 12 個月月費 NT$699（未稅）、免設定費，第 13 個月起恢復該方案的原價。AI SEO 方案的價格以本頁為準。', None),
         ('價格會因地區不同嗎？', '英文頁面上的美元價格是給台灣以外的客戶；台灣客戶一律以新台幣計價，AI SEO 以本頁的新台幣價格為準（未稅）。', None)],
    end=('先做免費 AI 曝光檢測，再決定方案', '@ai-visibility-engine#check')),
   faq_lede='合作、費用與成效的常見問題。想先了解觀念，可以看 {AI SEO 知識庫|@ai-search} 的 N_ARTS 篇教學。',
@@ -325,7 +325,7 @@ C = {
    ('What does the entry plan (Monitor) include?', 'Monitor is the entry AI SEO plan, from NT$3,900 a month before tax. Each month we check whether ChatGPT, Gemini and other AI tools mention you, which competitors they recommend and which sites they cite, and you see the results in your own dashboard with a monthly summary and a list of fixes. We go through the details on a 10-minute call.', None),
    ('Why is the minimum 6 months, and what happens after that?', 'AI answers take months to change: after your site improves, Google and the AI tools have to read it again, and then the same questions are compared month by month. Six months is the shortest period that gives a fair test. For a shorter start, Monitor can also be paid month to month (give notice before the next billing period to stop), and Grow and Scale need at least 3 months. If neither side gives written notice of non-renewal 30 days before the 6 months end, the contract renews month to month on the same terms; to stop, tell us in writing at least 30 days before the end.', None),
    ('Are there any extra fees on top of the monthly fee?', 'A Taiwan tax invoice (統一發票) adds 5% VAT. For an existing website there may be a one-time setup fee. The monthly fee does not cover domains, special plugins, paid stock assets, large copywriting jobs or complex custom features. Every fee is spelled out in the quote, and work starts only with your OK.', None),
-   ('Does the NT$699 year-end offer apply to AI SEO?', "No. NT$699 is the year-end offer for LINE Official Account AI customer service (Starter, Light and Standard plans) and Facebook/Instagram AI customer service: subscribe or reserve by 31 December 2026, 23:59 Taiwan time, and the first 12 months are NT$699 a month before tax with no setup fee; from month 13 the plan's regular price applies. AI SEO starts at NT$3,900 a month before tax, as in the cost answer above.", None),
+   ('Does the NT$699 limited-time offer apply to AI SEO?', "No. NT$699 is the limited-time offer for LINE Official Account AI customer service (Starter, Light and Standard plans) and Facebook/Instagram AI customer service: subscribe or reserve by 31 January 2027, 23:59 Taiwan time, and the first 12 months are NT$699 a month before tax with no setup fee; from month 13 the plan's regular price applies. AI SEO starts at NT$3,900 a month before tax, as in the cost answer above.", None),
    ('Do prices differ by region?', 'US$ prices on our English pages are for clients outside Taiwan. Clients in Taiwan always pay in NT$; for AI SEO that is from NT$3,900 a month before tax.', ('See the plans (Chinese page)', 'ZH_PRICING')),
    ('How does working together start, and how do I pay?', 'Choose a plan and sign the contract online. After signing you receive an invoice with payment details. Once payment is received we start: your dashboard is live within 1–2 business days and the first diagnosis report arrives within 3–5 days. The free check and the 10-minute call before that cost nothing.', None),
    ('How long until we see results?', 'Search and AI visibility build over months. The system checks the AI platforms every month and your website every day, and sends a monthly report, so every number can be compared with where you started.', None),
@@ -352,7 +352,7 @@ C = {
 
 
 def _promo_faq(html, ents):
-    """The NT$699 year-end FAQ: visible only while the offer runs (PROMO_JS), never in the JSON-LD."""
+    """The NT$699 limited-time FAQ: visible only while the offer runs (PROMO_JS), never in the JSON-LD."""
     html = re.sub(r'<details([^>]*)><summary>([^<]*NT\$699[^<]*)</summary>', lambda m: f'<details{m.group(1)} {PROMO_ATTR}><summary>{m.group(2)}</summary>', html)
     return html, [e for e in ents if 'NT$699' not in e['name']]
 

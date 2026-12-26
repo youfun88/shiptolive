@@ -1,5 +1,5 @@
 """Shared renderer for /facebook-ai/ and /instagram-ai/ (zh + en) in the new design (pages/facebook_ai.py, pages/instagram_ai.py).
-Done the same way as pages/line_ai.py: ALL copy, prices, the year-end NT$699 offer (data-promo + <template data-norm>,
+Done the same way as pages/line_ai.py: ALL copy, prices, the limited-time NT$699 offer (data-promo + <template data-norm>,
 the countdown box with data-promo-end), the 「預約開通」 reservation buttons (data-fb-reserve) and the form are read at
 build time from the live bodies scripts/v2/bodies/{zh,en}/{facebook-ai,instagram-ai}.html. Edit those, then rebuild.
 Nothing is retyped here. If a pattern stops matching, the build stops and names the section.
@@ -9,7 +9,7 @@ comparison, one-Q&A diagram, start-steps rail, and the reservation-checkout swit
 come from /assets/v2/x-fb.css plus the token aliases below.
 Not carried over: the /instagram-ai/ mascot motion layer (x-ig-b.css / x-ig-b.js, decorative and aria-hidden). It is
 built on the old layout's classes; the page shows the same text and diagrams without it.
-JSON-LD and meta description: like /line-ai/, the dated year-end clauses stay out of them (visible copy unchanged).
+JSON-LD and meta description: like /line-ai/, the dated limited-time clauses stay out of them (visible copy unchanged).
 """
 import hashlib
 import json
@@ -172,7 +172,7 @@ def render(lang, slug, name, parent_crumb=True):
             for q, ans in _all(r'<details[^>]*><summary>(.*?)</summary><p>(.*?)</p></details>', s, 'FAQ items'):
                 items.append((q, _fix(ans), None))
             faq_html, _ = faq_items(items)
-            # JSON-LD: without the dated year-end offer (a question only about it is left out; clauses about it are cut)
+            # JSON-LD: without the dated limited-time offer (a question only about it is left out; clauses about it are cut)
             ld_items = [(q, re.sub(r'(；|。)?[^；。]*NT\$699[^；。]*(?=[。；])', '', a_), m) for q, a_, m in items if 'NT$699' not in q]
             _, ents = faq_items(ld_items)
             sections.append(section('faq', _one(r'<h2[^>]*>(.*?)</h2>', s, 'FAQ H2'), faq_html,

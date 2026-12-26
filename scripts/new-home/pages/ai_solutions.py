@@ -2,7 +2,7 @@
 Copy deck: content/ai-solutions.md. Prices and status exactly as the live LINE / Facebook / Instagram pages show them
 (scripts/v2/bodies/{zh,en}/{line-ai,facebook-ai,instagram-ai}.html). LINE links go to the preview product page /new/line-ai/
 (pages/line_ai.py, via common.preview); Facebook / Instagram details link out to the live pages.
-No year-end NT$699 line here (the live pages carry it with their own countdown).
+No limited-time NT$699 line here (the live pages carry it with their own countdown).
 Spec v1.2 5.3: the 「AI 會做什麼？不會做什麼？」 section and the 「我們自己的 LINE」 demo section (and its /line-ai/demo/ link)
 are removed for now; the privacy line (no passwords / card / ID numbers) lives in the FAQ.
 """

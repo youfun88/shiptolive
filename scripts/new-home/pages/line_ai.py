@@ -2,7 +2,7 @@
 /new/ai-solutions/ stays the overview; its LINE card and plan links land here (common.preview maps /line-ai/ to this page).
 
 ALL copy is read at build time from the live page body, scripts/v2/bodies/{zh,en}/line-ai.html, so the preview never
-drifts from the live page: prices, setup fees, 未稅, the year-end NT$699 offer, its countdown and the subscribe buttons.
+drifts from the live page: prices, setup fees, 未稅, the limited-time NT$699 offer, its countdown and the subscribe buttons.
 Nothing here is retyped. If a pattern stops matching (the live body changed shape), the build stops with the section name.
 
 - Hero, video (zh only: the en live page has none), problem, demo, process, prepare, safety, vs-LINE: text pulled out of
@@ -407,9 +407,9 @@ def render(lang):
             items.append((q, _fix(m.group(1)), (m.group(3), preview(m.group(2)))))
         else:
             items.append((q, _fix(ans), None))
-    # The year-end NT$699 sentence in the price answer shows only while the offer runs (common.PROMO_JS) and stays
+    # The limited-time NT$699 sentence in the price answer shows only while the offer runs (common.PROMO_JS) and stays
     # out of the FAQPage JSON-LD, so neither goes stale after the offer ends.
-    promo_re = re.compile(r'(年底限時優惠：[^。]*NT\$699[^。]*。|NT\$ year-end offer:[^.]*NT\$699[^.]*\.\s?)')
+    promo_re = re.compile(r'(限時優惠：[^。]*NT\$699[^。]*。|NT\$ limited-time offer:[^.]*NT\$699[^.]*\.\s?)')
     faq_html, _ = faq_items([(q, promo_re.sub(lambda m: f'<span {PROMO_ATTR}>{m.group(1)}</span>', a), mm) for q, a, mm in items])
     _, ents = faq_items([(q, promo_re.sub('', a), mm) for q, a, mm in items])
     sections.append(section('faq', _one(r'<h2[^>]*>(.*?)</h2>', s, 'FAQ H2'), faq_html,
@@ -455,7 +455,7 @@ def render(lang):
     ld = [_ld_urls(n, lang) for n in meta['ld'] if n.get('@type') in ('Service', 'VideoObject')]
     ld.append({'@type': 'FAQPage', 'mainEntity': ents})
     ai_name = service(lang, 'ai-solutions')[2]
-    # meta description: drop the dated year-end clause (static text can't expire); the regular 「月費 NT$1,190 起」 stays.
+    # meta description: drop the dated limited-time clause (static text can't expire); the regular 「月費 NT$1,190 起」 stays.
     desc = re.sub(r'；\d{4}/\d{1,2}/\d{1,2} 前訂閱[^。]*NT\$699[^。]*。', '。', meta['description'])
     return inner_page(lang, SLUG, title=esc(meta['title']), desc=esc(desc),
                       crumbs=[(t['n_svc'], None), (ai_name, href(lang, 'ai-solutions')), (esc(meta['crumb']), None)],
