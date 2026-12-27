@@ -143,6 +143,8 @@
   /* Writing pad: one 田字格 box for each character, zhuyin beside it like the 習作 */
   .pad { display: grid; gap: 12px; margin-top: 4px; }
   main:has(.pad) { max-width: 860px; } /* a writing question uses more of the iPad's width */
+  .mathpad { grid-column: 1 / -1; margin: 0 0 6px; }
+  .mathpad[hidden] { display: none; }
   .padtools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .padtools[hidden], .padbtns[hidden], .padsurf[hidden] { display: none; }
   .padtools .lbl { margin-right: auto; color: var(--muted); font-size: 15px; }
@@ -2834,6 +2836,7 @@ function start(list) {
   at = 0;
   picks = [];
   orders = [];
+  list.forEach(function (x) { padInk.delete(x); }); // starting over or trying again: clean pads
   show();
 }
 
@@ -3006,6 +3009,8 @@ function answerArea(item, card) {
   go2.onclick = check;
   if (kind === 'type') f.onkeydown = function (e) { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); check(); } };
   if (item.lang) { f.classList.add('zhfield'); f.setAttribute('lang', 'zh-Hant-TW'); f.setAttribute('aria-label', '寫下你聽到的國字'); go2.textContent = '對答案'; }
+  var work = item.num ? mathPad(item) : null;
+  if (work) wrapT.appendChild(work.el);
   wrapT.appendChild(f);
   if (item.num) wrapT.appendChild(el('span', 'unit', item.unit));
   wrapT.appendChild(go2);
@@ -3014,23 +3019,20 @@ function answerArea(item, card) {
     f.disabled = true;
     f.classList.add(ok ? 'right' : 'wrong');
     go2.hidden = true;
+    if (work) work.lock();
   } };
 }
 
-// Writing pad: she writes each character in its 田字格 with the Apple Pencil (or a finger).
-// Nothing reads the handwriting. 對答案 shows the right character under hers and she
-// (or a grown-up) says if it matches. Saved answer: item.a when right, PAD_NO when wrong.
-// Each question keeps its writing while the page is open, so going back shows it.
 var PAD_NO = '（寫錯了）', penSeen = false, padInk = new Map(), padResize = null;
 window.addEventListener('resize', function () { if (padResize) padResize(); });
-function padArea(item) {
-  var chars = Array.from(item.a), n = chars.length;
-  // 聽寫 shows no zhuyin beside the boxes: hearing the word is the test.
-  var zy = item.listen ? [] : ((item.q.match(/___\(([^)]*)\)/) || [])[1] || '').split(' ').filter(Boolean);
-  var wrap = el('div', 'pad'), tools = el('div', 'padtools'), surf = el('div', 'padsurf'), cv = el('canvas');
-  var ctx = cv.getContext('2d'), mode = 'pen', cur = null, curId = null, locked = false, B = 200;
+// The drawing surface both pads use: pen, eraser, undo, clear all, for the Apple Pencil or a finger.
+// Each question keeps its writing while the page is open (padInk).
+// o.names: the four button labels. o.height(w): how tall to be at this width. o.onDraw: a stroke began.
+function drawPad(item, o) {
+  var tools = el('div', 'padtools'), surf = el('div', 'padsurf'), cv = el('canvas');
+  var ctx = cv.getContext('2d'), mode = 'pen', cur = null, curId = null, locked = false;
   var strokes = padInk.get(item); if (!strokes) { strokes = []; padInk.set(item, strokes); }
-  tools.appendChild(el('span', 'lbl', '用筆把字寫在格子裡'));
+  tools.appendChild(el('span', 'lbl', o.label));
   // Act on pointerdown: an Apple Pencil tap often moves a little, and iPad Safari then drops the click.
   // The click handler stays for keyboard use; it skips the click that follows a handled pointerdown.
   function tool(label, fn) {
@@ -3040,32 +3042,14 @@ function padArea(item) {
     b.addEventListener('click', function () { if (Date.now() - last > 1000 && !locked) fn(); });
     tools.appendChild(b); return b;
   }
-  var penB = tool('✏️ 筆', function () { setMode('pen'); });
-  var eraseB = tool('🧽 橡皮擦', function () { setMode('erase'); });
-  tool('↩ 上一步', function () { strokes.pop(); redraw(); });
-  tool('🗑 全部擦掉', function () { strokes.length = 0; redraw(); });
+  var penB = tool(o.names[0], function () { setMode('pen'); });
+  var eraseB = tool(o.names[1], function () { setMode('erase'); });
+  tool(o.names[2], function () { strokes.pop(); redraw(); });
+  tool(o.names[3], function () { strokes.length = 0; redraw(); });
   function setMode(m) { mode = m; penB.classList.toggle('on', m === 'pen'); eraseB.classList.toggle('on', m === 'erase'); }
   setMode('pen');
 
-  function boxes(cls, fill) {
-    var rowEl = el('div', cls);
-    chars.forEach(function (ch, i) {
-      var cell = el('div', 'padcell');
-      cell.appendChild(el('div', zy.length ? 'padbox zyd' : 'padbox', fill ? ch : ''));
-      if (zy.length) {
-        var z = el('span', 'pz'), m = zy[i] || '', tone = (m.match(/[ˊˇˋ˙]/) || [''])[0];
-        z.appendChild(el('span', 'zl', m.replace(tone, '')));
-        if (tone) z.appendChild(el('span', 'zt', tone));
-        cell.appendChild(z);
-      }
-      rowEl.appendChild(cell);
-    });
-    return rowEl;
-  }
-  surf.appendChild(boxes('padguide'));
   surf.appendChild(cv);
-  wrap.appendChild(tools);
-  wrap.appendChild(surf);
 
   function style(st) {
     ctx.globalCompositeOperation = st.erase ? 'destination-out' : 'source-over';
@@ -3078,15 +3062,12 @@ function padArea(item) {
     ctx.stroke();
   }
   function redraw() { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.restore(); strokes.forEach(paint); }
-  // Boxes as big as the card allows (up to 250px), plus room under them for the hand to rest.
-  var ROOM = 150, lastW = 0;
+  var lastW = 0;
   function size() {
     var w = surf.clientWidth, d = window.devicePixelRatio || 1;
     if (!w || w === lastW) return;
     lastW = w;
-    B = Math.max(84, Math.min(250, Math.floor((w - 24 - (n - 1) * 16) / n) - (zy.length ? 36 : 0)));
-    wrap.style.setProperty('--b', B + 'px');
-    var h = 12 + B + ROOM;
+    var h = o.height(w);
     if (!locked) surf.style.height = h + 'px';
     cv.style.height = h + 'px';
     cv.width = Math.round(w * d); cv.height = Math.round(h * d);
@@ -3114,7 +3095,7 @@ function padArea(item) {
     curId = e.pointerId;
     cur = { erase: mode === 'erase', p: [pos(e)] };
     strokes.push(cur); paint(cur);
-    note('');
+    if (o.onDraw) o.onDraw();
   });
   cv.addEventListener('pointermove', function (e) {
     if (!cur || locked || e.pointerId !== curId) return;
@@ -3137,20 +3118,68 @@ function padArea(item) {
   ['touchstart', 'touchmove', 'gesturestart', 'gesturechange'].forEach(function (t) {
     surf.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false });
   });
+  return { tools: tools, surf: surf, size: size,
+    empty: function () { return !strokes.some(function (st) { return !st.erase; }); },
+    lock: function () { locked = true; tools.hidden = true; } };
+}
+
+// Scratch pad for number questions: she works it out here, then types the answer in the box.
+// It is only for working out. Nothing reads or grades it, and her work stays to look back at.
+function mathPad(item) {
+  var wrap = el('div', 'pad mathpad');
+  var pad = drawPad(item, { label: 'Work it out here', names: ['✏️ Pen', '🧽 Eraser', '↩ Undo', '🗑 Clear'], height: function () { return 280; } });
+  wrap.appendChild(pad.tools);
+  wrap.appendChild(pad.surf);
+  return { el: wrap, lock: function () { pad.lock(); if (pad.empty()) wrap.hidden = true; } };
+}
+
+// Writing pad: she writes each character in its 田字格 with the Apple Pencil (or a finger).
+// Nothing reads the handwriting. 對答案 shows the right character under hers and she
+// (or a grown-up) says if it matches. Saved answer: item.a when right, PAD_NO when wrong.
+function padArea(item) {
+  var chars = Array.from(item.a), n = chars.length;
+  // 聽寫 shows no zhuyin beside the boxes: hearing the word is the test.
+  var zy = item.listen ? [] : ((item.q.match(/___\(([^)]*)\)/) || [])[1] || '').split(' ').filter(Boolean);
+  var wrap = el('div', 'pad'), B = 200, ROOM = 150;
+  // Boxes as big as the card allows (up to 250px), plus room under them for the hand to rest.
+  var pad = drawPad(item, { label: '用筆把字寫在格子裡', names: ['✏️ 筆', '🧽 橡皮擦', '↩ 上一步', '🗑 全部擦掉'], onDraw: function () { note(''); }, height: function (w) {
+    B = Math.max(84, Math.min(250, Math.floor((w - 24 - (n - 1) * 16) / n) - (zy.length ? 36 : 0)));
+    wrap.style.setProperty('--b', B + 'px');
+    return 12 + B + ROOM;
+  } });
+  var surf = pad.surf;
+
+  function boxes(cls, fill) {
+    var rowEl = el('div', cls);
+    chars.forEach(function (ch, i) {
+      var cell = el('div', 'padcell');
+      cell.appendChild(el('div', zy.length ? 'padbox zyd' : 'padbox', fill ? ch : ''));
+      if (zy.length) {
+        var z = el('span', 'pz'), m = zy[i] || '', tone = (m.match(/[ˊˇˋ˙]/) || [''])[0];
+        z.appendChild(el('span', 'zl', m.replace(tone, '')));
+        if (tone) z.appendChild(el('span', 'zt', tone));
+        cell.appendChild(z);
+      }
+      rowEl.appendChild(cell);
+    });
+    return rowEl;
+  }
+  surf.insertBefore(boxes('padguide'), surf.firstChild);
+  wrap.appendChild(pad.tools);
+  wrap.appendChild(surf);
 
   var btns = el('div', 'padbtns'), go = el('button', 'primary', '對答案');
   go.type = 'button';
   function note(text) { var old = wrap.querySelector('.padask'); if (old) wrap.removeChild(old); if (text) wrap.insertBefore(el('p', 'padask', text), btns); }
   function finish() {
-    locked = true;
-    tools.hidden = true;
+    pad.lock();
     // Her boxes on top, the answer boxes right under them, nothing in between.
     surf.style.height = (12 + B + 12) + 'px';
-    if (!strokes.some(function (st) { return !st.erase; })) surf.hidden = true;
+    if (pad.empty()) surf.hidden = true;
     if (!wrap.querySelector('.padmodel')) wrap.insertBefore(boxes('padmodel', true), surf.nextSibling);
   }
   go.onclick = function () {
-    if (!strokes.some(function (st) { return !st.erase; })) { note('先把字寫在格子裡喔！'); return; }
+    if (pad.empty()) { note('先把字寫在格子裡喔！'); return; }
     finish();
     note('綠色的是答案。你寫的一樣嗎？');
     btns.className = 'padbtns two';
@@ -3164,8 +3193,8 @@ function padArea(item) {
   btns.appendChild(go);
   wrap.appendChild(btns);
   return { el: wrap, lock: function () {
-    locked = true;
-    setTimeout(function () { size(); finish(); }, 0);
+    pad.lock();
+    setTimeout(function () { pad.size(); finish(); }, 0);
     note('');
     btns.hidden = true;
   } };
