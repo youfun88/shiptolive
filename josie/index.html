@@ -2584,13 +2584,24 @@ function writeCheck(item, text) {
   if (item.uses) item.uses.forEach(function (w) { add(new RegExp('\\b' + w + '\\b', 'i').test(s), 'Uses “' + w + '”'); });
   return notes;
 }
+// The number she means as her answer. She may type just 48, 48 in., or the whole number sentence:
+// 30+18=48, 120-45=75 in, 48=30+18, or two steps (50-18=32 32+23=55: the last one counts).
+// Number work with no answer (30+18) is not an answer yet.
+function numAnswer(resp) {
+  var parts = String(resp).normalize('NFKC').replace(/,/g, '').split('=');
+  var sum = /\d[^\d]*[+\-\u2010-\u2015\u2212*\u00d7x\u00f7\/]\s*\d/i;
+  var last = parts[parts.length - 1];
+  var side = parts.length > 1 && sum.test(last) ? parts[0] : last;
+  var m = sum.test(side) ? null : side.match(/\d+(\.\d+)?/);
+  return m ? Number(m[0]) : NaN;
+}
 function grade(item, resp) {
   if (item.kind === 'mc') return { ok: resp === item.w };
   if (item.kind === 'pick') return { ok: resp === item.a || item.alt.indexOf(resp) >= 0 };
   if (item.kind === 'drag') return { ok: resp === item.a };
   if (item.kind === 'read') return { ok: resp === 'ok' };
   if (item.kind === 'multi') return { ok: same(resp, item.a) };
-  if (item.kind === 'type' && item.num) { var m = String(resp).replace(/,/g, '').match(/\d+/); return { ok: !!m && Number(m[0]) === Number(item.a) }; }
+  if (item.kind === 'type' && item.num) return { ok: numAnswer(resp) === Number(item.a) };
   if (item.kind === 'type') {
     var list = [item.a].concat(item.alts || []);
     if (item.lang) { var clean = function (x) { return x.replace(/[\s，。、！？,.!?]/g, ''); }; return { ok: list.some(function (x) { return clean(resp) === clean(x); }) }; }
