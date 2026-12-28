@@ -243,7 +243,7 @@ NAV = {
   f_ai_pages=[('line-ai', 'LINE 官方帳號＋AI 客服'), ('facebook-ai', 'Facebook 粉專＋AI 客服'), ('instagram-ai', 'Instagram＋AI 客服')],
   f_card='電子名片', f_card_url='https://admin.shiptolive.com/card', f_hatchy='養成蛋 Hatchy（beta）', f_skills='Claude 技能商店',
   f_guide='AI SEO 指南', f_social='社群帳號', f_rush=None,
-  fab='加 LINE 好友，用 LINE 聯絡我們', demo='示意資料', colon='：', new_tab='（開新分頁）',
+  fab='加 LINE 好友，用 LINE 聯絡我們', fab_label='LINE 問我', demo='示意資料', colon='：', new_tab='（開新分頁）',
  ),
  'en': dict(
   lang='en', other_lab='中文', other_full='中文版', other_lang='zh-Hant',
@@ -257,7 +257,7 @@ NAV = {
   f_ai_pages=[('line-ai', 'LINE AI customer service'), ('facebook-ai', 'Facebook Page AI customer service'), ('instagram-ai', 'Instagram AI customer service')],
   f_card='Business card', f_card_url='https://admin.shiptolive.com/card?lang=en', f_hatchy='Hatchy (kids app, beta)', f_skills='Claude skills shop (Chinese)',
   f_guide='AI search optimization guide', f_social='Social media', f_rush=('As seen on DesignRush', 'https://www.designrush.com/agency/search-engine-optimization'),
-  fab='Add us on LINE to chat', demo='Sample data', colon=': ', new_tab=' (opens in a new tab)',
+  fab='Add us on LINE to chat', fab_label='Chat on LINE', demo='Sample data', colon=': ', new_tab=' (opens in a new tab)',
  ),
 }
 
@@ -401,7 +401,7 @@ def footer(lang, other_path):
     <div class="legal"><span>© 2026 {t['f_company']}</span><a href="{other_path}" lang="{t['other_lang']}">{t['f_lang']}</a></div>
   </div>
 </footer>
-<aside aria-label="LINE"><a class="line-fab" href="{LINE_URL}" target="_blank" rel="noopener" aria-label="{t['fab']}">{LINE_ICON}</a></aside>'''
+<aside aria-label="LINE"><a class="line-fab" href="{LINE_URL}" target="_blank" rel="noopener" aria-label="{t['fab']}">{LINE_ICON}<span class="lf-t" aria-hidden="true">{t['fab_label']}</span></a></aside>'''
 
 
 # ---------------------------------------------------------------- organization JSON-LD

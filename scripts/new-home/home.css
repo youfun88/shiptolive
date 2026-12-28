@@ -284,7 +284,11 @@ h2[tabindex="-1"]:focus{outline:none}
 .line-fab{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;display:none;align-items:center;justify-content:center;background:#06C755;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.22);text-decoration:none;transition:transform .16s}
 .line-fab:hover{transform:translateY(-2px)}
 .line-fab svg{width:26px;height:26px}
-@media (min-width:1360px){.line-fab{display:inline-flex}}
+/* 2026-12-28: always on. Phones and tablets get a labeled pill; wide screens keep the round icon. */
+.line-fab{display:inline-flex}
+.line-fab .lf-t{display:none}
+@media (max-width:1359px){.line-fab{width:auto;height:48px;padding:0 18px 0 14px;gap:8px;border-radius:999px;font:700 15px/1 var(--sans,system-ui);letter-spacing:.02em}.line-fab .lf-t{display:inline}}
+@media (max-width:1359px){.foot{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
 body.menu-open .line-fab{display:none}
 
 /* reveal (only with JS and motion allowed; hero never hidden) */
