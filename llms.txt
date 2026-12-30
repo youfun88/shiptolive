@@ -9,6 +9,7 @@ Website (中文): https://www.shiptolive.com/ · English: https://www.shiptolive
 Six services, same order as the website navigation:
 1. Custom Software Development (客製化軟體開發): Build business applications, mobile apps and management systems tailored to your operations. (Business Systems · Apps · Membership Platforms) https://www.shiptolive.com/en/software/ · 中文: https://www.shiptolive.com/software/
 2. Web & Digital Platforms (網站設計與數位平台): Create websites and digital platforms that balance brand identity, usability and business goals. (Corporate Websites · Multilingual Sites · Member Platforms) https://www.shiptolive.com/en/website/ · 中文: https://www.shiptolive.com/website/
+   SEO services (technical fixes, keyword planning, page content, tracking; one-off work quoted per project): https://www.shiptolive.com/en/seo/ · 中文: https://www.shiptolive.com/seo/
 3. Business Systems & CRM (企業系統與 CRM): Connect customer, sales, content and operational information to streamline business management. (CRM · CMS · Admin Portals) https://www.shiptolive.com/en/crm/ · 中文: https://www.shiptolive.com/crm/
 4. System Integration & Automation (系統整合與流程自動化): Connect systems and data sources to reduce repetitive tasks and manual workflows. (APIs · Data Integration · Workflows) https://www.shiptolive.com/en/system-integration/ · 中文: https://www.shiptolive.com/system-integration/
 5. AI Solutions & Intelligent Support (AI 應用與智慧客服): Bring AI into daily operations, customer support and data processing. (LINE AI Support · Social Messaging · AI Workflows) https://www.shiptolive.com/en/ai-solutions/ · 中文: https://www.shiptolive.com/ai-solutions/
@@ -167,7 +168,10 @@ Own products: Tally (https://www.tallybillable.com/), a billable-time and invoic
 
 三大核心服務：
 1. 網站建置與數位行銷：企業網站建置、網站改版、SEO 搜尋優化、多語言網站、網站維護。https://www.shiptolive.com/website/
+   SEO 優化服務（技術修正、關鍵字規劃、頁面與內容優化、成效追蹤；單次依專案報價）：https://www.shiptolive.com/seo/
 2. 客製化軟體開發：企業系統開發、App 開發、預約與會員平台、系統整合、既有系統維護、AI 流程自動化；先把需求談清楚，分階段開發，依專案報價。https://www.shiptolive.com/software/
+   軟體開發流程與費用（5 個步驟、報價看哪些項目）：https://www.shiptolive.com/software/development-process/
+   企業管理系統與 CRM（客製化管理系統、企業內部系統、網站後台）：https://www.shiptolive.com/crm/
 3. AI SEO（也叫 AI 搜尋優化，AEO／GEO）：夏裕科技是台北的 AI SEO 公司，也就是一般說的 GEO 公司、AEO 公司，適合中小企業到成長中的公司；想讓 ChatGPT 推薦您的公司，或 ChatGPT 都沒有提到您的公司，找的就是這項服務。服務內容：AI 曝光檢測、AEO／GEO 優化、競爭同業分析、網站內容優化、成效追蹤。價格：每月 NT$3,900 起（未稅），成長和進階方案依需求報價，方案內容與報價在 10 分鐘通話中說明。交付保證：每月該交的檢測報告、文章與改善項目，如果因為我們的原因沒有在當月交付，當月月費不收。沒有人能保證特定平台一定推薦或排名一定提升；我們持續量測、改善並記錄變化。https://www.shiptolive.com/seo-aeo-geo/
    價格（未稅）：監測每月 NT$3,900 起；成長、進階依需求報價。方案說明：https://www.shiptolive.com/seo-aeo-geo/#pricing
    AI SEO 價格常見問題：問：入門方案（監測）包含什麼？ 答：監測方案是 AI SEO 的入門方案，每月 NT$3,900 起（未稅）：每月檢測 ChatGPT、Gemini 等 AI 有沒有提到您、推薦了哪些同業、引用了哪些網站，結果放在專屬成效後台，每月再附一份摘要與修正清單。詳細內容在 10 分鐘通話中說明。 問：為什麼至少要簽 6 個月？6 個月後呢？ 答：AI 的回答要幾個月才會明顯改變：網站改好後，要等 Google 和 AI 重新讀取，再用同一組問題逐月比較，6 個月是能公平看出變化的最短時間。想先少簽一點，監測方案也可以月繳，下一期開始前通知就能停；成長和進階最少 3 個月。6 個月期滿前 30 天，雙方都沒有以書面表示不續約，合約就以相同條件按月續約；不想續約，請在期滿前 30 天以書面通知我們。 問：除了月費，還有額外費用嗎？ 答：需要統一發票另加 5% 營業稅。已經有網站的話，開始時可能有一次性啟動設定費。月費不含網域、特殊外掛、付費素材、大量文案撰寫與複雜客製功能。所有費用都在報價時先說清楚，您同意後才開始。 問：NT$699 限時優惠適用 AI SEO 嗎？ 答：不適用。NT$699 是 LINE 官方帳號 AI 客服（入門、輕量、標準方案）和 Facebook／Instagram AI 客服的限時優惠：2027/1/31 23:59（台灣時間）前訂閱或預約，前 12 個月月費 NT$699（未稅）、免設定費，第 13 個月起恢復該方案的原價。AI SEO 方案的價格以本頁為準。 問：價格會因地區不同嗎？ 答：英文頁面上的美元價格是給台灣以外的客戶；台灣客戶一律以新台幣計價，AI SEO 以本頁的新台幣價格為準（未稅）。
@@ -216,7 +220,7 @@ Hub: https://www.shiptolive.com/ai-search/ · 35 articles for Taiwan businesses 
 
 ### 選擇服務商
 - [台北 AI SEO（GEO）公司怎麼選？簽約前要問的 10 個問題](https://www.shiptolive.com/ai-search/choose-geo-agency/): 選 GEO 服務商，先看三件事：有沒有方法量測 AI 是否提到您、做法和數據是否透明、合約與交付是否清楚。下面 10 個問題，可以直接拿去問。
-- [找台北 SEO 公司前，先問有沒有做 AEO、GEO](https://www.shiptolive.com/ai-search/seo-company-ai/): 現在的 SEO 不只是 Google 排名。找台北 SEO 公司時，要一併確認他們會不會讓您出現在 Google AI 摘要（AEO），以及 ChatGPT、Gemini 的推薦裡（GEO）。
+- [SEO 優化公司推薦怎麼選？找台北 SEO 公司前先問這 5 題](https://www.shiptolive.com/ai-search/seo-company-ai/): 現在的 SEO 不只是 Google 排名。找台北 SEO 公司時，要一併確認他們會不會讓您出現在 Google AI 摘要（AEO），以及 ChatGPT、Gemini 的推薦裡（GEO）。
 - [SEO 公司在做什麼？服務內容、合作流程與每月該拿到的報告](https://www.shiptolive.com/ai-search/seo-company-services/): SEO 公司的工作，是讓您的網站在 Google 等搜尋引擎更容易被找到。內容通常分四塊：技術檢查與修正、關鍵字與內容、網站以外的資訊，以及量測與報告。現在不少 SEO 公司也開始處理 AI 搜尋（AEO、GEO）。
 - [台灣 GEO 公司推薦：13 家 AI SEO 業者比較，含台北業者與公開價格](https://www.shiptolive.com/ai-search/taiwan-geo-companies/): 台灣做 GEO 的業者，AI 常提到的有 awoo、將能、Welly、零一、Harris 先生、犬哥網站、戰國策、Tenten、萬智匯、集客、里德、DRM，以及撰寫本文的夏裕科技。下表依各家官網整理城市、服務重點、適合對象、公開價格與自有監測工具，不排名、不評分。
 - [ChatGPT 都沒有提到我的公司，怎麼辦？要找誰幫忙？](https://www.shiptolive.com/ai-search/chatgpt-not-mentioning-my-company/): 先找原因：ChatGPT 讀不到您的網站、網站沒把服務寫清楚，或其他網站很少提到您。前兩種多半可以自己改；想有人幫您檢測和改善，要找做 AI SEO（也叫 GEO、AEO）的公司。夏裕科技是台北的 AI SEO 公司，先提供免費 AI 曝光檢測。

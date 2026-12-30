@@ -7,12 +7,12 @@ SLUG = 'software'
 
 C = {
  'zh': dict(
-  title='台北客製化軟體開發、App 與系統整合｜夏裕科技',
-  desc='夏裕科技依照您的需求開發企業系統、App、預約與會員平台，提供系統整合、既有系統維護與 AI 流程自動化。先把需求談清楚，依專案報價。',
+  title='台北軟體開發公司：客製化軟體、企業內部系統與 App｜夏裕科技',
+  desc='夏裕科技是台北的軟體開發公司，依您的流程開發企業內部系統、App、預約與會員平台，也做系統整合與既有系統維護。先談清楚需求、時程與費用再開始，分階段交付，依專案報價。',
   crumbs=['服務與解決方案', '客製化軟體開發'],
   h1='客製化軟體開發', en='Custom Software Development',
   sub='讓軟體配合您的工作，而不是讓工作配合軟體。',
-  lede='依照企業實際需求，設計及開發管理系統、App 與商業應用軟體。無論是建立新系統、整合現有工具，還是改善老舊系統，都能找到適合的做法。',
+  lede='夏裕科技是台北的軟體開發公司，依照企業實際需求，設計及開發內部管理系統、App 與商業應用軟體。無論是建立新系統、整合現有工具，還是改善老舊系統，都能找到適合的做法。',
   fit_h2='什麼時候適合客製化開發？',
   fit=['現成軟體不合用，流程只好遷就軟體。', '同樣的資料要在好幾個地方重複輸入。', '想把服務做成 App，讓客戶直接預約、管理會員。', '舊系統還在用，但越來越難維護。'],
   cta1='討論您的開發需求', cta2='預約免費諮詢',
@@ -20,7 +20,7 @@ C = {
   hero_cap='我們開發的系統：線上合約簽署系統與 Tally App（示意資料）',
   items_h2='服務項目', items_lede='新系統、既有系統、App 與流程自動化，依您的情況選擇做法。',
   items=[
-   dict(icon='full', h='企業系統開發', p='建立符合公司營運流程的管理系統，減少重複作業，讓資訊管理更有效率。'),
+   dict(icon='full', h='企業內部系統開發', p='我們做過許多企業的內部系統。依公司營運流程建立管理系統，減少重複作業，讓資訊管理更有效率。', link=('企業管理系統與 CRM', '@crm')),
    dict(icon='app', h='App 開發', p='依照使用需求開發行動應用程式，提供完整的操作介面與後台管理功能。'),
    dict(icon='cal', h='預約與會員平台', p='開發線上預約、會員管理、客戶資料及服務管理系統。'),
    dict(icon='link', h='系統整合', p='串接現有軟體、資料庫及 API，讓不同系統之間可以交換資料。', link=('系統整合與流程自動化', '@system-integration')),
@@ -52,8 +52,12 @@ C = {
    ('維護與擴充', 'Support & Growth', '依需求持續維護、升級，或在既有系統上加新功能。'),
   ],
   note=('也能把 AI 接進您的流程：文件整理、客服回覆、資料比對。', ('了解 AI 應用與智慧客服', '@ai-solutions')),
+  guide=('第一次找人開發系統？先看每個步驟要做什麼、費用看哪些項目。', ('軟體開發流程與費用', '/software/development-process/')),
   faq=[
-   ('軟體開發怎麼報價？', '先把需求談清楚：規劃功能、開發方式及費用，確認後再開始，依專案報價。'),
+   ('現成軟體不好用，該找人客製化開發嗎？', '先看差距有多大。只差一兩個功能，或只是資料沒有互通，通常先做系統整合就好；如果每天的工作都要繞過軟體，或同樣的資料要重複輸入好幾次，才值得客製。我們會先盤點您現有的工具，能沿用的就不重做。'),
+   ('台北有推薦的軟體開發公司嗎？', '台北的軟體開發公司很多，先看三件事：有沒有做過類似的系統、能不能分階段看到可操作的版本、上線後誰維護。夏裕科技是其中一家，總部在台北，做過許多企業的內部系統，也自主研發夏裕 AI 曝光引擎、Tally 和 Tadapop，適合現成軟體不合用、需要客製系統或 App 的公司。'),
+   ('軟體開發公司和接案工程師差在哪？', '接案工程師適合範圍小、需求明確的工作。軟體開發公司適合需要規劃、設計、測試和長期維護的系統。不論找誰，簽約前都要確認原始碼和帳號歸誰、上線後由誰維護。'),
+   ('軟體開發費用怎麼算？', '依專案報價。費用主要看功能多少、使用者角色、要串接哪些系統、舊資料要不要轉移，以及是否需要 App。我們先談清楚需求，規劃功能、開發方式及費用，您確認後再開始。'),
    ('開發過程中看得到進度嗎？', '看得到。我們分階段開發，定期提供可以操作的版本。'),
    ('可以開發 iPhone 和 Android App 嗎？', '可以。我們用同一套程式開發 iPhone 與 Android 版本，並協助上架。'),
    ('可以接手維護既有系統嗎？', '可以。我們協助維護、升級及改善現有系統，不需要每次都重新開發。'),
@@ -64,12 +68,12 @@ C = {
   form_ph='您的網站或系統現況、想解決的問題、希望的時程',
  ),
  'en': dict(
-  title='Custom Software & App Development in Taipei | Ship to Live',
+  title='Software Development Company in Taipei: Custom Systems & Apps | Ship to Live',
   desc='Business systems, apps, booking and membership platforms, system integration and AI workflow automation for clients in Taiwan, Europe and North America. Scope agreed first, quoted per project.',
   crumbs=['Services & Solutions', 'Custom Software Development'],
   h1='Custom Software Development', en='',
   sub='Software that fits the way you work, not the other way around.',
-  lede="Build business applications, mobile apps and management systems tailored to your operations. Whether it's a new system, connecting the tools you already use, or fixing an aging one, we find the approach that fits.",
+  lede="Ship to Live is a software development company in Taipei. We build internal business systems, mobile apps and management systems tailored to your operations. Whether it's a new system, connecting the tools you already use, or fixing an aging one, we find the approach that fits.",
   fit_h2='When custom software makes sense',
   fit=["Off-the-shelf software doesn't fit, so your process bends around it.", 'The same data gets typed into several places.', 'You want an app where customers book and manage their membership.', "An old system still runs, but it's getting harder to maintain."],
   cta1='Discuss Your Project', cta2='Book a free consultation',
@@ -77,7 +81,7 @@ C = {
   hero_cap='Software we built: an online contract signing system and the Tally app (sample data)',
   items_h2='What we build', items_lede='New systems, existing systems, apps and workflow automation, with the approach that fits your situation.',
   items=[
-   dict(icon='full', h='Business systems', p='Management systems that match how your company runs, with less repetitive work and better-organized information.'),
+   dict(icon='full', h='Internal business systems', link=('Management Systems & CRM', '@crm'), p='We have built internal systems for many companies: management systems that match how your company runs, with less repetitive work and better-organized information.'),
    dict(icon='app', h='App development', p='Mobile apps built around how people will use them, with a full interface and an admin back end.'),
    dict(icon='cal', h='Booking and membership platforms', p='Online booking, membership, customer records and service management.'),
    dict(icon='link', h='System integration', p='Connect your existing software, databases and APIs so different systems can share data.', link=('System Integration & Automation', '@system-integration')),
@@ -110,7 +114,9 @@ C = {
   ],
   note=('We can also bring AI into your workflow: document handling, customer replies, data matching.', ('About AI Solutions & Intelligent Support', '@ai-solutions')),
   faq=[
-   ('How do you price software projects?', 'We agree on features, approach and cost before any work starts, and quote per project.'),
+   ('Our software does not fit. Should we go custom?', 'It depends on the gap. If one or two features are missing, or data does not flow between tools, integration is usually enough. Custom software is worth it when daily work has to go around the software or the same data is typed in several times. We review your current tools first and keep what works.'),
+   ('Software company or freelance developer?', 'A freelancer suits a small, clearly defined job. A company suits systems that need planning, design, testing and long-term maintenance. Either way, agree before signing on who owns the source code and accounts, and who maintains the system after launch.'),
+   ('How much does custom software cost?', 'We quote per project. Cost depends mainly on the number of features, user roles, systems to connect, data to migrate, and whether you need a mobile app. We agree on features, approach and cost before any work starts.'),
    ('Will I see progress during the build?', 'Yes. We build in stages and share working versions regularly.'),
    ('Can you build iPhone and Android apps?', 'Yes. We build the iPhone and Android versions from one codebase and help you publish them.'),
    ('Can you take over an existing system?', 'Yes. We maintain, upgrade and improve existing systems so you don’t have to rebuild from scratch.'),
@@ -145,6 +151,9 @@ def render(lang):
     how = cap_grid(c['how'], cols=4)
     txt, l1 = c['note']
     note_html = note(f'<p><b>{txt}</b></p><p>{tlink(l1[0], u(l1[1]))}</p>')
+    if c.get('guide'):
+        g, gl = c['guide']
+        note_html += note(f'<p><b>{g}</b></p><p>{tlink(gl[0], u(gl[1]))}</p>')
     faq_html, faq_ld = faq_section(lang, c['faq'])
     sections = [
         section('items', c['items_h2'], items, lede=c['items_lede'], muted=True),
