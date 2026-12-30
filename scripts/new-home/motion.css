@@ -1,6 +1,43 @@
 /* Home page motion (2026-12-30, Yufan). Home only: home.py adds this after home.css, so other pages don't carry it.
    Transform and opacity only. Hero content never starts hidden (LCP). Everything that moves sits inside no-preference. */
 
+/* Hero pictures (S01): two cards, one message each, big type. The markup is the finished state;
+   motion.js adds .on to [data-k] one by one. Keep the words few: visitors must get it at a glance. */
+.hx{margin:0;min-width:0}
+.hx-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hx-c{display:flex;flex-direction:column;min-width:0;padding:22px;border-radius:20px;background:#fff;color:var(--color-text);box-shadow:0 10px 14px -6px rgba(0,0,0,.4)}
+.hx-h{font-size:clamp(21px,1.75vw,25px);font-weight:800;line-height:1.3}
+.hx-q{margin-top:12px;font-size:15px;line-height:1.5;color:var(--color-muted-text)}
+.hx-q b{display:block;font-size:17px;color:var(--color-text)}
+.hx-c ul{list-style:none;margin:16px 0;padding:0;display:grid;gap:10px}
+.hx-c li{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px;padding:0 12px 0 14px;border-radius:12px;background:var(--color-muted-surface)}
+.hx-ai{font-size:17px;font-weight:700}
+.hx-st{display:grid;justify-items:end;align-items:center}
+.hx-st>*{grid-area:1/1;white-space:nowrap}
+.hx-res{display:inline-flex;align-items:center;gap:6px;font-size:16px;font-weight:750}
+.hx-res i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-size:14px;font-style:normal;line-height:1}
+.hx-res.yes{color:#1F6B3E}.hx-res.yes i{background:#2C7A4B}
+.hx-res.no{color:var(--color-action)}.hx-res.no i{background:var(--color-action)}
+.hx-wait{font-size:15px;color:var(--color-muted-text);opacity:0}
+.hx-sum{margin-top:auto;padding:14px;border-radius:12px;background:#FFF1EA;font-size:15px;line-height:1.5}
+.hx-sum p:first-child{font-size:19px;font-weight:700}.hx-sum b{color:var(--color-action)}
+.hx-chat{flex:1;display:flex;flex-direction:column;gap:10px;margin-top:14px;padding:14px;border-radius:14px;background:#E4EBE6}
+.hx-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 8px;padding-bottom:4px;font-size:15px;font-weight:700}
+.hx-top small{font-size:14px;font-weight:600;color:#1F6B3E}
+.hx-m{text-wrap:balance;max-width:92%;padding:10px 14px;font-size:17px;font-weight:600;line-height:1.45}
+.hx-m.me{align-self:flex-end;border-radius:16px 16px 4px 16px;background:#1F7A45;color:#fff}
+.hx-m.ai{align-self:flex-start;border-radius:4px 16px 16px 16px;background:#fff}
+.hx-ok{margin-top:auto;padding:12px 14px;border-radius:12px;border:2px solid #2C7A4B;background:#fff;font-size:16px;line-height:1.5}
+.hx-ok b{display:block;font-size:18px;color:#1F6B3E}
+.hx figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-top:10px}
+.hx .demo-tag{background:rgba(255,255,255,.08);color:var(--on-dark-muted);border-color:var(--on-dark-border)}
+.hx-btn{min-height:44px;padding:0 14px;border:0;border-radius:10px;background:none;color:var(--on-dark-muted);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.hx-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+.hx-btn[hidden]{display:none}
+@media (max-width:1023px){.hx{max-width:720px}}
+@media (min-width:1024px) and (max-width:1199px){.hx-g{gap:12px}.hx-c{padding:16px}.hx-c li{padding:0 10px}.hx-res{gap:4px;font-size:15px}.hx-ai{font-size:16px}}
+@media (max-width:639px){.hx-g{grid-template-columns:1fr}.hx-c{padding:20px}.hx-h{font-size:24px}}
+
 /* AI answer demo (S02). The markup is the finished first scene; motion.js replays it step by step. */
 .aid{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--color-border);box-shadow:var(--shadow-hover)}
 .aid-top{display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 8px 4px 18px;border-bottom:1px solid var(--color-border);font-size:15px;font-weight:700}
@@ -25,6 +62,13 @@
 @media (max-width:767px){.aid-body{padding:16px;gap:14px}.aid-q{max-width:94%;font-size:16px}:lang(en) .aid-q{min-height:74px}.aid-a{padding:16px}.aid-dots{left:16px;top:20px}}
 
 @media (prefers-reduced-motion:no-preference){
+  /* hero pictures: a result or message pops in when its turn comes */
+  .hx [data-k]{transition:opacity .3s var(--ease),transform .5s var(--ease)}
+  .js .hx [data-k]:not(.on){opacity:0;transform:translateY(14px) scale(.96);transition:none}
+  .js .hx-res:not(.on)+.hx-wait{opacity:1}
+  .js .hx.live:not(.hold) .hx-res:not(.on)+.hx-wait{animation:hx-wait 1s ease-in-out infinite}
+  @keyframes hx-wait{50%{opacity:.45}}
+
   /* demo steps: data-s = 0 question, 1 thinking, 2 intro, 3 your company, 4 others, 5 source */
   .aid-in,.aid-list li,.aid-src{transition:opacity .4s var(--ease),transform .5s var(--ease)}
   .aid.live[data-s="0"] .aid-in,.aid.live[data-s="1"] .aid-in,
@@ -42,14 +86,11 @@
   @keyframes aid-pop{0%{transform:scale(.7)}60%{transform:scale(1.08)}to{transform:none}}
 
   /* hero: slides into place, always visible */
-  .hv .frame{animation:m-up .9s var(--ease) both}
-  .hv .phone{animation:m-phone 1.1s var(--ease) both,m-float 5s ease-in-out 1.2s 4}
+  .hx-c{animation:m-up .9s var(--ease) both}.hx-p{animation-delay:.12s}
   .entry{animation:m-up .7s var(--ease) both}
   .entry:nth-child(2){animation-delay:.08s}.entry:nth-child(3){animation-delay:.16s}.entry:nth-child(4){animation-delay:.24s}
   .hero::before{animation:m-glow 4s ease-in-out 4 alternate}
   @keyframes m-up{from{transform:translateY(28px)}}
-  @keyframes m-phone{from{transform:translate(24px,72px) rotate(4deg)}}
-  @keyframes m-float{50%{transform:translateY(-9px)}}
   @keyframes m-glow{to{opacity:.25}}
 
   /* scroll reveals: a little more travel than the site default, cards one after another */
@@ -81,4 +122,4 @@
   .js .steps.in li::before{animation:aid-pop .5s var(--ease) var(--d) both}
   @media (max-width:1023px){.js .steps li::after{transform:scaleY(0)}}
 }
-@media print{.js .rv,.js .rv .feats li{opacity:1!important;transform:none!important}}
+@media print{.js .hx [data-k]{opacity:1!important;transform:none!important}.hx-wait{opacity:0!important}.js .rv,.js .rv .feats li{opacity:1!important;transform:none!important}}

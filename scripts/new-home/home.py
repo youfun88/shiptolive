@@ -19,7 +19,10 @@ T = {
   h1='<span class="nb">以 AI 驅動</span><span class="nb">企業成長。</span>',
   sub='從 AI SEO（GEO／AEO）、客製化軟體、網站建置、企業系統整合，到 AI 應用與數位成長，打造符合企業需求的完整科技解決方案。',
   b_proj='討論您的專案', b_svc='探索服務',
-  hv_alt='夏裕 AI 曝光引擎後台（電腦版）：AI 點名比例、各 AI 助理結果、從 AI 來的客人；手機版是 AI 客服幫客人完成預約（範例公司，示意資料）', hv_note='畫面為示意資料',
+  hx_rec=dict(h='AI 有沒有推薦您？', ask='客人問 AI：', q='「附近推薦哪家餐廳？」', wait='檢查中', yes='有推薦您', no='還沒提到',
+              sum='3 個 AI，<b>2 個推薦您</b>', next='沒提到的，我們幫您改善'),
+  hx_chat=dict(h='AI 客服自動回客人', top='LINE AI 客服', on='24 小時在線', m1='週六下午還有 4 人的位子嗎？', m2='有！幫您保留 14:00 好嗎？', m3='好，謝謝！', ok='已幫客人訂位', okd='週六 14:00，4 人'),
+  hx_sr='示範動畫。左邊：檢查 ChatGPT、Gemini、Claude 有沒有推薦您的公司，範例結果是 3 個 AI 中有 2 個推薦。右邊：客人在 LINE 問週六的位子，AI 客服自動回覆並完成訂位。', hv_note='示範動畫，畫面為示意資料',
   entries=[('軟體與系統開發', '#svc-software', I_CODE), ('網站與數位平台', '#svc-web', I_WEB), ('系統整合與自動化', '#svc-integration', I_LINK), ('AI 應用與 AI SEO', '#svc-ai', I_AI)],
   e_tag='自主研發旗艦產品', e_h2='夏裕 AI 曝光引擎', e_q='當客戶開始問 AI，您的品牌會被推薦嗎？',
   e_desc='掌握品牌在 ChatGPT、Gemini 等 AI 搜尋平台的能見度，了解競爭對手表現，找出網站優化方向。',
@@ -79,7 +82,10 @@ T = {
   h1='AI That Drives Business Forward.',
   sub='From custom software, websites and business system integration to AI solutions and digital growth, we build technology around your business needs.',
   b_proj='Discuss Your Project', b_svc='Explore Our Services',
-  hv_alt='Ship to Live AI Visibility Engine on desktop: how often AI names you, results by assistant and customers from AI; on the phone, an AI assistant completing a booking (sample company, sample data)', hv_note='Sample data shown',
+  hx_rec=dict(h='Does AI recommend you?', ask='A customer asks AI:', q='“Which restaurant nearby?”', wait='Checking', yes='Yes', no='Not yet',
+              sum='<b>2 of 3</b> AIs recommend you', next='We help you improve the rest'),
+  hx_chat=dict(h='AI replies for you', top='AI customer service', on='Online 24 hours', m1='Table for 4 on Saturday afternoon?', m2='Yes! Shall I hold 2:00 pm?', m3='Yes, thanks!', ok='Table booked', okd='Saturday 2:00 pm, 4 people'),
+  hx_sr='Demo animation. Left: checking whether ChatGPT, Gemini and Claude recommend your company; in this sample, 2 of 3 do. Right: a customer asks for a table on Saturday, and the AI replies and completes the booking.', hv_note='Demo animation, sample data',
   entries=[('Software & Systems', '#svc-software', I_CODE), ('Web & Digital Platforms', '#svc-web', I_WEB), ('Integration & Automation', '#svc-integration', I_LINK), ('AI Solutions & AI SEO', '#svc-ai', I_AI)],
   e_tag='In-house Flagship Product', e_h2='Ship to Live AI Visibility Engine', e_q='When customers ask AI, will they discover your brand?',
   e_desc="Understand your brand's visibility across AI search platforms, compare competitors and identify opportunities to improve your website.",
@@ -169,6 +175,21 @@ def ai_demo(t):
             f'<div class="aid-src">{t["d_src"]}</div></div></div></div>')
 
 
+def hero_demo(t):
+    """S01 pictures: is AI recommending you / AI answers your customer. Finished state in the HTML; motion.js replays [data-k] in order."""
+    r, c = t['hx_rec'], t['hx_chat']
+    pause, play, replay = t['d_btn']
+    rows = ''.join(f'<li><span class="hx-ai">{n}</span><span class="hx-st"><span class="hx-res {k}" data-k="{i}"><i>{m}</i>{r[k]}</span><span class="hx-wait">{r["wait"]}…</span></span></li>'
+                   for i, (n, k, m) in enumerate([('ChatGPT', 'yes', '✓'), ('Gemini', 'yes', '✓'), ('Claude', 'no', '✕')], 1))
+    return (f'<p class="sr-only">{t["hx_sr"]}</p><div class="hx-g" aria-hidden="true">'
+            f'<div class="hx-c"><p class="hx-h">{r["h"]}</p><p class="hx-q">{r["ask"]}<b>{r["q"]}</b></p><ul>{rows}</ul>'
+            f'<div class="hx-sum" data-k="4"><p>{r["sum"]}</p><p>{r["next"]}</p></div></div>'
+            f'<div class="hx-c hx-p"><p class="hx-h">{c["h"]}</p><div class="hx-chat"><p class="hx-top"><span>{c["top"]}</span><small>{c["on"]}</small></p>'
+            f'<p class="hx-m me">{c["m1"]}</p><p class="hx-m ai" data-k="5">{c["m2"]}</p><p class="hx-m me" data-k="6">{c["m3"]}</p>'
+            f'<p class="hx-ok" data-k="7"><b>✓ {c["ok"]}</b>{c["okd"]}</p></div></div></div>'
+            f'<figcaption><span class="demo-tag">{t["hv_note"]}</span><button class="hx-btn" type="button" hidden data-pause="{pause}" data-play="{play}" data-replay="{replay}">{pause}</button></figcaption>')
+
+
 def render(lang):
     t = {**NAV[lang], **T[lang]}
     zh = lang == 'zh'
@@ -194,10 +215,8 @@ def render(lang):
         <p class="sub">{t['sub']}</p>
         <div class="btns">{btn(*QUICK_CHECK) + line_link(lang, label='免費檢測 AI 推薦') if zh else ''}<a class="btn {'btn-ghost' if zh else 'btn-primary'}" href="{contact}">{t['b_proj']} {ARR}</a><a class="btn btn-ghost" href="#services" data-focus="services-h">{t['b_svc']}</a></div>
       </div>
-      <figure class="hv" style="margin:0">
-        <div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{ENGINE_BAR[lang]}</span></div>{img(W + f'/hero-eng-{lang}-desktop.webp', 1200, 750, t['hv_alt'], lazy=False, high=True, srcset=W + f'/hero-eng-{lang}-card.webp 640w, ' + W + f'/hero-eng-{lang}-desktop.webp 1200w', sizes='(max-width: 1023px) 88vw, 620px')}</div>
-        <div class="phone">{img(W + f'/hero-chat-{lang}-phone.webp', 480, 1069, '', lazy=False, sizes='(max-width: 767px) 27vw, 180px')}</div>
-        <figcaption class="demo-tag">{t['hv_note']}</figcaption>
+      <figure class="hx">
+        {hero_demo(t)}
       </figure>
     </div>
     <nav class="entries" aria-label="{t['n_svc']}">{entries}</nav>
@@ -333,9 +352,8 @@ def render(lang):
     s10 = project_form(lang, t['c_h2'], t['c_intro'], None, t['c_ph'], links=links,
                        note=f'<ol class="reply">{steps_html}</ol><p class="note-s">{t["c_note"].format(check=check)}</p>')
 
-    preload = f'<link rel="preload" as="image" href="{W}/hero-eng-{lang}-desktop.webp" imagesrcset="{W}/hero-eng-{lang}-card.webp 640w, {W}/hero-eng-{lang}-desktop.webp 1200w" imagesizes="(max-width: 1023px) 88vw, 620px" fetchpriority="high">\n'
     body = '\n'.join([s01, s02, s03, s04, s05, s06, s07, s08, s09, s10])
     return document(lang, path=path, other_path=other_path, title=t['title'], desc=t['desc'], css=css, body=body,
-                    js=read('home.js') + '\n' + read('motion.js') + '\n' + read('forms.js'), preload=preload,
+                    js=read('home.js') + '\n' + read('motion.js') + '\n' + read('forms.js'),
                     ld={'@context': 'https://schema.org', '@graph': [org_ld(lang)] + site_ld(lang, path, t['title'], t['desc'])})
     # No FAQPage here: the old home's FAQ is not shown on /new/ (it moves to /new/about/, which carries its own FAQPage).
