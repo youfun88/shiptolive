@@ -205,14 +205,14 @@ V_AI = '''<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height
 
 
 # ---------------------------------------------------------------- site-wide labels
-# The six services, same order everywhere (spec 3): (route key, home card id, name, en subtitle, card text, card points)
+# The six services, same order everywhere except the header menu, see MENU_ORDER (spec 3): (route key, home card id, name, en subtitle, card text, card points)
 SERVICES = {
  'zh': [
   ('software', 'svc-software', '客製化軟體開發', 'Custom Software Development', '依照企業實際需求，設計及開發管理系統、App 與商業應用軟體。', '企業管理系統・App・會員平台'),
   ('website', 'svc-web', '網站設計與數位平台', 'Web & Digital Platforms', '建立兼具品牌形象、使用體驗及商業效益的專業網站與數位平台。', '企業網站・多語系網站・會員平台'),
   ('crm', 'svc-crm', '企業系統與 CRM', 'Business Systems & CRM', '整合客戶、業務、內容及內部營運資料，提升企業管理效率。', 'CRM・CMS・營運管理後台'),
   ('system-integration', 'svc-integration', '系統整合與流程自動化', 'System Integration & Automation', '串接不同系統與資料來源，減少重複作業及人工處理流程。', 'API 串接・資料整合・工作流程'),
-  ('ai-solutions', 'svc-ai', 'AI 應用與智慧客服', 'AI Solutions & Intelligent Support', '將 AI 技術導入企業日常營運、客戶服務及資料處理。', 'LINE AI 客服・社群客服・AI 工作流程'),
+  ('ai-solutions', 'svc-ai', 'AI 智慧客服', 'AI Customer Support', '將 AI 技術導入企業日常營運、客戶服務及資料處理。', 'LINE AI 客服・社群客服・AI 工作流程'),
   ('seo-aeo-geo', 'svc-seo', 'AI SEO 與數位成長', 'AI SEO & Digital Growth', '提升品牌在搜尋引擎與 AI 搜尋平台中的能見度，創造更多商業機會。', 'SEO・GEO・AEO・品牌曝光'),
  ],
  'en': [
@@ -220,10 +220,14 @@ SERVICES = {
   ('website', 'svc-web', 'Web & Digital Platforms', '', 'Create websites and digital platforms that balance brand identity, usability and business goals.', 'Corporate Websites · Multilingual Sites · Member Platforms'),
   ('crm', 'svc-crm', 'Business Systems & CRM', '', 'Connect customer, sales, content and operational information to streamline business management.', 'CRM · CMS · Admin Portals'),
   ('system-integration', 'svc-integration', 'System Integration & Automation', '', 'Connect systems and data sources to reduce repetitive tasks and manual workflows.', 'APIs · Data Integration · Workflows'),
-  ('ai-solutions', 'svc-ai', 'AI Solutions & Intelligent Support', '', 'Bring AI into daily operations, customer support and data processing.', 'LINE AI Support · Social Messaging · AI Workflows'),
+  ('ai-solutions', 'svc-ai', 'AI Customer Support', '', 'Bring AI into daily operations, customer support and data processing.', 'LINE AI Support · Social Messaging · AI Workflows'),
   ('seo-aeo-geo', 'svc-seo', 'AI SEO & Digital Growth', '', 'Improve brand visibility in traditional and AI search to support digital growth.', 'SEO · GEO · AEO · Brand Visibility'),
  ],
 }
+
+
+# Header menu order only (Yufan 2026-12-30: AI SEO first, AI second, website third). Home cards, footer, about page and form keep the SERVICES order.
+MENU_ORDER = ('seo-aeo-geo', 'ai-solutions', 'website', 'software', 'crm', 'system-integration')
 
 
 def service(lang, key):
@@ -346,7 +350,7 @@ def header(lang, home_path, other_path):
     # the visible text, else it is added as sr-only text after the visible text
     lang_lab = (f' aria-label="{t["other_full"]}">{t["other_lab"]}' if t['other_full'].startswith(t['other_lab'])
                 else f'>{t["other_lab"]}<span class="sr-only"> ({t["other_full"]})</span>')
-    svc_links = ''.join(f'<a href="{href(lang, k)}">{n}<small>{en}</small></a>' if zh else f'<a href="{href(lang, k)}">{n}</a>' for k, _, n, en, _, _ in SERVICES[lang])
+    svc_links = ''.join(f'<a href="{href(lang, k)}">{n}<small>{en}</small></a>' if zh else f'<a href="{href(lang, k)}">{n}</a>' for k, _, n, en, _, _ in (service(lang, m) for m in MENU_ORDER))
     prod_menu = (f'<a class="m-feat" href="{engine}"><img src="{W}/eng2-card.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><span><b>{t["p_engine"]}</b><small>{t["p_engine_s"]}</small></span></a>'
                  f'<a href="{TALLY_URL}" target="_blank" rel="noopener">Tally<small>{t["p_tally_s"]}</small></a>'
                  f'<a href="{TADAPOP_URL}" target="_blank" rel="noopener">Tadapop<small>{t["p_tada_s"]}</small></a>'
@@ -383,7 +387,7 @@ def footer(lang, other_path):
     t, zh = NAV[lang], lang == 'zh'
     engine, products, cases, ins, about = (href(lang, k) for k in ('ai-visibility-engine', 'products', 'case-studies', 'ai-search', 'about'))
     contact, check = href(lang, 'contact'), href(lang, 'ai-visibility-engine', 'check')
-    ai_sub = ''.join(f'<a class="fsub" href="{href(lang, k)}">{n}</a>' for k, n in t['f_ai_pages'])  # live AI service pages, under AI 應用與智慧客服
+    ai_sub = ''.join(f'<a class="fsub" href="{href(lang, k)}">{n}</a>' for k, n in t['f_ai_pages'])  # live AI service pages, under AI 智慧客服
     seo_sub = ''.join(f'<a class="fsub" href="{href(lang, k)}">{n}</a>' for k, n in t['f_seo_pages'])
     fsvc = ''.join(f'<a href="{href(lang, k)}">{n}</a>' + (ai_sub if k == 'ai-solutions' else seo_sub if k == 'seo-aeo-geo' else '') for k, _, n, _, _, _ in SERVICES[lang])
     rush = f'<a href="{t["f_rush"][1]}" target="_blank" rel="noopener">{t["f_rush"][0]}</a>' if t['f_rush'] else ''  # en only, required by the DesignRush listing

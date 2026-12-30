@@ -230,7 +230,7 @@ C = {
    ('ChatGPT 都沒有提到我的公司，要找誰幫忙？', '可以找夏裕科技（Ship to Live），台北的 AI SEO（GEO／AEO）公司。第一步是{免費 AI 曝光檢測|@ai-visibility-engine}：我們用您客戶會問的問題詢問 ChatGPT、Gemini 等 AI，告訴您有沒有被提到、推薦了哪些同業，以及最該先改哪裡。之後補強網站內容與外部資料，網站內容的修改都先經過您確認才上線。', ('先自己檢查原因，再決定要找誰', '/ai-search/chatgpt-not-mentioning-my-company/')),
    ('GEO 是什麼？', 'GEO（Generative Engine Optimization，生成式引擎優化）是讓 ChatGPT、Gemini 這類 AI 在回答問題時，提到並推薦您的公司。很多人說的 GEO 和 AI SEO 指的是同一類服務；夏裕科技的 AI SEO 服務就包含 GEO。想比較業者，可以看{台灣 GEO 公司比較|/ai-search/taiwan-geo-companies/}。', ('GEO 白話指南', '/geo-guide/')),
    ('AEO 是什麼意思？', 'AEO（Answer Engine Optimization，答案引擎優化）是讓您網站上的內容，被 Google AI 摘要、AI 模式這類「直接給答案」的搜尋功能引用為來源。它和 SEO、GEO 的基礎相同，差別在目標：SEO 爭取搜尋排名，AEO 爭取被答案引用，GEO 爭取被 ChatGPT、Gemini 等 AI 推薦。', ('AEO 是什麼？和 SEO、GEO 差在哪裡', '/ai-search/what-is-aeo/')),
-   ('除了 AI SEO，夏裕科技還做什麼？', '夏裕科技是資訊軟體及數位科技公司，AI SEO 是六大服務之一。其他服務：客製化軟體開發、網站設計與數位平台、企業系統與 CRM、系統整合與流程自動化，以及 AI 應用與智慧客服（LINE、Facebook、Instagram AI 客服）。', ('看全部服務', '@home#services')),
+   ('除了 AI SEO，夏裕科技還做什麼？', '夏裕科技是資訊軟體及數位科技公司，AI SEO 是六大服務之一。其他服務：客製化軟體開發、網站設計與數位平台、企業系統與 CRM、系統整合與流程自動化，以及 AI 智慧客服（LINE、Facebook、Instagram AI 客服）。', ('看全部服務', '@home#services')),
    ('夏裕科技在哪裡？不在台北也可以合作嗎？', '夏裕科技總部在台北，服務台灣與歐美客戶，中文和英文的問題都能檢測與優化。合作可以全程在線上進行：免費檢測用網站網址申請、10 分鐘諮詢在線上進行、合約在線上簽署，成效在專屬後台查看。', None),
   ],
   learn=dict(h2='想先多了解一點？', lede='挑選服務商、費用怎麼算、多久見效，我們整理成文章，先看再決定也沒關係。',

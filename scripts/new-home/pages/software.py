@@ -25,7 +25,7 @@ C = {
    dict(icon='cal', h='預約與會員平台', p='開發線上預約、會員管理、客戶資料及服務管理系統。'),
    dict(icon='link', h='系統整合', p='串接現有軟體、資料庫及 API，讓不同系統之間可以交換資料。', link=('系統整合與流程自動化', '@system-integration')),
    dict(icon='tool', h='既有系統維護', p='協助維護、升級及改善現有系統，不需要每次都重新開發。'),
-   dict(icon='ai', h='AI 流程自動化', p='將 AI 技術導入文件處理、資料整理及日常工作流程。', link=('AI 應用與智慧客服', '@ai-solutions')),
+   dict(icon='ai', h='AI 流程自動化', p='將 AI 技術導入文件處理、資料整理及日常工作流程。', link=('AI 智慧客服', '@ai-solutions')),
   ],
   work_h2='軟體作品', work_lede='以下是我們自己開發、目前正在使用的系統與 App。',
   work=[
@@ -51,7 +51,7 @@ C = {
    ('測試、資料轉移與上線', 'Testing & Launch', '完整測試，把舊資料轉進新系統，確認無誤後正式上線。'),
    ('維護與擴充', 'Support & Growth', '依需求持續維護、升級，或在既有系統上加新功能。'),
   ],
-  note=('也能把 AI 接進您的流程：文件整理、客服回覆、資料比對。', ('了解 AI 應用與智慧客服', '@ai-solutions')),
+  note=('也能把 AI 接進您的流程：文件整理、客服回覆、資料比對。', ('了解 AI 智慧客服', '@ai-solutions')),
   guide=('第一次找人開發系統？先看每個步驟要做什麼、費用看哪些項目。', ('軟體開發流程與費用', '/software/development-process/')),
   faq=[
    ('現成軟體不好用，該找人客製化開發嗎？', '先看差距有多大。只差一兩個功能，或只是資料沒有互通，通常先做系統整合就好；如果每天的工作都要繞過軟體，或同樣的資料要重複輸入好幾次，才值得客製。我們會先盤點您現有的工具，能沿用的就不重做。'),
@@ -86,7 +86,7 @@ C = {
    dict(icon='cal', h='Booking and membership platforms', p='Online booking, membership, customer records and service management.'),
    dict(icon='link', h='System integration', p='Connect your existing software, databases and APIs so different systems can share data.', link=('System Integration & Automation', '@system-integration')),
    dict(icon='tool', h='Existing system maintenance', p='Maintain, upgrade and improve the systems you already have, without rebuilding every time.'),
-   dict(icon='ai', h='AI workflow automation', p='Bring AI into document handling, data cleanup and everyday workflows.', link=('AI Solutions & Intelligent Support', '@ai-solutions')),
+   dict(icon='ai', h='AI workflow automation', p='Bring AI into document handling, data cleanup and everyday workflows.', link=('AI Customer Support', '@ai-solutions')),
   ],
   work_h2='Software we built', work_lede='Systems and apps we built ourselves and use today.',
   work=[
@@ -112,7 +112,7 @@ C = {
    ('Testing, data migration and launch', '', 'Full testing, your existing data moved into the new system, then go-live.'),
    ('Maintenance and growth', '', 'Ongoing maintenance and upgrades, or new features on the system you have.'),
   ],
-  note=('We can also bring AI into your workflow: document handling, customer replies, data matching.', ('About AI Solutions & Intelligent Support', '@ai-solutions')),
+  note=('We can also bring AI into your workflow: document handling, customer replies, data matching.', ('About AI Customer Support', '@ai-solutions')),
   faq=[
    ('Our software does not fit. Should we go custom?', 'It depends on the gap. If one or two features are missing, or data does not flow between tools, integration is usually enough. Custom software is worth it when daily work has to go around the software or the same data is typed in several times. We review your current tools first and keep what works.'),
    ('Software company or freelance developer?', 'A freelancer suits a small, clearly defined job. A company suits systems that need planning, design, testing and long-term maintenance. Either way, agree before signing on who owns the source code and accounts, and who maintains the system after launch.'),
