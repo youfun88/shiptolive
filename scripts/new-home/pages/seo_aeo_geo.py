@@ -126,7 +126,7 @@ C = {
   title='AI SEO 服務（AEO／GEO）｜讓 ChatGPT 推薦您｜夏裕科技',
   desc='想讓 ChatGPT 推薦您的公司？夏裕科技是台北的 AI SEO（GEO／AEO）公司，適合中小企業：以自主研發的「夏裕 AI 曝光引擎」檢測 ChatGPT、Gemini 等 AI 是否提到您，再做優化、競爭同業分析與成效追蹤。每月 NT$3,900 起（未稅），先免費檢測。',
   crumbs=['服務與解決方案', 'AI SEO 與數位成長'], eyebrow='AI SEO（AEO／GEO）',
-  h1='AI SEO 與數位成長', en='AI SEO &amp; Digital Growth',
+  h1='AI SEO 服務', en='AI SEO Services',
   sub='當客戶問 AI，會提到 <span class="you-tag">您的公司</span> 嗎？',
   lede=['SEO 基本功、AI 曝光與成效追蹤一起做，讓更多有需求的客戶找到您。',
         '<strong>AI SEO（AEO／GEO）就是讓 ChatGPT、Gemini 和 Google AI 摘要在回答客戶問題時，提到並推薦您的公司。</strong>現在越來越多人直接問 AI 找廠商，AI 通常只列出少數幾家。',
@@ -135,7 +135,7 @@ C = {
   sx=dict(label='示意畫面：客戶問 AI 問題，AI 的回答提到您的公司並引用您的網站', top='AI 回答', tag='示意畫面', q='台北有哪些好吃的中餐餐廳？',
           you='您的公司', cite='✓ 被引用', rivals=['同業 A', '同業 B'], src='來源', srcs=['您的網站', '名錄', '平台文章'],
           cap='示意畫面：AI 的回答會變動，不代表保證結果。'),
-  items_h2='服務項目',
+  items_h2='AI SEO 服務項目',
   items=[dict(icon='rd', h='{夏裕 AI 曝光引擎|@ai-visibility-engine}', p='透過自行開發的系統，持續分析品牌在主要 AI 搜尋平台的曝光情況。'),
          dict(icon='search', h='AI 曝光檢測', p='查看 ChatGPT、Gemini 等 AI 平台是否提到您的公司，以及推薦哪些同業。'),
          dict(icon='ai', h='AEO／GEO 優化', p='改善網站內容與資訊架構，增加品牌被 AI 搜尋發現的機會。'),
@@ -182,7 +182,7 @@ C = {
           rows=[('Claude', '11', '11', '▲ 被提到多 3 次'), ('ChatGPT', '13', '13', '▲ 被提到多 4 次'), ('Gemini', '12', '12', '▲ 被提到多 3 次')],
           cap='示範畫面（數字與公司名稱皆為虛構）'),
   proof_b=[('免費 AI 曝光檢測', '@ai-visibility-engine#check', 'primary'), ('了解夏裕 AI 曝光引擎', '@ai-visibility-engine', 'ghost')],
-  start_h2='怎麼開始合作？', start_lede='先了解現況，再決定要不要做。檢測和諮詢都不收費，選定方案後才開始計費。',
+  start_h2='怎麼開始做 AI SEO？', start_lede='先了解現況，再決定要不要做。檢測和諮詢都不收費，選定方案後才開始計費。',
   start_g=['了解現況（免費）', '正式合作'],
   start=[('免費 AI 曝光檢測', '提供網站網址與主要服務城市，1–2 個工作天內收到報告：AI 有沒有提到您、推薦了哪些同業、最該先改善的地方。', ('申請免費 AI 曝光檢測', '@ai-visibility-engine#check')),
          ('線上諮詢', '一起看檢測結果，確認要優化的目標，以及適合的做法。', ('預約諮詢時間', CAL)),
@@ -247,7 +247,7 @@ C = {
   title='AI Search Optimization (GEO, AEO, SEO) | Ship to Live',
   desc='Ship to Live is an AI search optimization (GEO/AEO) agency in Taipei for small and mid-sized businesses. We check whether ChatGPT, Gemini and Google AI Overviews name your company, then improve your site.',
   crumbs=['Services & Solutions', 'AI SEO & Digital Growth'], eyebrow='AI SEO (AEO/GEO)',
-  h1='AI SEO &amp; Digital Growth', en='',
+  h1='AI Search Optimization Services', en='',
   sub='When customers ask AI, does it name <span class="you-tag">your company</span>?',
   lede=['SEO basics, AI visibility and tracking, done together so more of the right customers find you.',
         '<strong>AI search optimization (AEO/GEO) gets ChatGPT, Gemini and Google AI Overviews to mention and recommend your company when customers ask.</strong> More people now ask AI who to hire, and AI usually names only a few businesses.',
@@ -256,7 +256,7 @@ C = {
   sx=dict(label='Example: a customer asks an AI assistant, and the answer names your company and cites your website', top='AI answer', tag='Example', q='What are the best Chinese restaurants in Taipei?',
           you='Your company', cite='✓ Cited', rivals=['Rival A', 'Rival B'], src='Sources', srcs=['Your website', 'Directories', 'Articles'],
           cap='Example only. AI answers change and nothing here is a guaranteed result.'),
-  items_h2='Services',
+  items_h2='What our AI search optimization includes',
   items=[dict(icon='rd', h='{Ship to Live AI Visibility Engine|@ai-visibility-engine}', p='Our own system keeps analyzing how your brand shows up on the major AI search platforms.'),
          dict(icon='search', h='AI visibility checks', p='See whether ChatGPT, Gemini and other AI platforms mention your company, and which competitors they recommend.'),
          dict(icon='ai', h='AEO/GEO optimization', p='Improve your content and site structure so AI search is more likely to find your brand.'),
@@ -314,7 +314,7 @@ C = {
   price=None,
   guar=('Delivery guarantee (every plan)', 'If a monthly check report, article or fix is not delivered that month because of us, you don’t pay for that month.'),
   guar_note='No one can guarantee that AI will recommend you. What we guarantee is that the agreed work is done on time, measured and improved every month, with the changes recorded in your dashboard.',
-  faq_h2='Questions',
+  faq_h2='AI search optimization FAQ',
   faq_lede='Common questions about working together, cost and results. For the basics, start with our {plain-language GEO guide|/geo-guide/} or {what AI SEO means|/ai-search/what-is-ai-seo/}.',
   faq=[
    ('What is the difference between SEO, AEO and GEO?', 'SEO improves your ranking in Google Search. AEO (answer engine optimization) gets your content cited in answers such as Google AI Overviews. GEO (generative engine optimization) raises the chance that ChatGPT, Gemini and other AI tools recommend you. They work best together.', None),
@@ -475,7 +475,7 @@ def render(lang):
         sections.append(section('pricing', p['h2'], price, lede=p['lede'], muted=bool(c['video'])))
     main_faq, ents = _promo_faq(*faq_items([(q, rich(a), (mm[0], lk(mm[1])) if mm else None) for q, a, mm in c['faq']]))
     faq_ents = ents + faq_ents
-    sections.append(section('faq', c.get('faq_h2') or '常見問題', main_faq, lede=rich(c['faq_lede']), muted=not c['video']))
+    sections.append(section('faq', c.get('faq_h2') or 'AI SEO 常見問題', main_faq, lede=rich(c['faq_lede']), muted=not c['video']))
     if c['learn']:
         L = c['learn']
         arts = ''.join(f'<li><a href="{lk(h)}"><b>{b}</b><span>{s}</span></a></li>' for h, b, s in L['arts'])

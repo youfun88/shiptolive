@@ -28,8 +28,8 @@ SUB_JS = '/assets/v2/x-line-sub.js'
 _SUB_V = hashlib.md5((HERE.parent.parent / SUB_JS.lstrip('/')).read_bytes()).hexdigest()[:8]
 
 # Preview-only labels (not page copy): breadcrumb parents and the en subtitle under the zh H1 (= the en live H1).
-L = {'zh': dict(h1_en='LINE Official Account + 24/7 AI Customer Service', faq='常見問題'),
-     'en': dict(h1_en='', faq='FAQ')}
+L = {'zh': dict(h1_en='LINE AI Customer Service', faq='LINE AI 客服常見問題'),
+     'en': dict(h1_en='', faq='LINE AI chatbot FAQ')}
 
 
 # ---------------------------------------------------------------- reading the live body
@@ -303,6 +303,9 @@ def render(lang):
     hero = body.split('</section>', 1)[0]
     h1t = strip_tags(_one(r'<h1[^>]*>(.*?)</h1>', hero, 'hero H1'))
     a, sep, b = h1t.partition('＋' if zh else ' + ')
+    if zh and '：' in h1t:  # keep 「LINE AI 客服：」 and the rest as unbroken lines
+        a, sep, b = h1t.partition('：')
+        a, sep = a + sep, '\u200b'
     h1 = f'<span class="nb">{a}</span>{"" if zh else " "}<span class="nb">{sep.strip()}{"" if zh else " "}{b}</span>' if sep else h1t
     sub = _one(r'<p class="sub2">(.*?)</p>', hero, 'hero sub-line')
     lede = _one(r'<p class="lede">(.*?)</p>', hero, 'hero lede')
