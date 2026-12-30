@@ -3,7 +3,7 @@
 
 ALL copy is read at build time from the live page body, scripts/v2/bodies/{zh,en}/line-ai.html, so the preview never
 drifts from the live page: prices, setup fees, 未稅, the limited-time NT$699 offer, its countdown and the subscribe buttons.
-Nothing here is retyped. If a pattern stops matching (the live body changed shape), the build stops with the section name.
+Nothing here is retyped, except the #dashboard section (DB below), which exists only here. If a pattern stops matching (the live body changed shape), the build stops with the section name.
 
 - Hero, video (zh only: the en live page has none), problem, demo, process, prepare, safety, vs-LINE: text pulled out of
   the live sections and laid out with the new components.
@@ -30,6 +30,42 @@ _SUB_V = hashlib.md5((HERE.parent.parent / SUB_JS.lstrip('/')).read_bytes()).hex
 # Preview-only labels (not page copy): breadcrumb parents and the en subtitle under the zh H1 (= the en live H1).
 L = {'zh': dict(h1_en='LINE AI Customer Service', faq='LINE AI 客服常見問題'),
      'en': dict(h1_en='', faq='LINE AI chatbot FAQ')}
+
+
+# The admin page a LINE AI client signs in to, redrawn large with invented numbers and questions (the real page shows customers).
+# 9 seconds is close to our own real average. Always carries the demo tag.
+DB = {
+ 'zh': dict(h2='AI 幫您回了什麼，打開後台就看得到。', lede='不用猜 AI 有沒有用。每個月的成效和沒答好的問題，都在同一頁。',
+            pts=[('本月成效', 'AI 回了幾則、多少在下班時間、平均幾秒回覆、幾次轉給真人。'),
+                 ('客人的對話', '客人問了什麼、AI 怎麼回，都可以點開來看。'),
+                 ('AI 答不好的問題', '自動列成清單。補上標準答案，下次有人問，AI 就照著回。')],
+            label='LINE AI 客服後台示意：本月成效、每天的 AI 回覆，以及 AI 答不好、可以補進問答的問題', title='本月成效', tag='示意資料',
+            stats=[('320', '則', 'AI 回覆'), ('60', '%', '在下班時間'), ('9', '秒', '平均回覆'), ('18', '次', '轉真人')], bars='每天的 AI 回覆',
+            gaps='AI 答不好的問題', qs=[('可以帶寵物嗎？', '問答沒有'), ('10 個人可以包場嗎？', '轉真人')], added='已補進問答', btn=('暫停', '繼續', '重播')),
+ 'en': dict(h2='See What the AI Answered, Any Time', lede='No guessing whether the AI helps. The month in numbers and the questions it missed are on one page.',
+            pts=[('This month', 'How many replies the AI sent, how many after hours, the average reply time, and how often a person took over.'),
+                 ('Customer chats', 'Open any chat to see what the customer asked and what the AI said.'),
+                 ('Questions the AI missed', 'Listed for you. Add the right answer once, and the AI uses it next time.')],
+            label='Sample LINE AI dashboard: the month in numbers, AI replies per day, and questions the AI missed that can be added to the Q&amp;A', title='This month', tag='Sample data',
+            stats=[('320', '', 'AI replies'), ('60', '%', 'after hours'), ('9', 's', 'average reply'), ('18', '', 'to a person')], bars='AI replies per day',
+            gaps='Questions the AI missed', qs=[('Are pets allowed?', 'Not in Q&amp;A'), ('Private room for 10?', 'To a person')], added='Added to Q&amp;A', btn=('Pause', 'Resume', 'Replay')),
+}
+DB_BARS = (38, 52, 46, 60, 88, 100, 72, 44, 50, 58, 64, 92, 96, 70)
+
+
+def dashboard(lang):
+    d = DB[lang]
+    pause, play, replay = d['btn']
+    stats = ''.join(f'<li><b>{n}<small>{u}</small></b><span>{lab}</span></li>' for n, u, lab in d['stats'])
+    bars = ''.join(f'<i style="height:{h}%"></i>' for h in DB_BARS)
+    (q1, w1), (q2, w2) = d['qs']
+    panel = (f'<div class="db" role="group" aria-label="{d["label"]}"><div aria-hidden="true"><div class="db-h"><b>{d["title"]}</b><span class="demo-tag">{d["tag"]}</span></div>'
+             f'<ul class="db-s" data-k="1">{stats}</ul><div class="db-c" data-k="2"><b>{d["bars"]}</b><div>{bars}</div></div>'
+             f'<div class="db-q" data-k="3"><b>{d["gaps"]}</b><p><span>{q1}</span><em><i class="af" data-k="4">{d["added"]}</i><i class="bf">{w1}</i></em></p>'
+             f'<p><span>{q2}</span><em><i class="bf">{w2}</i></em></p></div></div>'
+             f'<button class="db-btn" type="button" hidden data-pause="{pause}" data-play="{play}" data-replay="{replay}">{pause}</button></div>')
+    pts = ''.join(f'<li><b>{b}</b><p>{p}</p></li>' for b, p in d['pts'])
+    return section('dashboard', d['h2'], split(f'<ul class="pb">{pts}</ul>', panel), lede=d['lede'], muted=True)
 
 
 # ---------------------------------------------------------------- reading the live body
@@ -147,6 +183,35 @@ CSS = AI_CSS + AS.LC_CSS + """
 .em-log b{display:block;font-size:12px;color:var(--color-muted-text);margin-bottom:2px}
 .em-btn{justify-self:start;background:#05893B;color:#fff;font-weight:650;font-size:14px;border-radius:var(--r-pill);padding:8px 16px}
 .em figcaption{margin-top:14px;background:rgba(255,255,255,.08);color:var(--on-dark-muted);border-color:var(--on-dark-border)}
+/* dashboard */
+.db{position:relative;padding:clamp(18px,2.4vw,28px) clamp(16px,2.4vw,28px) 52px;border-radius:20px;background:#fff;border:1px solid var(--color-border);box-shadow:var(--shadow-hover)}
+.db-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.db-h b{font-size:clamp(20px,1.8vw,24px);font-weight:750}
+.db-s{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--color-border);border-radius:14px}
+.db-s li{padding:16px 8px;text-align:center}
+.db-s li + li{border-left:1px solid var(--color-border)}
+.db-s b{display:block;font-size:clamp(28px,2.8vw,38px);font-weight:750;line-height:1.1;font-variant-numeric:tabular-nums}
+.db-s small{font-size:16px;margin-left:2px}
+.db-s span{display:block;margin-top:6px;font-size:15px;color:var(--color-muted-text)}
+.db-c,.db-q{margin-top:22px}
+.db-c > b,.db-q > b{display:block;font-size:17px;font-weight:700;margin-bottom:10px}
+.db-c > div{display:flex;align-items:flex-end;gap:6px;height:88px;border-bottom:1px solid var(--color-border)}
+.db-c i{flex:1;border-radius:4px 4px 0 0;background:#EFB79C;transform-origin:bottom}
+.db-q p{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--color-border);font-size:17px;font-weight:600}
+.db-q em{display:grid;justify-items:end;flex:none}
+.db-q em i{grid-area:1/1;font-style:normal;font-size:14px;font-weight:700;padding:4px 12px;border-radius:var(--r-pill);white-space:nowrap}
+.db-q .bf{background:#FFE7DB;color:#A3441A}
+.db-q .af{background:#E3F3E8;color:#1F6B3E}
+.db-q .af + .bf{opacity:0;transition:opacity .35s var(--ease)}
+.db.live .af:not(.on) + .bf{opacity:1}
+.db.live [data-k]{opacity:0;transform:translateY(8px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.db.live [data-k].on{opacity:1;transform:none}
+@media (prefers-reduced-motion:no-preference){.db.live .db-c.on i{animation:db-y .7s var(--ease) backwards}}
+@keyframes db-y{from{transform:scaleY(0)}}
+.db-btn{position:absolute;left:clamp(6px,1.8vw,18px);bottom:4px;min-width:44px;min-height:44px;padding:0 10px;border:0;background:none;color:var(--color-muted-text);font:600 14px/1 var(--font);cursor:pointer}
+.db-btn:hover{color:var(--color-text);text-decoration:underline;text-underline-offset:4px}
+.db-btn[hidden]{display:none}
+@media (max-width:560px){.db-s{grid-template-columns:1fr 1fr}.db-s li:nth-child(3){border-left:0}.db-s li:nth-child(n+3){border-top:1px solid var(--color-border)}}
 /* process */
 .kb{margin-top:clamp(28px,3.5vw,40px);display:grid;gap:4px;padding:18px 22px;border-radius:14px;background:#FFF8F4;border:1px solid #F3C9B3}
 .kb b{font-size:17px}
@@ -353,6 +418,9 @@ def render(lang):
   </div>
 </section>''')
 
+    # the client's admin page (sample data)
+    sections.append(dashboard(lang))
+
     # 5. process
     s = _sec(body, 'process')
     st = [(bb, '', pp) for bb, pp in _all(r'<li><span class="ic"[^>]*>.*?</span><b>(.*?)</b><p>(.*?)</p></li>', s, 'process steps')]
@@ -462,4 +530,5 @@ def render(lang):
                       h1=h1, en=l['h1_en'], sub=sub, lede=lede,
                       buttons=[line_btn(line_lab), (price_lab, '#pricing', 'ghost')],
                       hero_extra=hero_extra, visual=hero_vis, caption=hero_cap, sections=sections, ld=ld, css=CSS,
-                      preload=f'<script src="{SUB_JS}?v={_SUB_V}" defer></script>\n')
+                      preload=f'<script src="{SUB_JS}?v={_SUB_V}" defer></script>\n',
+                      foot_js='<script>' + read('motion.js') + '</script>\n')

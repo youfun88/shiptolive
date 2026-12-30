@@ -32,8 +32,16 @@ T = {
           miss='<b>Claude</b> 還沒提到您', h2='先改這 3 件事', fix=['補上服務價格', '新增客人常問的問題', '更新 Google 商家資料']),
   d_sr='報告示範：問 AI 10 個客人會問的問題，同業 A 被推薦 8 次，同業 B 6 次，您的公司 3 次，Claude 還沒提到您。建議先改三件事：補上服務價格、新增客人常問的問題、更新 Google 商家資料。',
   d_note='示範報告，畫面為示意資料。沒有人能保證 AI 一定推薦。',
-  s_h2='專為企業打造的科技解決方案', s_lede='從數位平台到企業營運系統，以技術支援每一階段的商業發展。', s_cta='了解服務',
-  v_alts=['Tadapop App 營運後台：用戶、挑戰、回報與閃退狀況', '台灣智匯願景協會 TIVA 網站首頁，由夏裕科技設計建置', None, None, None, 'AI 曝光引擎的聲量占比趨勢圖，範例公司與匿名同業比較（示意資料）'],
+  s_h2='<span class="nb">企業常遇到的六個問題，</span><span class="nb">我們這樣解決。</span>', s_lede='看看哪一題最像您現在的狀況。', s_cta='了解服務',
+  s_qa=dict([  # home cards only: the customer's problem, what we do about it (about page and nav keep SERVICES)
+   ('software', ('現成軟體不合用，流程只好遷就軟體？', '依您的流程開發管理系統和 App，讓軟體配合您的工作。')),
+   ('website', ('客人看完網站，還是不知道您做什麼？', '把服務和聯絡方式說清楚，用手機也好讀，看完就能詢問或預約。')),
+   ('crm', ('客戶資料散在 Excel、LINE 和 Email？', '整理到同一個後台，要找客戶和紀錄，打開就看得到。')),
+   ('system-integration', ('同一筆資料，要在三個系統各打一次？', '把您現有的工具接起來，資料自動同步，不用複製貼上。')),
+   ('ai-solutions', ('晚上和假日的客人訊息，來不及回？', 'AI 先回答常見問題；要報價或找真人時，通知您親自處理。')),
+   ('seo-aeo-geo', ('客人問 ChatGPT，答案裡沒有您的公司？', '先查 AI 和 Google 上怎麼介紹您，再改網站內容，增加被找到的機會。')),
+  ]),
+  v_alts=[None, '台灣智匯願景協會 TIVA 網站首頁，由夏裕科技設計建置', None, None, None, 'AI 曝光引擎的聲量占比趨勢圖，範例公司與匿名同業比較（示意資料）'],
   p_h2='我們不只開發軟體，也打造自己的產品。', p_lede='從產品構想、系統架構、介面設計到正式上線，我們將技術轉化為實際運作的數位產品。',
   p_flag='旗艦產品', p_cta='探索產品', p_all_cta='查看所有產品',
   prods=[
@@ -96,8 +104,16 @@ T = {
           miss='<b>Claude</b> hasn’t mentioned you yet', h2='Fix these 3 things first', fix=['Add your service prices', 'Answer common customer questions', 'Update your Google Business Profile']),
   d_sr='Sample report: across 10 questions customers ask AI, Competitor A is recommended 8 times, Competitor B 6 times and your company 3 times, and Claude has not mentioned you yet. Fix three things first: add your service prices, answer common customer questions, and update your Google Business Profile.',
   d_note='Sample report with sample data. No one can guarantee that AI will recommend a business.',
-  s_h2='Technology Solutions Built for Your Business.', s_lede='From digital platforms to business operations systems, technology that supports every stage of growth.', s_cta='Explore Service',
-  v_alts=['Tadapop Mission Control: the live operations dashboard for the app', 'Azure Waves Realty website, designed and built by Ship to Live', None, None, None, 'AI Visibility Engine share-of-voice trend for a sample company against anonymized competitors (sample data)'],
+  s_h2='Six Common Business Problems, and How We Solve Them.', s_lede='See which one sounds most like yours.', s_cta='Explore Service',
+  s_qa=dict([
+   ('software', ("Off-the-shelf software doesn't fit, so your team works around it?", 'We build management systems and apps around the way you already work.')),
+   ('website', ("Visitors leave your website still unsure what you do?", 'We make your services and contact details clear and easy to read on a phone, so visitors can inquire or book right away.')),
+   ('crm', ('Customer details scattered across Excel, LINE and email?', 'We bring them into one admin, so any customer and their history is easy to find.')),
+   ('system-integration', ('Typing the same data into three different systems?', 'We connect the tools you already have, so data syncs without copy and paste.')),
+   ('ai-solutions', ("Can't keep up with messages at night and on weekends?", 'AI answers common questions first, and notifies you when someone wants a quote or a person.')),
+   ('seo-aeo-geo', ("Customers ask ChatGPT, and your company isn't in the answer?", 'We check how AI and Google describe you, then improve your website content to raise your chances of being found.')),
+  ]),
+  v_alts=[None, 'Azure Waves Realty website, designed and built by Ship to Live', None, None, None, 'AI Visibility Engine share-of-voice trend for a sample company against anonymized competitors (sample data)'],
   p_h2="We don't just build software. We build our own products.", p_lede='From concept and architecture to interface design and launch, we turn technology into working digital products.',
   p_flag='Flagship', p_cta='Explore Product', p_all_cta='View All Products',
   prods=[
@@ -140,7 +156,70 @@ T = {
  ),
 }
 
-SVC_VIS = [('tadapop-admin', 640, 400), ('azw', 640, 400), V_CRM, V_INT, V_AI, ('eng-trend-sm', 630, 240)]
+def v_soft(label, active, stay, audit, errs, btn):
+    """Software card: four admin screens in turn (daily users, do new users stay, change record, error alerts), redrawn in large type from the
+    Tadapop admin at Yufan's request. Every number is invented (the real pages show users), so it always carries the demo tag.
+    motion.js play() covers screen 1 with the [data-k] ones; without JS screen 1 stays."""
+    def scr(k, title, note, inner):
+        on = f' data-k="{k}"' if k else ''
+        return (f'<svg viewBox="0 0 320 180" aria-hidden="true"{on} font-size="14" font-family="inherit"><rect width="320" height="180" fill="#131C26"/>'
+                f'<text x="24" y="32" font-size="18" font-weight="700" fill="#fff">{title}</text><text x="296" y="32" text-anchor="end" font-weight="700" fill="#FF9A6B">{note}</text>{inner}</svg>')
+
+    def bars(hs, c, c2):
+        return ''.join(f'<rect class="gy" x="{24 + i * 23}" y="{138 - h}" width="17" height="{h}" rx="3" fill="{c2 if i > 8 else c}"/>' for i, h in enumerate(hs)) + '<path d="M24 138.5h272" stroke="#2A3644"/>'
+    keep = ''.join(f'<text x="24" y="{y + 15}" font-weight="600" fill="#fff">{a}</text><rect x="92" y="{y}" width="150" height="20" rx="6" fill="#2A3644"/>'
+                   f'<rect class="gx" x="92" y="{y}" width="{n * 1.5:g}" height="20" rx="6" fill="{c}"/><text x="296" y="{y + 16}" text-anchor="end" font-size="17" font-weight="700" fill="#fff">{n}%</text>'
+                   for y, (a, n), c in zip((52, 84, 116), stay[1], ('#4FD08A', '#5B9BFF', '#FF9A6B')))
+
+    def rows(items):
+        return ''.join(f'<rect x="24" y="{y}" width="272" height="27" rx="7" fill="#1E2935"/><text x="34" y="{y + 19}" font-weight="600" fill="#fff">{a}</text>'
+                       f'<rect x="220" y="{y + 3.5}" width="68" height="20" rx="10" fill="{bg}"/><text x="254" y="{y + 18}" text-anchor="middle" font-size="12.5" font-weight="700" fill="{fg}">{b}</text>'
+                       for y, (a, b, bg, fg) in zip((48, 80, 112), items))
+    pause, play, replay = btn
+    return (f'<div class="sw" role="group" aria-label="{label}">{scr(0, *active, bars([52, 44, 58, 50, 64, 70, 48, 60, 56, 72, 66, 82], "#35A56A", "#4FD08A"))}'
+            f'{scr(1, stay[0], "", keep)}{scr(2, *audit[:2], rows(audit[2]))}{scr(3, *errs[:2], rows(errs[2]))}'
+            f'<button class="sw-btn" type="button" hidden data-pause="{pause}" data-play="{play}" data-replay="{replay}">{pause}</button></div>')
+
+
+_G, _O, _N = ('#1F4A33', '#8FE3B2'), ('#5A2E1B', '#FFB08A'), ('#2A3644', '#C9D2DB')
+V_SOFT = {
+ 'zh': v_soft('管理後台示意，四個畫面：每天多少人在用、新客人有沒有留下來、操作紀錄、錯誤通知', ('每天多少人在用', '今天 68 人'),
+              ('新客人有沒有留下來？', [('第 1 週', 80), ('第 2 週', 65), ('第 4 週', 50)]),
+              ('操作紀錄', '誰改了什麼，都查得到', [('老闆 修改商品價格', '10:24', *_N), ('客服 更新客戶電話', '11:05', *_N), ('店長 取消一筆訂單', '14:30', *_N)]),
+              ('錯誤通知', '系統一出錯，馬上知道', [('付款頁面打不開', '已通知', *_O), ('圖片上傳失敗', '已修好', *_G), ('App 閃退', '已修好', *_G)]), T['zh']['d_btn']),
+ 'en': v_soft('Sample admin with four screens: daily users, whether new users stay, the change record, and error alerts', ('Users per day', '68 today'),
+              ('Do new users stay?', [('Week 1', 80), ('Week 2', 65), ('Week 4', 50)]),
+              ('Change record', 'Who changed what', [('Owner edited a price', '10:24', *_N), ('Support added a note', '11:05', *_N), ('Manager canceled order', '14:30', *_N)]),
+              ('Error alerts', 'Know right away', [("Payment page won't open", 'Alerted', *_O), ('Image upload failed', 'Fixed', *_G), ('App crash', 'Fixed', *_G)]), T['en']['d_btn']),
+}
+def v_chats(label, title, note, items, month, btn):
+    """AI support card: the admin's conversation list (LINE, Facebook, Instagram), rows arriving one by one, then the month's results. Redrawn at Yufan's request
+    with invented messages and numbers (the real page shows customers); 9 seconds is close to our own real average; always carries the demo tag. Complete without JS."""
+    out = ''
+    for k, (y, col, (q, state, bg, fg)) in enumerate(zip((48, 80, 112), ('#06C755', '#0866FF', '#C13584'), items), 1):
+        out += (f'<g data-k="{k}"><rect x="24" y="{y}" width="272" height="27" rx="7" fill="#fff" stroke="#E1E6EB"/><circle cx="40" cy="{y + 13.5}" r="7" fill="{col}"/>'
+                f'<text x="54" y="{y + 19}" font-weight="600" fill="#192630">{q}</text><rect x="212" y="{y + 3.5}" width="78" height="20" rx="10" fill="{bg}"/>'
+                f'<text x="251" y="{y + 18}" text-anchor="middle" font-size="12.5" font-weight="700" fill="{fg}">{state}</text></g>')
+    big = ''.join(f'<rect x="{x}" y="48" width="86" height="91" rx="9" fill="#fff" stroke="#E1E6EB"/><text x="{x + 43}" y="92" text-anchor="middle" font-size="27" font-weight="750" fill="{c}">{n}<tspan font-size="13" dx="2">{unit}</tspan></text>'
+                  f'<text x="{x + 43}" y="120" text-anchor="middle" font-size="12.5" font-weight="600" fill="#536273">{lab}</text>'
+                  for x, c, (n, unit, lab) in zip((24, 117, 210), ('#1F6B3E', '#A3441A', '#0A56C2'), month[1]))
+    pause, play, replay = btn
+    return (f'<div class="sw lt" role="group" aria-label="{label}"><svg viewBox="0 0 320 180" aria-hidden="true" font-size="14" font-family="inherit"><rect width="320" height="180" fill="#F4F6F8"/>'
+            f'<text x="24" y="32" font-size="18" font-weight="700" fill="#192630">{title}</text><text x="296" y="32" text-anchor="end" font-weight="700" fill="#A3441A">{note}</text>{out}</svg>'
+            f'<svg viewBox="0 0 320 180" aria-hidden="true" data-k="4" font-family="inherit"><rect width="320" height="180" fill="#F4F6F8"/><text x="24" y="32" font-size="18" font-weight="700" fill="#192630">{month[0]}</text>{big}</svg>'
+            f'<button class="sw-btn" type="button" hidden data-pause="{pause}" data-play="{play}" data-replay="{replay}">{pause}</button></div>')
+
+
+_A, _H = ('#E3F3E8', '#1F6B3E'), ('#FFE7DB', '#A3441A')
+V_CHAT = {
+ 'zh': v_chats('AI 客服後台示意：LINE、Facebook、Instagram 的客人訊息，AI 回答常見問題，要報價時轉給真人；接著是本月成效', '客人訊息', 'AI 先回，需要再找您',
+               [('週六還有位子嗎？', 'AI 已回答', *_A), ('你們營業到幾點？', 'AI 已回答', *_A), ('可以幫我報價嗎？', '已轉真人', *_H)],
+               ('AI 客服本月成效', [('320', '則', 'AI 回覆'), ('60', '%', '在下班時間'), ('9', '秒', '平均回覆')]), T['zh']['d_btn']),
+ 'en': v_chats('Sample AI support inbox: messages from LINE, Facebook and Instagram; AI answers common questions and hands quotes to a person; then the month in numbers', 'Messages', 'AI replies first',
+               [('Any table Saturday?', 'AI replied', *_A), ('When do you close?', 'AI replied', *_A), ('Can I get a quote?', 'To a person', *_H)],
+               ('This month', [('320', '', 'AI replies'), ('60', '%', 'after hours'), ('9', 's', 'avg. reply')]), T['en']['d_btn']),
+}
+SVC_VIS = [V_SOFT, ('azw', 640, 400), V_CRM, V_INT, V_CHAT, ('eng-trend-sm', 630, 240)]
 SVC_WEB = {'zh': ('tiva', 960, 600)}  # website card shot per language; en keeps the English site in SVC_VIS
 LOGOS = [('jeanify', 299, 132, 54, 'Jeanify (Jean Riley, San Diego Realtor)'), ('talentsmart', 1112, 132, 26, 'TalentSmartEQ'),
          ('tiva', 576, 132, 46, '台灣智匯願景協會 TIVA'), ('realgifts', 651, 107, 30, 'RealGifts'), ('leadx', 509, 108, 24, 'LEADx'),
@@ -178,8 +257,23 @@ def report_demo(t):
             f'<div class="rp-fix"><p class="rp-h">{r["h2"]}</p><ol>{fix}</ol></div></div></div>')
 
 
-# S05 cards: problem / what we did / now
+# S03 cards: the customer's question; S05 cards: problem / what we did / now
 WORK_CSS = '''
+.sw{position:relative;height:100%}
+.sw svg[data-k]{position:absolute;inset:0;opacity:0;transition:opacity .45s var(--ease)}
+.sw svg.on{opacity:1}
+.sw.live g[data-k]{opacity:0;transform:translateY(8px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.sw.live g.on{opacity:1;transform:none}
+.sw.lt .sw-btn{color:var(--color-muted-text)}.sw.lt .sw-btn:hover{color:var(--color-text)}
+.sw .gy,.sw .gx{transform-box:fill-box;transform-origin:left bottom}
+@media (prefers-reduced-motion:no-preference){.sw.live svg:first-child .gy,.sw svg.on .gy{animation:sw-y .7s var(--ease) backwards}.sw svg.on .gx{animation:sw-x .9s var(--ease) backwards}}
+@keyframes sw-y{from{transform:scaleY(0)}}
+@keyframes sw-x{from{transform:scaleX(0)}}
+.sw-btn{position:absolute;left:4px;bottom:0;min-width:44px;min-height:44px;padding:0 10px;border:0;background:none;color:#C9D2DB;font:600 13px/1 var(--font);cursor:pointer}
+.sw-btn:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.sw-btn[hidden]{display:none}
+.svc .q{font-size:17px;font-weight:700;line-height:1.5;margin-top:14px;color:var(--color-text)}
+.svc .q+.d{margin-top:6px}
 .case dl{margin:12px 0 0;display:grid;gap:10px}
 .case dl div{display:grid;grid-template-columns:auto 1fr;gap:12px;font-size:16px;line-height:1.65}
 .case dt{font-weight:700;color:var(--color-text);white-space:nowrap}
@@ -262,17 +356,20 @@ def render(lang):
     # S03
     cards = []
     for (key, sid, name, en, d, pts), vis, alt in zip(SERVICES[lang], SVC_VIS, t['v_alts']):
+        q, d = t['s_qa'][key]
         hr = href(lang, key)
         if isinstance(vis, tuple):
             f, w, h = SVC_WEB.get(lang, vis) if key == 'website' else vis
             tag = f'<span class="demo-tag">{t["demo"]}</span>' if f.startswith('eng') else ''
             v = img(f'{W}/{f}' + ('-card.webp' if not f.endswith('-sm') else '.webp'), w, h, alt, sizes='(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 400px') + tag
+        elif isinstance(vis, dict):
+            v = vis[lang] + f'<span class="demo-tag">{t["demo"]}</span>'
         else:
             v = vis
         en_line = f'<p class="en" lang="en">{en}</p>' if en else ''
-        cards.append(f'<li class="rv" id="{sid}"><article class="svc"><div class="vis">{v}</div><div class="body"><h3>{name}</h3>{en_line}<p class="d">{d}</p><p class="pts">{pts}</p>'
+        cards.append(f'<li class="rv" id="{sid}"><article class="svc"><div class="vis">{v}</div><div class="body"><h3>{name}</h3>{en_line}<p class="q">{q}</p><p class="d">{d}</p><p class="pts">{pts}</p>'
                      f'<a class="tlink" href="{hr}" aria-label="{t["s_cta"]}：{name}">{t["s_cta"]} {ARR}</a></div></article></li>' if zh else
-                     f'<li class="rv" id="{sid}"><article class="svc"><div class="vis">{v}</div><div class="body"><h3>{name}</h3><p class="d">{d}</p><p class="pts">{pts}</p>'
+                     f'<li class="rv" id="{sid}"><article class="svc"><div class="vis">{v}</div><div class="body"><h3>{name}</h3><p class="q">{q}</p><p class="d">{d}</p><p class="pts">{pts}</p>'
                      f'<a class="tlink" href="{hr}" aria-label="{t["s_cta"]}: {name}">{t["s_cta"]} {ARR}</a></div></article></li>')
     s03 = f'''<section class="sec" id="services" aria-labelledby="services-h">
   <div class="wrap">
