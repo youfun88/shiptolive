@@ -124,8 +124,8 @@ def render(lang):
         return shot(k, alt, sizes=sz)
     apps = case_grid([case_card(cat, n, d, app_vis(k, alt), hr, c['go_app'], t['demo'] if demo else '') for cat, n, d, hr, k, alt, demo in c['apps']], cols=2)
 
-    logos = ''.join(f'<li><img src="{IMG}/clients/{k}.webp" width="{w}" height="{h}" style="--h:{hh}px" alt="{a}" loading="lazy" decoding="async"></li>' for k, w, h, hh, a in H.LOGOS)
-    logo_wall = f'<div class="logos cs-logos rv"><ul>{logos}</ul></div>'
+    marquee = H.logo_marquee('aria-labelledby="clients-h"')
+    logo_wall = f'<div class="logos cs-logos rv">{marquee}</div>'
     faq_html, faq_ld = faq_section(lang, c['faq'])
     hh = H.T[lang]
 
