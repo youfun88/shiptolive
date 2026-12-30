@@ -108,7 +108,9 @@ def render(lang):
 
     def sys_vis(k, alt):
         if k == 'con':
-            return img(f'{W}/con-mobile.webp', 720, 450, alt, sizes=sz)
+            return contract_still(lang)
+        if k == 'eng2':
+            return engine_still(lang)
         if k == 'tadapop-admin':
             return tada_admin(lang, still=True)  # the card is a link
         return shot(k, alt, sizes=sz)

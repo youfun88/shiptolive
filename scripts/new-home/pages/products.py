@@ -113,7 +113,7 @@ def render(lang):
     tl, tr = product(c['tally_one'], c['tally_p'], TALLY_URL, tally_vis)
     dl, dr = product(c['tada_one'], c['tada_p'], TADAPOP_URL, tada_vis)
 
-    internal = case_grid([case_card(cat, n, d, (img(f'{W}/con-mobile.webp', 720, 450, alt, sizes='(max-width: 767px) 92vw, 600px') if k == 'con'
+    internal = case_grid([case_card(cat, n, d, (contract_still(lang) if k == 'con'
                                                 else tada_admin(lang) if k == 'tadapop-admin' else shot(k, alt, sizes='(max-width: 767px) 92vw, 600px')), demo=t['demo'] if demo else '')
                           for cat, n, d, k, alt, demo in c['internal']], cols=2)
     how = check_list(c['how'], cols=3) + f'<p class="how-p rv">{c["how_p"]} {tlink(c["how_link"][0], u(c["how_link"][1]))}</p>'
