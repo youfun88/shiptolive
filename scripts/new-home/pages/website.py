@@ -19,7 +19,7 @@ C = {
   fit=['還沒有網站，或網站太舊。', '手機上不好讀、速度慢、自己改不動。', '要服務海外客戶，需要中英文網站。', '網站內容常常要更新，想讓員工自己改。'],
   items_after=('需要會員登入、預約等功能時，搭配客製化軟體開發', '@software'),
   cta1='洽詢網站建置服務', cta2='預約免費諮詢',
-  hero_alt='Travis Bradberry 個人網站的電腦版與手機版畫面，由夏裕科技設計建置',
+  hero_alt='Travis Bradberry 博士的網站首頁：新書 The New Emotional Intelligence 的介紹與訂閱欄，由夏裕科技設計建置',
   hero_cap='我們做的網站：Travis Bradberry 個人網站',
   items_h2='服務項目', items_lede='新網站、改版、多語言與後台，上線後也有人顧。',
   items=[
@@ -77,7 +77,7 @@ C = {
   fit=['No website yet, or an old one.', 'Hard to read on phones, slow, and hard to edit.', 'You serve overseas customers and need Chinese and English.', 'Content changes often and your team wants to update it themselves.'],
   items_after=('Need member logins or booking? Pair it with custom software development', '@software'),
   cta1='Discuss your website', cta2='Book a free consultation',
-  hero_alt='Desktop and phone views of the Travis Bradberry website, designed and built by Ship to Live',
+  hero_alt='Home page of Dr. Travis Bradberry’s website, with the book The New Emotional Intelligence and a sign-up box, designed and built by Ship to Live',
   hero_cap='A site we built: the Travis Bradberry website',
   items_h2='What we do', items_lede='New sites, redesigns, multilingual sites and an admin your team can use, with care after launch.',
   items=[
