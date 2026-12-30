@@ -193,6 +193,70 @@ V_AI = '''<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height
 <circle cx="244" cy="113" r="5" fill="#E3F3E8"/><path d="M241.5 113l1.8 1.8 3.4-3.6" fill="none" stroke="#2C7A4B" stroke-width="1.6" stroke-linecap="round"/><rect x="254" y="110" width="28" height="6" rx="3" fill="#E1E6EB"/></svg>'''
 
 
+# ---------------------------------------------------------------- sample admin screens (home cards, Tadapop admin card)
+SW_CSS = '''
+.sw{position:relative;height:100%}
+.sw svg[data-k]{position:absolute;inset:0;opacity:0;transition:opacity .45s var(--ease)}
+.sw svg.on{opacity:1}
+.sw.live g[data-k]{opacity:0;transform:translateY(8px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.sw.live g.on{opacity:1;transform:none}
+.sw.lt .sw-btn{color:var(--color-muted-text)}.sw.lt .sw-btn:hover{color:var(--color-text)}
+.sw .gy,.sw .gx{transform-box:fill-box;transform-origin:left bottom}
+@media (prefers-reduced-motion:no-preference){.sw.live svg:first-child .gy,.sw svg.on .gy{animation:sw-y .7s var(--ease) backwards}.sw svg.on .gx{animation:sw-x .9s var(--ease) backwards}}
+@keyframes sw-y{from{transform:scaleY(0)}}
+@keyframes sw-x{from{transform:scaleX(0)}}
+.sw-btn{position:absolute;left:4px;bottom:0;min-width:44px;min-height:44px;padding:0 10px;border:0;background:none;color:#C9D2DB;font:600 13px/1 var(--font);cursor:pointer}
+.sw-btn:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.sw-btn[hidden]{display:none}
+.case .vis .sw{background:#131C26}
+.case .vis .sw svg,.case .vis > svg{display:block;width:100%;height:100%;background:#131C26}
+'''
+
+
+def v_soft(label, active, stay, audit, errs, btn):
+    """Software card: four admin screens in turn (daily users, do new users stay, change record, error alerts), redrawn in large type from the
+    Tadapop admin at Yufan's request. Every number is invented (the real pages show users), so it always carries the demo tag.
+    motion.js play() covers screen 1 with the [data-k] ones; without JS screen 1 stays."""
+    def scr(k, title, note, inner):
+        on = f' data-k="{k}"' if k else ''
+        return (f'<svg viewBox="0 0 320 180" aria-hidden="true"{on} font-size="14" font-family="inherit"><rect width="320" height="180" fill="#131C26"/>'
+                f'<text x="24" y="32" font-size="18" font-weight="700" fill="#fff">{title}</text><text x="296" y="32" text-anchor="end" font-weight="700" fill="#FF9A6B">{note}</text>{inner}</svg>')
+
+    def bars(hs, c, c2):
+        return ''.join(f'<rect class="gy" x="{24 + i * 23}" y="{138 - h}" width="17" height="{h}" rx="3" fill="{c2 if i > 8 else c}"/>' for i, h in enumerate(hs)) + '<path d="M24 138.5h272" stroke="#2A3644"/>'
+    keep = ''.join(f'<text x="24" y="{y + 15}" font-weight="600" fill="#fff">{a}</text><rect x="92" y="{y}" width="150" height="20" rx="6" fill="#2A3644"/>'
+                   f'<rect class="gx" x="92" y="{y}" width="{n * 1.5:g}" height="20" rx="6" fill="{c}"/><text x="296" y="{y + 16}" text-anchor="end" font-size="17" font-weight="700" fill="#fff">{n}%</text>'
+                   for y, (a, n), c in zip((52, 84, 116), stay[1], ('#4FD08A', '#5B9BFF', '#FF9A6B')))
+
+    def rows(items):
+        return ''.join(f'<rect x="24" y="{y}" width="272" height="27" rx="7" fill="#1E2935"/><text x="34" y="{y + 19}" font-weight="600" fill="#fff">{a}</text>'
+                       f'<rect x="220" y="{y + 3.5}" width="68" height="20" rx="10" fill="{bg}"/><text x="254" y="{y + 18}" text-anchor="middle" font-size="12.5" font-weight="700" fill="{fg}">{b}</text>'
+                       for y, (a, b, bg, fg) in zip((48, 80, 112), items))
+    pause, play, replay = btn
+    return (f'<div class="sw" role="group" aria-label="{label}">{scr(0, *active, bars([52, 44, 58, 50, 64, 70, 48, 60, 56, 72, 66, 82], "#35A56A", "#4FD08A"))}'
+            f'{scr(1, stay[0], "", keep)}{scr(2, *audit[:2], rows(audit[2]))}{scr(3, *errs[:2], rows(errs[2]))}'
+            f'<button class="sw-btn" type="button" hidden data-pause="{pause}" data-play="{play}" data-replay="{replay}">{pause}</button></div>')
+
+
+SW_G, SW_O, SW_N = ('#1F4A33', '#8FE3B2'), ('#5A2E1B', '#FFB08A'), ('#2A3644', '#C9D2DB')
+# Tadapop admin card on /products/, /crm/, /software/ and /case-studies/: replaces the real dashboard screenshot, which showed real user counts and small English type.
+V_TADA = {
+ 'zh': v_soft('Tadapop 營運後台示意，四個畫面：每天多少人在用、新用戶有沒有留下來、操作紀錄、錯誤通知', ('每天多少人在用', '今天 68 人'),
+              ('新用戶有沒有留下來？', [('第 1 週', 80), ('第 2 週', 65), ('第 4 週', 50)]),
+              ('操作紀錄', '誰改了什麼，都查得到', [('管理員 新增一個挑戰', '10:24', *SW_N), ('客服 回覆用戶回報', '11:05', *SW_N), ('管理員 隱藏一則留言', '14:30', *SW_N)]),
+              ('錯誤通知', '系統一出錯，馬上知道', [('登入失敗', '已通知', *SW_O), ('圖片上傳失敗', '已修好', *SW_G), ('App 閃退', '已修好', *SW_G)]), ('暫停', '繼續', '重播')),
+ 'en': v_soft('Sample Tadapop admin, four screens: daily users, whether new users stay, the change record, and error alerts', ('Users per day', '68 today'),
+              ('Do new users stay?', [('Week 1', 80), ('Week 2', 65), ('Week 4', 50)]),
+              ('Change record', 'Who changed what', [('Admin added a challenge', '10:24', *SW_N), ('Support replied to a user', '11:05', *SW_N), ('Admin hid a comment', '14:30', *SW_N)]),
+              ('Error alerts', 'Know right away', [('Sign-in failed', 'Alerted', *SW_O), ('Image upload failed', 'Fixed', *SW_G), ('App crash', 'Fixed', *SW_G)]), ('Pause', 'Resume', 'Replay')),
+}
+
+
+def tada_admin(lang, still=False):
+    """still: only the first screen, for a card that is itself a link (no button inside a link)."""
+    return re.search(r'<svg.*?</svg>', V_TADA[lang], re.S).group(0) if still else V_TADA[lang]
+
+
 # ---------------------------------------------------------------- site-wide labels
 # The six services, same order everywhere except the header menu, see MENU_ORDER (spec 3): (route key, home card id, name, en subtitle, card text, card points)
 SERVICES = {
@@ -816,8 +880,9 @@ def inner_page(lang, slug, *, title, desc, crumbs, h1, sub, sections, en='', led
         crumbs[-1] = (crumbs[-1][0], path)
     crumbs_html, crumb_ld = breadcrumb(lang, crumbs)
     body = page_hero(crumbs_html, h1, en, sub, lede, list(buttons), visual, caption, eyebrow, hero_extra) + '\n' + '\n'.join(sections)
-    full_css = minify_css(read('home.css') + read('pages.css') + (read('forms.css') if 'data-form=' in body else '') + css)
+    full_css = minify_css(read('home.css') + read('pages.css') + (read('forms.css') if 'data-form=' in body else '') + (SW_CSS if '<div class="sw' in body or 'class="vis"><svg' in body else '') + css)
     js = read('home.js') + ('\n' + read('forms.js') if 'data-form=' in body else '')
     js += ('\n' + PROMO_JS) if 'data-promo-until=' in body else ''
+    js += ('\n' + read('motion.js')) if '<div class="sw' in body else ''
     return document(lang, path=path, other_path=other_path, title=title, desc=desc, css=full_css, body=body, js=js,
                     preload=preload, ld={'@context': 'https://schema.org', '@graph': [crumb_ld] + list(ld)}, og=og, foot_js=foot_js)

@@ -172,41 +172,15 @@ T = {
  ),
 }
 
-def v_soft(label, active, stay, audit, errs, btn):
-    """Software card: four admin screens in turn (daily users, do new users stay, change record, error alerts), redrawn in large type from the
-    Tadapop admin at Yufan's request. Every number is invented (the real pages show users), so it always carries the demo tag.
-    motion.js play() covers screen 1 with the [data-k] ones; without JS screen 1 stays."""
-    def scr(k, title, note, inner):
-        on = f' data-k="{k}"' if k else ''
-        return (f'<svg viewBox="0 0 320 180" aria-hidden="true"{on} font-size="14" font-family="inherit"><rect width="320" height="180" fill="#131C26"/>'
-                f'<text x="24" y="32" font-size="18" font-weight="700" fill="#fff">{title}</text><text x="296" y="32" text-anchor="end" font-weight="700" fill="#FF9A6B">{note}</text>{inner}</svg>')
-
-    def bars(hs, c, c2):
-        return ''.join(f'<rect class="gy" x="{24 + i * 23}" y="{138 - h}" width="17" height="{h}" rx="3" fill="{c2 if i > 8 else c}"/>' for i, h in enumerate(hs)) + '<path d="M24 138.5h272" stroke="#2A3644"/>'
-    keep = ''.join(f'<text x="24" y="{y + 15}" font-weight="600" fill="#fff">{a}</text><rect x="92" y="{y}" width="150" height="20" rx="6" fill="#2A3644"/>'
-                   f'<rect class="gx" x="92" y="{y}" width="{n * 1.5:g}" height="20" rx="6" fill="{c}"/><text x="296" y="{y + 16}" text-anchor="end" font-size="17" font-weight="700" fill="#fff">{n}%</text>'
-                   for y, (a, n), c in zip((52, 84, 116), stay[1], ('#4FD08A', '#5B9BFF', '#FF9A6B')))
-
-    def rows(items):
-        return ''.join(f'<rect x="24" y="{y}" width="272" height="27" rx="7" fill="#1E2935"/><text x="34" y="{y + 19}" font-weight="600" fill="#fff">{a}</text>'
-                       f'<rect x="220" y="{y + 3.5}" width="68" height="20" rx="10" fill="{bg}"/><text x="254" y="{y + 18}" text-anchor="middle" font-size="12.5" font-weight="700" fill="{fg}">{b}</text>'
-                       for y, (a, b, bg, fg) in zip((48, 80, 112), items))
-    pause, play, replay = btn
-    return (f'<div class="sw" role="group" aria-label="{label}">{scr(0, *active, bars([52, 44, 58, 50, 64, 70, 48, 60, 56, 72, 66, 82], "#35A56A", "#4FD08A"))}'
-            f'{scr(1, stay[0], "", keep)}{scr(2, *audit[:2], rows(audit[2]))}{scr(3, *errs[:2], rows(errs[2]))}'
-            f'<button class="sw-btn" type="button" hidden data-pause="{pause}" data-play="{play}" data-replay="{replay}">{pause}</button></div>')
-
-
-_G, _O, _N = ('#1F4A33', '#8FE3B2'), ('#5A2E1B', '#FFB08A'), ('#2A3644', '#C9D2DB')
 V_SOFT = {
  'zh': v_soft('管理後台示意，四個畫面：每天多少人在用、新客人有沒有留下來、操作紀錄、錯誤通知', ('每天多少人在用', '今天 68 人'),
               ('新客人有沒有留下來？', [('第 1 週', 80), ('第 2 週', 65), ('第 4 週', 50)]),
-              ('操作紀錄', '誰改了什麼，都查得到', [('老闆 修改商品價格', '10:24', *_N), ('客服 更新客戶電話', '11:05', *_N), ('店長 取消一筆訂單', '14:30', *_N)]),
-              ('錯誤通知', '系統一出錯，馬上知道', [('付款頁面打不開', '已通知', *_O), ('圖片上傳失敗', '已修好', *_G), ('App 閃退', '已修好', *_G)]), T['zh']['d_btn']),
+              ('操作紀錄', '誰改了什麼，都查得到', [('老闆 修改商品價格', '10:24', *SW_N), ('客服 更新客戶電話', '11:05', *SW_N), ('店長 取消一筆訂單', '14:30', *SW_N)]),
+              ('錯誤通知', '系統一出錯，馬上知道', [('付款頁面打不開', '已通知', *SW_O), ('圖片上傳失敗', '已修好', *SW_G), ('App 閃退', '已修好', *SW_G)]), T['zh']['d_btn']),
  'en': v_soft('Sample admin with four screens: daily users, whether new users stay, the change record, and error alerts', ('Users per day', '68 today'),
               ('Do new users stay?', [('Week 1', 80), ('Week 2', 65), ('Week 4', 50)]),
-              ('Change record', 'Who changed what', [('Owner edited a price', '10:24', *_N), ('Support added a note', '11:05', *_N), ('Manager canceled order', '14:30', *_N)]),
-              ('Error alerts', 'Know right away', [("Payment page won't open", 'Alerted', *_O), ('Image upload failed', 'Fixed', *_G), ('App crash', 'Fixed', *_G)]), T['en']['d_btn']),
+              ('Change record', 'Who changed what', [('Owner edited a price', '10:24', *SW_N), ('Support added a note', '11:05', *SW_N), ('Manager canceled order', '14:30', *SW_N)]),
+              ('Error alerts', 'Know right away', [("Payment page won't open", 'Alerted', *SW_O), ('Image upload failed', 'Fixed', *SW_G), ('App crash', 'Fixed', *SW_G)]), T['en']['d_btn']),
 }
 def v_chats(label, title, note, items, month, btn):
     """AI support card: the admin's conversation list (LINE, Facebook, Instagram), rows arriving one by one, then the month's results. Redrawn at Yufan's request
@@ -357,19 +331,6 @@ def report_demo(t):
 
 # S03 cards: the customer's question; S05 cards: problem / what we did / now
 WORK_CSS = '''
-.sw{position:relative;height:100%}
-.sw svg[data-k]{position:absolute;inset:0;opacity:0;transition:opacity .45s var(--ease)}
-.sw svg.on{opacity:1}
-.sw.live g[data-k]{opacity:0;transform:translateY(8px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
-.sw.live g.on{opacity:1;transform:none}
-.sw.lt .sw-btn{color:var(--color-muted-text)}.sw.lt .sw-btn:hover{color:var(--color-text)}
-.sw .gy,.sw .gx{transform-box:fill-box;transform-origin:left bottom}
-@media (prefers-reduced-motion:no-preference){.sw.live svg:first-child .gy,.sw svg.on .gy{animation:sw-y .7s var(--ease) backwards}.sw svg.on .gx{animation:sw-x .9s var(--ease) backwards}}
-@keyframes sw-y{from{transform:scaleY(0)}}
-@keyframes sw-x{from{transform:scaleX(0)}}
-.sw-btn{position:absolute;left:4px;bottom:0;min-width:44px;min-height:44px;padding:0 10px;border:0;background:none;color:#C9D2DB;font:600 13px/1 var(--font);cursor:pointer}
-.sw-btn:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
-.sw-btn[hidden]{display:none}
 .svc .q{font-size:17px;font-weight:700;line-height:1.5;margin-top:14px;color:var(--color-text)}
 .svc .q+.d{margin-top:6px}
 .case dl{margin:12px 0 0;display:grid;gap:10px}
@@ -411,7 +372,11 @@ def render(lang):
     cases_href = href(lang, 'case-studies')
     products_href = href(lang, 'products')
     ins_hub = href(lang, 'ai-search')
+<<<<<<< HEAD
+    css = minify_css(read('home.css') + read('forms.css') + CONTACT_CSS + SW_CSS + WORK_CSS + read('motion.css'))
+=======
     css = minify_css(read('home.css') + read('forms.css') + CONTACT_CSS + WORK_CSS + KW_CSS + read('motion.css'))
+>>>>>>> origin/main
 
     # S01
     entries = ''.join(f'<a class="entry" href="{h}"><span class="ic">{i}</span><span>{n}</span><span class="arr" aria-hidden="true">→</span></a>' for n, h, i in t['entries'])

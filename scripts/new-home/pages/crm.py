@@ -22,7 +22,7 @@ C = {
   fit_h2='適合這些情況',
   fit=['每次改 Banner、最新消息都要找工程師。', '客戶資料分散在 LINE、Email 和門市，沒有地方集中看。', '想換掉舊後台，但資料太多不敢搬。', '員工共用一組帳號，誰改了什麼不知道。'],
   ops_h2='客製化管理系統：依您的流程設計', ops_lede='我們做過許多企業的內部系統。會員管理、客戶資料、預約與服務管理，都依您的營運流程設計。以下是我們自己每天在用的系統。',
-  ops=[dict(key='tadapop-admin', cat='內部系統', name='Tadapop 營運後台', desc='App 的即時營運後台：用戶、挑戰、回報與閃退，一個畫面看完。', alt='Tadapop 營運後台：用戶、挑戰、回報與閃退'),
+  ops=[dict(key='tadapop-admin', cat='內部系統', name='Tadapop 營運後台', desc='App 的營運後台：每天多少人在用、新用戶有沒有留下來、系統有沒有出錯，打開就知道。', demo=True),
        dict(key='eng2', cat='自有產品', name='夏裕 AI 曝光引擎客戶後台', desc='客戶登入就能看到檢測結果。', alt='夏裕 AI 曝光引擎客戶後台（示意資料）', demo=True),
        dict(key='con', cat='內部系統', name='線上合約簽署系統', desc='簽署紀錄集中管理，雙方簽完自動寄出完整合約。', alt='線上合約簽署系統（示意資料）', demo=True)],
   ops_more=('了解客製化軟體開發', '@software'), hub_more=('了解系統整合與流程自動化', '@system-integration'), steps_h2='從想法到上線，讓每一步更清楚。',
@@ -103,7 +103,7 @@ C = {
   fit_h2='When it fits',
   fit=['Every banner or news update needs a developer.', 'Customer details are spread across LINE, email and the store.', "You want off an old admin, but there's too much data to move by hand.", 'Staff share one login and nobody knows who changed what.'],
   ops_h2='Custom management systems, built around your workflow', ops_lede='We have built internal systems for many companies. Membership, customer records, booking and service management are designed around how you operate. These are systems we use ourselves every day.',
-  ops=[dict(key='tadapop-admin', cat='Internal system', name='Tadapop Mission Control', desc='Live operations dashboard for the app: users, challenges, reports and crashes on one screen.', alt='Tadapop Mission Control: users, challenges, reports and crashes'),
+  ops=[dict(key='tadapop-admin', cat='Internal system', name='Tadapop Admin', desc='The admin behind the app: daily users, whether new users stay, and any errors, all in one place.', demo=True),
        dict(key='eng2', cat='Our product', name='AI Visibility Engine client dashboard', desc='Clients sign in to see their check results.', alt='AI Visibility Engine client dashboard (sample data, Chinese interface)', demo=True),
        dict(key='con', cat='Internal system', name='Online contract signing', desc='Signing records in one place; the full contract is emailed once both sides sign.', alt='Online contract signing system (sample data)', demo=True)],
   ops_more=('About custom software development', '@software'), hub_more=('About System Integration & Automation', '@system-integration'), steps_h2='From Idea to Launch, a Clear Process.',
@@ -225,7 +225,7 @@ def render(lang):
     hero_vis = mock(c['mock'])
     items = cap_grid([dict(it, link=(it['link'][0], u(it['link'][1]))) if it.get('link') else it for it in c['items']])
     h = c['hub']
-    ops = case_grid([case_card(o['cat'], o['name'], o['desc'], shot(o['key'], o['alt'], sizes='(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 400px'),
+    ops = case_grid([case_card(o['cat'], o['name'], o['desc'], tada_admin(lang) if o['key'] == 'tadapop-admin' else shot(o['key'], o['alt'], sizes='(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 400px'),
                                demo=t['demo'] if o.get('demo') else '') for o in c['ops']], cols=3)
     options = (f'<h3 class="h3-sub rv">{c["cms_h3"]}</h3>' + table(c['head'], _rows(c['cms'], c['pick']), c['cms_h3'])
                + f'<h3 class="h3-sub rv">{c["crm_h3"]}</h3>' + table(c['head'], _rows(c['crm'], c['pick']), c['crm_h3'])
