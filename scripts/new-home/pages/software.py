@@ -145,7 +145,7 @@ def render(lang):
     c, t = C[lang], NAV[lang]
     u = lambda v: url(lang, v)
     hero_vis = (frame(img(f'{W}/con-desktop.webp', 1200, 750, c['hero_alt'], lazy=False, high=True, srcset=f'{W}/con-card.webp 640w, {W}/con-desktop.webp 1200w', sizes='(max-width: 1023px) 86vw, 560px'), cls='w90', bar=('線上合約簽署系統' if lang == 'zh' else 'Contract signing system'))
-                + phone(f'{W}/tally-phone.webp', 480, 1069))
+                + phone(f'{W}/tally-phone.webp', 480, 1069, 'Tally App 計時畫面（示意資料）' if lang == 'zh' else 'Tally app timer screen (sample data)'))
     items = cap_grid([dict(it, link=(it['link'][0], u(it['link'][1]))) if it.get('link') else it for it in c['items']])
     work = case_grid([case_card(w['cat'], w['name'], w['desc'], work_vis(lang, w, i == 0), u(w['url']) if w.get('url') else None, w.get('go', ''), t['demo'] if w.get('demo') else '')
                       for i, w in enumerate(c['work'])], cols=2, feature_first=True)

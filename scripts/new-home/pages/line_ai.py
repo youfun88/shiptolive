@@ -23,6 +23,8 @@ from pages.ai_visibility_engine import AI_CSS, il, faq_items
 from pages import ai_solutions as AS
 
 SLUG = 'line-ai'
+LATE_ALT = {'zh': '示意畫面：客人在晚上和清晨傳來三則 LINE 訊息，問隔天有沒有開、價格和週六預約，都還沒有人回覆',
+            'en': 'Sample screen: three LINE messages sent at night and early in the morning, all still waiting for a reply'}
 SRC = {lang: V2A.parse(HERE.parent / 'v2' / 'bodies' / lang / 'line-ai.html') for lang in LANGS}
 SUB_JS = '/assets/v2/x-line-sub.js'
 _SUB_V = hashlib.md5((HERE.parent.parent / SUB_JS.lstrip('/')).read_bytes()).hexdigest()[:8]
@@ -398,7 +400,7 @@ def render(lang):
     pb = ''.join(f'<li><b>{bb}</b><p>{pp}</p></li>' for bb, pp in _all(r'<li><b>(.*?)</b><p>(.*?)</p></li>', _one(r'<ul class="why-list la-pb">(.*?)</ul>', s, 'problem list'), 'problem items'))
     pb_sum = _one(r'<div class="prose"[^>]*><p>(.*?)</p></div>', s, 'problem summary')
     sections.append(section('problem', _one(r'<h2[^>]*>(.*?)</h2>', s, 'problem H2'),
-                            split(f'<div class="late" aria-hidden="true">{late}</div>', f'<ul class="pb">{pb}</ul><p class="pb-sum">{pb_sum}</p>'), muted=True))
+                            split(f'<div class="late" role="img" aria-label="{LATE_ALT[lang]}">{late}</div>', f'<ul class="pb">{pb}</ul><p class="pb-sum">{pb_sum}</p>'), muted=True))
 
     # 4. demo: our own LINE
     s = _sec(body, 'demo')

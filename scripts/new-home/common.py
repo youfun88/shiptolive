@@ -254,8 +254,8 @@ V_TADA = {
 }
 
 
-def _still(title, note, inner):
-    return (f'<svg class="lt" viewBox="0 0 320 180" aria-hidden="true" font-size="14" font-family="inherit"><rect width="320" height="180" fill="#F4F6F8"/>'
+def _still(title, note, inner, alt):
+    return (f'<svg class="lt" viewBox="0 0 320 180" role="img" aria-label="{alt}" font-size="14" font-family="inherit"><rect width="320" height="180" fill="#F4F6F8"/>'
             f'<text x="24" y="32" font-size="18" font-weight="700" fill="#192630">{title}</text><text x="296" y="32" text-anchor="end" font-weight="700" fill="#A3441A">{note}</text>{inner}</svg>')
 
 
@@ -263,7 +263,8 @@ def engine_still(lang):
     """AI Visibility Engine card: how often each AI mentions you, invented numbers, demo tag needed. Replaces the dashboard screenshot, too small to read on a card."""
     rows = ''.join(f'<text x="24" y="{y + 15}" font-weight="600" fill="#192630">{a}</text><rect x="104" y="{y + 1}" width="144" height="17" rx="5" fill="#E1E6EB"/><rect x="104" y="{y + 1}" width="{n * 14.4:g}" height="17" rx="5" fill="#BC4A17"/>'
                    f'<text x="296" y="{y + 15}" text-anchor="end" font-weight="700" fill="#192630">{n}/10</text>' for y, a, n in ((48, 'ChatGPT', 7), (72, 'Claude', 6), (96, 'Gemini', 4), (120, 'Perplexity', 3)))
-    return _still(*{'zh': ('AI 提到您幾次？', '每月檢測'), 'en': ('AI mentions', 'Checked monthly')}[lang], rows)
+    alt = {'zh': '夏裕 AI 曝光引擎：ChatGPT、Claude、Gemini、Perplexity 各提到您幾次的長條圖（示意資料）', 'en': 'AI Visibility Engine: bar chart of how often ChatGPT, Claude, Gemini and Perplexity mention you (sample data)'}[lang]
+    return _still(*{'zh': ('AI 提到您幾次？', '每月檢測'), 'en': ('AI mentions', 'Checked monthly')}[lang], rows, alt)
 
 
 def contract_still(lang):
@@ -274,12 +275,16 @@ def contract_still(lang):
                     f'<path d="{sig}" transform="translate({x + 12} 90)" fill="none" stroke="#192630" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M{x + 12} 126h66" stroke="#C6D0DA"/>'
                     f'<rect x="{x + 89}" y="94" width="32" height="32" rx="3" fill="none" stroke="#C8201D" stroke-width="3"/><path d="M{x + 96} 101h7v7h-7zm11 0h7v7h-7zm-11 11h7v7h-7zm11 0h7v7h-7z" fill="#C8201D"/>'
                     for x, n, sig in ((24, a, 'M2 20C8 2 14 2 13 14s4 10 9-2 8-6 7 3 6 8 11-2 8-3 8 3 5 3 10-2'), (165, b, 'M2 8c8-6 14-4 8 6s-2 12 6 2 10-14 9-4 4 10 9 1 9-6 9 2 6 6 15-3')))
-    return _still(title, note, cards)
+    alt = {'zh': '線上簽約：甲乙雙方都已簽名、用印（示意資料）', 'en': 'Online contract signed and stamped by both parties (sample data)'}[lang]
+    return _still(title, note, cards, alt)
 
 
 def tada_admin(lang, still=False):
     """still: only the first screen, for a card that is itself a link (no button inside a link)."""
-    return re.search(r'<svg.*?</svg>', V_TADA[lang], re.S).group(0) if still else V_TADA[lang]
+    if not still:
+        return V_TADA[lang]
+    alt = 'Tadapop 營運後台：每天多少人在用的長條圖（示意資料）' if lang == 'zh' else 'Tadapop admin: bar chart of users per day (sample data)'
+    return re.search(r'<svg.*?</svg>', V_TADA[lang], re.S).group(0).replace('aria-hidden="true"', f'role="img" aria-label="{alt}"', 1)
 
 
 # ---------------------------------------------------------------- site-wide labels
@@ -318,7 +323,7 @@ NAV = {
   lang='zh-Hant', other_lab='EN', other_full='English version', other_lang='en',
   brand='夏裕科技', brand_sub='SHIP TO LIVE', home_lab='夏裕科技 首頁', skip='跳到主要內容', menu='選單', home='首頁', crumbs='頁面路徑',
   n_svc='服務與解決方案', n_prod='自主研發產品', n_case='客戶案例', n_ins='技術觀點', n_about='關於我們', n_contact='聯絡我們',
-  p_engine='夏裕 AI 曝光引擎', p_engine_s='AI 搜尋分析與品牌能見度管理平台', p_tally_s='律師與顧問的工時與請款系統', p_tada_s='社群互動的習慣養成 App', p_all='產品總覽',
+  p_engine='夏裕 AI 曝光引擎', p_engine_alt='每月檢測後台畫面（示意資料）', p_engine_s='AI 搜尋分析與品牌能見度管理平台', p_tally_s='律師與顧問的工時與請款系統', p_tada_s='社群互動的習慣養成 App', p_all='產品總覽',
   check='免費 AI 曝光檢測', other_svc='其他服務',
   f_company='夏裕科技股份有限公司 Ship to Live', f_lines=['統一編號 90173045', '總部：台北・服務台灣與歐美', '母公司：QY LLC（美國加州聖地牙哥）'],
   motto=['敢想。', '敢作。', '敢創新。'], f_svc='服務與解決方案', f_prod='自主研發產品', f_more='公司', f_contact='聯絡方式',
@@ -332,7 +337,7 @@ NAV = {
   lang='en', other_lab='中文', other_full='中文版', other_lang='zh-Hant',
   brand='Ship to Live', brand_sub='夏裕科技 · TAIPEI', home_lab='Ship to Live home', skip='Skip to content', menu='Menu', home='Home', crumbs='Breadcrumb',
   n_svc='Services & Solutions', n_prod='Our Products', n_case='Case Studies', n_ins='Insights', n_about='About', n_contact='Contact Us',
-  p_engine='AI Visibility Engine', p_engine_s='AI search analytics & brand visibility platform', p_tally_s='Time tracking & billing for professionals', p_tada_s='Social habit-building app', p_all='All Products',
+  p_engine='AI Visibility Engine', p_engine_alt='Monthly check dashboard (sample data)', p_engine_s='AI search analytics & brand visibility platform', p_tally_s='Time tracking & billing for professionals', p_tada_s='Social habit-building app', p_all='All Products',
   check='Free AI Visibility Check', other_svc='Other services',
   f_company='Ship to Live (夏裕科技股份有限公司)', f_lines=['Taiwan tax ID 90173045', 'Headquartered in Taipei, serving Taiwan, Europe and North America', 'Parent company: QY LLC, San Diego, California'],
   motto=['Dare to think.', 'Dare to build.', 'Dare to innovate.'], f_svc='Services & Solutions', f_prod='Our Products', f_more='Company', f_contact='Contact',
@@ -402,9 +407,9 @@ def frame(inner, bar=BAR_TOKEN, cls=''):
     return f'<div class="frame{" " + cls if cls else ""}"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{bar}</span></div>{inner}</div>'
 
 
-def phone(src, w, h):
-    """Phone mock overlaid on the hero frame (decorative, alt='')."""
-    return f'<div class="phone">{img(src, w, h, "", lazy=False, sizes="(max-width: 767px) 28vw, 160px")}</div>'
+def phone(src, w, h, alt):
+    """Phone mock overlaid on the hero frame ."""
+    return f'<div class="phone">{img(src, w, h, alt, lazy=False, sizes="(max-width: 767px) 28vw, 160px")}</div>'
 
 
 def minify_css(css):
@@ -429,7 +434,7 @@ def header(lang, home_path, other_path):
     lang_lab = (f' aria-label="{t["other_full"]}">{t["other_lab"]}' if t['other_full'].startswith(t['other_lab'])
                 else f'>{t["other_lab"]}<span class="sr-only"> ({t["other_full"]})</span>')
     svc_links = ''.join(f'<a href="{href(lang, k)}">{n}<small>{en}</small></a>' if zh else f'<a href="{href(lang, k)}">{n}</a>' for k, _, n, en, _, _ in (service(lang, m) for m in MENU_ORDER))
-    prod_menu = (f'<a class="m-feat" href="{engine}"><img src="{W}/eng2-card.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><span><b>{t["p_engine"]}</b><small>{t["p_engine_s"]}</small></span></a>'
+    prod_menu = (f'<a class="m-feat" href="{engine}"><img src="{W}/eng2-card.webp" width="640" height="400" alt="{t["p_engine_alt"]}" loading="lazy" decoding="async"><span><b>{t["p_engine"]}</b><small>{t["p_engine_s"]}</small></span></a>'
                  f'<a href="{TALLY_URL}" target="_blank" rel="noopener">Tally<small>{t["p_tally_s"]}</small></a>'
                  f'<a href="{TADAPOP_URL}" target="_blank" rel="noopener">Tadapop<small>{t["p_tada_s"]}</small></a>'
                  f'<a class="m-all" href="{products}">{t["p_all"]} {ARR}</a>')

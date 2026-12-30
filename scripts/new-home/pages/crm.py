@@ -17,7 +17,7 @@ C = {
   h1='企業管理系統與 CRM', svc='企業系統與 CRM', en='Business Systems & CRM',
   sub='整合客戶、業務、內容及內部營運資料，提升企業管理效率。',
   lede='夏裕科技依企業的營運流程客製管理系統，包含內部系統、客戶管理系統（CRM）和網站後台（CMS）。會員、詢問表單和客戶資料集中在同一個後台，網站內容也能自己改，不用每次找工程師。',
-  mock=dict(bar='admin.yourcompany.com', side=['首頁 Banner', '最新消息', '商品', '門市據點', '網站設定'], on=1, l1='標題', v1='週年慶活動開跑', l2='發布日期', v2='2026-12-01 10:00',
+  mock=dict(alt='示意畫面：在網站後台發布最新消息「週年慶活動開跑」，手機上的網站同步出現這則消息', bar='admin.yourcompany.com', side=['首頁 Banner', '最新消息', '商品', '門市據點', '網站設定'], on=1, l1='標題', v1='週年慶活動開跑', l2='發布日期', v2='2026-12-01 10:00',
             pub='發布', done='✓ 已發布', site='最新消息', cards=[('週年慶活動開跑', '2026-12-01'), ('新品上市', '2026-11-20')]),
   fit_h2='適合這些情況',
   fit=['每次改 Banner、最新消息都要找工程師。', '客戶資料分散在 LINE、Email 和門市，沒有地方集中看。', '想換掉舊後台，但資料太多不敢搬。', '員工共用一組帳號，誰改了什麼不知道。'],
@@ -98,7 +98,7 @@ C = {
   h1='Management Systems & CRM', svc='Business Systems & CRM', en='',
   sub='Connect customer, sales, content and operational information to streamline business management.',
   lede='Ship to Live builds management systems around how your company runs: internal systems, customer management (CRM) and website admin panels (CMS). Your team updates the website without a developer, and members, inquiry forms and customer records sit in the same admin.',
-  mock=dict(bar='admin.yourcompany.com', side=['Banners', 'News', 'Products', 'Stores', 'Settings'], on=1, l1='Title', v1='Anniversary sale is on', l2='Publish date', v2='2026-12-01 10:00',
+  mock=dict(alt='Sample screen: a news post, Anniversary sale is on, is published in the website admin and appears on the site on a phone', bar='admin.yourcompany.com', side=['Banners', 'News', 'Products', 'Stores', 'Settings'], on=1, l1='Title', v1='Anniversary sale is on', l2='Publish date', v2='2026-12-01 10:00',
             pub='Publish', done='✓ Published', site='Latest news', cards=[('Anniversary sale is on', '2026-12-01'), ('New arrivals', '2026-11-20')]),
   fit_h2='When it fits',
   fit=['Every banner or news update needs a developer.', 'Customer details are spread across LINE, email and the store.', "You want off an old admin, but there's too much data to move by hand.", 'Staff share one login and nobody knows who changed what.'],
@@ -212,7 +212,7 @@ def mock(m):
     app = (f'<div class="cms-app"><ul class="cms-side">{side}</ul><div class="cms-main"><div class="cms-lbl">{m["l1"]}</div><div class="cms-in">{m["v1"]}</div>'
            f'<div class="cms-lbl">{m["l2"]}</div><div class="cms-in m">{m["v2"]}</div><div class="cms-img"><span></span><span></span><span></span></div>'
            f'<div class="cms-act"><span class="cms-pub">{m["pub"]}</span><span class="cms-ok">{m["done"]}</span></div></div></div>')
-    return f'<div class="cms" aria-hidden="true">{frame(app, bar=m["bar"])}<div class="cms-ph"><b class="cms-t">{m["site"]}</b>{cards}</div></div>'
+    return f'<div class="cms" role="img" aria-label="{m["alt"]}">{frame(app, bar=m["bar"])}<div class="cms-ph"><b class="cms-t">{m["site"]}</b>{cards}</div></div>'
 
 
 def _rows(rows, pick):
