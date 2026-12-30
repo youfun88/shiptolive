@@ -232,15 +232,13 @@ h2[tabindex="-1"]:focus{outline:none}
 
 /* S06 why */
 .why{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,72px);align-items:start}
-.why .btns{margin-top:28px}
-.why-yr{margin-top:22px;font-size:17px;font-weight:650;line-height:1.4}
-.why-yr span{display:block;font-size:30px;font-weight:800;color:var(--color-action)}
-.why-yr b{font-size:clamp(88px,9vw,124px);line-height:1;letter-spacing:-.04em;margin-right:8px}
-.why-yr+.lede{margin-top:12px}
-.why-nums{list-style:none;padding:20px 0 0;margin:24px 0 0;border-top:1px solid var(--color-border);display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.why-nums li{display:flex;gap:12px;align-items:center;font-size:16px;font-weight:700;line-height:1.35}
-.why-nums b{font-size:48px;line-height:1;font-weight:800;letter-spacing:-.03em}
-.why-nums small{display:block;font-size:14px;font-weight:500;color:var(--color-muted-text)}
+.why .btns{margin-top:16px}
+.why-nums{list-style:none;padding:0;margin:26px 0 0}
+.why-nums li{padding:18px 0;border-top:1px solid var(--color-border)}
+.why-nums li>span{display:block;font-size:24px;font-weight:800;color:var(--color-action)}
+.why-nums b{font-size:clamp(56px,5.4vw,76px);line-height:1;letter-spacing:-.04em;margin-right:6px}
+.why-nums h3{font-size:18px;font-weight:750;line-height:1.4;margin-top:6px}
+.why-nums p{margin-top:4px;font-size:15.5px;line-height:1.65;color:var(--color-muted-text)}
 .why-track{padding:26px 24px 24px;margin-bottom:var(--gap);border-radius:var(--r);background:var(--color-ink);color:#fff}
 .why-track h3{font-size:21px;font-weight:750;line-height:1.35;color:#fff}
 .why-track p{margin-top:8px;font-size:15.5px;line-height:1.65;color:var(--on-dark-muted)}

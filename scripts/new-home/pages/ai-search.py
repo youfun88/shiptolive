@@ -132,6 +132,10 @@ CSS = '''
 .cats a:hover{transform:translateY(-3px);border-color:#FFB38A}
 .cats svg{display:block;width:100%;aspect-ratio:2/1}
 .cats b{display:flex;justify-content:space-between;gap:8px;padding:12px 16px 14px;font-size:16px;font-weight:700;line-height:1.4}
+.cats li:last-child:nth-child(odd){grid-column:1/-1}
+.cats li:last-child:nth-child(odd) a{display:flex;align-items:center}
+.cats li:last-child:nth-child(odd) svg{width:calc(50% - 8px)}
+.cats li:last-child:nth-child(odd) b{flex:1;padding:12px 16px}
 .alist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .alist a{display:flex;flex-direction:column;height:100%;border-radius:var(--r);overflow:hidden;border:1px solid var(--color-border);background:var(--color-surface);text-decoration:none;color:inherit;transition:box-shadow .2s var(--ease),transform .2s var(--ease)}
 .alist a:hover{box-shadow:var(--shadow-hover);transform:translateY(-3px)}
