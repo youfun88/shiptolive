@@ -3,8 +3,6 @@ Writes /new/index.html (zh) and /en/new/index.html (en) when build.py runs. Head
 service list come from common.py; home copy lives in T below. Internal links are route keys: '@key' or
 '@key#anchor' in T, resolved with href(). Preview only: noindex, nofollow.
 """
-import html
-import json
 
 from common import *
 
@@ -24,17 +22,16 @@ T = {
   hx_chat=dict(h='AI 客服自動回客人', top='LINE AI 客服', on='24 小時在線', m1='週六下午還有 4&nbsp;人的位子嗎？', m2='有！幫您保留 14:00 好嗎？', m3='好，謝謝！', ok='已幫客人訂位', okd='週六 14:00，4 人'),
   hx_sr='示範動畫。左邊：檢查 ChatGPT、Gemini、Claude 有沒有推薦您的公司，範例結果是 3 個 AI 中有 2 個推薦。右邊：客人在 LINE 問週六的位子，AI 客服自動回覆並完成訂位。', hv_note='示範動畫，畫面為示意資料',
   entries=[('軟體與系統開發', '#svc-software', I_CODE), ('網站與數位平台', '#svc-web', I_WEB), ('系統整合與自動化', '#svc-integration', I_LINK), ('AI 應用與 AI SEO', '#svc-ai', I_AI)],
-  e_tag='自主研發旗艦產品', e_h2='夏裕 AI 曝光引擎', e_q='當客戶開始問 AI，您的品牌會被推薦嗎？',
+  e_tag='自主研發旗艦產品', e_h2='夏裕 AI 曝光引擎', e_q='一份報告，看懂差在哪裡、先改什麼。',
   e_desc='掌握品牌在 ChatGPT、Gemini 等 AI 搜尋平台的能見度，了解競爭對手表現，找出網站優化方向。',
   e_feats=['AI 品牌曝光檢測', '競爭同業分析', '網站優化建議', '持續追蹤與成效報告'],
   e_b1='免費 AI 曝光檢測', e_b2='了解 AI 曝光引擎',
-  # AI answer demo: made-up questions, no real company or AI answer. (question, name shown, reason)
-  d_top='AI 助理示範', d_in='可以先了解這幾間：', d_peers=['同業 A', '同業 B'], d_src='參考來源：您的官網', d_btn=('暫停', '繼續', '重播'),
-  d_scenes=[('台北有推薦的會計師事務所嗎？', '您的事務所', '官網清楚列出服務項目與諮詢方式'),
-            ('大安區哪間牙醫診所適合上班族？', '您的診所', '官網查得到看診時間與預約方式'),
-            ('老屋翻新想找設計公司，推薦誰？', '您的公司', '官網有施工流程與常見問題')],
-  d_sr='示範動畫：有人問 AI 助理「台北有推薦的會計師事務所嗎？」，AI 的回答列出您的事務所，並附上您的官網作為參考來源。',
-  d_note='示範動畫，不是真實的 AI 回答。沒有人能保證 AI 一定推薦。',
+  # sample check report: made-up numbers, no real company
+  d_btn=('暫停', '繼續', '重播'),
+  rp=dict(top='AI 曝光檢測報告', co='範例公司', h1='AI 比較常推薦誰？', sub='問 AI 10 個客人會問的問題', unit='次', a='同業 A', b='同業 B', you='您的公司',
+          miss='<b>Claude</b> 還沒提到您', h2='先改這 3 件事', fix=['補上服務價格', '新增客人常問的問題', '更新 Google 商家資料']),
+  d_sr='報告示範：問 AI 10 個客人會問的問題，同業 A 被推薦 8 次，同業 B 6 次，您的公司 3 次，Claude 還沒提到您。建議先改三件事：補上服務價格、新增客人常問的問題、更新 Google 商家資料。',
+  d_note='示範報告，畫面為示意資料。沒有人能保證 AI 一定推薦。',
   s_h2='<span class="nb">企業常遇到的六個問題，</span><span class="nb">我們這樣解決。</span>', s_lede='看看哪一題最像您現在的狀況。', s_cta='了解服務',
   s_qa=dict([  # home cards only: the customer's problem, what we do about it (about page and nav keep SERVICES)
    ('software', ('現成軟體不合用，流程只好遷就軟體？', '依您的流程開發管理系統和 App，讓軟體配合您的工作。')),
@@ -98,16 +95,15 @@ T = {
   hx_chat=dict(h='AI replies for you', top='AI customer service', on='Online 24 hours', m1='Table for 4 on Saturday afternoon?', m2='Yes! Shall I hold 2:00 pm?', m3='Yes, thanks!', ok='Table booked', okd='Saturday 2:00 pm, 4 people'),
   hx_sr='Demo animation. Left: checking whether ChatGPT, Gemini and Claude recommend your company; in this sample, 2 of 3 do. Right: a customer asks for a table on Saturday, and the AI replies and completes the booking.', hv_note='Demo animation, sample data',
   entries=[('Software & Systems', '#svc-software', I_CODE), ('Web & Digital Platforms', '#svc-web', I_WEB), ('Integration & Automation', '#svc-integration', I_LINK), ('AI Solutions & AI SEO', '#svc-ai', I_AI)],
-  e_tag='In-house Flagship Product', e_h2='Ship to Live AI Visibility Engine', e_q='When customers ask AI, will they discover your brand?',
+  e_tag='In-house Flagship Product', e_h2='Ship to Live AI Visibility Engine', e_q='One report: where you stand and what to fix first.',
   e_desc="Understand your brand's visibility across AI search platforms, compare competitors and identify opportunities to improve your website.",
   e_feats=['Brand Visibility Analysis', 'Competitor Insights', 'Website Recommendations', 'Ongoing Monitoring & Reports'],
   e_b1='Free AI Visibility Check', e_b2='Explore the AI Visibility Engine',
-  d_top='AI assistant demo', d_in='Here are a few to consider:', d_peers=['Competitor A', 'Competitor B'], d_src='Source: your website', d_btn=('Pause', 'Resume', 'Replay'),
-  d_scenes=[('Can you recommend an accounting firm in Taipei?', 'Your firm', 'Website clearly lists services and how to book a consultation'),
-            ('Which dental clinic near me works for office hours?', 'Your clinic', 'Opening hours and booking are easy to find on the website'),
-            ('Who should I hire to renovate an older apartment?', 'Your company', 'Website explains the process and answers common questions')],
-  d_sr='Demo animation: someone asks an AI assistant to recommend an accounting firm in Taipei. The answer lists your firm and cites your website as the source.',
-  d_note='Demo animation, not a real AI answer. No one can guarantee that AI will recommend a business.',
+  d_btn=('Pause', 'Resume', 'Replay'),
+  rp=dict(top='AI visibility report', co='Sample company', h1='Who does AI recommend most?', sub='10 questions customers ask', unit='', a='Competitor A', b='Competitor B', you='You',
+          miss='<b>Claude</b> hasn’t mentioned you yet', h2='Fix these 3 things first', fix=['Add your service prices', 'Answer common customer questions', 'Update your Google Business Profile']),
+  d_sr='Sample report: across 10 questions customers ask AI, Competitor A is recommended 8 times, Competitor B 6 times and your company 3 times, and Claude has not mentioned you yet. Fix three things first: add your service prices, answer common customer questions, and update your Google Business Profile.',
+  d_note='Sample report with sample data. No one can guarantee that AI will recommend a business.',
   s_h2='Six Common Business Problems, and How We Solve Them.', s_lede='See which one sounds most like yours.', s_cta='Explore Service',
   s_qa=dict([
    ('software', ("Off-the-shelf software doesn't fit, so your team works around it?", 'We build management systems and apps around the way you already work.')),
@@ -200,18 +196,19 @@ CONTACT_CSS = """
 """
 
 
-def ai_demo(t):
-    """S02 AI answer demo. Finished first scene in the HTML (no JS, reduced motion); motion.js plays all scenes."""
-    q, you, why = t['d_scenes'][0]
+def report_demo(t):
+    """S02 sample check report: who AI recommends, who missed you, what to fix first. The hero asks the question; this shows what the
+    customer receives, so keep the two different. Finished state in the HTML; motion.js replays [data-k] in order."""
+    r = t['rp']
     pause, play, replay = t['d_btn']
-    peers = ''.join(f'<li>{p}</li>' for p in t['d_peers'])
-    scenes = html.escape(json.dumps(t['d_scenes'], ensure_ascii=False, separators=(',', ':')))
-    return (f'<div class="aid" data-scenes="{scenes}"><p class="sr-only">{t["d_sr"]}</p>'
-            f'<div class="aid-top">{I_AI}<span>{t["d_top"]}</span><button class="aid-btn" type="button" hidden data-pause="{pause}" data-play="{play}" data-replay="{replay}">{pause}</button></div>'
-            f'<div class="aid-body" aria-hidden="true"><div class="aid-q"><span>{q}</span></div>'
-            f'<div class="aid-a"><div class="aid-dots"><i></i><i></i><i></i></div><div class="aid-in">{t["d_in"]}</div>'
-            f'<ul class="aid-list"><li class="you"><span class="aid-tag">{you}</span><span class="aid-why">{why}</span></li>{peers}</ul>'
-            f'<div class="aid-src">{t["d_src"]}</div></div></div></div>')
+    bars = ''.join(f'<li class="{c}"><span class="rp-n">{r[c]}</span><span class="rp-v" data-k="{i}"><i style="width:{v * 10}%"></i><b>{v}{" " + r["unit"] if r["unit"] else ""}</b></span></li>'
+                   for i, (c, v) in enumerate([('a', 8), ('b', 6), ('you', 3)], 1))
+    fix = ''.join(f'<li data-k="{i}">{f}</li>' for i, f in enumerate(r['fix'], 5))
+    return (f'<p class="sr-only">{t["d_sr"]}</p><div class="rp">'
+            f'<div class="rp-top"><span>{r["top"]}</span><small>{r["co"]}</small><button class="rp-btn" type="button" hidden data-pause="{pause}" data-play="{play}" data-replay="{replay}">{pause}</button></div>'
+            f'<div class="rp-body" aria-hidden="true"><div><p class="rp-h">{r["h1"]}</p><p class="rp-s">{r["sub"]}</p><ul class="rp-bars">{bars}</ul>'
+            f'<p class="rp-miss" data-k="4">{r["miss"]}</p></div>'
+            f'<div class="rp-fix"><p class="rp-h">{r["h2"]}</p><ol>{fix}</ol></div></div></div>')
 
 
 # S03 cards: the customer's question; S05 cards: problem / what we did / now
@@ -291,8 +288,8 @@ def render(lang):
       <div class="btns"><a class="btn btn-primary" href="{check}">{t['e_b1']} {ARR}</a><a class="btn btn-ghost" href="{engine}">{t['e_b2']}</a></div>
     </div>
     <figure class="rv">
-      {ai_demo(t)}
-      <figcaption class="aid-note">{t['d_note']}</figcaption>
+      {report_demo(t)}
+      <figcaption class="rp-note">{t['d_note']}</figcaption>
     </figure>
   </div>
 </section>'''
