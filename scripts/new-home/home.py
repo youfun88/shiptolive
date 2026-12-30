@@ -289,6 +289,11 @@ LOGOS = [('jeanify', 299, 132, 54, 'Jeanify (Jean Riley, San Diego Realtor)'), (
          ('shx', 353, 132, 44, 'SHX 夏裕企業顧問'), ('giftme', 442, 132, 36, 'gift.me'), ('tb', 952, 132, 38, 'Travis Bradberry'),
          ('stupid', 350, 132, 46, '笨蛋工作室 Stupid Particle')]
 
+def logo_marquee(ul_attr=''):
+    """Client logos drifting left (home and case studies). The hidden second copy makes the loop seamless."""
+    li = lambda dup: ''.join(f'<li{" aria-hidden=" + chr(34) + "true" + chr(34) if dup else ""}><img src="{IMG}/clients/{k}.webp" width="{w}" height="{h}" style="--h:{hh}px" alt="{"" if dup else a}" loading="lazy" decoding="async"></li>' for k, w, h, hh, a in LOGOS)
+    return f'<div class="logos-mq"><ul{" " + ul_attr if ul_attr else ""}>{li(False)}{li(True)}</ul></div>'
+
 
 # Home contact extras: the 3 reply steps and the LINE button (home only, so kept out of forms.css)
 CONTACT_CSS = """
@@ -477,15 +482,12 @@ def render(lang):
         story = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in zip(t['w_labs'], d))
         cs += (f'<li class="rv"><a class="case" href="{hr}"{ext(hr)}><div class="vis">{img(src, *wh, alt, srcset=srcset, sizes="(max-width: 767px) 92vw, 640px" if srcset else None)}{tag}</div>'
                f'<div class="body"><span class="cat">{cat}</span><h3>{n}</h3><dl>{story}</dl><span class="go">{go} {ARR}</span></div></a></li>')
-    logos = ''.join(f'<li><img src="{IMG}/clients/{k}.webp" width="{w}" height="{h}" style="--h:{hh}px" alt="{a}" loading="lazy" decoding="async"></li>' for k, w, h, hh, a in LOGOS)
-    # Second copy for the seamless left-scrolling loop (2026-12-23, Yufan): hidden from screen readers.
-    logos_dup = ''.join(f'<li aria-hidden="true"><img src="{IMG}/clients/{k}.webp" width="{w}" height="{h}" style="--h:{hh}px" alt="" loading="lazy" decoding="async"></li>' for k, w, h, hh, a in LOGOS)
     s05 = f'''<section class="sec" id="work" aria-labelledby="work-h">
   <div class="wrap">
     <div class="sec-head rv"><h2 class="h2" id="work-h">{t['w_h2']}</h2><p class="lede">{t['w_lede']}</p></div>
     <ul class="work-grid">{cs}</ul>
     <div class="sec-foot"><a class="btn btn-ghost" href="{cases_href}">{t['w_cta']} {ARR}</a></div>
-    <div class="logos"><p id="logos-h">{t['logos_lab']}</p><div class="logos-mq"><ul aria-labelledby="logos-h">{logos}{logos_dup}</ul></div></div>
+    <div class="logos"><p id="logos-h">{t['logos_lab']}</p>{logo_marquee('aria-labelledby="logos-h"')}</div>
   </div>
 </section>'''
 
