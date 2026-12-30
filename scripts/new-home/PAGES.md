@@ -34,7 +34,7 @@ Commit the module and the generated `new/<slug>/index.html` + `en/new/<slug>/ind
 
 ## The article list (技術觀點), /insights/
 
-Since 2026-12-30 the list lives at `/insights/` and `/en/insights/` (route key and module are still `ai-search`). The articles did not move: they stay under `/ai-search/<slug>/`, `/line-ai/<slug>/` and so on. `ai-search/index.html` and `en/ai-search/index.html` are redirect pages written by `build.py`; the real 301 is a Cloudflare redirect rule for exactly those two addresses, never for the articles under them. Every article card shows a drawing from `article_art.py`: add one there for each new article (without one, the card gets its category's default drawing).
+Since 2026-12-30 the list lives at `/insights/` and `/en/insights/` (route key and module are still `ai-search`). The articles did not move: they stay under `/ai-search/<slug>/`, `/line-ai/<slug>/` and so on. `ai-search/index.html` and `en/ai-search/index.html` are redirect pages written by `build.py`; the real 301 is a Cloudflare redirect rule for exactly those two addresses, never for the articles under them. Every article card shows a picture and one-line summary from `art/` (`set_a.py`, `set_b.py`; build.py writes the SVG files to `assets/v2/img/insights/`). For each new article add an entry with drawing, zh and en alt text and summary; without one the card shows its category's cover picture.
 
 ## Add a page
 
