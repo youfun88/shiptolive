@@ -89,6 +89,12 @@
   .js .rp [data-k]:not(.on){opacity:0;transform:translateY(12px);transition:none}
   .js .rp-tab [data-k]:not(.on){transform:scale(.5)}
   .rp-v i{transition:width .7s var(--ease)}
+  /* Tadapop card: friends check in one by one, then it is your turn */
+  .tp-ok,.tp-turn,.tp-coin{transform-box:fill-box;transform-origin:center}
+  .js .rv.in .tp-ok{animation:tp-pop .45s var(--ease) calc(.35s + var(--k)*.4s) both}
+  .js .rv.in .tp-turn{animation:tp-pop .5s var(--ease) 2.1s both}
+  .js .rv.in .tp-coin{animation:aid-pop .6s var(--ease) 1.7s}
+  @keyframes tp-pop{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.12)}to{opacity:1;transform:none}}
   @keyframes aid-pop{0%{transform:scale(.7)}60%{transform:scale(1.08)}to{transform:none}}
 
   /* hero: slides into place, always visible */
