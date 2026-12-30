@@ -1,4 +1,4 @@
-"""/new/ai-solutions/ and /en/new/ai-solutions/: AI 應用與智慧客服 / AI Solutions & Intelligent Support (service 5, overview).
+"""/new/ai-solutions/ and /en/new/ai-solutions/: AI 智慧客服 / AI Customer Support (service 5, overview).
 Copy deck: content/ai-solutions.md. Prices and status exactly as the live LINE / Facebook / Instagram pages show them
 (scripts/v2/bodies/{zh,en}/{line-ai,facebook-ai,instagram-ai}.html). LINE links go to the preview product page /new/line-ai/
 (pages/line_ai.py, via common.preview); Facebook / Instagram details link out to the live pages.
@@ -52,10 +52,10 @@ IG_DOT = '<span class="dot" style="background:#C13584"><svg viewBox="0 0 24 24" 
 
 C = {
  'zh': dict(
-  title='AI 應用與智慧客服：LINE、Facebook、Instagram AI 客服｜夏裕科技',
+  title='AI 智慧客服：LINE、Facebook、Instagram AI 客服｜夏裕科技',
   desc='夏裕科技把 AI 導入客戶服務與日常工作流程：LINE 官方帳號、Facebook 粉專與 Instagram 的 AI 24 小時客服，依您提供的 Q&amp;A 回答客人，報價、客訴與沒把握的問題轉給真人。也能把 AI 接進文件整理與資料比對。',
-  crumbs=['服務與解決方案', 'AI 應用與智慧客服'],
-  h1='AI 應用與智慧客服', en='AI Solutions &amp; Intelligent Support',
+  crumbs=['服務與解決方案', 'AI 智慧客服'],
+  h1='AI 智慧客服', en='AI Customer Support',
   sub='將 AI 技術導入企業日常營運、客戶服務及資料處理。',
   lede='客人在 LINE、Facebook、Instagram 問的，多半是同幾件事。AI 依您提供的 Q&amp;A 幾秒內回答；報價、客訴和它沒把握的問題，交回您手上。',
   b1='加 LINE 好友詢問', b2='看三種 AI 客服',
@@ -104,10 +104,10 @@ C = {
   ld_type='AI customer service and AI workflow automation',
  ),
  'en': dict(
-  title='AI Solutions &amp; Intelligent Support: LINE, Facebook and Instagram AI | Ship to Live',
+  title='AI Customer Support: LINE, Facebook and Instagram AI | Ship to Live',
   desc='AI for customer service and everyday workflows. AI assistants for your LINE Official Account, Facebook Page and Instagram answer customers from your own Q&amp;A and hand quotes, complaints and anything unsure to a person.',
-  crumbs=['Services & Solutions', 'AI Solutions & Intelligent Support'],
-  h1='AI Solutions &amp; Intelligent Support', en='',
+  crumbs=['Services & Solutions', 'AI Customer Support'],
+  h1='AI Customer Support', en='',
   sub='Bring AI into daily operations, customer support and data processing.',
   lede='Customers on LINE, Facebook and Instagram mostly ask the same few things. The AI answers in seconds from the Q&amp;A you give it. Quotes, complaints and anything it is unsure about come back to you.',
   b1='Message us on LINE', b2='See the three channels',

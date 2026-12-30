@@ -32,7 +32,7 @@ C = {
   cat_links={'ai-search': [('免費 AI 曝光檢測', '@ai-visibility-engine#check', 'primary'), ('AI SEO 與數位成長', '@seo-aeo-geo', 'ghost')],
              'web': [('網站設計與數位平台', '@website', 'ghost')],
              'software': [('客製化軟體開發', '@software', 'ghost')],
-             'ai-apps': [('AI 應用與智慧客服', '@ai-solutions', 'ghost')]},
+             'ai-apps': [('AI 智慧客服', '@ai-solutions', 'ghost')]},
   read='閱讀文章',
  ),
  'en': dict(
@@ -48,7 +48,7 @@ C = {
   start_h='', faq_h='AI search FAQ',
   cat_links={'ai-search': [('Free AI Visibility Check', '@ai-visibility-engine#check', 'primary'), ('AI SEO & Digital Growth', '@seo-aeo-geo', 'ghost')],
              'web': [('Web & Digital Platforms', '@website', 'ghost')],
-             'ai-apps': [('AI Solutions & Intelligent Support', '@ai-solutions', 'ghost')]},
+             'ai-apps': [('AI Customer Support', '@ai-solutions', 'ghost')]},
   read='Read the guide',
  ),
 }
