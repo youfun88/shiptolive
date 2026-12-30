@@ -488,6 +488,6 @@ def render(lang):
               'provider': ORG_REF}
     return inner_page(lang, SLUG, eyebrow=c['eyebrow'], title=c['title'], desc=c['desc'], crumbs=[(c['crumbs'][0], None), (c['crumbs'][1], None)],
                      h1=c['h1'], en=c['en'], sub=c['sub'], lede=lede,
-                     buttons=[(c['b1'], href(lang, 'ai-visibility-engine', 'check'), 'primary')] + ([line_link(lang)] if lang == 'zh' else []) + [(c['b2'], CAL, 'ghost')],
+                     buttons=([QUICK_CHECK] if lang == 'zh' else []) + [(c['b1'], href(lang, 'ai-visibility-engine', 'check'), 'ghost' if lang == 'zh' else 'primary')] + ([line_link(lang)] if lang == 'zh' else []) + [(c['b2'], CAL, 'ghost')],
                      visual=hero_vis, caption=c['sx']['cap'], sections=sections,
                      ld=[svc_ld, {'@type': 'FAQPage', 'mainEntity': faq_ents}], css=CSS)

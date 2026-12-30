@@ -671,6 +671,9 @@ LINE_COPY = {
 }
 
 
+QUICK_CHECK = ('1 分鐘 AI 快測', '/ai-check/')  # the instant check (standalone page, zh only); no form or prices here
+
+
 def line_link(lang, topic='', cls='btn btn-line', label=''):
     """LINE button. No topic = the free AI check; topic = a service name, for a general question about that service."""
     c = LINE_COPY[lang]
