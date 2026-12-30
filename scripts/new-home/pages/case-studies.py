@@ -4,6 +4,7 @@ Spec v1.2 5.3: the AI 應用 group (our own LINE account as a case) is removed f
 Labels: 客戶專案 (client), 網站作品 (Azure Waves + SHX, neutral until Yufan confirms; same label on /website/ and the home), 自有產品, 內部系統.
 LEADx: page card only (Yufan 2026-12-30: they made leadx.org/eq3/); don't claim the test system or results.
 No TalentSmartEQ case, no results numbers, no 「為什麼沒有成效數字？」 FAQ (REVIEW must-fix).
+TIVA: Yufan built it; the association agreed to be shown (2026-12-30).
 Logo wall = same set as the home (home.LOGOS).
 """
 from common import *
@@ -23,6 +24,7 @@ C = {
   web_h2='網站', web_lede='以下是我們設計建置、目前仍在線上的網站。點開可以直接看。', go_web='查看網站',
   web=[
    ('客戶專案・網站', 'Travis Bradberry', '暢銷書《Emotional Intelligence 2.0》共同作者 Travis Bradberry 博士的新書官網，含電子報訂閱。', 'https://www.travisbradberry.com/', 'tb', 'Travis Bradberry 博士新書官網首頁'),
+   ('客戶專案・網站', '台灣智匯願景協會 TIVA', '推動健康、教育與環境永續的公益社團法人官網，介紹協會理念與行動計劃，並分享最新消息、活動成果與文章。', 'https://www.tiva-esg.org/', 'tiva', '台灣智匯願景協會 TIVA 網站首頁'),
    ('客戶專案・網站', 'LEADx', '領導力發展公司 LEADx 的情緒智商測驗頁，搭配書籍《The New Emotional Intelligence》。', 'https://leadx.org/eq3/', 'leadx', 'LEADx 情緒智商測驗頁 The Emotional Intelligence Test 的標題與測驗按鈕'),
    ('客戶專案・網站', 'WU LAW INTL', '法律事務所網站，中英雙語。', 'https://wulawintl.com/', 'wulaw', 'WU LAW INTL 法律事務所網站首頁'),
    ('客戶專案・網站', 'Jeanify（Jean Riley）', '聖地牙哥房地產經紀人網站。', 'https://www.soldbyjean.com/', 'jean', 'Jeanify：聖地牙哥房地產經紀人 Jean Riley 的網站首頁'),
@@ -62,6 +64,7 @@ C = {
    ('Client project · Website', 'Travis Bradberry', 'Book site for Dr. Travis Bradberry, coauthor of the bestseller Emotional Intelligence 2.0, with newsletter sign-up.', 'https://www.travisbradberry.com/', 'tb', 'Home page of Dr. Travis Bradberry\'s book site'),
    ('Client project · Website', 'LEADx', 'Emotional intelligence test page for LEADx, a leadership development company. It accompanies the book The New Emotional Intelligence.', 'https://leadx.org/eq3/', 'leadx', 'LEADx page The Emotional Intelligence Test: title and test buttons'),
    ('Client project · Website', 'WU LAW INTL', 'Law firm website in English and Chinese.', 'https://wulawintl.com/', 'wulaw-en', 'WU LAW INTL law firm website home page'),
+   ('Client project · Website', 'TIVA (Taiwan Intelligence and Vision Association)', 'Chinese-language website for a Taiwanese nonprofit that promotes health, education and sustainability.', 'https://www.tiva-esg.org/', 'tiva', 'Home page of the Taiwan Intelligence and Vision Association (TIVA) website'),
    ('Client project · Website', 'Jeanify (Jean Riley)', 'San Diego real estate website.', 'https://www.soldbyjean.com/', 'jean', 'Jeanify: home page of San Diego Realtor Jean Riley'),
    ('Website', 'Azure Waves Realty', 'San Diego property management website.', 'https://www.azwrealty.com/', 'azw', 'Azure Waves Realty website home page'),
    ('Website', 'SHX Corporate Consulting', 'ESG corporate training website.', 'https://www.shxtraining.com/', 'shx', 'SHX Corporate Consulting: ESG corporate training website home page'),
