@@ -52,6 +52,12 @@ T = {
    ('Tally', '專為律師及專業顧問打造的工時與請款系統', 'https://www.tallybillable.com/', 'Tally 官網：給律師與顧問的計時與請款 App'),
    ('Tadapop', '結合社群互動與目標管理的習慣養成 App', 'https://tadapop.app/', 'Tadapop 官網：和朋友一起養成習慣的 App'),
   ],
+  # name: (problem, how it helps, use, as of). Problems are Yufan's, 2026-12-30. Tadapop figures are real, from its admin that day (396 accounts, 127 active
+  # in 7 days, own accounts left out): update the month with the numbers. Tally's users are not tracked, so it shows no number.
+  prod_more={
+   'Tally': ('工作一忙，就忘了記時間？', '少記的工時，就是少收的錢。Tally 按一下就開始計時，再把工時變成請款單，專為律師和專業顧問設計。', '', ''),
+   'Tadapop': ('想運動，一個人卻很難堅持？', '揪朋友一起挑戰的 App，每天打卡、互相看見進度，更有動力動起來。', '近 400 個帳號，一週 120 多人在用', '2026 年 12 月'),
+  },
   w_h2='<span class="nb">用技術解決</span><span class="nb">真實的商業問題。</span>', w_lede='探索我們如何將商業需求轉化為網站、系統與數位產品。', w_cta='查看更多作品', w_go='查看網站', w_go_int='了解軟體開發',
   w_labs=('問題', '做法', '現在'),
   cases=[  # (label, name, (problem, what we did, now), link, image, alt). Only facts visible in the system or on the client's own site; no results.
@@ -124,6 +130,10 @@ T = {
    ('Tally', 'Time Tracking & Billing for Legal and Professional Services', 'https://www.tallybillable.com/', 'Tally website: a billable time and invoicing app for lawyers and consultants'),
    ('Tadapop', 'Social Habit-Building App', 'https://tadapop.app/', 'Tadapop website: a habit app you use with friends'),
   ],
+  prod_more={
+   'Tally': ('Too busy to log your hours?', 'Hours you forget to log are hours you never bill. Start the timer with one tap, then turn your time into invoices. Made for lawyers and consultants.', '', ''),
+   'Tadapop': ('Want to exercise, but hard to keep going alone?', 'An app for taking on challenges with friends. Check in every day, see each other\'s progress and stay motivated.', 'Nearly 400 accounts, 120+ people active in a week', 'December 2026'),
+  },
   w_h2='Technology That Solves Real Business Problems.', w_lede='Explore how we turn business needs into websites, systems and digital products.', w_cta='View More Work', w_go='Visit website', w_go_int='About custom software',
   w_labs=('Problem', 'What we did', 'Now'),
   cases=[
@@ -476,7 +486,10 @@ def render(lang):
         flag = f'<span class="flag">{t["p_flag"]}</span>' if i == 0 else ''
         sep = '：' if zh else ': '
         nm = f'{mk}<h3>{n}</h3>' if i == 0 else f'<h3 class="logo-h"><img src="{IMG}/clients/{mk[0]}.webp" width="{mk[1]}" height="132" alt="{n}" loading="lazy" decoding="async"></h3>'
-        prods += (f'<li class="rv"><article class="prod{" feat" if i == 0 else ""}"><div class="vis">{v}</div><div class="body"><div class="nm">{nm}{flag}</div><p>{d}</p>'
+        q, d, use, asof = t['prod_more'].get(n, ('', d, '', ''))
+        q = f'<p class="q">{q}</p>' if q else ''
+        use = f'<p class="use"><b>{use}</b><small>{asof}</small></p>' if use else ''
+        prods += (f'<li class="rv"><article class="prod{" feat" if i == 0 else ""}"><div class="vis">{v}</div><div class="body"><div class="nm">{nm}{flag}</div>{q}<p>{d}</p>{use}'
                   f'<a class="tlink" href="{hr}"{ext(hr)} aria-label="{t["p_cta"]}{sep}{n}">{t["p_cta"]} {ARR}</a></div></article></li>')
     s04 = f'''<section class="sec muted" id="products" aria-labelledby="prod-h">
   <div class="wrap">
