@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1 分鐘 AI 曝光快測：ChatGPT 會提到你的公司嗎？｜夏裕科技</title><meta name="description" content="輸入官網網址，我們用 3 個客戶會問的問題詢問 ChatGPT，馬上告訴你有沒有提到你的公司、提到了哪些同業。免費。"><link rel="canonical" href="https://www.shiptolive.com/ai-check/"><meta property="og:image" content="https://www.shiptolive.com/assets/img/og-zh.png?v=1"><meta property="og:type" content="website"><meta property="og:url" content="https://www.shiptolive.com/ai-check/"><meta property="og:title" content="1 分鐘 AI 曝光快測：ChatGPT 會提到你的公司嗎？"><meta property="og:description" content="輸入官網網址，約 1 分鐘看到 AI 有沒有提到你的公司、提到了哪些同業。免費。"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1 分鐘 AI 曝光快測：ChatGPT 會提到你的公司嗎？｜夏裕科技</title><meta name="description" content="輸入官網網址，我們用 3 個客戶會問的問題詢問 ChatGPT 和 Claude，馬上告訴你有沒有提到你的公司、提到了哪些同業。免費。"><link rel="canonical" href="https://www.shiptolive.com/ai-check/"><meta property="og:image" content="https://www.shiptolive.com/assets/img/og-zh.png?v=1"><meta property="og:type" content="website"><meta property="og:url" content="https://www.shiptolive.com/ai-check/"><meta property="og:title" content="1 分鐘 AI 曝光快測：ChatGPT 會提到你的公司嗎？"><meta property="og:description" content="輸入官網網址，約 1 分鐘看到 AI 有沒有提到你的公司、提到了哪些同業。免費。"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5W92T6J80C"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-5W92T6J80C');</script>
 <script src="https://admin.shiptolive.com/stl-track.js" data-site="shiptolive" defer></script><script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zwgr2nrmix");</script><style>*{box-sizing:border-box}body{margin:0;font-family:"PingFang TC","Noto Sans TC",-apple-system,system-ui,sans-serif;background:#efebe6;color:#161513;line-height:1.6}
 .w{max-width:560px;margin:0 auto;padding:28px 20px 48px}.top{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:#161513}.top img{width:34px;height:34px;border-radius:8px}
@@ -32,7 +32,7 @@ label.opt input{width:22px;height:22px;flex:none;margin:0;accent-color:#d7612a}l
 <div id="hero"><span class="tag">免費 AI 曝光快測</span>
 <h1>客戶問 AI 的時候，<br><em>它會提到你嗎？</em></h1>
 <p class="lede">輸入官網網址，約 1 分鐘看到結果。</p>
-<ul class="pts"><li>我們讀你的官網，寫出 3 個客戶會問的問題</li><li>實際拿去問 AI 助理，並讓它上網搜尋</li><li>告訴你有沒有提到你、提到了哪些同業</li></ul>
+<ul class="pts"><li>我們讀你的官網，寫出 3 個客戶會問的問題</li><li>實際拿去問 ChatGPT 和 Claude，並讓它們上網搜尋</li><li>告訴你有沒有提到你、提到了哪些同業</li></ul>
 </div>
 <form id="f" novalidate>
 <label>官網網址<input name="url" placeholder="例如 www.example.com.tw" autocomplete="url" inputmode="url" required></label>
@@ -41,7 +41,7 @@ label.opt input{width:22px;height:22px;flex:none;margin:0;accent-color:#d7612a}l
 <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="err" id="err"></p>
 <button type="submit" id="go">開始檢測</button>
-<p class="wait" id="wait">正在讀你的官網、詢問 AI，大約需要 1 分鐘，請不要關閉這一頁。</p>
+<p class="wait" id="wait">正在讀你的官網、詢問 AI，大約需要 1 分鐘，有時會久一點，請不要關閉這一頁。</p>
 <p class="fine">點「開始檢測」即表示同意夏裕科技用這些資料聯絡你、說明檢測結果，資料不會轉給別人。詳見<a href="/privacy/">隱私權政策</a>。</p>
 </form>
 <div class="res" id="res" aria-live="polite"></div>
@@ -57,12 +57,13 @@ function pause(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function ready(){var fresh=tk&&Date.now()-tkAt<6e6;return (fresh?Promise.resolve():ticket()).then(function(){return pause(Math.max(0,3500-(Date.now()-tkAt)))})}
 function send(){return ready().then(function(){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({url:val('url'),name:val('name'),email:val('email'),lang:'zh',ticket:tk,_honey:val('_honey')})})}).then(function(r){return r.json().catch(function(){return {ok:false,error:'unavailable'}})})}
 ticket();
-function show(r,mailed){var n=r.questions.length,k=r.named;
-var head=k===0?esc(r.assistant)+' 的 '+n+' 個回答，<em>都沒有提到 '+esc(r.name)+'</em>':esc(r.assistant)+' 的 '+n+' 個回答中，<em>有 '+k+' 個提到 '+esc(r.name)+'</em>';
-var h='<h2>'+head+'</h2><p class="sub">'+esc([r.category,r.location].filter(Boolean).join('・'))+'</p><ul class="qs">'+r.questions.map(function(q){return '<li>'+esc(q.q)+'<br><span class="chip '+(q.named?'y':'n')+'">'+(q.named?'有提到你':'沒有提到你')+'</span>'+(q.cited?' <span class="chip y">引用了你的官網</span>':'')+'</li>'}).join('')+'</ul>';
+function show(r,mailed){var n=r.answers||r.questions.length,k=r.named,who=esc(r.assistant).split('、').join(' 和 ');
+function chips(q){return '<span class="chip '+(q.named?'y':'n')+'">'+(q.assistant?esc(q.assistant)+'：':'')+(q.named?'有提到你':'沒有提到你')+'</span>'+(q.cited?' <span class="chip y">引用了你的官網</span>':'')}
+var head=k===0?who+' 的 '+n+' 個回答，<em>都沒有提到 '+esc(r.name)+'</em>':who+' 的 '+n+' 個回答中，<em>有 '+k+' 個提到 '+esc(r.name)+'</em>';
+var h='<h2>'+head+'</h2><p class="sub">'+esc([r.category,r.location].filter(Boolean).join('・'))+'</p><ul class="qs">'+r.questions.map(function(q){return '<li>'+esc(q.q)+'<br>'+(q.by&&q.by.length?q.by.map(chips).join(' '):chips(q))+'</li>'}).join('')+'</ul>';
 if(r.instead.length)h+='<h3>這些回答提到的同業</h3><p>'+r.instead.map(esc).join('、')+'</p>';
 if(mailed)h+='<p class="sub">結果也寄到 '+esc(val('email'))+' 了，沒看到的話請檢查垃圾郵件匣。</p>';
-h+='<h3>這只是快測</h3><p>快測只問 1 個 AI、3 個問題，而且 AI 每次回答都會有些不同。完整檢測會問 ChatGPT、Gemini、Claude、Perplexity，並附上每一則回答和它引用的網站，1–2 個工作天內寄給你，同樣免費。</p>';
+h+='<h3>這只是快測</h3><p>快測只問 '+(who.indexOf(' 和 ')>0?2:1)+' 個 AI、3 個問題，而且 AI 每次回答都會有些不同。完整檢測會問 ChatGPT、Gemini、Claude、Perplexity，並附上每一則回答和它引用的網站，1–2 個工作天內寄給你，同樣免費。</p>';
 h+='<a class="btn p" href="/start/ai-seo/">申請免費完整檢測</a><a class="btn s" href="/seo-aeo-geo/#pricing">看 AI SEO 方案與價格</a><a class="btn g" href="https://line.me/R/ti/p/@shiptolive">加 LINE 直接問</a>';
 res.innerHTML=h;res.style.display='block';f.style.display='none';hero.hidden=true;res.scrollIntoView({block:'start'})}
 f.addEventListener('submit',function(ev){ev.preventDefault();e.style.display='none';
