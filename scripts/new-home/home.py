@@ -36,7 +36,7 @@ T = {
   s_qa=dict([  # home cards only: the customer's problem, what we do about it (about page and nav keep SERVICES)
    ('software', ('現成軟體不合用，流程只好遷就軟體？', '依您的流程開發管理系統和 App，讓軟體配合您的工作。')),
    ('website', ('客人看完網站，還是不知道您做什麼？', '把服務和聯絡方式說清楚，用手機也好讀，看完就能詢問或預約。')),
-   ('crm', ('資料散在 Excel、LINE 和 Email？', '客戶、門市和網站內容整理到同一個後台，要找要改，打開就行。')),
+   ('crm', ('資料散在 Excel、LINE 和 Email？', '客戶、門市和網站內容整理到同一個後台，舊資料用 Excel 匯出，新資料一次匯入。')),
    ('system-integration', ('同一筆資料，要在三個系統各打一次？', '把您現有的工具接起來，資料自動同步，不用複製貼上。')),
    ('ai-solutions', ('晚上和假日的客人訊息，來不及回？', 'AI 先回答常見問題；要報價或找真人時，通知您親自處理。')),
    ('seo-aeo-geo', ('客人問 ChatGPT，答案裡沒有您的公司？', '先查 AI 和 Google 上怎麼介紹您，再改網站內容，增加被找到的機會。')),
@@ -108,7 +108,7 @@ T = {
   s_qa=dict([
    ('software', ("Off-the-shelf software doesn't fit, so your team works around it?", 'We build management systems and apps around the way you already work.')),
    ('website', ("Visitors leave your website still unsure what you do?", 'We make your services and contact details clear and easy to read on a phone, so visitors can inquire or book right away.')),
-   ('crm', ('Data scattered across Excel, LINE and email?', 'We bring customers, stores and website content into one admin, easy to find and easy to update.')),
+   ('crm', ('Data scattered across Excel, LINE and email?', 'We bring customers, stores and website content into one admin. Export what you have to Excel, and import updates in one go.')),
    ('system-integration', ('Typing the same data into three different systems?', 'We connect the tools you already have, so data syncs without copy and paste.')),
    ('ai-solutions', ("Can't keep up with messages at night and on weekends?", 'AI answers common questions first, and notifies you when someone wants a quote or a person.')),
    ('seo-aeo-geo', ("Customers ask ChatGPT, and your company isn't in the answer?", 'We check how AI and Google describe you, then improve your website content to raise your chances of being found.')),
@@ -253,36 +253,43 @@ V_FOUND = {
 }
 
 
-def v_cms(label, drop, check, site, btn):
-    """Business systems card: a content management system (CMS). Staff drop in an Excel file, see what will change, and the website updates.
-    Redrawn at Yufan's request from a client's admin, with invented stores and numbers; always carries the demo tag."""
+def v_cms(label, excel, check, edit, site, btn):
+    """Business systems card: a content management system (CMS). Excel export and import (Yufan wants both clear), a list of changes
+    to confirm, editing a product, and the updated website. Redrawn at Yufan's request from a client's admin, with invented stores and numbers; always carries the demo tag."""
     def scr(k, title, note, inner):
         on = f' data-k="{k}"' if k else ''
         return (f'<svg viewBox="0 0 320 180" aria-hidden="true"{on} font-size="14" font-family="inherit"><rect width="320" height="180" fill="#F4F6F8"/>'
                 f'<text x="24" y="32" font-size="18" font-weight="700" fill="#192630">{title}</text><text x="296" y="32" text-anchor="end" font-weight="700" fill="#A3441A">{note}</text>{inner}</svg>')
-    zone = ('<rect x="24" y="48" width="272" height="91" rx="10" fill="#fff" stroke="#9AA8B5" stroke-width="1.5" stroke-dasharray="6 5"/>'
-            '<path d="M52 64h27l13 13v46H52z" fill="#E3F3E8" stroke="#1F6B3E" stroke-width="1.5" stroke-linejoin="round"/><path d="m64 88 16 21m0-21-16 21" stroke="#1F6B3E" stroke-width="3" stroke-linecap="round"/>'
-            f'<text x="108" y="89" font-size="17" font-weight="700" fill="#192630">{drop[2]}</text><text x="108" y="112" font-weight="600" fill="#536273">{drop[3]}</text>')
+    halves = ''.join(f'<rect x="{x}" y="48" width="131" height="91" rx="10" fill="#fff" stroke="#E1E6EB"/><g transform="translate({x + 14} 59)"><path d="M0 0h17l8 8v24H0z" fill="#E3F3E8" stroke="#1F6B3E" stroke-width="1.5" stroke-linejoin="round"/>'
+                     f'<path d="m7 13 11 14m0-14L7 27" stroke="#1F6B3E" stroke-width="2.4" stroke-linecap="round"/></g><path d="{arrow}" transform="translate({x + 58} 62)" fill="none" stroke="#BC4A17" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'
+                     f'<text x="{x + 14}" y="112" font-size="16" font-weight="700" fill="#192630">{a}</text><text x="{x + 14}" y="130" font-size="12.5" font-weight="600" fill="#536273">{b}</text>'
+                     for x, arrow, (a, b) in zip((24, 165), ('M10 0v24M1 15l9 9 9-9', 'M10 24V0M1 9l9-9 9 9'), excel[2]))
+    form = ''.join(f'<text x="24" y="{y + 19}" font-weight="600" fill="#536273">{a}</text><rect x="104" y="{y}" width="192" height="27" rx="7" fill="#fff" stroke="#C6D0DA"/><text x="115" y="{y + 19}" font-weight="600" fill="#192630">{b}</text>'
+                   for y, (a, b) in zip((48, 80), edit[2])) + f'<rect x="104" y="113" width="80" height="27" rx="7" fill="#BC4A17"/><text x="144" y="131.5" text-anchor="middle" font-weight="700" fill="#fff">{edit[3]}</text>'
     rows = ''.join(f'<rect x="24" y="{y}" width="272" height="27" rx="7" fill="#fff" stroke="#E1E6EB"/><text x="34" y="{y + 19}" font-weight="600" fill="#192630">{a}</text>'
                    f'<rect x="212" y="{y + 3.5}" width="78" height="20" rx="10" fill="{bg}"/><text x="251" y="{y + 18}" text-anchor="middle" font-size="12.5" font-weight="700" fill="{fg}">{b}</text>'
                    for y, (a, b, bg, fg) in zip((48, 80, 112), check[2]))
     page = ('<rect x="24" y="46" width="272" height="96" rx="9" fill="#fff" stroke="#C6D0DA"/><path d="M24 64V55a9 9 0 0 1 9-9h254a9 9 0 0 1 9 9v9z" fill="#192630"/>'
             '<g fill="#8A98A6"><circle cx="36" cy="55" r="3"/><circle cx="46" cy="55" r="3"/><circle cx="56" cy="55" r="3"/></g>'
-            + ''.join(f'<path d="M40 {y - 11}a6 6 0 0 1 6 6c0 4-6 9-6 9s-6-5-6-9a6 6 0 0 1 6-6z" fill="#BC4A17"/><text x="54" y="{y}" font-weight="700" fill="#192630">{a}</text><text x="286" y="{y}" text-anchor="end" fill="#536273">{b}</text>'
+            + ''.join((f'<path d="M40 {y - 11}a6 6 0 0 1 6 6c0 4-6 9-6 9s-6-5-6-9a6 6 0 0 1 6-6z" fill="#BC4A17"/>' if y < 132 else f'<path d="M34 {y - 6}h12v8H34zM33 {y - 10}h14v3H33z" fill="#1F6B3E"/>') + f'<text x="54" y="{y}" font-weight="700" fill="#192630">{a}</text><text x="286" y="{y}" text-anchor="end" fill="#536273">{b}</text>'
                       for y, (a, b) in zip((84, 108, 132), site[2])))
     pause, play, replay = btn
-    return (f'<div class="sw lt" role="group" aria-label="{label}">{scr(0, *drop[:2], zone)}{scr(1, *check[:2], rows)}{scr(2, *site[:2], page)}'
+    return (f'<div class="sw lt" role="group" aria-label="{label}">{scr(0, *excel[:2], halves)}{scr(1, *check[:2], rows)}{scr(2, *edit[:2], form)}{scr(3, *site[:2], page)}'
             f'<button class="sw-btn" type="button" hidden data-pause="{pause}" data-play="{play}" data-replay="{replay}">{pause}</button></div>')
 
 
 _B = ('#E4EEFB', '#0A4DA8')
 V_CMS = {
- 'zh': v_cms('網站內容管理後台（CMS）示意，三個畫面：把門市資料的 Excel 拖進後台、先看要改哪些、網站上的門市跟著更新', ('門市管理', '一次更新很多家', '門市資料.xlsx', '把 Excel 拖進來就好'),
-             ('先看要改什麼', '確認再更新', [('台北店 營業時間', '修改', *_B), ('台中店 營業時間', '修改', *_B), ('高雄店', '新增', *_A)]),
-             ('網站跟著更新', '客人馬上看到', [('台北店', '10:00–21:00'), ('台中店', '11:00–20:00'), ('高雄店', '10:00–22:00')]), T['zh']['d_btn']),
- 'en': v_cms('Sample content management system (CMS), three screens: drop in an Excel file of stores, check what will change, and the stores on the website update', ('Store list', 'Update in bulk', 'stores.xlsx', 'Just drop in the file'),
-             ('Check the changes', 'Then confirm', [('Taipei hours', 'Edited', *_B), ('Taichung hours', 'Edited', *_B), ('Kaohsiung store', 'New', *_A)]),
-             ('Website updated', 'Customers see it', [('Taipei', '10:00–21:00'), ('Taichung', '11:00–20:00'), ('Kaohsiung', '10:00–22:00')]), T['en']['d_btn']),
+ 'zh': v_cms('網站內容管理後台（CMS）示意，四個畫面：門市資料用 Excel 匯出和匯入、匯入前先看要改哪些、修改產品後按儲存、網站跟著更新',
+             ('門市資料', '用 Excel 一次改完', [('匯出 Excel', '現有資料下載'), ('匯入 Excel', '新資料一次更新')]),
+             ('匯入前先確認', '列出要改的內容', [('台北店 營業時間', '修改', *_B), ('台中店 營業時間', '修改', *_B), ('高雄店', '新增', *_A)]),
+             ('修改產品', '自己就能改', [('產品名稱', '冬季禮盒'), ('狀態', '上架')], '儲存'),
+             ('網站跟著更新', '不用找工程師', [('台北店', '10:00–21:00'), ('高雄店', '10:00–22:00'), ('冬季禮盒', '上架中')]), T['zh']['d_btn']),
+ 'en': v_cms('Sample content management system (CMS), four screens: export and import store data with Excel, confirm the changes first, edit a product and save, and the website updates',
+             ('Store data', 'All in Excel', [('Export', 'Download the list'), ('Import', 'Update in bulk')]),
+             ('Confirm first', 'See every change', [('Taipei hours', 'Edited', *_B), ('Taichung hours', 'Edited', *_B), ('Kaohsiung store', 'New', *_A)]),
+             ('Edit a product', 'No coding', [('Name', 'Winter gift box'), ('Status', 'Published')], 'Save'),
+             ('Website updated', 'Right away', [('Taipei', '10:00–21:00'), ('Kaohsiung', '10:00–22:00'), ('Winter gift box', 'Published')]), T['en']['d_btn']),
 }
 # by service key, so the cards can be reordered in common.SERVICES
 SVC_VIS = {'software': V_SOFT, 'website': ('azw', 640, 400), 'crm': V_CMS, 'system-integration': V_INT, 'ai-solutions': V_CHAT, 'seo-aeo-geo': V_FOUND}
