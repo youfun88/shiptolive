@@ -72,13 +72,15 @@ T = {
    ('客戶專案・網站', 'Travis Bradberry', ('暢銷書《Emotional Intelligence 2.0》共同作者出新書，需要讓讀者認識這本書。', '做了新書官網，書籍介紹、作者文章和常見問題都在裡面。', '讀者看完可以直接前往購書，也能訂閱每週電子報。'), 'https://www.travisbradberry.com/', 'tb', 'Travis Bradberry 博士新書官網首頁'),
   ],
   logos_lab='合作客戶',
-  # 21 years (since 2005) = Yufan's own experience as an employed engineer (not the company's age, not 21 years of AI or of serving clients).
-  # The background line repeats the public Founder paragraph in llms.txt. 9 = the client logos in LOGOS; change both together.
+  # Company first (Yufan, 2026-12-30: must not read as a one-person company), but never state or imply a team size.
+  # The million users and the Fortune 500 clients belong to Yufan's past employer, 21 years = Yufan's own experience: keep the attribution.
+  # No client count: some logos are past employers.
   why_h2='<span class="nb">從規劃、開發到維護，</span><span class="nb">一個團隊做到好。</span>', why_cta='認識夏裕科技',
-  why_yr=('21', '年', '創辦人的軟體工程師經驗'),
-  why_lede='從 2005 年開始寫程式，曾任美國公司的技術長，負責 26 國使用的線上測評系統。現在親自負責您專案的技術架構。',
-  why_nums=[('3', '個自家產品', '都還在營運'), (str(len(LOGOS)), '個合作客戶', '來自台灣和美國')],
-  why_track=('<span class="nb">從第一次開會到上線後，</span><span class="nb">都直接跟創辦人談</span>', '不會簽約後就轉給別人。您說的需求，負責做的人直接聽到。', ['第一次開會', '規劃', '開發', '上線', '維護']),
+  why_lede='技術長做過百萬人使用的系統，我們也營運自己的產品。這些經驗，會用在您的專案上。',
+  why_nums=[('100', '萬人以上', '用過技術長開發的 EQ 線上測驗', '任職美國 TalentSmartEQ 期間開發，該公司的客戶包括美國五百大企業。'),
+            ('21', '年', '技術長的軟體工程經驗', '也曾為美國公司 RealGifts 開發線上送禮平台。'),
+            ('3', '個', '自家產品，持續營運中', 'AI 曝光引擎、Tally、Tadapop。')],
+  why_track=('<span class="nb">從第一次開會到上線後，</span><span class="nb">都有固定窗口</span>', '同一個團隊負責到底，需求不用重講一次。', ['第一次開會', '規劃', '開發', '上線', '維護']),
   whys=[(I_RD, '我們也做自己的產品', 'AI 曝光引擎、Tally、Tadapop，都是我們自己設計、開發和營運的產品。'),
         (I_FULL, '上線後繼續維護', '網站和系統上線後，依您的需求繼續維護、修改和增加功能。'),
         (I_TEAM, '設計、軟體、AI 一次找齊', '介面設計、軟體開發和系統串接，不用分頭找人。近兩年也投入 AI 應用。'),
@@ -154,10 +156,11 @@ T = {
   ],
   logos_lab='Clients',
   why_h2='Planning, Development and Support From One Team.', why_cta='About Ship to Live',
-  why_yr=('21', 'years', 'of software engineering experience behind our founder'),
-  why_lede='Our founder has been writing software since 2005, and as CTO of a US company ran online assessment systems used in 26 countries. Today they lead the technical architecture of your project.',
-  why_nums=[('3', 'products of our own', 'all still running'), (str(len(LOGOS)), 'clients', 'in Taiwan and the US')],
-  why_track=('Talk Directly With the Founder, From First Meeting to Support', 'You are not handed to someone else after signing. The person building it hears what you need first-hand.', ['First meeting', 'Planning', 'Development', 'Launch', 'Support']),
+  why_lede='Our CTO has built systems used by a million people, and we run products of our own. Your project gets that experience.',
+  why_nums=[('1M', '+', 'people have taken the EQ assessment our CTO built', 'Built while at TalentSmartEQ in the US, whose clients include Fortune 500 companies.'),
+            ('21', 'years', 'of software engineering experience in our CTO', 'Including an online gifting platform for RealGifts in the US.'),
+            ('3', 'products', 'of our own, all still running', 'The AI Visibility Engine, Tally and Tadapop.')],
+  why_track=('One Point of Contact, From First Meeting to Support', 'The same team stays with your project, so you never have to explain it twice.', ['First meeting', 'Planning', 'Development', 'Launch', 'Support']),
   whys=[(I_RD, 'We Build Our Own Products Too', 'We design, develop and run the AI Visibility Engine, Tally and Tadapop ourselves.'),
         (I_FULL, 'Support After Launch', 'Once your website or system is live, we keep maintaining, changing and extending it as you need.'),
         (I_TEAM, 'Design, Software and AI in One Place', 'Interface design, software development and integrations without hiring separate vendors. For the past two years, we have also worked on AI solutions.'),
@@ -500,13 +503,12 @@ def render(lang):
 
     # S06
     whys = ''.join(f'<li class="rv"><span class="ic">{i}</span><h3>{h}</h3><p>{p}</p></li>' for i, h, p in t['whys'])
-    yn, yu, yl = t['why_yr']
-    nums = ''.join(f'<li><b>{n}</b><span>{a}<small>{b}</small></span></li>' for n, a, b in t['why_nums'])
+    nums = ''.join(f'<li><span><b>{n}</b>{u}</span><h3>{a}</h3><p>{b}</p></li>' for n, u, a, b in t['why_nums'])
     th, tp, tl = t['why_track']
     track = ''.join(f'<li>{x}</li>' for x in tl)
     s06 = f'''<section class="sec muted" id="why-us" aria-labelledby="why-h">
   <div class="wrap why">
-    <div class="rv"><h2 class="h2" id="why-h">{t['why_h2']}</h2><p class="why-yr"><span><b>{yn}</b>{yu}</span>{yl}</p><p class="lede">{t['why_lede']}</p><ul class="why-nums">{nums}</ul><div class="btns"><a class="btn btn-ghost" href="{about}">{t['why_cta']} {ARR}</a></div></div>
+    <div class="rv"><h2 class="h2" id="why-h">{t['why_h2']}</h2><p class="lede">{t['why_lede']}</p><ul class="why-nums">{nums}</ul><div class="btns"><a class="btn btn-ghost" href="{about}">{t['why_cta']} {ARR}</a></div></div>
     <div><div class="why-track rv"><h3>{th}</h3><p>{tp}</p><ol>{track}</ol></div><ul class="why-list">{whys}</ul></div>
   </div>
 </section>'''
