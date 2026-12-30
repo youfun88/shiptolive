@@ -89,7 +89,7 @@ T = {
   c_note='想申請免費 AI 曝光檢測？請改用<a class="tlink" href="{check}">免費 AI 曝光檢測表單</a>。',
   c_ph='您的網站或系統現況、想解決的問題、希望的時程',
   c_steps=[('送出需求', '說說網站或系統現況、想解決的問題'), ('1–2 個工作天內回覆', '我們看完需求後主動聯絡您'), ('免費諮詢，確認方案', '確認內容、時程與費用後再開始')],
-  c_line='加 LINE 好友，直接聊', c_msg='用 Facebook Messenger 問我們',
+  c_line='加 LINE 好友，直接聊',
   b_h='想知道 AI 會不會推薦您？', b_p='取得免費 AI 曝光檢測報告，了解品牌目前的曝光狀況及優先改善方向。', b_b='免費 AI 曝光檢測',
  ),
  'en': dict(
@@ -164,7 +164,7 @@ T = {
   c_note='Want the free AI visibility check? Please use the <a class="tlink" href="{check}">free AI visibility check form</a>.',
   c_ph='Your current website or system, the problem you want to solve, and your timeline',
   c_steps=[('Send your request', 'Tell us about your site or system and what you want to solve'), ('We reply in 1 to 2 business days', 'We read your request and get back to you'), ('Free call to agree on a plan', 'We confirm scope, timeline and cost before starting')],
-  c_line='Chat with us on LINE', c_msg='Message us on Messenger',
+  c_line='Chat with us on LINE',
   b_h='Curious Whether AI Can Find Your Brand?', b_p='Get a free AI visibility check and understand your current visibility and next steps.', b_b='Free AI Visibility Check',
  ),
 }
@@ -313,7 +313,7 @@ LOGOS = [('jeanify', 299, 132, 54, 'Jeanify (Jean Riley, San Diego Realtor)'), (
          ('stupid', 350, 132, 46, '笨蛋工作室 Stupid Particle')]
 
 
-# Home contact extras: the 3 reply steps and the LINE / Messenger buttons (home only, so kept out of forms.css)
+# Home contact extras: the 3 reply steps and the LINE button (home only, so kept out of forms.css)
 CONTACT_CSS = """
 .reply{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
 .reply li{display:grid;grid-template-columns:32px 1fr;column-gap:12px;align-items:start}
@@ -324,7 +324,6 @@ CONTACT_CSS = """
 .contact-g .aside .ct-links .btn{margin-top:0}
 .ct-links svg{width:22px;height:22px;flex:none}
 .ct-line svg{color:#06A245}
-.ct-msg svg{color:#0866FF}
 """
 
 
@@ -557,10 +556,9 @@ def render(lang):
     s09 = dual_cta(lang)  # common.py; same pair is reused on inner pages
 
     # S10 project form (target of every 聯絡我們 / 預約專案諮詢 link: href(lang, 'contact') -> /new/#contact)
-    # live home: the 3 "what happens next" steps, then LINE and Messenger next to the email
+    # live home: the 3 "what happens next" steps, then LINE next to the email (Messenger removed until Meta app review passes)
     steps_html = ''.join(f'<li><i aria-hidden="true">{i}</i><b>{h}</b><span>{p}</span></li>' for i, (h, p) in enumerate(t['c_steps'], 1))
-    links = (f'<p class="ct-links"><a class="btn btn-ghost ct-line" href="{LINE_URL}" target="_blank" rel="noopener">{LINE_ICON}{t["c_line"]}</a>'
-             f'<a class="btn btn-ghost ct-msg" href="{MSG_URL}" target="_blank" rel="noopener">{MSG_ICON}{t["c_msg"]}</a></p>')
+    links = (f'<p class="ct-links"><a class="btn btn-ghost ct-line" href="{LINE_URL}" target="_blank" rel="noopener">{LINE_ICON}{t["c_line"]}</a></p>')
     s10 = project_form(lang, t['c_h2'], t['c_intro'], None, t['c_ph'], links=links,
                        note=f'<ol class="reply">{steps_html}</ol><p class="note-s">{t["c_note"].format(check=check)}</p>')
 

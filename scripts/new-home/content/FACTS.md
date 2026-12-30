@@ -28,7 +28,7 @@ Legend for sources: `/x/` = https://www.shiptolive.com/x/ (zh) and `/en/x/` (en)
 |---|---|---|
 | Email | yufan@shiptolive.com | every contact block |
 | LINE | LINE 官方帳號 @shiptolive, https://line.me/R/ti/p/@shiptolive (「加 LINE 好友直接問我們最快」) | home, /about/ FAQ |
-| Facebook Messenger | linked from live home contact block (「用 Facebook Messenger 問我們」) | home body |
+| Facebook Messenger | NOT a contact route for now: button removed 2026-12-30 until Meta app review passes. Do not link it. | Yufan |
 | Phone | NOT published on the site (llms.txt: "phone is not published"). Do not add 02-25773056. | llms.txt |
 | Consult booking | https://calendly.com/yufansapp/20min | every page |
 | Consult length (visible copy) | **10 分鐘** / 10-minute, everywhere on live zh+en. See conflict C1. | all pages |
