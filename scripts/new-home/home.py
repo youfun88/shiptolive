@@ -95,7 +95,7 @@ T = {
   ins_h2='技術觀點', ins_cta='探索所有文章',
   arts=[('AI SEO', 'AI SEO 是什麼？兩種意思一次說清楚，以及怎麼開始', '@what-is-ai-seo', 'what-is-ai-seo', '2026-12-05', '2026 年 12 月 5 日', '一個人在筆記型電腦上打字'),
         ('網站設計', '網站設計公司怎麼選？簽約前先看這 7 件事', '@web-design-company', 'web-design-company', '2026-12-11', '2026 年 12 月 11 日', '木桌上的筆電和桌上型螢幕，螢幕上開著網站'),
-        ('AI 客服', 'LINE AI 客服的 Q&A 怎麼寫？讓 AI 答對客人的 7 個寫法', '@qa-writing', 'line-ai-qa-writing', '2026-12-19', '2026 年 12 月 19 日', 'LINE AI 客服 Q&A 撰寫文章的封面圖')],
+        ('AI 客服', 'LINE AI 客服的 Q&A 怎麼寫？讓 AI 答對客人的 7 個寫法', '@qa-writing', 'line-ai-qa-writing', '2026-12-19', '2026 年 12 月 19 日', '一個人坐在書桌前，拿筆在空白筆記本上準備寫字')],
   a_h='有新的科技專案構想？', a_p='無論是網站、App、企業系統或數位轉型，讓我們一起討論最適合您的解決方案。', a_b='預約專案諮詢',
   # S10 contact form: copy from the live home #contact (scripts/v2/bodies/zh/home.html)
   c_h2='聯絡我們', c_intro='<b>有網站、系統或 AI SEO 的需求嗎？</b><br>歡迎告訴我們您的需求。無論是建立新網站、開發企業系統，或想了解品牌在 AI 搜尋中的表現，都可以與我們討論。',
@@ -175,7 +175,7 @@ T = {
   ins_h2='Technology Insights', ins_cta='Explore Insights',
   arts=[('AI SEO', 'What is AI SEO? The two meanings, and how to get started', '@what-is-ai-seo', 'what-is-ai-seo', '2026-12-05', 'Dec 5, 2026', 'A person typing on a laptop'),
         ('Website design', 'How to choose a web design company: 7 things to check before you sign', '@web-design-company', 'web-design-company', '2026-12-11', 'Dec 11, 2026', 'A laptop and a desktop monitor on a wooden desk, a website open on the screen'),
-        ('AI customer service', 'How do you write Q&A for a LINE AI customer service assistant? 7 rules', '@qa-writing', 'line-ai-qa-writing', '2026-12-19', 'Dec 19, 2026', 'Cover image for the article on writing Q&A for LINE AI customer service')],
+        ('AI customer service', 'How do you write Q&A for a LINE AI customer service assistant? 7 rules', '@qa-writing', 'line-ai-qa-writing', '2026-12-19', 'Dec 19, 2026', 'A person at a desk holding a pen over a blank notebook, about to write')],
   a_h='Have a Technology Project in Mind?', a_p="Whether you're planning a website, an app or a new business system, let's discuss the right solution for you.", a_b='Discuss Your Project',
   # S10 contact form: copy from the live home #contact (scripts/v2/bodies/en/home.html)
   c_h2='Contact us', c_intro="<b>Need a website, a system, or better AI search visibility?</b><br>Tell us what you need. Whether it's a new website, a business system, or a look at how your brand shows up in AI search, we're happy to talk it through.",
@@ -298,6 +298,7 @@ V_CMS = {
 }
 # by service key, so the cards can be reordered in common.SERVICES
 SVC_VIS = {'software': V_SOFT, 'website': ('azw', 640, 400), 'crm': V_CMS, 'system-integration': V_INT, 'ai-solutions': V_CHAT, 'seo-aeo-geo': V_FOUND}
+V_INT_ALT = {'zh': '示意圖：五個不同的系統用線連到中間的同一個後台', 'en': 'Illustration: five separate systems connected to one back end in the middle'}
 SVC_WEB = {'zh': ('tiva', 960, 600)}  # website card shot per language; en keeps the English site in SVC_VIS
 
 def logo_marquee(ul_attr=''):
@@ -440,7 +441,7 @@ def render(lang):
         elif isinstance(vis, dict):
             v = vis[lang] + f'<span class="demo-tag">{t["demo"]}</span>'
         else:
-            v = vis
+            v = vis.replace('aria-hidden="true"', f'role="img" aria-label="{V_INT_ALT[lang]}"', 1)
         en_line = f'<p class="en" lang="en">{en}</p>' if en else ''
         cards.append(f'<li class="rv" id="{sid}"><article class="svc"><div class="vis">{v}</div><div class="body"><h3>{name}</h3>{en_line}<p class="q">{q}</p><p class="d">{d}</p><p class="pts">{pts}</p>'
                      f'<a class="tlink" href="{hr}" aria-label="{t["s_cta"]}：{name}">{t["s_cta"]} {ARR}</a></div></article></li>' if zh else
