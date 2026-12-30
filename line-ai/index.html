@@ -482,7 +482,7 @@ fetch('https://admin.shiptolive.com/api/subscribe/status',{credentials:'omit'}).
 
 (function(){var n=Date.now();document.querySelectorAll('[data-promo-until]').forEach(function(e){var end=Date.parse(e.getAttribute('data-promo-until'));if(isNaN(end)||n<end)return;var t=e.nextElementSibling;if(t&&t.tagName==='TEMPLATE'&&t.hasAttribute('data-norm')){e.parentNode.replaceChild(document.importNode(t.content,true),e);t.parentNode.removeChild(t);}else e.parentNode.removeChild(e);});})();</script>
 <script src="/assets/booking.js" defer></script>
-<script>// Home demos: hero pictures (S01), sample report (S02) and admin screens on the software and AI support cards (S03). Shows each [data-k] in turn while on screen, then rests on the finished state.
+<script>// Home demos: hero pictures (S01), sample report (S02) and admin screens on the software, business systems, AI support and AI SEO cards (S03). Shows each [data-k] in turn while on screen, then rests on the finished state.
 // Pause / resume / replay button. Styles: motion.css.
 (function(){
   function play(sel,waits,rounds){  // waits[n] = pause before step n+1; the last one is the rest between rounds
@@ -514,6 +514,8 @@ fetch('https://admin.shiptolive.com/api/subscribe/status',{credentials:'omit'}).
   play('.rp',[700,600,600,1100,1100,700,700,6000],3);
   play('#svc-software .sw',[3000,3000,3000,4500],3);
   play('#svc-ai .sw',[900,1200,1200,2800,4500],3);
+  play('#svc-crm .sw',[3200,3200,3000,4500],3);
+  play('#svc-seo .sw',[3200,3200,4500],3);
   play('.db',[500,1300,1300,1900,5000],3);  // LINE AI page
 })();
 </script>
