@@ -26,10 +26,12 @@ C = {
   filter='文章分類', feat_h2='精選文章',
   cats={'ai-search': ('AI 搜尋與數位成長', '客戶開始問 AI 找廠商了。這裡整理讓 AI 找得到、也願意推薦您的方法。'),
         'web': ('網站與數位平台', '網站每一頁該放什麼，以及怎麼挑選網站設計公司。'),
+        'software': ('軟體開發', '客製系統從提案到上線要走哪些步驟，費用看哪些項目。'),
         'ai-apps': ('AI 技術應用', 'LINE AI 客服怎麼選、怎麼導入，以及各行業的設定方式。')},
   start_h='第一次接觸 AI SEO，該先讀哪 3 篇？', faq_h='AI SEO 常見問題',
   cat_links={'ai-search': [('免費 AI 曝光檢測', '@ai-visibility-engine#check', 'primary'), ('AI SEO 與數位成長', '@seo-aeo-geo', 'ghost')],
              'web': [('網站設計與數位平台', '@website', 'ghost')],
+             'software': [('客製化軟體開發', '@software', 'ghost')],
              'ai-apps': [('AI 應用與智慧客服', '@ai-solutions', 'ghost')]},
   read='閱讀文章',
  ),
@@ -93,7 +95,7 @@ def live_hub(lang):
     for name, ul in re.findall(r'<h2 class="h2 hub-cat">(.*?)</h2>\s*<ul class="aindex">(.*?)</ul>', s, re.S):
         arts = [(h, _text(b), _text(sp)) for h, b, sp in re.findall(r'<li><a href="([^"]+)"><b>(.*?)</b><span>(.*?)</span></a></li>', ul, re.S)]
         name = _text(name)
-        key = 'ai-apps' if 'LINE' in name else 'web' if ('網站' in name or 'ebsite' in name) else 'ai-search'
+        key = 'ai-apps' if 'LINE' in name else 'software' if '軟體' in name else 'web' if ('網站' in name or 'ebsite' in name) else 'ai-search'
         groups.append((key, name, arts))
     if sum(len(a) for _, _, a in groups) < 20:
         raise SystemExit(f'ai-search: could not read the article list from {path}')
@@ -144,7 +146,7 @@ CSS = '''
 def render(lang):
     c, h = C[lang], H.T[lang]
     groups, start, faqs = live_hub(lang)
-    order = [k for k in ('ai-search', 'web', 'ai-apps') if any(g[0] == k and g[2] for g in groups)]
+    order = [k for k in ('ai-search', 'web', 'software', 'ai-apps') if any(g[0] == k and g[2] for g in groups)]
 
     chips = ''.join(f'<li><a href="#{k}">{c["cats"][k][0]}</a></li>' for k in order)
     filt = f'<nav class="cs-filter" aria-label="{c["filter"]}"><div class="wrap"><ul><li><b>{c["filter"]}</b></li>{chips}</ul></div></nav>'

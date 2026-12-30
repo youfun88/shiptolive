@@ -11,24 +11,24 @@ SLUG = 'crm'
 
 C = {
  'zh': dict(
-  title='網站後台（CMS）與 CRM 建置：自己更新網站、集中管理客戶資料｜夏裕科技',
-  desc='夏裕科技依企業營運需求建置網站後台（CMS）與客戶管理系統：Banner、最新消息、商品、門市據點與 SEO 都能自己更新，草稿預覽、版本紀錄、權限控管，客戶資料集中管理。也協助挑選與串接 CRM（HubSpot、Zoho、漸強 CRESCLAB、Omnichat）。依專案報價。',
+  title='企業管理系統客製化、CRM 與網站後台（CMS）建置｜夏裕科技',
+  desc='夏裕科技依您的營運流程客製企業管理系統：內部系統、客戶管理（CRM）、會員與預約管理、網站後台（CMS），資料集中、權限分開設定。也協助挑選與串接 HubSpot、Zoho 等 CRM。總部台北，依專案報價。',
   crumbs=['服務與解決方案', '企業系統與 CRM'],
-  h1='企業系統與 CRM', en='Business Systems & CRM',
+  h1='企業管理系統與 CRM', svc='企業系統與 CRM', en='Business Systems & CRM',
   sub='整合客戶、業務、內容及內部營運資料，提升企業管理效率。',
-  lede='網站內容自己改，不用每次找工程師。我們依您的營運需求建置網站後台與客戶管理系統（CRM）；會員、詢問表單和客戶資料也集中在同一個後台管理。',
+  lede='夏裕科技依企業的營運流程客製管理系統，包含內部系統、客戶管理系統（CRM）和網站後台（CMS）。會員、詢問表單和客戶資料集中在同一個後台，網站內容也能自己改，不用每次找工程師。',
   mock=dict(bar='admin.yourcompany.com', side=['首頁 Banner', '最新消息', '商品', '門市據點', '網站設定'], on=1, l1='標題', v1='週年慶活動開跑', l2='發布日期', v2='2026-12-01 10:00',
             pub='發布', done='✓ 已發布', site='最新消息', cards=[('週年慶活動開跑', '2026-12-01'), ('新品上市', '2026-11-20')]),
   fit_h2='適合這些情況',
   fit=['每次改 Banner、最新消息都要找工程師。', '客戶資料分散在 LINE、Email 和門市，沒有地方集中看。', '想換掉舊後台，但資料太多不敢搬。', '員工共用一組帳號，誰改了什麼不知道。'],
-  ops_h2='營運管理後台與會員系統', ops_lede='除了網站後台，我們也開發企業內部的管理系統：會員管理、客戶資料、預約與服務管理，依您的營運流程設計。',
+  ops_h2='客製化管理系統：依您的流程設計', ops_lede='我們做過許多企業的內部系統。會員管理、客戶資料、預約與服務管理，都依您的營運流程設計。以下是我們自己每天在用的系統。',
   ops=[dict(key='tadapop-admin', cat='內部系統', name='Tadapop 營運後台', desc='App 的即時營運後台：用戶、挑戰、回報與閃退，一個畫面看完。', alt='Tadapop 營運後台：用戶、挑戰、回報與閃退'),
        dict(key='eng2', cat='自有產品', name='夏裕 AI 曝光引擎客戶後台', desc='客戶登入就能看到檢測結果。', alt='夏裕 AI 曝光引擎客戶後台（示意資料）', demo=True),
        dict(key='con', cat='內部系統', name='線上合約簽署系統', desc='簽署紀錄集中管理，雙方簽完自動寄出完整合約。', alt='線上合約簽署系統（示意資料）', demo=True)],
   ops_more=('了解客製化軟體開發', '@software'), hub_more=('了解系統整合與流程自動化', '@system-integration'), steps_h2='從想法到上線，讓每一步更清楚。',
   cta1='討論您的後台需求', cta2='預約免費諮詢',
   hero_cap='示範畫面：在後台改好按發布，網站馬上更新（示意資料）',
-  items_h2='服務項目', items_lede='從網站後台、資料搬家、帳號權限，到 CRM 導入與串接。',
+  items_h2='網站後台與 CRM 服務項目', items_lede='從網站後台、資料搬家、帳號權限，到 CRM 導入與串接。',
   items=[
    dict(icon='edit', h='網站後台建置', p='依您網站的內容設計後台：Banner、最新消息、商品、門市據點、網站設定，欄位名稱都用您平常的說法。'),
    dict(icon='move', h='舊網站資料搬家', p='把舊後台的文章、圖片、商品和門市整批搬過來，不用一筆一筆重打。'),
@@ -79,6 +79,8 @@ C = {
   ],
   opt_note='費用與方案以各家官網為準（2026 年 11 月整理）。CRM 的訂閱費由您直接付給廠商，我們不從中加價，只收導入與串接費用。',
   faq=[
+   ('公司什麼時候該換成自己的管理系統？', '當資料散在好幾份 Excel 和 LINE 對話裡、同一筆資料要重複輸入，或現成軟體要您改變流程才能用的時候。如果現有工具只是彼此沒接起來，先做系統整合通常就夠。'),
+   ('客製管理系統該找哪種公司？', '找會先了解您的流程、再談功能的軟體開發公司。簽約前確認四件事：功能範圍寫清楚、分階段看得到可操作的版本、資料和原始碼歸誰、上線後誰維護。'),
    ('CMS 和 CRM 有什麼不同？', 'CMS 管網站內容，例如 Banner、最新消息、商品和門市；CRM 管客戶，例如會員資料、聯絡紀錄和行銷名單。很多企業兩個都需要，我們可以讓兩邊互相串接。'),
    ('後台安全嗎？', 'Payload 是 MIT 授權的開源軟體，程式碼公開。密碼以 PBKDF2 加鹽雜湊儲存，連續輸錯 5 次會鎖定 10 分鐘，每種內容、甚至每個欄位都能設定誰可以看、誰可以改。沒有系統是百分之百安全，我們也會協助管理帳號、權限與更新。'),
    ('不會寫程式的員工也能用嗎？', '可以。後台是中文介面，像填表單一樣更新內容，圖片上傳後自動壓縮。交付時我們會做教育訓練。'),
@@ -90,17 +92,17 @@ C = {
   form_ph='您的網站網址、現在怎麼更新內容、想改善的地方',
  ),
  'en': dict(
-  title='Website CMS and CRM Setup: Update Your Site, Centralize Customer Data | Ship to Live',
+  title='Custom Management Systems, CRM and Website CMS | Ship to Live',
   desc='Ship to Live builds website admin panels (CMS) and customer management systems around how your business runs: your team updates banners, news, products, store locations and SEO themselves, with drafts, version history and per-field permissions, and customer data sits in one place. We also help you pick and connect a CRM (HubSpot, Zoho, Crescendo Lab, Omnichat). Quoted per project.',
   crumbs=['Services & Solutions', 'Business Systems & CRM'],
-  h1='Business Systems & CRM', en='',
+  h1='Management Systems & CRM', svc='Business Systems & CRM', en='',
   sub='Connect customer, sales, content and operational information to streamline business management.',
-  lede='Update your own website. No developer ticket needed. We build website admin panels and customer management (CRM) around how your business runs, and members, inquiry forms and customer records sit in the same admin.',
+  lede='Ship to Live builds management systems around how your company runs: internal systems, customer management (CRM) and website admin panels (CMS). Your team updates the website without a developer, and members, inquiry forms and customer records sit in the same admin.',
   mock=dict(bar='admin.yourcompany.com', side=['Banners', 'News', 'Products', 'Stores', 'Settings'], on=1, l1='Title', v1='Anniversary sale is on', l2='Publish date', v2='2026-12-01 10:00',
             pub='Publish', done='✓ Published', site='Latest news', cards=[('Anniversary sale is on', '2026-12-01'), ('New arrivals', '2026-11-20')]),
   fit_h2='When it fits',
   fit=['Every banner or news update needs a developer.', 'Customer details are spread across LINE, email and the store.', "You want off an old admin, but there's too much data to move by hand.", 'Staff share one login and nobody knows who changed what.'],
-  ops_h2='Operations dashboards and member systems', ops_lede='Beyond the website admin, we build internal management systems: membership, customer records, booking and service management, designed around how you operate.',
+  ops_h2='Custom management systems, built around your workflow', ops_lede='We have built internal systems for many companies. Membership, customer records, booking and service management are designed around how you operate. These are systems we use ourselves every day.',
   ops=[dict(key='tadapop-admin', cat='Internal system', name='Tadapop Mission Control', desc='Live operations dashboard for the app: users, challenges, reports and crashes on one screen.', alt='Tadapop Mission Control: users, challenges, reports and crashes'),
        dict(key='eng2', cat='Our product', name='AI Visibility Engine client dashboard', desc='Clients sign in to see their check results.', alt='AI Visibility Engine client dashboard (sample data, Chinese interface)', demo=True),
        dict(key='con', cat='Internal system', name='Online contract signing', desc='Signing records in one place; the full contract is emailed once both sides sign.', alt='Online contract signing system (sample data)', demo=True)],
@@ -158,6 +160,8 @@ C = {
   ],
   opt_note='Prices and plans are set by each vendor; check their sites (compiled November 2026). You pay CRM subscriptions to the vendor directly. We add no markup and charge only for setup and integration.',
   faq=[
+   ('When does a company need its own management system?', 'When data is spread across spreadsheets and chat threads, the same record is typed in more than once, or off-the-shelf software forces you to change how you work. If your current tools are fine but not connected, integration is usually enough.'),
+   ('What kind of company should build it?', 'A software company that studies your workflow before talking about features. Before signing, check four things: a written feature scope, working versions at each stage, who owns the data and source code, and who maintains it after launch.'),
    ('What is the difference between a CMS and a CRM?', 'A CMS manages website content, such as banners, news, products and store locations. A CRM manages customers, such as member records, contact history and marketing lists. Many businesses need both, and we can connect the two.'),
    ('Is the admin secure?', 'Payload is MIT-licensed open source with public code. Passwords are salted and hashed with PBKDF2, five wrong passwords in a row lock the account for 10 minutes, and every content type and field can have its own read and edit rules. No system is 100% secure, so we also help you manage accounts, permissions and updates.'),
    ('Can staff who do not code use it?', 'Yes. Updating content feels like filling in a form, and uploaded images are compressed automatically. We train your team at handover.'),
@@ -229,9 +233,9 @@ def render(lang):
     faq_html, faq_ld = faq_section(lang, c['faq'], muted=True)
     tech = (f'<div class="note tech rv"><h3>{c["tech_h3"]}</h3><p>{c["tech_p"]}</p><p class="fine">{c["tech_fine"]}</p></div>')
     sections = [
-        section('items', c['items_h2'], items, lede=c['items_lede'], muted=True),
-        section('fit', c['fit_h2'], check_list(c['fit'], cols=2)),
         section('ops', c['ops_h2'], ops, lede=c['ops_lede'], muted=True, foot=btn(c['ops_more'][0], u(c['ops_more'][1]), 'ghost', arrow=True)),
+        section('fit', c['fit_h2'], check_list(c['fit'], cols=2)),
+        section('items', c['items_h2'], items, lede=c['items_lede'], muted=True),
         section('cms', c['why_h2'], cap_grid(c['why'], cols=5) + tech, lede=c['why_lede']),
         section('connect', c['hub_h2'], hub(h['core'], h['core_sub'], h['left'], h['right'], h['label']), lede=c['hub_lede'], muted=True,
                 foot=tlink(c['hub_more'][0], u(c['hub_more'][1]))),
@@ -243,9 +247,9 @@ def render(lang):
         project_form(lang, c['form_h2'], c['form_intro'], 'crm', c['form_ph'],
                      extra=related(lang, ['website', 'software', 'system-integration', 'ai-solutions']), muted=False),
     ]
-    svc_ld = {'@type': 'Service', '@id': BASE + href(lang, SLUG) + '#service', 'name': c['h1'], 'serviceType': 'Website CMS and CRM setup', 'url': BASE + href(lang, SLUG),
+    svc_ld = {'@type': 'Service', '@id': BASE + href(lang, SLUG) + '#service', 'name': c['svc'], 'serviceType': 'Custom management systems, CMS and CRM setup', 'url': BASE + href(lang, SLUG),
               'provider': ORG_REF}
     return inner_page(lang, SLUG, title=c['title'], desc=c['desc'], crumbs=[(c['crumbs'][0], None), (c['crumbs'][1], None)],
                       h1=c['h1'], en=c['en'], sub=c['sub'], lede=c['lede'],
-                      buttons=[(c['cta1'], '#contact', 'primary')] + ([line_link(lang, c['h1'])] if lang == 'zh' else []) + [(c['cta2'], CAL, 'ghost')],
+                      buttons=[(c['cta1'], '#contact', 'primary')] + ([line_link(lang, c['svc'])] if lang == 'zh' else []) + [(c['cta2'], CAL, 'ghost')],
                       visual=hero_vis, caption=c['hero_cap'], sections=sections, ld=[svc_ld, faq_ld], css=CSS)

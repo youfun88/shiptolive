@@ -69,6 +69,14 @@ SECTIONS = {
                    cta=('See how the AI would answer <span class="you-tag">your customers</span>', 'Enter your own Q&amp;A in the free demo and ask the AI on LINE, or add our LINE Official Account @shiptolive and try our own assistant.',
                         _LINE_BTN.format(demo='/en/line-ai/demo/', try_='Try it free', line='Add us on LINE @shiptolive'))),
     },
+    'software': {  # zh only for now
+        'zh': dict(parent=('客製化軟體開發', '/software/'), about='/software/#service',
+                   related=[('/software/', '客製化軟體開發', '企業內部系統、App、預約與會員平台，分階段交付，依專案報價。'),
+                            ('/crm/', '企業管理系統與 CRM', '依您的流程客製管理系統，客戶資料集中管理。'),
+                            ('/system-integration/', '系統整合與流程自動化', '現有工具夠用、只是沒接起來時，先看這頁。')],
+                   cta=('有想建立或改善的 <span class="you-tag">系統</span>？', '告訴我們目前的工作流程和想改善的地方，我們將於 1–2 個工作天內回覆；也可以直接預約 10 分鐘線上諮詢。',
+                        '<a class="pill" href="/software/#contact">討論您的開發需求 <span class="arr" aria-hidden="true">→</span></a><a class="pill cta-ghost" href="https://calendly.com/yufansapp/20min" target="_blank" rel="noopener">預約 10 分鐘免費諮詢</a>')),
+    },
     'website': {
         'zh': dict(parent=('網站建置與數位行銷', '/website/'), about='/website/#service',
                    related=[('/website/', '網站建置與數位行銷', '企業網站、網站改版、多語言網站與網站維護，以及我們做過、仍在線上的網站。'),

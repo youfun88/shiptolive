@@ -47,6 +47,7 @@ NEW = {
     'home': '', 'software': 'software/', 'website': 'website/', 'crm': 'crm/', 'system-integration': 'system-integration/',
     'ai-solutions': 'ai-solutions/', 'seo-aeo-geo': 'seo-aeo-geo/', 'ai-visibility-engine': 'ai-visibility-engine/',
     'products': 'products/', 'case-studies': 'case-studies/', 'about': 'about/', 'ai-search': 'ai-search/',
+    'seo': 'seo/',  # SEO service page (pages/seo.py); /seo-aeo-geo/ stays the AI SEO page
     'line-ai': 'line-ai/',  # LINE AI product page (pages/line_ai.py); its articles (/line-ai/guide/ ...) stay article copies
     # Ported from the old layouts on 2026-12-25 (after the cutover): full new-design pages ...
     'facebook-ai': 'facebook-ai/', 'instagram-ai': 'instagram-ai/',  # pages/facebook_ai.py, pages/instagram_ai.py
@@ -240,7 +241,7 @@ NAV = {
   f_company='夏裕科技股份有限公司 Ship to Live', f_lines=['統一編號 90173045', '總部：台北・服務台灣與歐美', '母公司：QY LLC（美國加州聖地牙哥）'],
   motto=['敢想。', '敢作。', '敢創新。'], f_svc='服務與解決方案', f_prod='自主研發產品', f_more='公司', f_contact='聯絡方式',
   f_line='LINE 官方帳號', f_book='預約免費諮詢', f_privacy='隱私權政策', f_lang='English version',
-  f_ai_pages=[('line-ai', 'LINE 官方帳號＋AI 客服'), ('facebook-ai', 'Facebook 粉專＋AI 客服'), ('instagram-ai', 'Instagram＋AI 客服')],
+  f_ai_pages=[('line-ai', 'LINE 官方帳號＋AI 客服'), ('facebook-ai', 'Facebook 粉專＋AI 客服'), ('instagram-ai', 'Instagram＋AI 客服')], f_seo_pages=[('seo', 'SEO 優化服務')],
   f_card='電子名片', f_card_url='https://admin.shiptolive.com/card', f_hatchy='養成蛋 Hatchy（beta）', f_skills='Claude 技能商店',
   f_guide='AI SEO 指南', f_social='社群帳號', f_rush=None,
   fab='加 LINE 好友，用 LINE 聯絡我們', fab_label='LINE 問我', demo='示意資料', colon='：', new_tab='（開新分頁）',
@@ -254,7 +255,7 @@ NAV = {
   f_company='Ship to Live (夏裕科技股份有限公司)', f_lines=['Taiwan tax ID 90173045', 'Headquartered in Taipei, serving Taiwan, Europe and North America', 'Parent company: QY LLC, San Diego, California'],
   motto=['Dare to think.', 'Dare to build.', 'Dare to innovate.'], f_svc='Services & Solutions', f_prod='Our Products', f_more='Company', f_contact='Contact',
   f_line='LINE Official Account', f_book='Book a free consultation', f_privacy='Privacy policy', f_lang='中文版',
-  f_ai_pages=[('line-ai', 'LINE AI customer service'), ('facebook-ai', 'Facebook Page AI customer service'), ('instagram-ai', 'Instagram AI customer service')],
+  f_ai_pages=[('line-ai', 'LINE AI customer service'), ('facebook-ai', 'Facebook Page AI customer service'), ('instagram-ai', 'Instagram AI customer service')], f_seo_pages=[('seo', 'SEO services')],
   f_card='Business card', f_card_url='https://admin.shiptolive.com/card?lang=en', f_hatchy='Hatchy (kids app, beta)', f_skills='Claude skills shop (Chinese)',
   f_guide='AI search optimization guide', f_social='Social media', f_rush=('As seen on DesignRush', 'https://www.designrush.com/agency/search-engine-optimization'),
   fab='Add us on LINE to chat', fab_label='Chat on LINE', demo='Sample data', colon=': ', new_tab=' (opens in a new tab)',
@@ -383,7 +384,8 @@ def footer(lang, other_path):
     engine, products, cases, ins, about = (href(lang, k) for k in ('ai-visibility-engine', 'products', 'case-studies', 'ai-search', 'about'))
     contact, check = href(lang, 'contact'), href(lang, 'ai-visibility-engine', 'check')
     ai_sub = ''.join(f'<a class="fsub" href="{href(lang, k)}">{n}</a>' for k, n in t['f_ai_pages'])  # live AI service pages, under AI 應用與智慧客服
-    fsvc = ''.join(f'<a href="{href(lang, k)}">{n}</a>' + (ai_sub if k == 'ai-solutions' else '') for k, _, n, _, _, _ in SERVICES[lang])
+    seo_sub = ''.join(f'<a class="fsub" href="{href(lang, k)}">{n}</a>' for k, n in t['f_seo_pages'])
+    fsvc = ''.join(f'<a href="{href(lang, k)}">{n}</a>' + (ai_sub if k == 'ai-solutions' else seo_sub if k == 'seo-aeo-geo' else '') for k, _, n, _, _, _ in SERVICES[lang])
     rush = f'<a href="{t["f_rush"][1]}" target="_blank" rel="noopener">{t["f_rush"][0]}</a>' if t['f_rush'] else ''  # en only, required by the DesignRush listing
     soc = (f'<span class="soc" role="group" aria-label="{t["f_social"]}"><a href="{FB_URL}" target="_blank" rel="noopener me" aria-label="Facebook">{FB_ICON}</a>'
            f'<a href="{IG_URL}" target="_blank" rel="noopener me" aria-label="Instagram">{IG_ICON}</a>'
