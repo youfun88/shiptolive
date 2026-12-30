@@ -131,7 +131,6 @@ C = {
 }
 
 ENG_PIC = (f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="{W}/eng2-card.webp"><img src="{W}/eng-anim.webp" width="960" height="600" alt="{{alt}}" loading="lazy" decoding="async"></picture>')
-CON_PIC = f'{W}/con-mobile.webp'
 
 
 def work_vis(lang, w, big=False):
@@ -143,8 +142,8 @@ def work_vis(lang, w, big=False):
         return tally_wide(lang)
     if w['key'] == 'eng':
         return ENG_PIC.replace('{alt}', w['alt'])
-    if w['key'] == 'con':  # close-up crop; the hero already shows the full screen
-        return img(CON_PIC, 720, 450, w['alt'], sizes='(max-width: 767px) 92vw, 600px')
+    if w['key'] == 'con':
+        return contract_still(lang)
     return shot(w['key'], w['alt'], sizes='(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 600px', big=big)
 
 

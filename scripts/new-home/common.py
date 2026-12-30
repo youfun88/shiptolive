@@ -211,6 +211,7 @@ SW_CSS = '''
 .sw-btn[hidden]{display:none}
 .case .vis .sw{background:#131C26}
 .case .vis .sw svg,.case .vis > svg{display:block;width:100%;height:100%;background:#131C26}
+.case .vis > svg.lt{background:#F4F6F8}
 '''
 
 
@@ -251,6 +252,31 @@ V_TADA = {
               ('Change record', 'Who changed what', [('Admin added a challenge', '10:24', *SW_N), ('Support replied to a user', '11:05', *SW_N), ('Admin hid a comment', '14:30', *SW_N)]),
               ('Error alerts', 'Know right away', [('Sign-in failed', 'Alerted', *SW_O), ('Image upload failed', 'Fixed', *SW_G), ('App crash', 'Fixed', *SW_G)]), ('Pause', 'Resume', 'Replay')),
 }
+
+
+def _still(title, note, inner, alt):
+    return (f'<svg class="lt" viewBox="0 0 320 180" role="img" aria-label="{alt}" font-size="14" font-family="inherit"><rect width="320" height="180" fill="#F4F6F8"/>'
+            f'<text x="24" y="32" font-size="18" font-weight="700" fill="#192630">{title}</text><text x="296" y="32" text-anchor="end" font-weight="700" fill="#A3441A">{note}</text>{inner}</svg>')
+
+
+def engine_still(lang):
+    """AI Visibility Engine card: how often each AI mentions you, invented numbers, demo tag needed. Replaces the dashboard screenshot, too small to read on a card."""
+    rows = ''.join(f'<text x="24" y="{y + 15}" font-weight="600" fill="#192630">{a}</text><rect x="104" y="{y + 1}" width="144" height="17" rx="5" fill="#E1E6EB"/><rect x="104" y="{y + 1}" width="{n * 14.4:g}" height="17" rx="5" fill="#BC4A17"/>'
+                   f'<text x="296" y="{y + 15}" text-anchor="end" font-weight="700" fill="#192630">{n}/10</text>' for y, a, n in ((48, 'ChatGPT', 7), (72, 'Claude', 6), (96, 'Gemini', 4), (120, 'Perplexity', 3)))
+    alt = {'zh': '夏裕 AI 曝光引擎：ChatGPT、Claude、Gemini、Perplexity 各提到您幾次的長條圖（示意資料）', 'en': 'AI Visibility Engine: bar chart of how often ChatGPT, Claude, Gemini and Perplexity mention you (sample data)'}[lang]
+    return _still(*{'zh': ('AI 提到您幾次？', '每月檢測'), 'en': ('AI mentions', 'Checked monthly')}[lang], rows, alt)
+
+
+def contract_still(lang):
+    """Online contract card: both parties signed, invented, demo tag needed. Replaces the screenshot, too small to read on a card."""
+    title, note, a, b, ok = {'zh': ('線上簽約', '簽完自動寄出合約', '甲方', '乙方', '已簽名'), 'en': ('Sign online', 'Emailed when signed', 'Party A', 'Party B', 'Signed')}[lang]
+    cards = ''.join(f'<rect x="{x}" y="48" width="131" height="91" rx="10" fill="#fff" stroke="#E1E6EB"/><text x="{x + 12}" y="70" font-weight="700" fill="#192630">{n}</text>'
+                    f'<rect x="{x + 67}" y="55" width="56" height="20" rx="10" fill="#E3F3E8"/><text x="{x + 95}" y="69.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F6B3E">{ok}</text>'
+                    f'<path d="{sig}" transform="translate({x + 12} 90)" fill="none" stroke="#192630" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M{x + 12} 126h66" stroke="#C6D0DA"/>'
+                    f'<rect x="{x + 89}" y="94" width="32" height="32" rx="3" fill="none" stroke="#C8201D" stroke-width="3"/><path d="M{x + 96} 101h7v7h-7zm11 0h7v7h-7zm-11 11h7v7h-7zm11 0h7v7h-7z" fill="#C8201D"/>'
+                    for x, n, sig in ((24, a, 'M2 20C8 2 14 2 13 14s4 10 9-2 8-6 7 3 6 8 11-2 8-3 8 3 5 3 10-2'), (165, b, 'M2 8c8-6 14-4 8 6s-2 12 6 2 10-14 9-4 4 10 9 1 9-6 9 2 6 6 15-3')))
+    alt = {'zh': '線上簽約：甲乙雙方都已簽名、用印（示意資料）', 'en': 'Online contract signed and stamped by both parties (sample data)'}[lang]
+    return _still(title, note, cards, alt)
 
 
 def why_pics(lang):

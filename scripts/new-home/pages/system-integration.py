@@ -117,7 +117,7 @@ def render(lang):
 
     def wvis(k, alt):
         if k == 'con':
-            return img(f'{W}/con-mobile.webp', 720, 450, alt, sizes='(max-width: 767px) 92vw, 400px')
+            return contract_still(lang)
         return shot(k, alt, sizes='(max-width: 767px) 92vw, 400px')
     work = case_grid([case_card(cat, n, d, wvis(k, alt), u(lk) if lk else None, go, t['demo'] if k in ('eng2', 'con') else '')
                       for cat, n, d, k, lk, go, alt in c['work']], cols=2)
