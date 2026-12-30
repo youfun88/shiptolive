@@ -372,11 +372,7 @@ def render(lang):
     cases_href = href(lang, 'case-studies')
     products_href = href(lang, 'products')
     ins_hub = href(lang, 'ai-search')
-<<<<<<< HEAD
-    css = minify_css(read('home.css') + read('forms.css') + CONTACT_CSS + SW_CSS + WORK_CSS + read('motion.css'))
-=======
-    css = minify_css(read('home.css') + read('forms.css') + CONTACT_CSS + WORK_CSS + KW_CSS + read('motion.css'))
->>>>>>> origin/main
+    css = minify_css(read('home.css') + read('forms.css') + CONTACT_CSS + SW_CSS + WORK_CSS + KW_CSS + read('motion.css'))
 
     # S01
     entries = ''.join(f'<a class="entry" href="{h}"><span class="ic">{i}</span><span>{n}</span><span class="arr" aria-hidden="true">→</span></a>' for n, h, i in t['entries'])

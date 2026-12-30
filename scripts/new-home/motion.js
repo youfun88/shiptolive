@@ -45,10 +45,7 @@
   play('#svc-ai .sw',[900,1200,1200,2800,4500],3);
   play('#svc-crm .sw',[3200,3200,3000,4500],3);
   play('#svc-seo .sw',[3200,3200,4500],3);
-<<<<<<< HEAD
   play('.case .sw',[3000,3000,3000,4500],3);  // Tadapop admin card on inner pages
-=======
   play('.kw',[700,1500,1700,1800,6000],3);  // keywords first (keyword_method.py): home and /website/
->>>>>>> origin/main
   play('.db',[500,1300,1300,1900,5000],3);  // LINE AI page
 })();
