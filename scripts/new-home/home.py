@@ -36,7 +36,7 @@ T = {
   d_sr='示範動畫：有人問 AI 助理「台北有推薦的會計師事務所嗎？」，AI 的回答列出您的事務所，並附上您的官網作為參考來源。',
   d_note='示範動畫，不是真實的 AI 回答。沒有人能保證 AI 一定推薦。',
   s_h2='專為企業打造的科技解決方案', s_lede='從數位平台到企業營運系統，以技術支援每一階段的商業發展。', s_cta='了解服務',
-  v_alts=['Tadapop App 營運後台：用戶、挑戰、回報與閃退狀況', 'Azure Waves Realty 網站首頁，由夏裕科技設計建置', None, None, None, 'AI 曝光引擎的聲量占比趨勢圖，範例公司與匿名同業比較（示意資料）'],
+  v_alts=['Tadapop App 營運後台：用戶、挑戰、回報與閃退狀況', '台灣智匯願景協會 TIVA 網站首頁，由夏裕科技設計建置', None, None, None, 'AI 曝光引擎的聲量占比趨勢圖，範例公司與匿名同業比較（示意資料）'],
   p_h2='我們不只開發軟體，也打造自己的產品。', p_lede='從產品構想、系統架構、介面設計到正式上線，我們將技術轉化為實際運作的數位產品。',
   p_flag='旗艦產品', p_cta='探索產品', p_all_cta='查看所有產品',
   prods=[
@@ -145,6 +145,7 @@ T = {
 }
 
 SVC_VIS = [('tadapop-admin', 640, 400), ('azw', 640, 400), V_CRM, V_INT, V_AI, ('eng-trend-sm', 630, 240)]
+SVC_WEB = {'zh': ('tiva', 960, 600)}  # website card shot per language; en keeps the English site in SVC_VIS
 LOGOS = [('jeanify', 299, 132, 54, 'Jeanify (Jean Riley, San Diego Realtor)'), ('talentsmart', 1112, 132, 26, 'TalentSmartEQ'),
          ('tiva', 576, 132, 46, '台灣智匯願景協會 TIVA'), ('realgifts', 651, 107, 30, 'RealGifts'), ('leadx', 509, 108, 24, 'LEADx'),
          ('shx', 353, 132, 44, 'SHX 夏裕企業顧問'), ('giftme', 442, 132, 36, 'gift.me'), ('tb', 952, 132, 38, 'Travis Bradberry'),
@@ -266,7 +267,7 @@ def render(lang):
     for (key, sid, name, en, d, pts), vis, alt in zip(SERVICES[lang], SVC_VIS, t['v_alts']):
         hr = href(lang, key)
         if isinstance(vis, tuple):
-            f, w, h = vis
+            f, w, h = SVC_WEB.get(lang, vis) if key == 'website' else vis
             tag = f'<span class="demo-tag">{t["demo"]}</span>' if f.startswith('eng') else ''
             v = img(f'{W}/{f}' + ('-card.webp' if not f.endswith('-sm') else '.webp'), w, h, alt, sizes='(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 400px') + tag
         else:
