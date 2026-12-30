@@ -260,6 +260,51 @@ V_FOUND = {
 }
 
 
+def v_tally(label, on, task, client, tap, bill, rows, total, amount):
+    """Tally card, same large-type style as v_tada: one tap runs the timer, and the hours land on an invoice (both are what tallybillable.com says it does).
+    Invented work and amounts, so it carries the demo tag. The invoice lines pop in one by one (motion.css); complete without it."""
+    lines = ''.join(f'<g class="tp-ok" style="--k:{k}"><text x="250" y="{y}" font-size="15" font-weight="600" fill="#192630">{a}</text><text x="378" y="{y}" text-anchor="end" font-size="15" font-weight="650" fill="#192630">{b}</text></g>'
+                    for k, (y, (a, b)) in enumerate(zip((124, 152), rows), 1))
+    return (f'<svg class="tp" viewBox="0 0 400 300" role="img" aria-label="{label}" font-family="inherit"><defs><linearGradient id="ty-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F1F8F1"/><stop offset="1" stop-color="#BFE0C6"/></linearGradient></defs><rect width="400" height="300" fill="url(#ty-bg)"/>'
+            f'<rect x="14" y="16" width="212" height="320" rx="30" fill="#14211A"/><rect x="20" y="22" width="200" height="320" rx="25" fill="#FFFDF9"/>'
+            f'<circle class="tp-dot" cx="42" cy="51" r="6" fill="#C0392F"/><text x="55" y="57" font-size="16" font-weight="700" fill="#A3281F">{on}</text>'
+            f'<text x="120" y="112" text-anchor="middle" font-size="41" font-weight="750" fill="#14211A" style="font-variant-numeric:tabular-nums">01:30:12</text>'
+            f'<text x="120" y="143" text-anchor="middle" font-size="18" font-weight="700" fill="#192630">{task}</text><text x="120" y="165" text-anchor="middle" font-size="15" font-weight="500" fill="#536273">{client}</text>'
+            f'<circle cx="120" cy="216" r="35" fill="#F6D9D4"/><circle cx="120" cy="216" r="28" fill="#C0392F"/><rect x="110" y="206" width="20" height="20" rx="4" fill="#fff"/>'
+            f'<text x="120" y="277" text-anchor="middle" font-size="16" font-weight="650" fill="#2F6B45">{tap}</text>'
+            f'<path d="M238 62h148v204l-12.3-9-12.3 9-12.4-9-12.3 9-12.3-9-12.4 9-12.3-9-12.3 9-12.4-9-12.3 9-12.3-9-12.4 9z" fill="#fff" stroke="#A9CDB2" stroke-linejoin="round"/>'
+            f'<text x="250" y="91" font-size="19" font-weight="750" fill="#2F6B45">{bill}</text><path d="M250 102h128" stroke="#D5E6D8" stroke-width="1.5"/>{lines}<path d="M250 168h128" stroke="#D5E6D8" stroke-width="1.5"/>'
+            f'<g class="tp-turn"><text x="250" y="193" font-size="15" font-weight="600" fill="#536273">{total}</text><text x="378" y="225" text-anchor="end" font-size="26" font-weight="750" fill="#192630">{amount}</text></g></svg>')
+
+
+V_TALLY = {
+ 'zh': v_tally('Tally App 示意畫面：手機上按一下就開始計時，兩筆工時自動列在請款單上，算出合計金額', '計時中', '合約審閱', '範例客戶', '按一下，開始計時', '請款單', [('合約審閱', '1.5 小時'), ('客戶會議', '2 小時')], '合計 3.5 小時', '$10,500'),
+ 'en': v_tally('Illustration of the Tally app: one tap starts the timer on the phone, and two entries of hours are listed on an invoice with the total', 'Recording', 'Contract review', 'Sample client', 'One tap to start', 'Invoice', [('Contract', '1.5 h'), ('Meeting', '2 h')], 'Total 3.5 hours', '$700'),
+}
+
+
+def v_eng(label, title, of, months, nxt):
+    """AI Visibility Engine card, same large-type style: mentions check by check, then what to fix next. The hero shows the question and the engine section the report,
+    so this one shows change over time; it dips once on purpose, because no one can promise a rise. Invented numbers, demo tag. Bars grow in (motion.css)."""
+    bars = ''
+    for k, (m, v, x) in enumerate(zip(months, (0, 4, 3, 8), (76, 159, 242, 325)), 1):
+        h = max(4, v * 10)
+        last = k == 4
+        bars += (f'<rect class="tp-bar" style="--k:{k}" x="{x - 24}" y="{214 - h}" width="48" height="{h}" rx="{5 if v else 2}" fill="{"#C24E1D" if last else "#F0B99E"}"/>'
+                 f'<text x="{x}" y="{206 - h}" text-anchor="middle" font-size="18" font-weight="750" fill="{"#A3441A" if last else "#536273"}">{v}</text><text x="{x}" y="234" text-anchor="middle" font-size="15" font-weight="600" fill="#536273">{m}</text>')
+    return (f'<svg class="tp tp-eng" viewBox="0 0 400 300" role="img" aria-label="{label}" font-family="inherit"><rect x="16" y="16" width="368" height="320" rx="18" fill="#fff" stroke="#F2C4AE"/>'
+            f'<text x="36" y="51" font-size="20" font-weight="750" fill="#192630">{title}</text>'
+            f'<text x="36" y="99" font-size="46" font-weight="800" fill="#C24E1D">8</text><text x="70" y="98" font-size="17" font-weight="600" fill="#192630">{of}</text>'
+            f'<path d="M36 214.5h328" stroke="#E1E6EB" stroke-width="1.5"/>{bars}'
+            f'<g class="tp-turn"><rect x="30" y="247" width="340" height="38" rx="11" fill="#192630"/><text x="200" y="272" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">{nxt}</text></g></svg>')
+
+
+V_ENG = {
+ 'zh': v_eng('夏裕 AI 曝光引擎示意畫面：四次檢測裡，AI 提到您的次數是 0、4、3、8 次，下面列出下一步要改什麼', 'AI 有沒有提到您？', '/ 20 則回答提到您', ['9 月', '10 月', '11 月', '12 月'], '下一步：補上服務價格'),
+ 'en': v_eng('Illustration of the AI Visibility Engine: AI mentioned you 0, 4, 3 and 8 times over four checks, with the next fix listed below', 'Does AI mention you?', 'of 20 answers mention you', ['Sep', 'Oct', 'Nov', 'Dec'], 'Next: add your service prices'),
+}
+
+
 def v_tada(label, title, day, today, board, unit, names, you, turn):
     """Tadapop card: a group challenge drawn in the app's own dark look (its App Store screens show a real name and photo, and are too small to read on a card):
     today's check-ins, then the ranking. Invented names and numbers, so it carries the demo tag. Checks pop in one by one (motion.css); complete without it."""
@@ -291,6 +336,45 @@ V_TADA = {
 def tada_wide(lang):
     """The same Tadapop drawing in 16:10, for the case cards and /products/ (home and about cards are 4:3)."""
     return V_TADA[lang].replace('viewBox="0 0 400 300"', 'viewBox="-40 0 480 300"').replace('<rect width="400" height="300"', '<rect x="-40" width="480" height="300"')
+
+
+def tally_wide(lang):
+    """The Tally drawing in 16:10, like tada_wide."""
+    return V_TALLY[lang].replace('viewBox="0 0 400 300"', 'viewBox="-40 0 480 300"').replace('<rect width="400" height="300"', '<rect x="-40" width="480" height="300"')
+
+
+SITE = {  # the two product websites: (address, headline from the live site, line under it, buttons, alt)
+ ('tadapop', 'zh'): ('tadapop.app', ('自己來，', '或者揪人一起。'), '跟朋友一起打卡、養成習慣', ('App Store', 'Google Play'), 'Tadapop 官網示意：標題「自己來，或者揪人一起。」，旁邊是手機上的今日打卡畫面'),
+ ('tadapop', 'en'): ('tadapop.app', ('Do it on your own.', 'Or don’t do it alone.'), 'Build habits with your friends', ('App Store', 'Google Play'), 'Illustration of the Tadapop website: the headline “Do it on your own. Or don’t do it alone.” beside a phone showing today’s check-ins'),
+ ('tally', 'zh'): ('tallybillable.com', ('別再漏掉', '任何計費工時。'), '輕觸一下，就開始計時', ('App Store', '網頁版'), 'Tally 官網示意：標題「別再漏掉任何計費工時。」，旁邊是手機上的計時畫面'),
+ ('tally', 'en'): ('tallybillable.com', ('Never lose another', 'billable hour.'), 'One tap to start the timer', ('App Store', 'Web app'), 'Illustration of the Tally website: the headline “Never lose another billable hour.” beside a phone showing the timer'),
+}
+
+
+def site_pic(key, lang):
+    """「官網」 cards (/case-studies/, /website/): the product's website drawn large, because Yufan found the shrunken full-page screenshots ugly. Headline is the live one; the phone holds sample data."""
+    addr, (h1, h2), line, (b1, b2), alt = SITE[key, lang]
+    zh, tada = lang == 'zh', key == 'tadapop'
+    bg, accent, main, on = ('#FAF7F2', '#B5560F', '#1B1F2C', '#fff') if tada else ('#FBF7F1', '#2F6B45', '#2F6B45', '#fff')
+    size = 31 if zh else 24
+    if tada:
+        head = '今天打卡' if zh else 'Today'
+        rows = ''.join(f'<rect x="312" y="{y}" width="124" height="40" rx="10" fill="#222B40"/><circle cx="334" cy="{y + 20}" r="13" fill="{c}"/><circle cx="334" cy="{y + 16.5}" r="4.6" fill="#10151F"/><path d="M325.5 {y + 28.5}a8.5 7 0 0 1 17 0" fill="#10151F"/>'
+                       f'<rect x="355" y="{y + 16}" width="38" height="8" rx="4" fill="#4A5775"/><g class="tp-ok" style="--k:{k}"><circle cx="416" cy="{y + 20}" r="11" fill="#5BE39B"/><path d="M410.5 {y + 20.5}l4 4 7-8" fill="none" stroke="#10151F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>'
+                       for k, (y, c) in enumerate(zip((144, 191, 238), ('#5BE39B', '#7EA6FF', '#FF9B7D')), 1))
+        screen = f'<rect x="300" y="78" width="148" height="260" rx="20" fill="#161C2A"/><text x="314" y="110" font-size="17" font-weight="750" fill="#fff">{head}</text><text x="434" y="110" text-anchor="end" font-size="17" font-weight="750" fill="#5BE39B">3 / 4</text><rect x="314" y="122" width="120" height="7" rx="3.5" fill="#2C364D"/><rect x="314" y="122" width="90" height="7" rx="3.5" fill="#5BE39B"/>{rows}'
+    else:
+        screen = (f'<rect x="300" y="78" width="148" height="260" rx="20" fill="#fff"/><circle class="tp-dot" cx="{344 if zh else 334}" cy="107" r="5.5" fill="#C0392F"/><text x="{356 if zh else 346}" y="113" font-size="16" font-weight="700" fill="#A3281F">{"計時中" if zh else "Recording"}</text>'
+                  f'<text x="374" y="154" text-anchor="middle" font-size="30" font-weight="750" fill="#14211A" style="font-variant-numeric:tabular-nums">01:30:12</text><text x="374" y="181" text-anchor="middle" font-size="16" font-weight="650" fill="#192630">{"合約審閱" if zh else "Contract review"}</text>'
+                  f'<circle cx="374" cy="234" r="35" fill="#F6D9D4"/><circle cx="374" cy="234" r="28" fill="#C0392F"/><rect x="364" y="224" width="20" height="20" rx="4" fill="#fff"/>')
+    w1, w2 = 92, 104 if tada else 84
+    return (f'<svg class="tp" viewBox="0 0 480 300" role="img" aria-label="{alt}" font-family="inherit"><rect width="480" height="300" fill="{bg}"/><rect width="480" height="40" fill="#fff"/><path d="M0 40.5h480" stroke="#E1E6EB"/>'
+            f'<circle cx="22" cy="20" r="5" fill="#FF8A7A"/><circle cx="39" cy="20" r="5" fill="#FFC861"/><circle cx="56" cy="20" r="5" fill="#6FCB8A"/><rect x="76" y="8" width="180" height="24" rx="12" fill="#EEF1F4"/><text x="90" y="25" font-size="14" font-weight="600" fill="#536273">{addr}</text>'
+            f'<image href="{IMG}/clients/{key}.webp" x="24" y="60" height="30" width="{131 if tada else 77}"/>'
+            f'<g font-size="{size}" font-weight="800"><text x="24" y="142" fill="#1B1F2C">{h1}</text><text x="24" y="{142 + round(size * 1.3)}" fill="{accent}">{h2}</text></g><text x="24" y="216" font-size="16" font-weight="500" fill="#536273">{line}</text>'
+            f'<rect x="24" y="236" width="{w1}" height="36" rx="18" fill="{main}"/><text x="{24 + w1 / 2:g}" y="259" text-anchor="middle" font-size="14.5" font-weight="700" fill="{on}">{b1}</text>'
+            f'<rect x="{32 + w1}" y="236" width="{w2}" height="36" rx="18" fill="#fff" stroke="{main}" stroke-width="1.5"/><text x="{32 + w1 + w2 / 2:g}" y="259" text-anchor="middle" font-size="14.5" font-weight="700" fill="{main}">{b2}</text>'
+            f'<rect x="293" y="71" width="162" height="280" rx="26" fill="#0B0F17"/>{screen}</svg>')
 
 
 def v_cms(label, excel, check, edit, site, btn):
@@ -493,9 +577,7 @@ def render(lang):
     s03b = keyword_section(lang, f'<a class="btn btn-primary" href="{href(lang, "website")}">{t["kw_cta"]} {ARR}</a>')
 
     # S04
-    pv = [f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="{W}/eng2-card.webp"><img src="{W}/eng-anim.webp" width="960" height="600" alt="{t["prods"][0][3]}" loading="lazy" decoding="async"></picture><span class="demo-tag">{t["demo"]}</span>',
-          img(W + '/tally-card.webp', 640, 400, t['prods'][1][3], sizes='(max-width: 767px) 92vw, 400px'),
-          V_TADA[lang] + f'<span class="demo-tag">{t["demo"]}</span>']
+    pv = [v[lang] + f'<span class="demo-tag">{t["demo"]}</span>' for v in (V_ENG, V_TALLY, V_TADA)]
     # Tally and Tadapop logos are wordmarks that already spell the name, so the logo is the heading (alt = name).
     pmark = [f'<span class="mk">{MARK}</span>', ('tally', 338), ('tadapop', 576)]
     prods = ''

@@ -94,6 +94,10 @@
   .js .rv.in .tp-ok{animation:tp-pop .45s var(--ease) calc(.35s + var(--k)*.4s) both}
   .js .rv.in .tp-turn{animation:tp-pop .5s var(--ease) 2.1s both}
   .js .rv.in .tp-coin{animation:aid-pop .6s var(--ease) 1.7s}
+  .tp-bar{transform-box:fill-box;transform-origin:bottom}
+  .js .rv.in .tp-bar{animation:tp-grow .6s var(--ease) calc(.2s + var(--k)*.25s) both}
+  .js .rv.in .tp-dot{animation:hx-wait 1s ease-in-out 5}
+  @keyframes tp-grow{from{transform:scaleY(0)}}
   @keyframes tp-pop{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.12)}to{opacity:1;transform:none}}
   @keyframes aid-pop{0%{transform:scale(.7)}60%{transform:scale(1.08)}to{transform:none}}
 

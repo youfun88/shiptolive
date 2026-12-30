@@ -210,6 +210,7 @@ h2[tabindex="-1"]:focus{outline:none}
 .prod.feat{border-color:#F2C4AE}
 .prod .vis .demo-tag{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.92)}
 .prod .vis .tp+.demo-tag,.case .vis .tp+.demo-tag{top:10px;bottom:auto}
+.tp-eng{background:linear-gradient(135deg,#FFF4EE,#FFD5C0)}
 
 /* S05 work */
 .work-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap)}

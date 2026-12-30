@@ -135,9 +135,7 @@ def faq_block(lang, items, muted=False):
 
 def product_strip(lang, c):
     t = H.T[lang]
-    vis = [f'{img(W + "/eng2-card.webp", 640, 400, t["prods"][0][3], sizes="(max-width: 767px) 92vw, 400px")}<span class="demo-tag">{NAV[lang]["demo"]}</span>',
-           img(W + '/tally-card.webp', 640, 400, t['prods'][1][3], sizes='(max-width: 767px) 92vw, 400px'),
-           H.V_TADA[lang] + f'<span class="demo-tag">{NAV[lang]["demo"]}</span>']
+    vis = [v[lang] + f'<span class="demo-tag">{NAV[lang]["demo"]}</span>' for v in (H.V_ENG, H.V_TALLY, H.V_TADA)]
     cards = [prod_card(lang, n, d, url(lang, hr), v, c['p_cta'], feat=(i == 0), flag=c['p_flag'] if i == 0 else '')
              for i, ((n, d, hr, _), v) in enumerate(zip(t['prods'], vis))]
     return f'<ul class="prod-grid rv">{"".join(cards)}</ul>'
