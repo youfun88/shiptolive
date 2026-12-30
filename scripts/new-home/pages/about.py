@@ -159,7 +159,7 @@ def render(lang):
     tags = f'<p class="tags rv"><b>{c["tags_lab"]}</b>' + ''.join(f'<span>{x}</span>' for x in c['tags']) + '</p>'
     team = f'<ul class="caps c3 team rv">{founder}{areas}</ul>{tags}'
 
-    whys = ''.join(f'<li class="rv"><span class="ic">{i}</span><h3>{hh}</h3><p>{p}</p></li>' for i, hh, p in h['whys'])
+    whys = ''.join(f'<li class="rv">{i}<h3>{hh}</h3><p>{p}</p></li>' for i, (_, hh, p) in zip(why_pics(lang), h['whys']))
     why = f'''<section class="sec" id="why-us" aria-labelledby="why-h">
   <div class="wrap why">
     <div class="rv"><h2 class="h2" id="why-h">{h['why_h2']}</h2></div>
