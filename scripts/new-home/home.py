@@ -8,6 +8,7 @@ import json
 import html
 
 from common import *
+from keyword_method import CSS as KW_CSS, keyword_section
 
 SLUG = 'home'
 
@@ -46,6 +47,7 @@ T = {
   ]),
   v_web='台灣智匯願景協會 TIVA 網站首頁，由夏裕科技設計建置',
   p_h2='我們不只開發軟體，也打造自己的產品。', p_lede='從產品構想、系統架構、介面設計到正式上線，我們將技術轉化為實際運作的數位產品。',
+  kw_cta='了解網站設計服務',
   p_flag='旗艦產品', p_cta='探索產品', p_all_cta='查看所有產品',
   prods=[
    ('夏裕 AI 曝光引擎', 'AI 搜尋分析與品牌能見度管理平台', '@ai-visibility-engine', '夏裕 AI 曝光引擎後台畫面：每月檢測趨勢與各 AI 助理結果（示意資料）'),
@@ -113,6 +115,7 @@ T = {
           yes='<b>{ai}</b> mentioned you {n} times', no='<b>{ai}</b> hasn’t mentioned you yet', h2='Fix these 3 things first', fix=['Add your service prices', 'Answer common customer questions', 'Update your Google Business Profile']),
   d_sr='Sample report: ChatGPT, Gemini, Claude and Perplexity are each asked 10 questions customers ask. ChatGPT mentioned you 3 times, the other three have not mentioned you yet, and competitors are recommended more often. Fix three things first: add your service prices, answer common customer questions, and update your Google Business Profile.',
   d_note='Sample report with sample data. No one can guarantee that AI will recommend a business.',
+  kw_cta='About our website design service',
   s_h2='Six Common Business Problems, and How We Solve Them.', s_lede='See which one sounds most like yours.', s_cta='Explore Service',
   s_qa=dict([
    ('software', ("Off-the-shelf software doesn't fit, so your team works around it?", 'We build management systems and apps around the way you already work.')),
@@ -369,7 +372,11 @@ def render(lang):
     cases_href = href(lang, 'case-studies')
     products_href = href(lang, 'products')
     ins_hub = href(lang, 'ai-search')
+<<<<<<< HEAD
     css = minify_css(read('home.css') + read('forms.css') + CONTACT_CSS + SW_CSS + WORK_CSS + read('motion.css'))
+=======
+    css = minify_css(read('home.css') + read('forms.css') + CONTACT_CSS + WORK_CSS + KW_CSS + read('motion.css'))
+>>>>>>> origin/main
 
     # S01
     entries = ''.join(f'<a class="entry" href="{h}"><span class="ic">{i}</span><span>{n}</span><span class="arr" aria-hidden="true">→</span></a>' for n, h, i in t['entries'])
@@ -433,6 +440,9 @@ def render(lang):
     <ul class="svc-grid">{''.join(cards)}</ul>
   </div>
 </section>'''
+
+    # S03b keywords first, then pages (keyword_method.py; also on /website/)
+    s03b = keyword_section(lang, f'<a class="btn btn-primary" href="{href(lang, "website")}">{t["kw_cta"]} {ARR}</a>')
 
     # S04
     pv = [f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="{W}/eng2-card.webp"><img src="{W}/eng-anim.webp" width="960" height="600" alt="{t["prods"][0][3]}" loading="lazy" decoding="async"></picture><span class="demo-tag">{t["demo"]}</span>',
@@ -523,7 +533,7 @@ def render(lang):
     s10 = project_form(lang, t['c_h2'], t['c_intro'], None, t['c_ph'], links=links,
                        note=f'<ol class="reply">{steps_html}</ol><p class="note-s">{t["c_note"].format(check=check)}</p>')
 
-    body = '\n'.join([s01, s02, s03, s04, s05, s06, s07, s08, s09, s10])
+    body = '\n'.join([s01, s02, s03, s03b, s04, s05, s06, s07, s08, s09, s10])
     return document(lang, path=path, other_path=other_path, title=t['title'], desc=t['desc'], css=css, body=body,
                     js=read('home.js') + '\n' + read('motion.js') + '\n' + read('forms.js'),
                     ld={'@context': 'https://schema.org', '@graph': [org_ld(lang)] + site_ld(lang, path, t['title'], t['desc'])})
