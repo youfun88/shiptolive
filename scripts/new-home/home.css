@@ -242,8 +242,9 @@ h2[tabindex="-1"]:focus{outline:none}
 .why-track{padding:26px 24px 24px;margin-bottom:var(--gap);border-radius:var(--r);background:var(--color-ink);color:#fff}
 .why-track h3{font-size:21px;font-weight:750;line-height:1.35;color:#fff}
 .why-track p{margin-top:8px;font-size:15.5px;line-height:1.65;color:var(--on-dark-muted)}
-.why-track ol{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(5,1fr)}
-.why-track li{position:relative;padding-top:28px;font-size:15px;font-weight:650;line-height:1.35}
+.why-track ol{list-style:none;padding:0;margin:24px 0 0;display:flex}
+.why-track li{flex:1 1 auto;position:relative;padding:28px 14px 0 0;font-size:15px;font-weight:650;line-height:1.35}
+.why-track li:last-child{flex:0 1 auto;padding-right:0}
 .why-track li::before{content:"";position:absolute;z-index:1;top:0;left:0;width:16px;height:16px;border-radius:50%;background:#FF8A4C}
 .why-track li:not(:last-child)::after{content:"";position:absolute;top:7px;left:0;width:100%;height:2px;background:#FF8A4C;transform-origin:left}
 .h2 .nb,.why-track .nb{display:inline-block}
@@ -360,7 +361,7 @@ body.menu-open .line-fab{display:none}
   .work-grid li:first-child .case .vis{border-right:0;border-bottom:1px solid var(--color-border)}
   .prod-grid li:first-child .prod .vis{aspect-ratio:4/3}
   .foot .cols{grid-template-columns:1fr 1fr}
-  .why-track ol{grid-template-columns:1fr;gap:0}
+  .why-track ol{display:block}
   .why-track li{padding:0 0 18px 30px}
   .why-track li:last-child{padding-bottom:0}
   .why-track li::before{top:3px}
