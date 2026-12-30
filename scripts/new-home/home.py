@@ -185,11 +185,11 @@ _G, _O, _N = ('#1F4A33', '#8FE3B2'), ('#5A2E1B', '#FFB08A'), ('#2A3644', '#C9D2D
 V_SOFT = {
  'zh': v_soft('管理後台示意，四個畫面：每天多少人在用、新客人有沒有留下來、操作紀錄、錯誤通知', ('每天多少人在用', '今天 68 人'),
               ('新客人有沒有留下來？', [('第 1 週', 80), ('第 2 週', 65), ('第 4 週', 50)]),
-              ('操作紀錄', '誰改了什麼，都查得到', [('小陳 修改商品價格', '10:24', *_N), ('小林 更新客戶電話', '11:05', *_N), ('小王 取消一筆訂單', '14:30', *_N)]),
+              ('操作紀錄', '誰改了什麼，都查得到', [('老闆 修改商品價格', '10:24', *_N), ('客服 更新客戶電話', '11:05', *_N), ('店長 取消一筆訂單', '14:30', *_N)]),
               ('錯誤通知', '系統一出錯，馬上知道', [('付款頁面打不開', '已通知', *_O), ('圖片上傳失敗', '已修好', *_G), ('App 閃退', '已修好', *_G)]), T['zh']['d_btn']),
  'en': v_soft('Sample admin with four screens: daily users, whether new users stay, the change record, and error alerts', ('Users per day', '68 today'),
               ('Do new users stay?', [('Week 1', 80), ('Week 2', 65), ('Week 4', 50)]),
-              ('Change record', 'Who changed what', [('Amy edited a price', '10:24', *_N), ('Ben updated a phone no.', '11:05', *_N), ('Cara canceled an order', '14:30', *_N)]),
+              ('Change record', 'Who changed what', [('Owner edited a price', '10:24', *_N), ('Support added a note', '11:05', *_N), ('Manager canceled order', '14:30', *_N)]),
               ('Error alerts', 'Know right away', [("Payment page won't open", 'Alerted', *_O), ('Image upload failed', 'Fixed', *_G), ('App crash', 'Fixed', *_G)]), T['en']['d_btn']),
 }
 SVC_VIS = [V_SOFT, ('azw', 640, 400), V_CRM, V_INT, V_AI, ('eng-trend-sm', 630, 240)]
