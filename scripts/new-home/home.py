@@ -192,26 +192,32 @@ V_SOFT = {
               ('Change record', 'Who changed what', [('Owner edited a price', '10:24', *_N), ('Support added a note', '11:05', *_N), ('Manager canceled order', '14:30', *_N)]),
               ('Error alerts', 'Know right away', [("Payment page won't open", 'Alerted', *_O), ('Image upload failed', 'Fixed', *_G), ('App crash', 'Fixed', *_G)]), T['en']['d_btn']),
 }
-def v_chats(label, title, note, items, btn):
-    """AI support card: the admin's conversation list (LINE, Facebook, Instagram), rows arriving one by one. Redrawn at Yufan's request
-    with invented messages (the real page shows customers); always carries the demo tag. Complete without JS."""
+def v_chats(label, title, note, items, month, btn):
+    """AI support card: the admin's conversation list (LINE, Facebook, Instagram), rows arriving one by one, then the month's results. Redrawn at Yufan's request
+    with invented messages and numbers (the real page shows customers); 9 seconds is close to our own real average; always carries the demo tag. Complete without JS."""
     out = ''
     for k, (y, col, (q, state, bg, fg)) in enumerate(zip((48, 80, 112), ('#06C755', '#0866FF', '#C13584'), items), 1):
         out += (f'<g data-k="{k}"><rect x="24" y="{y}" width="272" height="27" rx="7" fill="#fff" stroke="#E1E6EB"/><circle cx="40" cy="{y + 13.5}" r="7" fill="{col}"/>'
                 f'<text x="54" y="{y + 19}" font-weight="600" fill="#192630">{q}</text><rect x="212" y="{y + 3.5}" width="78" height="20" rx="10" fill="{bg}"/>'
                 f'<text x="251" y="{y + 18}" text-anchor="middle" font-size="12.5" font-weight="700" fill="{fg}">{state}</text></g>')
+    big = ''.join(f'<rect x="{x}" y="48" width="86" height="91" rx="9" fill="#fff" stroke="#E1E6EB"/><text x="{x + 43}" y="92" text-anchor="middle" font-size="27" font-weight="750" fill="{c}">{n}<tspan font-size="13" dx="2">{unit}</tspan></text>'
+                  f'<text x="{x + 43}" y="120" text-anchor="middle" font-size="12.5" font-weight="600" fill="#536273">{lab}</text>'
+                  for x, c, (n, unit, lab) in zip((24, 117, 210), ('#1F6B3E', '#A3441A', '#0A56C2'), month[1]))
     pause, play, replay = btn
     return (f'<div class="sw lt" role="group" aria-label="{label}"><svg viewBox="0 0 320 180" aria-hidden="true" font-size="14" font-family="inherit"><rect width="320" height="180" fill="#F4F6F8"/>'
             f'<text x="24" y="32" font-size="18" font-weight="700" fill="#192630">{title}</text><text x="296" y="32" text-anchor="end" font-weight="700" fill="#A3441A">{note}</text>{out}</svg>'
+            f'<svg viewBox="0 0 320 180" aria-hidden="true" data-k="4" font-family="inherit"><rect width="320" height="180" fill="#F4F6F8"/><text x="24" y="32" font-size="18" font-weight="700" fill="#192630">{month[0]}</text>{big}</svg>'
             f'<button class="sw-btn" type="button" hidden data-pause="{pause}" data-play="{play}" data-replay="{replay}">{pause}</button></div>')
 
 
 _A, _H = ('#E3F3E8', '#1F6B3E'), ('#FFE7DB', '#A3441A')
 V_CHAT = {
- 'zh': v_chats('AI 客服後台示意：LINE、Facebook、Instagram 的客人訊息，AI 回答常見問題，要報價時轉給真人', '客人訊息', 'AI 先回，需要再找您',
-               [('週六還有位子嗎？', 'AI 已回答', *_A), ('你們營業到幾點？', 'AI 已回答', *_A), ('可以幫我報價嗎？', '已轉真人', *_H)], T['zh']['d_btn']),
- 'en': v_chats('Sample AI support inbox: messages from LINE, Facebook and Instagram; AI answers common questions and hands quotes to a person', 'Messages', 'AI replies first',
-               [('Any table Saturday?', 'AI replied', *_A), ('When do you close?', 'AI replied', *_A), ('Can I get a quote?', 'To a person', *_H)], T['en']['d_btn']),
+ 'zh': v_chats('AI 客服後台示意：LINE、Facebook、Instagram 的客人訊息，AI 回答常見問題，要報價時轉給真人；接著是本月成效', '客人訊息', 'AI 先回，需要再找您',
+               [('週六還有位子嗎？', 'AI 已回答', *_A), ('你們營業到幾點？', 'AI 已回答', *_A), ('可以幫我報價嗎？', '已轉真人', *_H)],
+               ('AI 客服本月成效', [('320', '則', 'AI 回覆'), ('60', '%', '在下班時間'), ('9', '秒', '平均回覆')]), T['zh']['d_btn']),
+ 'en': v_chats('Sample AI support inbox: messages from LINE, Facebook and Instagram; AI answers common questions and hands quotes to a person; then the month in numbers', 'Messages', 'AI replies first',
+               [('Any table Saturday?', 'AI replied', *_A), ('When do you close?', 'AI replied', *_A), ('Can I get a quote?', 'To a person', *_H)],
+               ('This month', [('320', '', 'AI replies'), ('60', '%', 'after hours'), ('9', 's', 'avg. reply')]), T['en']['d_btn']),
 }
 SVC_VIS = [V_SOFT, ('azw', 640, 400), V_CRM, V_INT, V_CHAT, ('eng-trend-sm', 630, 240)]
 SVC_WEB = {'zh': ('tiva', 960, 600)}  # website card shot per language; en keeps the English site in SVC_VIS
