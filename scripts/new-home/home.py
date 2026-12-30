@@ -4,6 +4,9 @@ service list come from common.py; home copy lives in T below. Internal links are
 '@key#anchor' in T, resolved with href(). Preview only: noindex, nofollow.
 """
 
+import json
+import html
+
 from common import *
 
 SLUG = 'home'
@@ -28,9 +31,9 @@ T = {
   e_b1='免費 AI 曝光檢測', e_b2='了解 AI 曝光引擎',
   # sample check report: made-up numbers, no real company
   d_btn=('暫停', '繼續', '重播'),
-  rp=dict(top='AI 曝光檢測報告', co='範例公司', h1='AI 比較常推薦誰？', sub='問 AI 10 個客人會問的問題', unit='次', a='同業 A', b='同業 B', you='您的公司',
-          miss='<b>Claude</b> 還沒提到您', h2='先改這 3 件事', fix=['補上服務價格', '新增客人常問的問題', '更新 Google 商家資料']),
-  d_sr='報告示範：問 AI 10 個客人會問的問題，同業 A 被推薦 8 次，同業 B 6 次，您的公司 3 次，Claude 還沒提到您。建議先改三件事：補上服務價格、新增客人常問的問題、更新 Google 商家資料。',
+  rp=dict(top='AI 曝光檢測報告', co='範例公司', h1='AI 比較常推薦誰？', sub='每個 AI 都問 10 個客人會問的問題', tabs='選擇 AI，看它推薦誰', plan='檢測哪些 AI，依方案而定', wait='檢查中…', num='{n} 次', a='同業 A', b='同業 B', you='您的公司',
+          yes='<b>{ai}</b> 提到您 {n} 次', no='<b>{ai}</b> 還沒提到您', h2='先改這 3 件事', fix=['補上服務價格', '新增客人常問的問題', '更新 Google 商家資料']),
+  d_sr='報告示範：問 ChatGPT、Gemini、Claude、Perplexity 各 10 個客人會問的問題。ChatGPT 提到您 3 次，另外三個 AI 還沒提到您，同業被推薦的次數都比您多。建議先改三件事：補上服務價格、新增客人常問的問題、更新 Google 商家資料。',
   d_note='示範報告，畫面為示意資料。沒有人能保證 AI 一定推薦。',
   s_h2='<span class="nb">企業常遇到的六個問題，</span><span class="nb">我們這樣解決。</span>', s_lede='看看哪一題最像您現在的狀況。', s_cta='了解服務',
   s_qa=dict([  # home cards only: the customer's problem, what we do about it (about page and nav keep SERVICES)
@@ -100,9 +103,9 @@ T = {
   e_feats=['Brand Visibility Analysis', 'Competitor Insights', 'Website Recommendations', 'Ongoing Monitoring & Reports'],
   e_b1='Free AI Visibility Check', e_b2='Explore the AI Visibility Engine',
   d_btn=('Pause', 'Resume', 'Replay'),
-  rp=dict(top='AI visibility report', co='Sample company', h1='Who does AI recommend most?', sub='10 questions customers ask', unit='', a='Competitor A', b='Competitor B', you='You',
-          miss='<b>Claude</b> hasn’t mentioned you yet', h2='Fix these 3 things first', fix=['Add your service prices', 'Answer common customer questions', 'Update your Google Business Profile']),
-  d_sr='Sample report: across 10 questions customers ask AI, Competitor A is recommended 8 times, Competitor B 6 times and your company 3 times, and Claude has not mentioned you yet. Fix three things first: add your service prices, answer common customer questions, and update your Google Business Profile.',
+  rp=dict(top='AI visibility report', co='Sample company', h1='Who does AI recommend most?', sub='10 customer questions for each AI', tabs='Choose an AI to see who it recommends', plan='Which AIs we check depends on your plan', wait='Checking…', num='{n}', a='Competitor A', b='Competitor B', you='You',
+          yes='<b>{ai}</b> mentioned you {n} times', no='<b>{ai}</b> hasn’t mentioned you yet', h2='Fix these 3 things first', fix=['Add your service prices', 'Answer common customer questions', 'Update your Google Business Profile']),
+  d_sr='Sample report: ChatGPT, Gemini, Claude and Perplexity are each asked 10 questions customers ask. ChatGPT mentioned you 3 times, the other three have not mentioned you yet, and competitors are recommended more often. Fix three things first: add your service prices, answer common customer questions, and update your Google Business Profile.',
   d_note='Sample report with sample data. No one can guarantee that AI will recommend a business.',
   s_h2='Six Common Business Problems, and How We Solve Them.', s_lede='See which one sounds most like yours.', s_cta='Explore Service',
   s_qa=dict([
@@ -315,18 +318,28 @@ CONTACT_CSS = """
 """
 
 
+# Sample counts out of 10 questions: (AI, competitor A, competitor B, your company)
+RP_AIS = [('ChatGPT', 8, 6, 3), ('Gemini', 7, 5, 0), ('Claude', 6, 7, 0), ('Perplexity', 9, 4, 0)]
+
+
 def report_demo(t):
-    """S02 sample check report: who AI recommends, who missed you, what to fix first. The hero asks the question; this shows what the
-    customer receives, so keep the two different. Finished state in the HTML; motion.js replays [data-k] in order."""
+    """S02 sample check report: four AIs as buttons (who each one recommends, whether it names you), then what to fix first. The hero asks the
+    question; this shows what the customer receives, so keep the two different. The HTML is the finished state on the first AI; motion.js runs
+    through the four AIs and lets visitors pick one."""
     r = t['rp']
     pause, play, replay = t['d_btn']
-    bars = ''.join(f'<li class="{c}"><span class="rp-n">{r[c]}</span><span class="rp-v" data-k="{i}"><i style="width:{v * 10}%"></i><b>{v}{" " + r["unit"] if r["unit"] else ""}</b></span></li>'
-                   for i, (c, v) in enumerate([('a', 8), ('b', 6), ('you', 3)], 1))
+    line = lambda ai, you: (r['yes'] if you else r['no']).format(ai=ai, n=you)
+    data = html.escape(json.dumps(dict(ais=[[*x[1:], line(x[0], x[3])] for x in RP_AIS], wait=r['wait'], num=r['num']), ensure_ascii=False, separators=(',', ':')))
+    tabs = ''.join(f'<button type="button" class="rp-tab {"yes" if x[3] else "no"}" aria-pressed="{"false" if i > 1 else "true"}"><i data-k="{i}" aria-hidden="true">{"✓" if x[3] else "✕"}</i>{x[0]}</button>'
+                   for i, x in enumerate(RP_AIS, 1))
+    bars = ''.join(f'<li class="{c}"><span>{r[c]}</span><span class="rp-v"><i style="width:{v * 10}%"></i><b>{r["num"].format(n=v)}</b></span></li>'
+                   for c, v in zip(('a', 'b', 'you'), RP_AIS[0][1:]))
     fix = ''.join(f'<li data-k="{i}">{f}</li>' for i, f in enumerate(r['fix'], 5))
-    return (f'<p class="sr-only">{t["d_sr"]}</p><div class="rp">'
+    return (f'<p class="sr-only">{t["d_sr"]}</p><div class="rp" data-rp="{data}">'
             f'<div class="rp-top"><span>{r["top"]}</span><small>{r["co"]}</small><button class="rp-btn" type="button" hidden data-pause="{pause}" data-play="{play}" data-replay="{replay}">{pause}</button></div>'
-            f'<div class="rp-body" aria-hidden="true"><div><p class="rp-h">{r["h1"]}</p><p class="rp-s">{r["sub"]}</p><ul class="rp-bars">{bars}</ul>'
-            f'<p class="rp-miss" data-k="4">{r["miss"]}</p></div>'
+            f'<div class="rp-body"><div><p class="rp-h">{r["h1"]}</p><p class="rp-s">{r["sub"]}</p>'
+            f'<div class="rp-tabs" role="group" aria-label="{r["tabs"]}">{tabs}</div><ul class="rp-bars">{bars}</ul>'
+            f'<p class="rp-say {"yes" if RP_AIS[0][3] else "no"}">{line(RP_AIS[0][0], RP_AIS[0][3])}</p><p class="rp-s">{r["plan"]}</p></div>'
             f'<div class="rp-fix"><p class="rp-h">{r["h2"]}</p><ol>{fix}</ol></div></div></div>')
 
 
