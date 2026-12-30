@@ -653,14 +653,53 @@ def note(html_text):
     return f'<div class="note rv">{html_text}</div>'
 
 
-def cta_band(h, p, primary, secondary=None, ai=False, sid='cta'):
-    """Closing call to action. primary/secondary = (label, url). ai=True uses the orange AI-check style."""
+# ---------------------------------------------------------------- LINE entry points (2026-12-30)
+# The offer is the same free check as the #check form on /ai-visibility-engine/ (same input, same report, same 1-2 business
+# days), asked for on LINE instead of by form. href stays the add-friend link (a QR code on computers); on phones home.js
+# swaps it for LINE's oaMessage link, which opens the chat with data-line-msg already typed in.
+LINE_COPY = {
+ 'zh': dict(check='用 LINE 免費檢測', ask='用 LINE 直接問',
+            check_msg='我想免費檢測 AI 有沒有推薦我的公司。\n公司網址：\n主要服務城市：', ask_msg='您好，我想詢問「{}」。\n我的需求：',
+            h='傳 LINE，免費檢測 AI 有沒有推薦您的公司',
+            p='把公司網址和主要服務城市傳給我們，我們實際詢問 ChatGPT、Gemini 等 AI，1–2 個工作天內回覆報告。不用填表，也不用先簽約。',
+            pts=['AI 有沒有提到您的公司', 'AI 推薦了哪些同業', '網站最該先改哪裡'], also='不想填表？加 LINE 好友，傳公司網址和主要服務城市就可以。'),
+ 'en': dict(check='Free check on LINE', ask='Ask us on LINE',
+            check_msg='I would like a free check of whether AI recommends my business.\nWebsite: \nMain city served: ', ask_msg='Hi, I have a question about {}.\nWhat I need: ',
+            h='Message us on LINE for a free AI visibility check',
+            p='Send your website and the main city you serve. We ask ChatGPT, Gemini and other AI assistants, and reply with a report within 1–2 business days.',
+            pts=['Whether AI mentions your business', 'Which competitors it recommends', 'What to fix on your site first'], also='Prefer chat? Add us on LINE and send your website and the main city you serve.'),
+}
+
+
+def line_link(lang, topic='', cls='btn btn-line', label=''):
+    """LINE button. No topic = the free AI check; topic = a service name, for a general question about that service."""
+    c = LINE_COPY[lang]
+    msg = c['ask_msg'].format(topic) if topic else c['check_msg']
+    return (f'<a class="{cls}" href="{LINE_URL}" target="_blank" rel="noopener" data-line-msg="{esc(msg).replace(chr(10), "&#10;")}">'
+            f'{LINE_ICON}{label or c["ask" if topic else "check"]}</a>')
+
+
+def line_band(lang, muted=False):
+    """Closing 'free AI check on LINE' block of the service pages, right above the project form."""
+    c = LINE_COPY[lang]
+    pts = ''.join(f'<li>{CHECK}<span>{x}</span></li>' for x in c['pts'])
+    return f'''<section class="sec line-sec{" muted" if muted else ""}" id="line-check" aria-labelledby="line-check-h">
+  <div class="wrap">
+    <div class="line-b rv"><div><h2 id="line-check-h">{c['h']}</h2><p>{c['p']}</p></div>
+    <div class="line-act"><ul>{pts}</ul>{line_link(lang)}</div></div>
+  </div>
+</section>'''
+
+
+def cta_band(h, p, primary, secondary=None, ai=False, sid='cta', line=''):
+    """Closing call to action. primary/secondary = (label, url). ai=True uses the orange AI-check style.
+    line: a line_link() button, placed right after the primary."""
     b2 = f'<a class="btn btn-ghost" href="{secondary[1]}"{ext(secondary[1])}>{secondary[0]}</a>' if secondary else ''
     kind = 'btn-light' if ai else 'btn-primary'
     return f'''<section class="sec" id="{sid}" aria-labelledby="{sid}-h">
   <div class="wrap">
     <div class="cta-b {"cta-ai" if ai else "cta-a"} cta-wide rv"><div><h2 id="{sid}-h">{h}</h2><p>{p}</p></div>
-    <div class="btns"><a class="btn {kind}" href="{primary[1]}"{ext(primary[1])}>{primary[0]} {ARR}</a>{b2}</div></div>
+    <div class="btns"><a class="btn {kind}" href="{primary[1]}"{ext(primary[1])}>{primary[0]} {ARR}</a>{line}{b2}</div></div>
   </div>
 </section>'''
 
@@ -698,7 +737,7 @@ def dual_cta(lang):
     return f'''<section class="sec" id="contact-options" aria-label="{t['n_contact']}">
   <div class="wrap dual">
     <div class="cta-b cta-a rv"><h2>{t['a_h']}</h2><p>{t['a_p']}</p><a class="btn btn-primary" href="{href(lang, 'contact')}">{t['a_b']} {ARR}</a></div>
-    <div class="cta-b cta-ai rv"><h2>{t['b_h']}</h2><p>{t['b_p']}</p><a class="btn btn-light" href="{href(lang, 'ai-visibility-engine', 'check')}">{t['b_b']} {ARR}</a></div>
+    <div class="cta-b cta-ai rv"><h2>{t['b_h']}</h2><p>{t['b_p']}</p><div class="btns"><a class="btn btn-light" href="{href(lang, 'ai-visibility-engine', 'check')}">{t['b_b']} {ARR}</a>{line_link(lang)}</div></div>
   </div>
 </section>'''
 
@@ -744,7 +783,7 @@ def page_hero(crumbs_html, h1, en, sub, lede, buttons, visual='', caption='', ey
     lede: a string or a list of strings (one <p class="sub2"> each). eyebrow: small line above the H1.
     extra: html under the buttons (e.g. a price line or a demo card)."""
     en_line = f'<p class="h1-en" lang="en">{en}</p>' if en else ''
-    bs = ''.join(btn(*b) for b in buttons)  # (label, url, kind) or (label, url, kind, arrow)
+    bs = ''.join(b if isinstance(b, str) else btn(*b) for b in buttons)  # (label, url, kind[, arrow]) or ready html (line_link)
     cap = f'<figcaption class="demo-tag">{caption}</figcaption>' if caption else ''
     vis = f'<figure class="ph-vis">{visual}{cap}</figure>' if visual else ''
     ledes = [lede] if isinstance(lede, str) else list(lede)

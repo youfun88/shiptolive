@@ -48,6 +48,9 @@ p,li,td,th,dd,summary,figcaption,legend,blockquote,small,caption,.lede{text-wrap
 .dark .btn-ghost:hover{border-color:var(--on-dark);background:rgba(255,255,255,.06)}
 .btn-light{background:#fff;color:var(--color-action)}
 .btn-light:hover{background:#FFF1EA}
+.btn-line{background:#05893B;color:#fff}
+.btn-line:hover{background:#047D35}
+.btn-line svg{width:22px;height:22px;flex:none}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .tlink{color:var(--color-action);font-weight:650;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
 .tlink:hover{text-decoration:underline;text-underline-offset:4px}
@@ -266,6 +269,8 @@ h2[tabindex="-1"]:focus{outline:none}
 .cta-a p{color:var(--on-dark-muted)}
 .cta-ai{background:var(--color-action);color:#fff}
 .cta-ai p{color:#fff}
+.dual .cta-b .btns{margin-top:28px}
+.dual .cta-b .btns .btn{margin-top:0}
 
 /* S10 footer */
 .foot{background:var(--color-ink);color:var(--on-dark-muted);padding:clamp(56px,6vw,80px) 0 calc(28px + env(safe-area-inset-bottom));font-size:15px;line-height:1.7}

@@ -2,6 +2,9 @@
   var hdr=document.querySelector('.hdr'),burger=document.querySelector('.burger'),mnav=document.getElementById('mnav');
   function onScroll(){hdr.classList.toggle('scrolled',window.scrollY>8);}
   addEventListener('scroll',onScroll,{passive:true});onScroll();
+  // LINE buttons on phones: open the chat with the first message already typed in (LINE for PC can't; there the link shows a QR code)
+  if(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))
+    [].forEach.call(document.querySelectorAll('a[data-line-msg]'),function(a){a.href='https://line.me/R/oaMessage/%40shiptolive/?'+encodeURIComponent(a.getAttribute('data-line-msg'));});
   // desktop dropdowns
   var dds=[].slice.call(document.querySelectorAll('.nav .dd'));
   function closeAll(except){dds.forEach(function(d){if(d!==except){var b=d.querySelector('button');b.setAttribute('aria-expanded','false');d.querySelector('.menu').classList.remove('open');}});}

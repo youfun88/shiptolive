@@ -215,6 +215,8 @@ def check_section(lang, c):
       <h2 class="h2" id="check-h">{c['chk_h2']}</h2>
       <p>{c['chk_p']}</p>
       <div class="rep"><div class="rep-h"><span class="rep-ic" aria-hidden="true">✦</span><b>{c['rep_title']}</b></div><ul>{rep}</ul></div>
+      <p>{LINE_COPY[lang]['also']}</p>
+      <p>{line_link(lang)}</p>
       <p>{talk}</p>
       <p class="small">{c['chk_fine']}</p>
     </div>
@@ -264,7 +266,7 @@ def render(lang):
     faq_sec = section('faq', '常見問題' if lang == 'zh' else 'FAQ', faq_html,
                       lede=f'{c["faq_lede"]} {fm[0]} {il(fm[1], href(lang, "contact"))}')
     cta = cta_band(c['cta_h2'], f'{c["cta_p"]}<br>{c["cta_more"]}',
-                   (c['cta_b1'], '#check'), (c['cta_b2'], href(lang, 'about')), ai=True)
+                   (c['cta_b1'], '#check'), (c['cta_b2'], href(lang, 'about')), ai=True, line=line_link(lang))
     sections = [
         section('pain', c['pain_h2'], cap_grid(c['pain'], cols=3)),
         section('features', c['feat_h2'], cap_grid(c['feats'], cols=2), lede=c['feat_lede'], muted=True),
@@ -280,7 +282,7 @@ def render(lang):
               'publisher': ORG_REF}
     return inner_page(lang, SLUG, eyebrow=c['eyebrow'], title=c['title'], desc=c['desc'], crumbs=[(c['crumbs'][0], None), (c['crumbs'][1], None)],
                      h1=c['h1'], sub=c['sub'], lede=c['lede'],
-                     buttons=[(c['b1'], '#check', 'primary'), (c['b2'], '#process', 'ghost')],
+                     buttons=[(c['b1'], '#check', 'primary')] + ([line_link(lang)] if lang == 'zh' else []) + [(c['b2'], '#process', 'ghost')],
                      visual=hero_vis, caption=c['hero_cap'], sections=sections,
                      ld=[app_ld, {'@type': 'FAQPage', 'mainEntity': ents}], css=CSS,
                      preload=f'<link rel="preload" as="image" href="{W}/eng2-desktop.webp" imagesrcset="{W}/eng2-card.webp 640w, {W}/eng2-desktop.webp 1200w" imagesizes="(max-width: 1023px) 92vw, 600px" fetchpriority="high">\n')

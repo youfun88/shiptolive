@@ -179,6 +179,7 @@ def render(lang):
         section('fit', c['fit_h2'], cap_grid(c['fit'], cols=2), muted=True),
         section('process', c['pr_h2'], process),
         section('faq', '常見問題' if lang == 'zh' else 'FAQ', faq_html, muted=True),
+        line_band(lang),
         project_form(lang, c['form_h2'], c['form_intro'] + f' {il(c["form_more"][0], L(c["form_more"][1]))}', 'ai-solutions', c['form_ph'],
                      extra=related(lang, ['system-integration', 'software', 'seo-aeo-geo']), muted=False),
     ]
@@ -186,6 +187,6 @@ def render(lang):
               'provider': ORG_REF}
     return inner_page(lang, SLUG, title=c['title'], desc=c['desc'], crumbs=[(c['crumbs'][0], None), (c['crumbs'][1], None)],
                       h1=c['h1'], en=c['en'], sub=c['sub'], lede=c['lede'],
-                      buttons=[(c['b1'], LINE_URL, 'primary'), (c['b2'], '#channels', 'ghost')],
+                      buttons=[line_link(lang, service(lang, SLUG)[2], label=c['b1']), (c['b2'], '#channels', 'ghost')],
                       visual=hero_vis, caption=c['hero_cap'], sections=sections,
                       ld=[svc_ld, {'@type': 'FAQPage', 'mainEntity': ents}], css=CSS)

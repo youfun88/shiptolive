@@ -132,6 +132,7 @@ def render(lang):
         section('work', c['work_h2'], work, lede=c['work_lede']),
         section('process', c['steps_h2'], steps(c['steps']), muted=True),
         section('faq', '常見問題' if lang == 'zh' else 'FAQ', faq_body),
+        line_band(lang),
         project_form(lang, c['form_h2'], c['form_intro'], 'system-integration', c['form_ph'],
                      extra=related(lang, ['software', 'crm', 'ai-solutions'])),
     ]
@@ -139,5 +140,5 @@ def render(lang):
               'provider': ORG_REF}
     return inner_page(lang, SLUG, title=c['title'], desc=c['desc'], crumbs=[(c['crumbs'][0], None), (c['crumbs'][1], None)],
                       h1=c['h1'], en=c['en'], sub=c['sub'], lede=c['lede'],
-                      buttons=[(c['cta1'], '#contact', 'primary'), (c['cta2'], CAL, 'ghost')],
+                      buttons=[(c['cta1'], '#contact', 'primary')] + ([line_link(lang, c['h1'])] if lang == 'zh' else []) + [(c['cta2'], CAL, 'ghost')],
                       visual=hero_vis, caption=c['hero_cap'], sections=sections, ld=[svc_ld, faq_ld], css=CSS)

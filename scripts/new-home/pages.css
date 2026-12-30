@@ -136,6 +136,15 @@ div.case:hover{box-shadow:none;transform:none}
   .split{grid-template-columns:1fr}
   .split.flip > :first-child{order:0}
 }
+/* closing "free check on LINE" block (common.line_band) */
+.line-b{display:grid;grid-template-columns:1fr auto;gap:28px clamp(32px,5vw,72px);align-items:center;padding:clamp(26px,3.6vw,44px);border:1px solid #BFE3CC;border-radius:20px;background:#F1FAF4}
+.line-b h2{font-size:clamp(24px,2.4vw,32px);font-weight:800;line-height:1.3}
+.line-b p{margin-top:12px;font-size:16.5px;line-height:1.7;color:var(--color-muted-text);max-width:36em}
+.line-b ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px;font-size:16px;font-weight:600}
+.line-b li{display:flex;gap:10px;align-items:center}
+.line-b li svg{flex:none;width:20px;height:20px;color:#05893B}
+.line-act .btn{width:100%}
+@media (max-width:767px){.line-b{grid-template-columns:1fr}}
 @media (max-width:767px){
   .caps,.caps.c2,.caps.c4,.caps.c5,.cases,.cases.c2,.feats.c3{grid-template-columns:1fr}
   .cases.feat1 li:first-child .case{display:block}

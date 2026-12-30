@@ -94,9 +94,6 @@ def _btn(b):
 
 # ---------------------------------------------------------------- page CSS (page-only, like the other modules)
 CSS = AI_CSS + AS.LC_CSS + """
-.btn-line{background:#05893B;color:#fff}
-.btn-line:hover{background:#047D35}
-.btn-line svg{width:22px;height:22px;flex:none}
 .page-hero h1 .nb{display:inline-block}
 .page-hero .la-from{margin-top:22px;display:inline-flex;padding:8px 16px;border-radius:var(--r-pill);background:rgba(231,98,41,.16);border:1px solid rgba(255,179,138,.35);color:#FFD2BA;font-size:14.5px;font-weight:650;line-height:1.5}
 .la-trycard{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--on-dark-border);color:#fff;text-decoration:none;max-width:36em;transition:background-color .16s,border-color .16s}

@@ -481,13 +481,13 @@ def render(lang):
         arts = ''.join(f'<li><a href="{lk(h)}"><b>{b}</b><span>{s}</span></a></li>' for h, b, s in L['arts'])
         sections.append(section('learn', L['h2'], f'<ul class="arts rv">{arts}</ul>', lede=L['lede'], muted=True,
                                 foot=btn(L['all'], href(lang, 'ai-search'), 'ghost', arrow=True)))
-    sections.append(cta_band(c['cta_h2'], c['cta_p'], (c['cta_b1'], href(lang, 'ai-visibility-engine', 'check')), (c['cta_b2'], CAL), ai=True))
+    sections.append(cta_band(c['cta_h2'], c['cta_p'], (c['cta_b1'], href(lang, 'ai-visibility-engine', 'check')), (c['cta_b2'], CAL), ai=True, line=line_link(lang)))
 
     svc_ld = {'@type': 'Service', '@id': BASE + href(lang, SLUG) + '#service', 'name': c['ld_name'], 'serviceType': c['ld_type'], 'url': BASE + href(lang, SLUG), 'description': c['ld_desc'],
               'areaServed': [{'@type': 'Country', 'name': 'Taiwan'}, {'@type': 'Place', 'name': 'Europe'}, {'@type': 'Place', 'name': 'North America'}],
               'provider': ORG_REF}
     return inner_page(lang, SLUG, eyebrow=c['eyebrow'], title=c['title'], desc=c['desc'], crumbs=[(c['crumbs'][0], None), (c['crumbs'][1], None)],
                      h1=c['h1'], en=c['en'], sub=c['sub'], lede=lede,
-                     buttons=[(c['b1'], href(lang, 'ai-visibility-engine', 'check'), 'primary'), (c['b2'], CAL, 'ghost')],
+                     buttons=[(c['b1'], href(lang, 'ai-visibility-engine', 'check'), 'primary')] + ([line_link(lang)] if lang == 'zh' else []) + [(c['b2'], CAL, 'ghost')],
                      visual=hero_vis, caption=c['sx']['cap'], sections=sections,
                      ld=[svc_ld, {'@type': 'FAQPage', 'mainEntity': faq_ents}], css=CSS)
