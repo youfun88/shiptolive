@@ -13,6 +13,10 @@ from keyword_method import CSS as KW_CSS, keyword_section
 SLUG = 'home'
 
 
+LOGOS = [('jeanify', 299, 132, 54, 'Jeanify (Jean Riley, San Diego Realtor)'), ('talentsmart', 1112, 132, 26, 'TalentSmartEQ'),
+         ('tiva', 576, 132, 46, '台灣智匯願景協會 TIVA'), ('realgifts', 651, 107, 30, 'RealGifts'), ('leadx', 509, 108, 24, 'LEADx'),
+         ('shx', 353, 132, 44, 'SHX 夏裕企業顧問'), ('giftme', 442, 132, 36, 'gift.me'), ('tb', 952, 132, 38, 'Travis Bradberry'),
+         ('stupid', 350, 132, 46, '笨蛋工作室 Stupid Particle')]
 T = {
  'zh': dict(
   title='夏裕科技 Ship to Live｜AI SEO（GEO／AEO）、客製化軟體開發、系統整合與網站建置',
@@ -68,9 +72,13 @@ T = {
    ('客戶專案・網站', 'Travis Bradberry', ('暢銷書《Emotional Intelligence 2.0》共同作者出新書，需要讓讀者認識這本書。', '做了新書官網，書籍介紹、作者文章和常見問題都在裡面。', '讀者看完可以直接前往購書，也能訂閱每週電子報。'), 'https://www.travisbradberry.com/', 'tb', 'Travis Bradberry 博士新書官網首頁'),
   ],
   logos_lab='合作客戶',
-  # 20 years = Yufan's own experience as an employed engineer (not the company's age, not 20 years of AI or of serving clients).
+  # 21 years (since 2005) = Yufan's own experience as an employed engineer (not the company's age, not 21 years of AI or of serving clients).
+  # The background line repeats the public Founder paragraph in llms.txt. 9 = the client logos in LOGOS; change both together.
   why_h2='<span class="nb">從規劃、開發到維護，</span><span class="nb">一個團隊做到好。</span>', why_cta='認識夏裕科技',
-  why_lede='創辦人有 20 年軟體工程師經驗，親自負責每個專案的技術架構。',
+  why_yr=('21', '年', '創辦人的軟體工程師經驗'),
+  why_lede='從 2005 年開始寫程式，曾任美國公司的技術長，負責 26 國使用的線上測評系統。現在親自負責您專案的技術架構。',
+  why_nums=[('3', '個自家產品', '都還在營運'), (str(len(LOGOS)), '個合作客戶', '來自台灣和美國')],
+  why_track=('<span class="nb">從第一次開會到上線後，</span><span class="nb">都直接跟創辦人談</span>', '不會簽約後就轉給別人。您說的需求，負責做的人直接聽到。', ['第一次開會', '規劃', '開發', '上線', '維護']),
   whys=[(I_RD, '我們也做自己的產品', 'AI 曝光引擎、Tally、Tadapop，都是我們自己設計、開發和營運的產品。'),
         (I_FULL, '上線後繼續維護', '網站和系統上線後，依您的需求繼續維護、修改和增加功能。'),
         (I_TEAM, '設計、軟體、AI 一次找齊', '介面設計、軟體開發和系統串接，不用分頭找人。近兩年也投入 AI 應用。'),
@@ -146,7 +154,10 @@ T = {
   ],
   logos_lab='Clients',
   why_h2='Planning, Development and Support From One Team.', why_cta='About Ship to Live',
-  why_lede='Our founder has 20 years of experience as a software engineer and leads the technical architecture of every project.',
+  why_yr=('21', 'years', 'of software engineering experience behind our founder'),
+  why_lede='Our founder has been writing software since 2005, and as CTO of a US company ran online assessment systems used in 26 countries. Today they lead the technical architecture of your project.',
+  why_nums=[('3', 'products of our own', 'all still running'), (str(len(LOGOS)), 'clients', 'in Taiwan and the US')],
+  why_track=('Talk Directly With the Founder, From First Meeting to Support', 'You are not handed to someone else after signing. The person building it hears what you need first-hand.', ['First meeting', 'Planning', 'Development', 'Launch', 'Support']),
   whys=[(I_RD, 'We Build Our Own Products Too', 'We design, develop and run the AI Visibility Engine, Tally and Tadapop ourselves.'),
         (I_FULL, 'Support After Launch', 'Once your website or system is live, we keep maintaining, changing and extending it as you need.'),
         (I_TEAM, 'Design, Software and AI in One Place', 'Interface design, software development and integrations without hiring separate vendors. For the past two years, we have also worked on AI solutions.'),
@@ -284,10 +295,6 @@ V_CMS = {
 # by service key, so the cards can be reordered in common.SERVICES
 SVC_VIS = {'software': V_SOFT, 'website': ('azw', 640, 400), 'crm': V_CMS, 'system-integration': V_INT, 'ai-solutions': V_CHAT, 'seo-aeo-geo': V_FOUND}
 SVC_WEB = {'zh': ('tiva', 960, 600)}  # website card shot per language; en keeps the English site in SVC_VIS
-LOGOS = [('jeanify', 299, 132, 54, 'Jeanify (Jean Riley, San Diego Realtor)'), ('talentsmart', 1112, 132, 26, 'TalentSmartEQ'),
-         ('tiva', 576, 132, 46, '台灣智匯願景協會 TIVA'), ('realgifts', 651, 107, 30, 'RealGifts'), ('leadx', 509, 108, 24, 'LEADx'),
-         ('shx', 353, 132, 44, 'SHX 夏裕企業顧問'), ('giftme', 442, 132, 36, 'gift.me'), ('tb', 952, 132, 38, 'Travis Bradberry'),
-         ('stupid', 350, 132, 46, '笨蛋工作室 Stupid Particle')]
 
 def logo_marquee(ul_attr=''):
     """Client logos drifting left (home and case studies). The hidden second copy makes the loop seamless."""
@@ -493,10 +500,14 @@ def render(lang):
 
     # S06
     whys = ''.join(f'<li class="rv"><span class="ic">{i}</span><h3>{h}</h3><p>{p}</p></li>' for i, h, p in t['whys'])
+    yn, yu, yl = t['why_yr']
+    nums = ''.join(f'<li><b>{n}</b><span>{a}<small>{b}</small></span></li>' for n, a, b in t['why_nums'])
+    th, tp, tl = t['why_track']
+    track = ''.join(f'<li>{x}</li>' for x in tl)
     s06 = f'''<section class="sec muted" id="why-us" aria-labelledby="why-h">
   <div class="wrap why">
-    <div class="rv"><h2 class="h2" id="why-h">{t['why_h2']}</h2><p class="lede">{t['why_lede']}</p><div class="btns"><a class="btn btn-ghost" href="{about}">{t['why_cta']} {ARR}</a></div></div>
-    <ul class="why-list">{whys}</ul>
+    <div class="rv"><h2 class="h2" id="why-h">{t['why_h2']}</h2><p class="why-yr"><span><b>{yn}</b>{yu}</span>{yl}</p><p class="lede">{t['why_lede']}</p><ul class="why-nums">{nums}</ul><div class="btns"><a class="btn btn-ghost" href="{about}">{t['why_cta']} {ARR}</a></div></div>
+    <div><div class="why-track rv"><h3>{th}</h3><p>{tp}</p><ol>{track}</ol></div><ul class="why-list">{whys}</ul></div>
   </div>
 </section>'''
 
