@@ -153,6 +153,7 @@ def render(lang):
         section('features', c['how_h2'], how, lede=c['how_lede']),
         section('process', c['steps_h2'], steps(c['steps']) + note_html, muted=True),
         faq_html,
+        line_band(lang),
         project_form(lang, c['form_h2'], c['form_intro'], 'software', c['form_ph'],
                      extra=related(lang, ['crm', 'system-integration', 'website'])),
     ]
@@ -160,6 +161,6 @@ def render(lang):
               'provider': ORG_REF}
     return inner_page(lang, SLUG, title=c['title'], desc=c['desc'], crumbs=[(c['crumbs'][0], None), (c['crumbs'][1], None)],
                       h1=c['h1'], en=c['en'], sub=c['sub'], lede=c['lede'],
-                      buttons=[(c['cta1'], '#contact', 'primary'), (c['cta2'], CAL, 'ghost')],
+                      buttons=[(c['cta1'], '#contact', 'primary')] + ([line_link(lang, c['h1'])] if lang == 'zh' else []) + [(c['cta2'], CAL, 'ghost')],
                       visual=hero_vis, caption=c['hero_cap'], sections=sections, ld=[svc_ld, faq_ld],
                       preload=f'<link rel="preload" as="image" href="{W}/con-desktop.webp" imagesrcset="{W}/con-card.webp 640w, {W}/con-desktop.webp 1200w" imagesizes="(max-width: 1023px) 86vw, 560px" fetchpriority="high">\n')

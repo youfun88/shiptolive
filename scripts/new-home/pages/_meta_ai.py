@@ -184,7 +184,7 @@ def render(lang, slug, name, parent_crumb=True):
             (cu1, cattr1, cl1), (cu2, _, cl2) = btns[:2]
             if cu2 == CAL:
                 cl2 = FORM[lang]['book']
-            cta = cta_band(cta_h, cta_p, (cl1, u(cu1)), (cl2, u(cu2)))
+            cta = cta_band(cta_h, cta_p, (cl1, u(cu1)), (cl2, u(cu2)), line=line_link(lang, esc(h1t)))
             if 'data-fb-reserve' in cattr1:
                 cta = cta.replace(f'<a class="btn btn-primary" href="{u(cu1)}">', f'<a class="btn btn-primary" href="{u(cu1)}" data-fb-reserve>', 1)
             other = re.search(r'<p class="wb-other rv">(.*?)</p>', s, re.S)
@@ -218,7 +218,7 @@ def render(lang, slug, name, parent_crumb=True):
             ld.append(n)
     ld.append({'@type': 'FAQPage', 'mainEntity': ents})
     ai_name = service(lang, 'ai-solutions')[2]
-    buttons = [(l1, u(u1), 'primary'), (l2, u(u2), 'ghost')]
+    buttons = [(l1, u(u1), 'primary')] + ([line_link(lang, esc(h1t))] if zh else []) + [(l2, u(u2), 'ghost')]
     doc = inner_page(lang, slug, title=esc(meta['title']), desc=esc(nopromo(meta['description'])),
                      crumbs=[(t['n_svc'], None), (ai_name, href(lang, 'ai-solutions')), (esc(meta['crumb']), None)],
                      h1=h1, sub=sub, lede=lede, buttons=buttons, hero_extra=hero_extra, visual=hero_vis, caption=hero_cap,

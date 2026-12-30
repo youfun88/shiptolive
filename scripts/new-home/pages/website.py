@@ -135,6 +135,7 @@ def render(lang):
         section('work', c['work_h2'], work, lede=c['work_lede'], muted=True, foot=btn(c['work_more'][0], u(c['work_more'][1]), 'ghost', arrow=True)),
         section('process', c['steps_h2'], steps(c['steps']) + note_html),
         faq_html,
+        line_band(lang),
         project_form(lang, c['form_h2'], c['form_intro'], 'website', c['form_ph'],
                      extra=related(lang, ['crm', 'software', 'seo-aeo-geo']), muted=False),
     ]
@@ -142,6 +143,6 @@ def render(lang):
               'provider': ORG_REF}
     return inner_page(lang, SLUG, title=c['title'], desc=c['desc'], crumbs=[(c['crumbs'][0], None), (c['crumbs'][1], None)],
                       h1=c['h1'], en=c['en'], sub=c['sub'], lede=c['lede'],
-                      buttons=[(c['cta1'], '#contact', 'primary'), (c['cta2'], CAL, 'ghost')],
+                      buttons=[(c['cta1'], '#contact', 'primary')] + ([line_link(lang, c['h1'])] if lang == 'zh' else []) + [(c['cta2'], CAL, 'ghost')],
                       visual=hero_vis, caption=c['hero_cap'], sections=sections, ld=[svc_ld, faq_ld],
                       preload=f'<link rel="preload" as="image" href="{W}/tb-desktop.webp" imagesrcset="{W}/tb-card.webp 640w, {W}/tb-desktop.webp 1200w" imagesizes="(max-width: 1023px) 92vw, 600px" fetchpriority="high">\n')

@@ -107,6 +107,7 @@ Nothing else needs editing: header, footer, the home and every other page alread
 | `note(html)` | Small aside box under a section. |
 | `cta_band(h, p, primary, secondary=None, ai=False)` | Closing CTA box (dark, or orange for the AI check). |
 | `related(lang, keys)` | "Other services" link strip. |
+| `line_link(lang, topic='', label='')` / `line_band(lang)` | LINE button / closing LINE block (copy in `LINE_COPY`). No topic = the free AI check, the same offer as the engine page `#check` form: change both together. A topic = a question about that service. On phones `home.js` opens the chat with the message typed in; on computers the link shows LINE's QR code. Hero LINE buttons are zh only (few English visitors use LINE); the closing block is in both languages. Keep `line.me/` in the href so `assets/booking.js` records the click. |
 | `project_form(lang, h2, intro, selected, placeholder, extra='', muted=True, note='')` | Project form, `id="contact"`. Same endpoint, field names, honeypot and messages as the live forms; the six services + 其他需求 as the topic (admin stores the topic as free text, so new labels are fine). `selected=None` preselects nothing. |
 | `dual_cta(lang)` | The home S09 pair (有新的科技專案構想？ → home form, 想知道 AI 會不會推薦您？ → free check). Copy comes from `home.T`. |
 | `inner_page(..., eyebrow='', lede=...)` | `eyebrow` = small line above the H1; `lede` may be a list (one paragraph each). |
