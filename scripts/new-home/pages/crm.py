@@ -226,7 +226,7 @@ def render(lang):
     hero_vis = mock(c['mock'])
     items = cap_grid(pics(lang, [dict(it, link=(it['link'][0], u(it['link'][1]))) if it.get('link') else it for it in c['items']], ['cms', 'move', 'perm', 'crm', 'sync', 'train']))
     h = c['hub']
-    ops = case_grid([case_card(o['cat'], o['name'], o['desc'], tada_admin(lang) if o['key'] == 'tadapop-admin' else shot(o['key'], o['alt'], sizes='(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 400px'),
+    ops = case_grid([case_card(o['cat'], o['name'], o['desc'], tada_admin(lang) if o['key'] == 'tadapop-admin' else contract_still(lang) if o['key'] == 'con' else engine_still(lang) if o['key'] == 'eng2' else shot(o['key'], o['alt'], sizes='(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 400px'),
                                demo=t['demo'] if o.get('demo') else '') for o in c['ops']], cols=3)
     options = (f'<h3 class="h3-sub rv">{c["cms_h3"]}</h3>' + table(c['head'], _rows(c['cms'], c['pick']), c['cms_h3'])
                + f'<h3 class="h3-sub rv">{c["crm_h3"]}</h3>' + table(c['head'], _rows(c['crm'], c['pick']), c['crm_h3'])
