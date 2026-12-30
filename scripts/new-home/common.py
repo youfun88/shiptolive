@@ -13,7 +13,6 @@ W = IMG + '/work'
 CAL = 'https://calendly.com/yufansapp/20min'
 LINE_URL = 'https://line.me/R/ti/p/@shiptolive'
 FB_URL = 'https://www.facebook.com/profile.php?id=61596770232687'
-MSG_URL = 'https://m.me/61596770232687'  # Facebook Messenger (live home contact block)
 IG_URL = 'https://www.instagram.com/shiptolive_tw/'
 LI_URL = 'https://www.linkedin.com/company/shiptolive/'
 TALLY_URL = 'https://www.tallybillable.com/'
@@ -140,7 +139,6 @@ CARET = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3
 ARR = '<span class="arr" aria-hidden="true">→</span>'
 CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 LINE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11.1c0 4 3.6 7.4 8.4 8 .3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.5-1.6 2.2-3.2 2.2-4.9C22 6.6 17.5 3 12 3zM8.3 13.4H6.3c-.3 0-.5-.2-.5-.5V9c0-.3.2-.5.5-.5s.5.2.5.5v3.4h1.5c.3 0 .5.2.5.5s-.2.5-.5.5zm2.1-.5c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm4.8 0c0 .2-.1.4-.3.5h-.2c-.2 0-.3-.1-.4-.2l-2-2.7v2.4c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9c0-.2.1-.4.3-.5h.2c.2 0 .3.1.4.2l2 2.7V9c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm3.2-2.5c.3 0 .5.2.5.5s-.2.5-.5.5h-1.5v.9h1.5c.3 0 .5.2.5.5s-.2.5-.5.5h-2c-.3 0-.5-.2-.5-.5V9c0-.3.2-.5.5-.5h2c.3 0 .5.2.5.5s-.2.5-.5.5h-1.5v.9h1.5z"/></svg>'
-MSG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.43 3.14 7.17.16.14.26.35.27.57l.05 1.78c.02.57.6.94 1.12.71l1.98-.87c.17-.08.36-.09.54-.04.91.25 1.88.38 2.9.38 5.64 0 10-4.13 10-9.7S17.64 2 12 2zm6 7.46-2.94 4.66c-.47.74-1.47.93-2.17.4l-2.34-1.75a.6.6 0 0 0-.72 0l-3.16 2.4c-.42.32-.97-.19-.69-.63l2.94-4.66c.47-.74 1.47-.93 2.17-.4l2.34 1.75c.21.16.51.16.72 0l3.16-2.4c.42-.32.97.19.69.63z"/></svg>'
 
 FB_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg>'
 IG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7.2A4.8 4.8 0 1 0 12 16.8 4.8 4.8 0 0 0 12 7.2zm0 7.9a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2zM17 5.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM21 7.9c-.1-1.5-.4-2.9-1.5-4S17.1 2.5 15.6 2.4C14.1 2.3 9.9 2.3 8.4 2.4 6.9 2.5 5.5 2.8 4.4 3.9S3 6.4 2.9 7.9c-.1 1.5-.1 5.7 0 7.2.1 1.5.4 2.9 1.5 4s2.5 1.4 4 1.5c1.5.1 5.7.1 7.2 0 1.5-.1 2.9-.4 4-1.5s1.4-2.5 1.5-4c.1-1.5.1-5.7 0-7.2zm-2 9.4a3.1 3.1 0 0 1-1.7 1.7c-1.2.5-4.1.4-5.3.4s-4.1.1-5.3-.4A3.1 3.1 0 0 1 5 17.3c-.5-1.2-.4-4.1-.4-5.3s-.1-4.1.4-5.3A3.1 3.1 0 0 1 6.7 5c1.2-.5 4.1-.4 5.3-.4s4.1-.1 5.3.4A3.1 3.1 0 0 1 19 6.7c.5 1.2.4 4.1.4 5.3s.1 4.1-.4 5.3z"/></svg>'
@@ -178,15 +176,6 @@ I_CODEBASE = ico('<path d="M5 4.5h10l4 4v11H5z"/><path d="M15 4.5v4h4M9.5 12l-2 
 ICONS = {k[2:].lower(): v for k, v in dict(globals()).items() if k.startswith('I_')}  # 'code' -> I_CODE ... for content dicts
 
 # Abstract feature visuals for services with no public screenshot (spec 2.3 allows them). No text, no data.
-V_CRM = '''<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#F4F6F8"/>
-<rect x="28" y="22" width="264" height="140" rx="10" fill="#fff" stroke="#E1E6EB"/>
-<rect x="28" y="22" width="64" height="140" rx="10" fill="#131C26"/><rect x="82" y="22" width="10" height="140" fill="#131C26"/>
-<rect x="40" y="38" width="38" height="6" rx="3" fill="#E76229"/><rect x="40" y="56" width="32" height="5" rx="2.5" fill="#53606D"/><rect x="40" y="70" width="36" height="5" rx="2.5" fill="#53606D"/><rect x="40" y="84" width="28" height="5" rx="2.5" fill="#53606D"/>
-<rect x="106" y="36" width="80" height="8" rx="4" fill="#192630"/><rect x="232" y="34" width="46" height="14" rx="7" fill="#B84C1D"/>
-<g fill="#E1E6EB"><rect x="106" y="62" width="172" height="1"/><rect x="106" y="86" width="172" height="1"/><rect x="106" y="110" width="172" height="1"/><rect x="106" y="134" width="172" height="1"/></g>
-<g fill="#C9D2DB"><circle cx="114" cy="74" r="6"/><circle cx="114" cy="98" r="6"/><circle cx="114" cy="122" r="6"/><circle cx="114" cy="146" r="6"/>
-<rect x="128" y="71" width="60" height="6" rx="3"/><rect x="128" y="95" width="48" height="6" rx="3"/><rect x="128" y="119" width="66" height="6" rx="3"/><rect x="128" y="143" width="52" height="6" rx="3"/></g>
-<g><rect x="222" y="69" width="40" height="11" rx="5.5" fill="#E3F3E8"/><rect x="222" y="93" width="40" height="11" rx="5.5" fill="#FFF1EA"/><rect x="222" y="117" width="40" height="11" rx="5.5" fill="#E3F3E8"/><rect x="222" y="141" width="40" height="11" rx="5.5" fill="#EEF1F4"/></g></svg>'''
 V_INT = '''<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#F4F6F8"/>
 <g fill="none" stroke="#C9D2DB" stroke-width="2"><path d="M86 46 C130 46 128 90 160 90"/><path d="M86 90 H160"/><path d="M86 134 C130 134 128 90 160 90"/><path d="M160 90 C192 90 190 52 234 52"/><path d="M160 90 C192 90 190 128 234 128"/></g>
 <g fill="#E76229"><circle cx="118" cy="56" r="3"/><circle cx="124" cy="90" r="3"/><circle cx="200" cy="66" r="3"/></g>
@@ -205,14 +194,14 @@ V_AI = '''<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height
 
 
 # ---------------------------------------------------------------- site-wide labels
-# The six services, same order everywhere (spec 3): (route key, home card id, name, en subtitle, card text, card points)
+# The six services, same order everywhere except the header menu, see MENU_ORDER (spec 3): (route key, home card id, name, en subtitle, card text, card points)
 SERVICES = {
  'zh': [
   ('software', 'svc-software', '客製化軟體開發', 'Custom Software Development', '依照企業實際需求，設計及開發管理系統、App 與商業應用軟體。', '企業管理系統・App・會員平台'),
   ('website', 'svc-web', '網站設計與數位平台', 'Web & Digital Platforms', '建立兼具品牌形象、使用體驗及商業效益的專業網站與數位平台。', '企業網站・多語系網站・會員平台'),
   ('crm', 'svc-crm', '企業系統與 CRM', 'Business Systems & CRM', '整合客戶、業務、內容及內部營運資料，提升企業管理效率。', 'CRM・CMS・營運管理後台'),
   ('system-integration', 'svc-integration', '系統整合與流程自動化', 'System Integration & Automation', '串接不同系統與資料來源，減少重複作業及人工處理流程。', 'API 串接・資料整合・工作流程'),
-  ('ai-solutions', 'svc-ai', 'AI 應用與智慧客服', 'AI Solutions & Intelligent Support', '將 AI 技術導入企業日常營運、客戶服務及資料處理。', 'LINE AI 客服・社群客服・AI 工作流程'),
+  ('ai-solutions', 'svc-ai', 'AI 智慧客服', 'AI Customer Support', '將 AI 技術導入企業日常營運、客戶服務及資料處理。', 'LINE AI 客服・社群客服・AI 工作流程'),
   ('seo-aeo-geo', 'svc-seo', 'AI SEO 與數位成長', 'AI SEO & Digital Growth', '提升品牌在搜尋引擎與 AI 搜尋平台中的能見度，創造更多商業機會。', 'SEO・GEO・AEO・品牌曝光'),
  ],
  'en': [
@@ -220,10 +209,14 @@ SERVICES = {
   ('website', 'svc-web', 'Web & Digital Platforms', '', 'Create websites and digital platforms that balance brand identity, usability and business goals.', 'Corporate Websites · Multilingual Sites · Member Platforms'),
   ('crm', 'svc-crm', 'Business Systems & CRM', '', 'Connect customer, sales, content and operational information to streamline business management.', 'CRM · CMS · Admin Portals'),
   ('system-integration', 'svc-integration', 'System Integration & Automation', '', 'Connect systems and data sources to reduce repetitive tasks and manual workflows.', 'APIs · Data Integration · Workflows'),
-  ('ai-solutions', 'svc-ai', 'AI Solutions & Intelligent Support', '', 'Bring AI into daily operations, customer support and data processing.', 'LINE AI Support · Social Messaging · AI Workflows'),
+  ('ai-solutions', 'svc-ai', 'AI Customer Support', '', 'Bring AI into daily operations, customer support and data processing.', 'LINE AI Support · Social Messaging · AI Workflows'),
   ('seo-aeo-geo', 'svc-seo', 'AI SEO & Digital Growth', '', 'Improve brand visibility in traditional and AI search to support digital growth.', 'SEO · GEO · AEO · Brand Visibility'),
  ],
 }
+
+
+# Header menu order only (Yufan 2026-12-30: AI SEO first, AI second, website third). Home cards, footer, about page and form keep the SERVICES order.
+MENU_ORDER = ('seo-aeo-geo', 'ai-solutions', 'website', 'software', 'crm', 'system-integration')
 
 
 def service(lang, key):
@@ -346,7 +339,7 @@ def header(lang, home_path, other_path):
     # the visible text, else it is added as sr-only text after the visible text
     lang_lab = (f' aria-label="{t["other_full"]}">{t["other_lab"]}' if t['other_full'].startswith(t['other_lab'])
                 else f'>{t["other_lab"]}<span class="sr-only"> ({t["other_full"]})</span>')
-    svc_links = ''.join(f'<a href="{href(lang, k)}">{n}<small>{en}</small></a>' if zh else f'<a href="{href(lang, k)}">{n}</a>' for k, _, n, en, _, _ in SERVICES[lang])
+    svc_links = ''.join(f'<a href="{href(lang, k)}">{n}<small>{en}</small></a>' if zh else f'<a href="{href(lang, k)}">{n}</a>' for k, _, n, en, _, _ in (service(lang, m) for m in MENU_ORDER))
     prod_menu = (f'<a class="m-feat" href="{engine}"><img src="{W}/eng2-card.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><span><b>{t["p_engine"]}</b><small>{t["p_engine_s"]}</small></span></a>'
                  f'<a href="{TALLY_URL}" target="_blank" rel="noopener">Tally<small>{t["p_tally_s"]}</small></a>'
                  f'<a href="{TADAPOP_URL}" target="_blank" rel="noopener">Tadapop<small>{t["p_tada_s"]}</small></a>'
@@ -383,7 +376,7 @@ def footer(lang, other_path):
     t, zh = NAV[lang], lang == 'zh'
     engine, products, cases, ins, about = (href(lang, k) for k in ('ai-visibility-engine', 'products', 'case-studies', 'ai-search', 'about'))
     contact, check = href(lang, 'contact'), href(lang, 'ai-visibility-engine', 'check')
-    ai_sub = ''.join(f'<a class="fsub" href="{href(lang, k)}">{n}</a>' for k, n in t['f_ai_pages'])  # live AI service pages, under AI 應用與智慧客服
+    ai_sub = ''.join(f'<a class="fsub" href="{href(lang, k)}">{n}</a>' for k, n in t['f_ai_pages'])  # live AI service pages, under AI 智慧客服
     seo_sub = ''.join(f'<a class="fsub" href="{href(lang, k)}">{n}</a>' for k, n in t['f_seo_pages'])
     fsvc = ''.join(f'<a href="{href(lang, k)}">{n}</a>' + (ai_sub if k == 'ai-solutions' else seo_sub if k == 'seo-aeo-geo' else '') for k, _, n, _, _, _ in SERVICES[lang])
     rush = f'<a href="{t["f_rush"][1]}" target="_blank" rel="noopener">{t["f_rush"][0]}</a>' if t['f_rush'] else ''  # en only, required by the DesignRush listing
@@ -751,7 +744,7 @@ def project_form(lang, h2, intro, selected, placeholder, sid='contact', extra=''
     POST https://admin.shiptolive.com/api/contact). selected = service key preselected; its label is sent as the topic.
     extra: html under the form row, full width (e.g. a related() strip). muted: grey background.
     note: optional html paragraph(s) under the intro (e.g. the home's reply-time line). selected=None: nothing preselected.
-    links: optional html right under the email line (e.g. the home's LINE and Messenger buttons)."""
+    links: optional html right under the email line (e.g. the home's LINE button)."""
     f = FORM[lang]
     opts = ''.join(f'<label><input type="radio" name="need" value="{NEED_VALUE[k]}"{" checked" if k == selected else ""} data-label="{esc(n)}"> {n}</label>' for k, _, n, _, _, _ in SERVICES[lang])
     opts += f'<label><input type="radio" name="need" value="other"{" checked" if selected == "other" else ""} data-label="{f["other"]}"> {f["other"]}</label>'

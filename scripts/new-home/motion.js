@@ -1,30 +1,49 @@
-// Home AI answer demo (S02): plays its three questions once while on screen, with pause / replay. Styles: motion.css.
+// Home demos: hero pictures (S01), sample report (S02) and admin screens on the software, business systems, AI support and AI SEO cards (S03). Shows each [data-k] in turn while on screen, then rests on the finished state.
+// Pause / resume / replay button. Styles: motion.css.
 (function(){
-  var box=document.querySelector('.aid');
-  if(!box||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var scenes=JSON.parse(box.getAttribute('data-scenes')),btn=box.querySelector('.aid-btn'),L=btn.dataset;
-  var q=box.querySelector('.aid-q span'),you=box.querySelector('.aid-tag'),why=box.querySelector('.aid-why');
-  var steps=[],at=0,timer=0,seen=false,paused=false;
-  function stage(n){return function(){box.setAttribute('data-s',n);};}
-  scenes.forEach(function(s){
-    steps.push([function(){stage(0)();q.textContent='';you.textContent=s[1];why.textContent=s[2];},450]);
-    for(var i=1;i<=s[0].length;i++)(function(i){steps.push([function(){q.textContent=s[0].slice(0,i);},s[0].length>30?32:70]);})(i);
-    steps.push([function(){},350],[stage(1),1300],[stage(2),500],[stage(3),1100],[stage(4),700],[stage(5),3200]);
-  });
-  function label(){btn.textContent=at>=steps.length?L.replay:paused?L.play:L.pause;}
-  function next(){
-    timer=0;
-    if(at>=steps.length){label();return;}
-    var s=steps[at++];s[0]();timer=setTimeout(next,s[1]);
+  function play(sel,waits,rounds,step){  // waits[n] = pause before step n+1; the last one is the rest between rounds; step(n) runs with each step
+    var box=document.querySelector(sel);
+    if(!box)return;
+    var els=[].slice.call(box.querySelectorAll('[data-k]')),btn=box.querySelector('[data-pause]'),L=btn.dataset,last=waits.length-1;
+    function show(n){els.forEach(function(e){e.classList.toggle('on',+e.getAttribute('data-k')<=n);});if(step)step(n);}
+    if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){show(last);return function(){};}
+    var n=0,round=1,timer=0,seen=false,paused=false,done=false;
+    function next(){
+      timer=0;
+      if(n<last)show(++n);
+      else{round++;n=0;show(0);}
+      if(n===last&&round>=rounds){done=true;sync();return;}
+      timer=setTimeout(next,waits[n]);
+    }
+    function sync(){
+      var run=seen&&!paused&&!done;
+      box.classList.toggle('hold',!run);
+      if(run&&!timer)timer=setTimeout(next,waits[n]);
+      if(!run&&timer){clearTimeout(timer);timer=0;}
+      btn.textContent=done?L.replay:paused?L.play:L.pause;
+    }
+    btn.addEventListener('click',function(){if(done){done=false;paused=false;n=0;show(0);}else paused=!paused;sync();});
+    show(0);box.classList.add('live');btn.hidden=false;
+    new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;sync();},{threshold:.2}).observe(box);
+    return function(){n=last;done=true;show(last);sync();};  // jump to the finished state
   }
-  function sync(){
-    var run=seen&&!paused&&at<steps.length;
-    box.classList.toggle('hold',!run);
-    if(run&&!timer)next();
-    if(!run&&timer){clearTimeout(timer);timer=0;}
-    label();
-  }
-  btn.addEventListener('click',function(){if(at>=steps.length&&!timer){at=0;paused=false;}else paused=!paused;sync();});
-  q.textContent='';box.setAttribute('data-s',0);box.classList.add('live');btn.hidden=false;
-  new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;sync();},{threshold:.35}).observe(box);
+  play('.hx',[1300,800,800,900,1700,1300,1000,5000],3);
+  (function(){  // report: runs through the four AIs; pressing one stops the run and shows its numbers
+    var box=document.querySelector('.rp');
+    if(!box)return;
+    var d=JSON.parse(box.getAttribute('data-rp')),tabs=[].slice.call(box.querySelectorAll('.rp-tab')),bars=box.querySelectorAll('.rp-v'),say=box.querySelector('.rp-say');
+    function pick(i,wait){
+      tabs.forEach(function(b,k){b.setAttribute('aria-pressed',k===i);});
+      [].forEach.call(bars,function(b,k){var v=wait?0:d.ais[i][k];b.firstChild.style.width=v*10+'%';b.lastChild.textContent=d.num.replace('{n}',v);});
+      say.className='rp-say'+(wait?'':d.ais[i][2]?' yes':' no');
+      if(wait)say.textContent=d.wait;else say.innerHTML=d.ais[i][3];
+    }
+    var finish=play('.rp',[900,1700,1700,1700,1700,700,700,6000],3,function(n){if(n<5)pick(n?n-1:0,!n);});
+    tabs.forEach(function(b,i){b.addEventListener('click',function(){finish();say.setAttribute('aria-live','polite');pick(i);});});
+  })();
+  play('#svc-software .sw',[3000,3000,3000,4500],3);
+  play('#svc-ai .sw',[900,1200,1200,2800,4500],3);
+  play('#svc-crm .sw',[3200,3200,3000,4500],3);
+  play('#svc-seo .sw',[3200,3200,4500],3);
+  play('.db',[500,1300,1300,1900,5000],3);  // LINE AI page
 })();
