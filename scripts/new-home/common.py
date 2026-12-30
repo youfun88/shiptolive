@@ -279,6 +279,37 @@ def contract_still(lang):
     return _still(title, note, cards, alt)
 
 
+def why_pics(lang):
+    """Four small pictures for the why-us cards (home and about), in the order of `whys`. The still state is the finished picture; .js .in plays it once (home.css)."""
+    zh = lang == 'zh'
+    svg = lambda k, alt, body: f'<svg class="wp wp-{k}" viewBox="0 0 280 124" role="img" aria-label="{alt}" font-family="inherit" font-weight="700">{body}</svg>'
+    ink, org, grn, line = '#192630', '#BC4A17', '#1F6B3E', '#E1E6EB'
+    tile = lambda i, x, name, body: (f'<g class="a t{i}"><rect x="{x}" y="14" width="80" height="96" rx="10" fill="#fff" stroke="{line}"/>{body}'
+                                     f'<text x="{x + 40}" y="100" text-anchor="middle" font-size="{15 if zh or i else 14}" fill="{ink}">{name}</text></g>')
+    bars = ''.join(f'<rect class="bar" x="{x}" y="{78 - h}" width="11" height="{h}" rx="3" fill="{c}"/>' for x, h, c in ((28, 18, '#F0B79C'), (44, 32, '#DE7F52'), (60, 48, org)))
+    clock = f'<circle cx="140" cy="53" r="24" fill="#EAF1F8" stroke="#2F5F8F" stroke-width="3.5"/><path d="M140 53h11" stroke="#2F5F8F" stroke-width="3.5" stroke-linecap="round"/><path class="hand" d="M140 53V37" stroke="{org}" stroke-width="3.5" stroke-linecap="round"/>'
+    ticks = ''.join(f'<g class="tick k{i}"><circle cx="{x}" cy="{y}" r="12" fill="#2E8B57"/><path d="M{x - 5} {y}l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>' for i, (x, y) in enumerate(((213, 38), (243, 38), (213, 67), (243, 67))))
+    a = svg('own', '自家產品：AI 曝光引擎、Tally、Tadapop' if zh else 'Our own products: AI Visibility Engine, Tally and Tadapop',
+            tile(0, 10, 'AI 曝光' if zh else 'AI Engine', bars) + tile(1, 100, 'Tally', clock) + tile(2, 190, 'Tadapop', ticks))
+    b = svg('live', '上線的網站正常運作，之後再加上新功能' if zh else 'A live website keeps running and gets a new feature',
+            f'<rect x="24" y="12" width="232" height="100" rx="10" fill="#fff" stroke="{line}"/><path d="M24 40h232" stroke="{line}"/><circle cx="40" cy="26" r="4" fill="#C6D0DA"/><circle cx="53" cy="26" r="4" fill="#C6D0DA"/>'
+            f'<circle class="pulse" cx="{180 if zh else 190}" cy="26" r="5" fill="#2E8B57"/><text x="246" y="31" text-anchor="end" font-size="14" fill="{grn}">{"正常運作" if zh else "Online"}</text>'
+            f'<rect x="38" y="52" width="62" height="48" rx="7" fill="#EAF1F8"/><path d="M48 68h42M48 82h28" stroke="#9DB6CE" stroke-width="5" stroke-linecap="round"/>'
+            f'<rect x="110" y="54" width="130" height="44" rx="6" fill="none" stroke="#C6D0DA" stroke-width="2" stroke-dasharray="5 5"/>'
+            f'<g class="drop"><rect x="108" y="52" width="134" height="48" rx="7" fill="{org}"/><text x="175" y="82" text-anchor="middle" font-size="17" fill="#fff">{"＋ 新功能" if zh else "+ New feature"}</text></g>')
+    x1, x2, c0, c1, c2 = (103, 182, 62, 149, 224) if zh else (98, 196, 59, 156, 235)
+    # jigsaw row: each knob sits in the next piece's notch
+    c = svg('fit', '設計、軟體、AI 三塊拼圖拼在一起' if zh else 'Three jigsaw pieces fit together: design, software and AI',
+            f'<g class="p2"><path d="M{x2} 30H246a10 10 0 0 1 10 10v44a10 10 0 0 1-10 10H{x2}z" fill="#2F5F8F"/><text x="{c2}" y="69" text-anchor="middle" font-size="19" fill="#fff">AI</text></g>'
+            f'<g class="p1"><path d="M{x1} 30H{x2}v22a11 11 0 1 1 0 20v22H{x1}z" fill="{org}"/><text x="{c1}" y="69" text-anchor="middle" font-size="{18 if zh else 15}" fill="#fff">{"軟體" if zh else "Software"}</text></g>'
+            f'<g class="p0"><path d="M34 30H{x1}v22a11 11 0 1 1 0 20v22H34a10 10 0 0 1-10-10V40a10 10 0 0 1 10-10z" fill="{ink}"/><text x="{c0}" y="69" text-anchor="middle" font-size="{18 if zh else 15}" fill="#fff">{"設計" if zh else "Design"}</text></g>'
+            f'<g class="ok"><circle cx="252" cy="28" r="15" fill="#2E8B57" stroke="#F4F6F8" stroke-width="4"/><path d="M245 28l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>')
+    d = svg('talk', '中文和英文的對話：我想做一個網站。Sure, let’s talk.' if zh else 'A chat in Chinese and English: 我想做一個網站。Sure, let’s talk.',
+            f'<g class="b0"><path d="M34 14h140a12 12 0 0 1 12 12v18a12 12 0 0 1-12 12H36l-14 10V26a12 12 0 0 1 12-12z" fill="#fff" stroke="{line}"/><text x="103" y="41" text-anchor="middle" font-size="16" fill="{ink}">我想做一個網站</text></g>'
+            f'<g class="b1"><path d="M106 68h140a12 12 0 0 1 12 12v36l-14-8H106a12 12 0 0 1-12-12V80a12 12 0 0 1 12-12z" fill="{org}"/><text x="176" y="94" text-anchor="middle" font-size="16" fill="#fff">Sure, let’s talk.</text></g>')
+    return a, b, c, d
+
+
 def tada_admin(lang, still=False):
     """still: only the first screen, for a card that is itself a link (no button inside a link)."""
     if not still:

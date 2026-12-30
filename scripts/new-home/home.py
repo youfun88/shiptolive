@@ -81,7 +81,7 @@ T = {
   why_nums=[('100', '萬人以上', '用過創辦人開發的 EQ 線上測驗', '創辦人曾任美國 TalentSmartEQ 技術長，該公司的客戶包括美國五百大企業。'),
             ('21', '年', '創辦人的軟體工程經驗', '之後在美國公司 Rockstarz 擔任全端工程師，主要開發 RealGifts 線上送禮平台和 gift.me。'),
             ('3', '個', '自家產品，持續營運中', 'AI 曝光引擎、Tally、Tadapop。')],
-  why_track=('<span class="nb">從第一次開會到上線後，</span><span class="nb">都有固定窗口</span>', '同一個團隊負責到底，需求不用重講一次。', ['第一次開會', '規劃', '開發', '上線', '維護']),
+  why_track=('<span class="nb">從第一次開會到上線後，</span><span class="nb">都有固定窗口</span>', '同一個團隊負責到底，需求不用重講一次。', ['第一次開會', '規劃', '開發', '上線', '維護', '持續優化']),
   whys=[(I_RD, '我們也做自己的產品', 'AI 曝光引擎、Tally、Tadapop，都是我們自己設計、開發和營運的產品。'),
         (I_FULL, '上線後繼續維護', '網站和系統上線後，依您的需求繼續維護、修改和增加功能。'),
         (I_TEAM, '設計、軟體、AI 一次找齊', '介面設計、軟體開發和系統串接，不用分頭找人。近兩年也投入 AI 應用。'),
@@ -161,7 +161,7 @@ T = {
   why_nums=[('1M', '+', 'people have taken the EQ assessment our founder built', 'Our founder was CTO of TalentSmartEQ in the US, whose clients include Fortune 500 companies.'),
             ('21', 'years', 'of software engineering experience behind our founder', 'Later a full-stack engineer at Rockstarz in the US, mainly building the RealGifts online gifting platform and gift.me.'),
             ('3', 'products', 'of our own, all still running', 'The AI Visibility Engine, Tally and Tadapop.')],
-  why_track=('One Point of Contact, From First Meeting to Support', 'The same team stays with your project, so you never have to explain it twice.', ['First meeting', 'Planning', 'Development', 'Launch', 'Support']),
+  why_track=('One Point of Contact, From First Meeting to Support', 'The same team stays with your project, so you never have to explain it twice.', ['First meeting', 'Planning', 'Development', 'Launch', 'Support', 'Ongoing improvement']),
   whys=[(I_RD, 'We Build Our Own Products Too', 'We design, develop and run the AI Visibility Engine, Tally and Tadapop ourselves.'),
         (I_FULL, 'Support After Launch', 'Once your website or system is live, we keep maintaining, changing and extending it as you need.'),
         (I_TEAM, 'Design, Software and AI in One Place', 'Interface design, software development and integrations without hiring separate vendors. For the past two years, we have also worked on AI solutions.'),
@@ -255,6 +255,34 @@ V_FOUND = {
  'en': v_found('Sample AI SEO, three screens: now a customer asks AI and your company is missing; we check, improve your website and check again monthly; the goal is that AI mentions you too',
                ('Now: AI leaves you out', 'Missing'), ('What we do', ['Check what AI says about you', 'Make your website clearer', 'Check monthly and adjust']), ('Goal: AI mentions you too', 'Mentioned'),
                'A customer asks AI: “Which renovator?”', [('Competitor A', 'Mentioned'), ('Competitor B', 'Mentioned'), 'Your company'], T['en']['d_btn']),
+}
+
+
+def v_tada(label, title, day, today, board, unit, names, you, turn):
+    """Tadapop card: a group challenge drawn in the app's own dark look (its App Store screens show a real name and photo, and are too small to read on a card):
+    today's check-ins, then the ranking. Invented names and numbers, so it carries the demo tag. Checks pop in one by one (motion.css); complete without it."""
+    rows = ''
+    for k, (n, d, c, done) in enumerate(zip(names + [you], (6, 5, 5, 4), ('#5BE39B', '#7EA6FF', '#FF9B7D', '#FFB454'), (1, 1, 1, 0)), 1):
+        y = 128 + 43 * (k - 1)
+        mark = (f'<g class="tp-ok" style="--k:{k}"><circle cx="271" cy="{y + 18}" r="11" fill="#5BE39B"/><path d="M265.5 {y + 18.5}l4 4 7-8" fill="none" stroke="#10151F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>'
+                if done else f'<circle cx="271" cy="{y + 18}" r="10" fill="none" stroke="#FFB454" stroke-width="2.2" stroke-dasharray="4 3.5"/>')
+        rows += (f'<rect x="32" y="{y}" width="258" height="37" rx="10" fill="{"#222B40" if done else "#3A3024"}"/><text x="48" y="{y + 24.5}" text-anchor="middle" font-size="16" font-weight="750" fill="#FFB454">{k}</text>'
+                 f'<circle cx="76" cy="{y + 18.5}" r="13" fill="{c}"/><circle cx="76" cy="{y + 15}" r="4.6" fill="#10151F"/><path d="M67.5 {y + 27}a8.5 7 0 0 1 17 0" fill="#10151F"/>'
+                 f'<text x="98" y="{y + 24.5}" font-size="17" font-weight="650" fill="#fff">{n}</text><text x="250" y="{y + 24.5}" text-anchor="end" font-size="16" font-weight="600" fill="#C9D2E3">{d} {unit}</text>{mark}')
+    dots = ''.join(f'<circle cx="{x}" cy="{y}" r="{q}" fill="{c}"/>' for x, y, q, c in ((318, 38, 5, '#5BE39B'), (386, 44, 4, '#FF8A66'), (390, 104, 5, '#7EA6FF'), (322, 116, 4, '#FF8A66'), (352, 22, 4, '#E8902B')))
+    return (f'<svg class="tp" viewBox="0 0 400 300" role="img" aria-label="{label}" font-family="inherit"><defs><linearGradient id="tp-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF3E0"/><stop offset="1" stop-color="#FFD08E"/></linearGradient>'
+            f'<linearGradient id="tp-c" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFC670"/><stop offset="1" stop-color="#E8902B"/></linearGradient></defs><rect width="400" height="300" fill="url(#tp-bg)"/>'
+            f'<rect x="14" y="16" width="294" height="320" rx="30" fill="#0B0F17"/><rect x="20" y="22" width="282" height="320" rx="25" fill="#161C2A"/>'
+            f'<text x="36" y="55" font-size="20" font-weight="750" fill="#fff">{title}</text><text x="286" y="55" text-anchor="end" font-size="16" font-weight="700" fill="#FFB454">{day}</text>'
+            f'<text x="36" y="82" font-size="16" font-weight="600" fill="#5BE39B">{today}</text><rect x="36" y="92" width="250" height="7" rx="3.5" fill="#2C364D"/><rect x="36" y="92" width="187.5" height="7" rx="3.5" fill="#5BE39B"/>'
+            f'<text x="36" y="120" font-size="14" font-weight="600" fill="#A9B4C8">{board}</text>{rows}'
+            f'<g transform="translate(0 44)">{dots}<g class="tp-coin"><circle cx="354" cy="76" r="33" fill="url(#tp-c)"/><path d="M339 77l11 11 20-23" fill="none" stroke="#10151F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g></g>'
+            f'<g class="tp-turn"><path d="M328 254l-16 20 32-12z" fill="#B23A1E"/><rect x="313" y="218" width="80" height="42" rx="13" fill="#B23A1E"/><text x="353" y="245" text-anchor="middle" font-size="{17 if len(turn) < 6 else 15.5}" font-weight="750" fill="#fff">{turn}</text></g></svg>')
+
+
+V_TADA = {
+ 'zh': v_tada('Tadapop App 示意畫面：四個朋友一起運動挑戰，今天三個人已經打卡，排行榜上換你了', '一起運動挑戰', '第 6 天', '今天 3 / 4 人打卡了', '排行榜', '天', ['小安', '阿德', 'Mia'], '你', '換你了！'),
+ 'en': v_tada('Illustration of the Tadapop app: four friends on a workout challenge, three have checked in today, and on the ranking it is your turn', 'Workout challenge', 'Day 6', '3 of 4 checked in today', 'Ranking', 'days', ['Amy', 'Ben', 'Mia'], 'You', 'Your turn'),
 }
 
 
@@ -460,7 +488,7 @@ def render(lang):
     # S04
     pv = [f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="{W}/eng2-card.webp"><img src="{W}/eng-anim.webp" width="960" height="600" alt="{t["prods"][0][3]}" loading="lazy" decoding="async"></picture><span class="demo-tag">{t["demo"]}</span>',
           img(W + '/tally-card.webp', 640, 400, t['prods'][1][3], sizes='(max-width: 767px) 92vw, 400px'),
-          img(W + '/tadapop-card.webp', 640, 400, t['prods'][2][3], sizes='(max-width: 767px) 92vw, 400px')]
+          V_TADA[lang] + f'<span class="demo-tag">{t["demo"]}</span>']
     # Tally and Tadapop logos are wordmarks that already spell the name, so the logo is the heading (alt = name).
     pmark = [f'<span class="mk">{MARK}</span>', ('tally', 338), ('tadapop', 576)]
     prods = ''
@@ -504,7 +532,7 @@ def render(lang):
 </section>'''
 
     # S06
-    whys = ''.join(f'<li class="rv"><span class="ic">{i}</span><h3>{h}</h3><p>{p}</p></li>' for i, h, p in t['whys'])
+    whys = ''.join(f'<li class="rv">{i}<h3>{h}</h3><p>{p}</p></li>' for i, (_, h, p) in zip(why_pics(lang), t['whys']))
     nums = ''.join(f'<li><span><b>{n}</b>{u}</span><h3>{a}</h3><p>{b}</p></li>' for n, u, a, b in t['why_nums'])
     th, tp, tl = t['why_track']
     track = ''.join(f'<li>{x}</li>' for x in tl)
