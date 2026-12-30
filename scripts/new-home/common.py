@@ -178,15 +178,6 @@ I_CODEBASE = ico('<path d="M5 4.5h10l4 4v11H5z"/><path d="M15 4.5v4h4M9.5 12l-2 
 ICONS = {k[2:].lower(): v for k, v in dict(globals()).items() if k.startswith('I_')}  # 'code' -> I_CODE ... for content dicts
 
 # Abstract feature visuals for services with no public screenshot (spec 2.3 allows them). No text, no data.
-V_CRM = '''<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#F4F6F8"/>
-<rect x="28" y="22" width="264" height="140" rx="10" fill="#fff" stroke="#E1E6EB"/>
-<rect x="28" y="22" width="64" height="140" rx="10" fill="#131C26"/><rect x="82" y="22" width="10" height="140" fill="#131C26"/>
-<rect x="40" y="38" width="38" height="6" rx="3" fill="#E76229"/><rect x="40" y="56" width="32" height="5" rx="2.5" fill="#53606D"/><rect x="40" y="70" width="36" height="5" rx="2.5" fill="#53606D"/><rect x="40" y="84" width="28" height="5" rx="2.5" fill="#53606D"/>
-<rect x="106" y="36" width="80" height="8" rx="4" fill="#192630"/><rect x="232" y="34" width="46" height="14" rx="7" fill="#B84C1D"/>
-<g fill="#E1E6EB"><rect x="106" y="62" width="172" height="1"/><rect x="106" y="86" width="172" height="1"/><rect x="106" y="110" width="172" height="1"/><rect x="106" y="134" width="172" height="1"/></g>
-<g fill="#C9D2DB"><circle cx="114" cy="74" r="6"/><circle cx="114" cy="98" r="6"/><circle cx="114" cy="122" r="6"/><circle cx="114" cy="146" r="6"/>
-<rect x="128" y="71" width="60" height="6" rx="3"/><rect x="128" y="95" width="48" height="6" rx="3"/><rect x="128" y="119" width="66" height="6" rx="3"/><rect x="128" y="143" width="52" height="6" rx="3"/></g>
-<g><rect x="222" y="69" width="40" height="11" rx="5.5" fill="#E3F3E8"/><rect x="222" y="93" width="40" height="11" rx="5.5" fill="#FFF1EA"/><rect x="222" y="117" width="40" height="11" rx="5.5" fill="#E3F3E8"/><rect x="222" y="141" width="40" height="11" rx="5.5" fill="#EEF1F4"/></g></svg>'''
 V_INT = '''<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#F4F6F8"/>
 <g fill="none" stroke="#C9D2DB" stroke-width="2"><path d="M86 46 C130 46 128 90 160 90"/><path d="M86 90 H160"/><path d="M86 134 C130 134 128 90 160 90"/><path d="M160 90 C192 90 190 52 234 52"/><path d="M160 90 C192 90 190 128 234 128"/></g>
 <g fill="#E76229"><circle cx="118" cy="56" r="3"/><circle cx="124" cy="90" r="3"/><circle cx="200" cy="66" r="3"/></g>

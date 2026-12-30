@@ -1,4 +1,4 @@
-// Home demos: hero pictures (S01), sample report (S02) and admin screens on the software, AI support and AI SEO cards (S03). Shows each [data-k] in turn while on screen, then rests on the finished state.
+// Home demos: hero pictures (S01), sample report (S02) and admin screens on the software, business systems, AI support and AI SEO cards (S03). Shows each [data-k] in turn while on screen, then rests on the finished state.
 // Pause / resume / replay button. Styles: motion.css.
 (function(){
   function play(sel,waits,rounds){  // waits[n] = pause before step n+1; the last one is the rest between rounds
@@ -30,6 +30,7 @@
   play('.rp',[700,600,600,1100,1100,700,700,6000],3);
   play('#svc-software .sw',[3000,3000,3000,4500],3);
   play('#svc-ai .sw',[900,1200,1200,2800,4500],3);
+  play('#svc-crm .sw',[3000,3200,4500],3);
   play('#svc-seo .sw',[3200,3200,4500],3);
   play('.db',[500,1300,1300,1900,5000],3);  // LINE AI page
 })();
