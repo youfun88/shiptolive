@@ -209,7 +209,7 @@ h2[tabindex="-1"]:focus{outline:none}
 .prod .tlink{margin-top:auto;padding-top:10px}
 .prod.feat{border-color:#F2C4AE}
 .prod .vis .demo-tag{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.92)}
-.prod .vis .tp+.demo-tag{top:10px;bottom:auto}
+.prod .vis .tp+.demo-tag,.case .vis .tp+.demo-tag{top:10px;bottom:auto}
 
 /* S05 work */
 .work-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap)}
@@ -331,7 +331,7 @@ h2[tabindex="-1"]:focus{outline:none}
 .foot .legal a{color:var(--on-dark-muted);min-height:44px;display:inline-flex;align-items:center}
 
 /* LINE floating button: wide screens only, so it sits in the side gutter and never covers a CTA. Phones and tablets reach LINE from the menu and footer. */
-.line-fab{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;display:none;align-items:center;justify-content:center;background:#06C755;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.22);text-decoration:none;transition:transform .16s}
+.line-fab{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;display:none;align-items:center;justify-content:center;background:#05893B;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.22);text-decoration:none;transition:transform .16s}
 .line-fab:hover{transform:translateY(-2px)}
 .line-fab svg{width:26px;height:26px}
 /* 2026-12-28: always on. Phones and tablets get a labeled pill; wide screens keep the round icon. */

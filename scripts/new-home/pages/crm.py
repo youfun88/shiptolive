@@ -6,6 +6,7 @@ security facts and the CMS / CRM comparison (vendor facts compiled November 2026
 The en FAQ is a translation of the zh FAQ (the live en page has no FAQ); every fact in it is on the live en page.
 """
 from common import *
+from pics import pics
 
 SLUG = 'crm'
 
@@ -93,7 +94,7 @@ C = {
  ),
  'en': dict(
   title='Custom Management Systems, CRM and Website CMS | Ship to Live',
-  desc='Ship to Live builds website admin panels (CMS) and customer management systems around how your business runs: your team updates banners, news, products, store locations and SEO themselves, with drafts, version history and per-field permissions, and customer data sits in one place. We also help you pick and connect a CRM (HubSpot, Zoho, Crescendo Lab, Omnichat). Quoted per project.',
+  desc='Website admin panels (CMS) and customer systems built around how your business runs. Your team updates the site itself, and customer data sits in one place. Quoted per project.',
   crumbs=['Services & Solutions', 'Business Systems & CRM'],
   h1='Management Systems & CRM', svc='Business Systems & CRM', en='',
   sub='Connect customer, sales, content and operational information to streamline business management.',
@@ -223,7 +224,7 @@ def render(lang):
     c, t = C[lang], NAV[lang]
     u = lambda v: url(lang, v)
     hero_vis = mock(c['mock'])
-    items = cap_grid([dict(it, link=(it['link'][0], u(it['link'][1]))) if it.get('link') else it for it in c['items']])
+    items = cap_grid(pics(lang, [dict(it, link=(it['link'][0], u(it['link'][1]))) if it.get('link') else it for it in c['items']], ['cms', 'move', 'perm', 'crm', 'sync', 'train']))
     h = c['hub']
     ops = case_grid([case_card(o['cat'], o['name'], o['desc'], tada_admin(lang) if o['key'] == 'tadapop-admin' else shot(o['key'], o['alt'], sizes='(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 400px'),
                                demo=t['demo'] if o.get('demo') else '') for o in c['ops']], cols=3)

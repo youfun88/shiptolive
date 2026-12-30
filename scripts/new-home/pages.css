@@ -165,3 +165,24 @@ div.case:hover{box-shadow:none;transform:none}
   .hub .l li::after,.hub .r li::before{display:none}
   .hub .core{width:120px;height:120px;order:-1;justify-self:center}
 }
+
+/* cards with a small moving picture in place of the icon (pics.py) */
+.caps.pics li{padding:16px 16px 22px}
+.caps.pics .wp{display:block;width:100%;height:auto;border-radius:10px;background:#F4F6F8}
+.caps.pics li > div{display:flex;flex-direction:column;flex:1;padding:18px 8px 0}
+.pics-n{margin-top:14px;font-size:13.5px;color:var(--color-muted-text)}
+@media (min-width:1024px){
+  .caps.pics.c2 li{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:center;padding:16px}
+  .caps.pics.c2 li > div{padding:0 8px 0 0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .js .pics .in .m{animation:wp-pop .5s cubic-bezier(.2,1.4,.4,1) both}
+  .js .pics .in .gx{transform-origin:left;animation:pc-gx .8s ease-out both}
+  .js .pics .in .go{animation:wp-left .6s ease-out both}
+  .js .pics .in .dr{stroke-dasharray:1;animation:pc-dr 1.4s ease-out .5s both}
+  .js .pics .in .pu{animation:wp-pulse 1s ease-in-out .5s 4}
+  .js .pics .in .d0{animation-delay:.3s}.js .pics .in .d1{animation-delay:.6s}.js .pics .in .d2{animation-delay:.9s}
+  .js .pics .in .d3{animation-delay:1.2s}.js .pics .in .d4{animation-delay:1.5s}.js .pics .in .d5{animation-delay:1.8s}
+  @keyframes pc-gx{from{transform:scaleX(0)}}
+  @keyframes pc-dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}

@@ -12,6 +12,7 @@ scripts/new-home/
   pages/<slug>.py   one module per inner page (zh + en copy inside)
   articles.py   every article (AI SEO, LINE AI and website guides) in the new layout, at its live path under /new/
   keyword_method.py   「先用關鍵字選優化目標」 section, shared by the home and pages/website.py (needs its CSS and motion.js)
+  pics.py       small moving pictures on the service cards, in place of icons (`cap_grid(pics(lang, items, ['site', ...]))`)
   home.css      tokens, buttons, header, footer, home sections, service/product/case cards (shared by every page)
   pages.css     inner-page components (hero, breadcrumb, capability cards, FAQ, form, tables, hub...)
   home.js       header menus, phone menu, reveal-on-scroll (every page)

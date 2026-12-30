@@ -7,6 +7,7 @@ AI_CSS.
 import html as _html
 
 from common import *
+from pics import pics
 
 SLUG = 'ai-visibility-engine'
 
@@ -269,7 +270,7 @@ def render(lang):
                    (c['cta_b1'], '#check'), (c['cta_b2'], href(lang, 'about')), ai=True, line=line_link(lang))
     sections = [
         section('pain', c['pain_h2'], cap_grid(c['pain'], cols=3)),
-        section('features', c['feat_h2'], cap_grid(c['feats'], cols=2), lede=c['feat_lede'], muted=True),
+        section('features', c['feat_h2'], cap_grid(pics(lang, c['feats'], ['check', 'rival', 'content', 'track']), cols=2), lede=c['feat_lede'], muted=True),
         section('process', c['free_h2'], process),
         section('report', c['rep_h2'], trend, muted=True),
         section('plans', c['plan_h2'], plans),

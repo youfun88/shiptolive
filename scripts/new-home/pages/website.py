@@ -3,6 +3,7 @@ Copy reused from the live page (scripts/v2/bodies/{zh,en}/website.html) and the 
 Hero and first work card: the Travis Bradberry site (Yufan, 2026-12-25; alt and caption from the live page).
 """
 from common import *
+from pics import pics
 from keyword_method import CSS as KW_CSS, keyword_section
 
 SLUG = 'website'
@@ -33,6 +34,7 @@ C = {
   work_h2='網站作品', work_lede='以下是我們設計建置、目前仍在線上的網站。點開可以直接看。',
   work=[
    dict(key='tb', cat='客戶專案・網站', name='Travis Bradberry', desc='暢銷書《Emotional Intelligence 2.0》共同作者 Travis Bradberry 博士的新書官網，含電子報訂閱。', alt='Travis Bradberry 博士新書官網首頁', url='https://www.travisbradberry.com/', go='查看網站'),
+   dict(key='tiva', cat='客戶專案・網站', name='台灣智匯願景協會 TIVA', desc='推動健康、教育與環境永續的公益社團法人官網。', alt='台灣智匯願景協會 TIVA 官網首頁', url='https://www.tiva-esg.org/', go='查看網站'),
    dict(key='jean', cat='客戶專案・網站', name='Jeanify（Jean Riley）', desc='聖地牙哥房地產經紀人網站。', alt='Jeanify：聖地牙哥房地產經紀人 Jean Riley 的網站', url='https://www.soldbyjean.com/', go='查看網站'),
    dict(key='azw', cat='網站作品', name='Azure Waves Realty', desc='聖地牙哥物業管理公司網站。', alt='Azure Waves Realty：聖地牙哥物業管理公司網站', url='https://www.azwrealty.com/', go='查看網站'),
    dict(key='shx', cat='網站作品', name='SHX 夏裕企業顧問', desc='ESG 企業訓練網站。', alt='SHX 夏裕企業顧問：ESG 企業訓練網站', url='https://www.shxtraining.com/', go='查看網站'),
@@ -91,6 +93,7 @@ C = {
   work_h2='Websites we built', work_lede='Live sites we designed and built. Open any of them to look around.',
   work=[
    dict(key='tb', cat='Client project · Website', name='Travis Bradberry', desc='Book site for Dr. Travis Bradberry, coauthor of the bestseller Emotional Intelligence 2.0, with newsletter sign-up.', alt="Home page of Dr. Travis Bradberry's book site", url='https://www.travisbradberry.com/', go='Visit website'),
+   dict(key='tiva', cat='Client project · Website', name='TIVA (Taiwan Intelligence and Vision Association)', desc='Chinese-language website for a Taiwanese nonprofit that promotes health, education and sustainability.', alt='Home page of the Taiwan Intelligence and Vision Association website', url='https://www.tiva-esg.org/', go='Visit website'),
    dict(key='jean', cat='Client project · Website', name='Jeanify (Jean Riley)', desc='San Diego real estate website.', alt='Jeanify: website of San Diego Realtor Jean Riley', url='https://www.soldbyjean.com/', go='Visit website'),
    dict(key='azw', cat='Website', name='Azure Waves Realty', desc='San Diego property management website.', alt='Azure Waves Realty: San Diego property management website', url='https://www.azwrealty.com/', go='Visit website'),
    dict(key='shx', cat='Website', name='SHX Corporate Consulting', desc='ESG corporate training website.', alt='SHX Corporate Consulting: ESG corporate training website', url='https://www.shxtraining.com/', go='Visit website'),
@@ -132,7 +135,7 @@ def render(lang):
     u = lambda v: url(lang, v)
     hero_vis = frame(img(f'{W}/tb-desktop.webp', 1200, 750, c['hero_alt'], lazy=False, high=True,
                          srcset=f'{W}/tb-card.webp 640w, {W}/tb-desktop.webp 1200w', sizes='(max-width: 1023px) 92vw, 600px'), bar='travisbradberry.com')
-    items = cap_grid([dict(it, link=(it['link'][0], u(it['link'][1]))) if it.get('link') else it for it in c['items']])
+    items = cap_grid(pics(lang, [dict(it, link=(it['link'][0], u(it['link'][1]))) if it.get('link') else it for it in c['items']], ['site', 'redesign', 'multi', 'cms', 'serp', 'live']))
     work = case_grid([case_card(w['cat'], w['name'], w['desc'],
                                 shot(w['key'], w['alt'], big=(i == 0), sizes='(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 720px'),
                                 w['url'], w['go']) for i, w in enumerate(c['work'])], cols=2, feature_first=True)

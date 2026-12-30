@@ -286,6 +286,11 @@ V_TADA = {
 }
 
 
+def tada_wide(lang):
+    """The same Tadapop drawing in 16:10, for the case cards and /products/ (home and about cards are 4:3)."""
+    return V_TADA[lang].replace('viewBox="0 0 400 300"', 'viewBox="-40 0 480 300"').replace('<rect width="400" height="300"', '<rect x="-40" width="480" height="300"')
+
+
 def v_cms(label, excel, check, edit, site, btn):
     """Business systems card: a content management system (CMS). Excel export and import (Yufan wants both clear), a list of changes
     to confirm, editing a product, and the updated website. Redrawn at Yufan's request from a client's admin, with invented stores and numbers; always carries the demo tag."""

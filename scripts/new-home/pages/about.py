@@ -5,6 +5,7 @@ JSON-LD; the FAQPage JSON-LD below is built from the same visible text (links ex
 """
 from common import *
 import home as H
+from pics import NOTE, pic
 
 SLUG = 'about'
 
@@ -80,18 +81,18 @@ C = {
       ('Contact', '<a href="mailto:yufan@shiptolive.com">yufan@shiptolive.com</a> · <a href="https://line.me/R/ti/p/@shiptolive" target="_blank" rel="noopener">LINE @shiptolive</a>')],
   faq=[
    ('What kind of company is Ship to Live?', 'Ship to Live (夏裕科技) is a software and technology company with its own product development, headquartered in Taipei and serving Taiwan, Europe and North America in Chinese and English. The company was founded in 2022 as 夏裕科技股份有限公司.', None),
-   ('What does Ship to Live do?', 'Six services: custom software development, web and digital platforms, business systems and CRM, system integration and automation, AI solutions and intelligent support (AI customer service for LINE Official Accounts, Facebook Pages and Instagram), and AI SEO and digital growth. Our in-house flagship product is the AI Visibility Engine.', None),
+   ('What does Ship to Live do?', 'Six services: custom software development, web and digital platforms, business systems and CRM, system integration and automation, AI customer support (AI customer service for LINE Official Accounts, Facebook Pages and Instagram), and AI SEO and digital growth. Our in-house flagship product is the AI Visibility Engine.', None),
    ('Do you have your own products?', 'Yes. The AI Visibility Engine is an AI search analysis system we built in-house to show businesses how they appear in AI search. We also built Tally, a billable-time and invoicing app for lawyers and consultants, and Tadapop, a habit app you use with friends.', ('Our products', '@products')),
    ('Is Ship to Live a GEO (AI search optimization) agency?', 'Yes. AI SEO (GEO and AEO) is one of our six services and one of our strengths: getting ChatGPT, Gemini and Google AI Overviews to mention and recommend a business when customers ask. We work with small and mid-sized businesses in Taiwan, Europe and North America.', ('AI SEO & Digital Growth', '@seo-aeo-geo')),
    ('Where do you work?', 'We serve clients in Taiwan, Europe and North America, in English or Chinese.', None),
    ('Can you issue a Taiwan uniform invoice?', 'Yes. Ship to Live’s Taiwan tax ID (統一編號) is 90173045.', None),
    ('How do we get started?', 'Message us on LINE for the fastest answer. You can also send the contact form or book a free consultation. We reply to forms within 1–2 business days.', ('Message us on LINE', LINE_URL)),
   ],
-  org_desc='Ship to Live (夏裕科技) is a Taipei software and technology company with its own product development, serving Taiwan, Europe and North America in Chinese and English. Services: custom software development, web and digital platforms, business systems and CRM, system integration and automation, AI solutions and intelligent support, and AI SEO and digital growth. It built its own AI Visibility Engine (夏裕 AI 曝光引擎).',
+  org_desc='Ship to Live (夏裕科技) is a Taipei software and technology company with its own product development, serving Taiwan, Europe and North America in Chinese and English. Services: custom software development, web and digital platforms, business systems and CRM, system integration and automation, AI customer support, and AI SEO and digital growth. It built its own AI Visibility Engine (夏裕 AI 曝光引擎).',
  ),
 }
 
-SVC_ICON = {'software': 'code', 'website': 'web', 'crm': 'db', 'system-integration': 'link', 'ai-solutions': 'ai', 'seo-aeo-geo': 'search'}
+SVC_PIC = {'software': 'flow', 'website': 'site', 'crm': 'crm', 'system-integration': 'link', 'ai-solutions': 'stock', 'seo-aeo-geo': 'check'}
 
 CSS = '''
 .ab-facts{margin:0;padding:clamp(22px,2.6vw,32px);border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--on-dark-border)}
@@ -136,7 +137,7 @@ def product_strip(lang, c):
     t = H.T[lang]
     vis = [f'{img(W + "/eng2-card.webp", 640, 400, t["prods"][0][3], sizes="(max-width: 767px) 92vw, 400px")}<span class="demo-tag">{NAV[lang]["demo"]}</span>',
            img(W + '/tally-card.webp', 640, 400, t['prods'][1][3], sizes='(max-width: 767px) 92vw, 400px'),
-           img(W + '/tadapop-card.webp', 640, 400, t['prods'][2][3], sizes='(max-width: 767px) 92vw, 400px')]
+           H.V_TADA[lang] + f'<span class="demo-tag">{NAV[lang]["demo"]}</span>']
     cards = [prod_card(lang, n, d, url(lang, hr), v, c['p_cta'], feat=(i == 0), flag=c['p_flag'] if i == 0 else '')
              for i, ((n, d, hr, _), v) in enumerate(zip(t['prods'], vis))]
     return f'<ul class="prod-grid rv">{"".join(cards)}</ul>'
@@ -148,7 +149,7 @@ def render(lang):
     facts = ''.join(f'<li>{CHECK}<span>{f}</span></li>' for f in c['facts'])
     hero_vis = f'<div class="ab-facts"><h2>{c["facts_h"]}</h2><ul>{facts}</ul><p class="motto">{c["lede2"]}</p></div>'
 
-    svc = cap_grid([dict(icon=SVC_ICON[k], h=n, p=d, link=(c['svc_cta'], href(lang, k))) for k, _, n, _, d, _ in SERVICES[lang]])
+    svc = cap_grid([dict(pic=pic(lang, SVC_PIC[k]), pic_note=NOTE[lang], h=n, p=d, link=(c['svc_cta'], href(lang, k))) for k, _, n, _, d, _ in SERVICES[lang]])
     rd = (f'<p class="lede rv" style="margin-bottom:24px">{c["rd_p"]}</p>'
           + f'<div class="rd-pts rv">{check_list(c["rd_pts"], cols=3)}</div>' + product_strip(lang, c))
 
