@@ -35,8 +35,16 @@ T = {
             ('老屋翻新想找設計公司，推薦誰？', '您的公司', '官網有施工流程與常見問題')],
   d_sr='示範動畫：有人問 AI 助理「台北有推薦的會計師事務所嗎？」，AI 的回答列出您的事務所，並附上您的官網作為參考來源。',
   d_note='示範動畫，不是真實的 AI 回答。沒有人能保證 AI 一定推薦。',
-  s_h2='專為企業打造的科技解決方案', s_lede='從數位平台到企業營運系統，以技術支援每一階段的商業發展。', s_cta='了解服務',
-  v_alts=['Tadapop App 營運後台：用戶、挑戰、回報與閃退狀況', '台灣智匯願景協會 TIVA 網站首頁，由夏裕科技設計建置', None, None, None, 'AI 曝光引擎的聲量占比趨勢圖，範例公司與匿名同業比較（示意資料）'],
+  s_h2='<span class="nb">企業常遇到的六個問題，</span><span class="nb">我們這樣解決。</span>', s_lede='看看哪一題最像您現在的狀況。', s_cta='了解服務',
+  s_qa=dict([  # home cards only: the customer's problem, what we do about it (about page and nav keep SERVICES)
+   ('software', ('現成軟體不合用，流程只好遷就軟體？', '依您的流程開發管理系統和 App，讓軟體配合您的工作。')),
+   ('website', ('客人看完網站，還是不知道您做什麼？', '把服務和聯絡方式說清楚，用手機也好讀，看完就能詢問或預約。')),
+   ('crm', ('客戶資料散在 Excel、LINE 和 Email？', '整理到同一個後台，要找客戶和紀錄，打開就看得到。')),
+   ('system-integration', ('同一筆資料，要在三個系統各打一次？', '把您現有的工具接起來，資料自動同步，不用複製貼上。')),
+   ('ai-solutions', ('晚上和假日的客人訊息，來不及回？', 'AI 先回答常見問題；要報價或找真人時，通知您親自處理。')),
+   ('seo-aeo-geo', ('客人問 ChatGPT，答案裡沒有您的公司？', '先查 AI 和 Google 上怎麼介紹您，再改網站內容，增加被找到的機會。')),
+  ]),
+  v_alts=[None, '台灣智匯願景協會 TIVA 網站首頁，由夏裕科技設計建置', None, None, None, 'AI 曝光引擎的聲量占比趨勢圖，範例公司與匿名同業比較（示意資料）'],
   p_h2='我們不只開發軟體，也打造自己的產品。', p_lede='從產品構想、系統架構、介面設計到正式上線，我們將技術轉化為實際運作的數位產品。',
   p_flag='旗艦產品', p_cta='探索產品', p_all_cta='查看所有產品',
   prods=[
@@ -100,8 +108,16 @@ T = {
             ('Who should I hire to renovate an older apartment?', 'Your company', 'Website explains the process and answers common questions')],
   d_sr='Demo animation: someone asks an AI assistant to recommend an accounting firm in Taipei. The answer lists your firm and cites your website as the source.',
   d_note='Demo animation, not a real AI answer. No one can guarantee that AI will recommend a business.',
-  s_h2='Technology Solutions Built for Your Business.', s_lede='From digital platforms to business operations systems, technology that supports every stage of growth.', s_cta='Explore Service',
-  v_alts=['Tadapop Mission Control: the live operations dashboard for the app', 'Azure Waves Realty website, designed and built by Ship to Live', None, None, None, 'AI Visibility Engine share-of-voice trend for a sample company against anonymized competitors (sample data)'],
+  s_h2='Six Common Business Problems, and How We Solve Them.', s_lede='See which one sounds most like yours.', s_cta='Explore Service',
+  s_qa=dict([
+   ('software', ("Off-the-shelf software doesn't fit, so your team works around it?", 'We build management systems and apps around the way you already work.')),
+   ('website', ("Visitors leave your website still unsure what you do?", 'We make your services and contact details clear and easy to read on a phone, so visitors can inquire or book right away.')),
+   ('crm', ('Customer details scattered across Excel, LINE and email?', 'We bring them into one admin, so any customer and their history is easy to find.')),
+   ('system-integration', ('Typing the same data into three different systems?', 'We connect the tools you already have, so data syncs without copy and paste.')),
+   ('ai-solutions', ("Can't keep up with messages at night and on weekends?", 'AI answers common questions first, and notifies you when someone wants a quote or a person.')),
+   ('seo-aeo-geo', ("Customers ask ChatGPT, and your company isn't in the answer?", 'We check how AI and Google describe you, then improve your website content to raise your chances of being found.')),
+  ]),
+  v_alts=[None, 'Azure Waves Realty website, designed and built by Ship to Live', None, None, None, 'AI Visibility Engine share-of-voice trend for a sample company against anonymized competitors (sample data)'],
   p_h2="We don't just build software. We build our own products.", p_lede='From concept and architecture to interface design and launch, we turn technology into working digital products.',
   p_flag='Flagship', p_cta='Explore Product', p_all_cta='View All Products',
   prods=[
@@ -144,7 +160,24 @@ T = {
  ),
 }
 
-SVC_VIS = [('tadapop-admin', 640, 400), ('azw', 640, 400), V_CRM, V_INT, V_AI, ('eng-trend-sm', 630, 240)]
+def v_orders(label, title, count, rows):
+    """Software card: a plain order-management screen in large type. Invented sample data, always shown with the demo tag."""
+    out = ''
+    for i, (who, what, state, bg, fg) in enumerate(rows):
+        y = 58 + i * 30
+        out += (f'<path d="M24 {y - 2}h272" stroke="#E1E6EB"/><text x="36" y="{y + 18}" font-weight="700" fill="#192630">{who}</text><text x="112" y="{y + 18}" fill="#536273">{what}</text>'
+                f'<rect x="222" y="{y + 3}" width="64" height="21" rx="10.5" fill="{bg}"/><text x="254" y="{y + 18}" text-anchor="middle" font-size="12.5" font-weight="700" fill="{fg}">{state}</text>')
+    return (f'<svg viewBox="0 0 320 180" role="img" aria-label="{label}" font-size="14" font-family="inherit"><rect width="320" height="180" fill="#F4F6F8"/>'
+            f'<rect x="24" y="16" width="272" height="132" rx="10" fill="#fff" stroke="#E1E6EB"/><path d="M24 56V26a10 10 0 0 1 10-10h252a10 10 0 0 1 10 10v30z" fill="#131C26"/>'
+            f'<text x="36" y="42" font-size="17" font-weight="700" fill="#fff">{title}</text><text x="284" y="42" text-anchor="end" font-weight="700" fill="#FF9A6B">{count}</text>{out}</svg>')
+
+
+_G, _O, _N = ('#E3F3E8', '#1F6B3E'), ('#FFF1EA', '#A3441A'), ('#EEF1F4', '#43505D')
+V_SOFT = {
+ 'zh': v_orders('訂單管理系統畫面，列出客戶、商品與處理進度（示意資料）', '訂單管理', '今天 3 筆', [('王小姐', '辦公椅 2 張', '已出貨', *_G), ('陳先生', '會議桌 1 張', '待出貨', *_O), ('林小姐', '書櫃 1 座', '新訂單', *_N)]),
+ 'en': v_orders('Order management screen listing customers, items and status (sample data)', 'Orders', '3 today', [('Ms. Wang', '2 office chairs', 'Shipped', *_G), ('Mr. Chen', '1 table', 'To ship', *_O), ('Ms. Lin', '1 bookcase', 'New', *_N)]),
+}
+SVC_VIS = [V_SOFT, ('azw', 640, 400), V_CRM, V_INT, V_AI, ('eng-trend-sm', 630, 240)]
 SVC_WEB = {'zh': ('tiva', 960, 600)}  # website card shot per language; en keeps the English site in SVC_VIS
 LOGOS = [('jeanify', 299, 132, 54, 'Jeanify (Jean Riley, San Diego Realtor)'), ('talentsmart', 1112, 132, 26, 'TalentSmartEQ'),
          ('tiva', 576, 132, 46, '台灣智匯願景協會 TIVA'), ('realgifts', 651, 107, 30, 'RealGifts'), ('leadx', 509, 108, 24, 'LEADx'),
@@ -181,8 +214,10 @@ def ai_demo(t):
             f'<div class="aid-src">{t["d_src"]}</div></div></div></div>')
 
 
-# S05 cards: problem / what we did / now
+# S03 cards: the customer's question; S05 cards: problem / what we did / now
 WORK_CSS = '''
+.svc .q{font-size:17px;font-weight:700;line-height:1.5;margin-top:14px;color:var(--color-text)}
+.svc .q+.d{margin-top:6px}
 .case dl{margin:12px 0 0;display:grid;gap:10px}
 .case dl div{display:grid;grid-template-columns:auto 1fr;gap:12px;font-size:16px;line-height:1.65}
 .case dt{font-weight:700;color:var(--color-text);white-space:nowrap}
@@ -265,17 +300,20 @@ def render(lang):
     # S03
     cards = []
     for (key, sid, name, en, d, pts), vis, alt in zip(SERVICES[lang], SVC_VIS, t['v_alts']):
+        q, d = t['s_qa'][key]
         hr = href(lang, key)
         if isinstance(vis, tuple):
             f, w, h = SVC_WEB.get(lang, vis) if key == 'website' else vis
             tag = f'<span class="demo-tag">{t["demo"]}</span>' if f.startswith('eng') else ''
             v = img(f'{W}/{f}' + ('-card.webp' if not f.endswith('-sm') else '.webp'), w, h, alt, sizes='(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 400px') + tag
+        elif isinstance(vis, dict):
+            v = vis[lang] + f'<span class="demo-tag">{t["demo"]}</span>'
         else:
             v = vis
         en_line = f'<p class="en" lang="en">{en}</p>' if en else ''
-        cards.append(f'<li class="rv" id="{sid}"><article class="svc"><div class="vis">{v}</div><div class="body"><h3>{name}</h3>{en_line}<p class="d">{d}</p><p class="pts">{pts}</p>'
+        cards.append(f'<li class="rv" id="{sid}"><article class="svc"><div class="vis">{v}</div><div class="body"><h3>{name}</h3>{en_line}<p class="q">{q}</p><p class="d">{d}</p><p class="pts">{pts}</p>'
                      f'<a class="tlink" href="{hr}" aria-label="{t["s_cta"]}：{name}">{t["s_cta"]} {ARR}</a></div></article></li>' if zh else
-                     f'<li class="rv" id="{sid}"><article class="svc"><div class="vis">{v}</div><div class="body"><h3>{name}</h3><p class="d">{d}</p><p class="pts">{pts}</p>'
+                     f'<li class="rv" id="{sid}"><article class="svc"><div class="vis">{v}</div><div class="body"><h3>{name}</h3><p class="q">{q}</p><p class="d">{d}</p><p class="pts">{pts}</p>'
                      f'<a class="tlink" href="{hr}" aria-label="{t["s_cta"]}: {name}">{t["s_cta"]} {ARR}</a></div></article></li>')
     s03 = f'''<section class="sec" id="services" aria-labelledby="services-h">
   <div class="wrap">
