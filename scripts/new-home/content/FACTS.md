@@ -98,7 +98,7 @@ Names on the new site: 1 客製化軟體開發 · 2 網站設計與數位平台 
 | Internal: Tadapop 營運後台 | App 的即時營運後台：用戶、挑戰、回報與閃退 | none (internal) | /software/ |
 | LINE AI 客服系統 | built by Yufan (about bio); product page /line-ai/ | /line-ai/ | /about/ |
 
-Do NOT claim user counts, ratings, downloads or App Store rankings for Tally/Tadapop.
+Do NOT claim user counts, ratings, downloads or App Store rankings for Tally/Tadapop. One exception, asked for by Yufan 2026-12-30: Tadapop has 近 400 個帳號 and 一週 120 多人在用 (396 accounts, 127 active in the last 7 days, Yufan's own left out). Always show the month beside it; never write 超過 400.
 
 ## 7. Client work shown publicly on the live site today
 
