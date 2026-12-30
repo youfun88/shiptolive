@@ -160,22 +160,22 @@ T = {
  ),
 }
 
-def v_orders(label, title, count, rows):
-    """Software card: a plain order-management screen in large type. Invented sample data, always shown with the demo tag."""
-    out = ''
-    for i, (who, what, state, bg, fg) in enumerate(rows):
-        y = 58 + i * 30
-        out += (f'<path d="M24 {y - 2}h272" stroke="#E1E6EB"/><text x="36" y="{y + 18}" font-weight="700" fill="#192630">{who}</text><text x="112" y="{y + 18}" fill="#536273">{what}</text>'
-                f'<rect x="222" y="{y + 3}" width="64" height="21" rx="10.5" fill="{bg}"/><text x="254" y="{y + 18}" text-anchor="middle" font-size="12.5" font-weight="700" fill="{fg}">{state}</text>')
-    return (f'<svg viewBox="0 0 320 180" role="img" aria-label="{label}" font-size="14" font-family="inherit"><rect width="320" height="180" fill="#F4F6F8"/>'
-            f'<rect x="24" y="16" width="272" height="132" rx="10" fill="#fff" stroke="#E1E6EB"/><path d="M24 56V26a10 10 0 0 1 10-10h252a10 10 0 0 1 10 10v30z" fill="#131C26"/>'
-            f'<text x="36" y="42" font-size="17" font-weight="700" fill="#fff">{title}</text><text x="284" y="42" text-anchor="end" font-weight="700" fill="#FF9A6B">{count}</text>{out}</svg>')
+def v_report(label, title, count, rows):
+    """Software card: the Reports page of the Tadapop admin (growth chart + usage list), redrawn in large type at Yufan's request.
+    Every name and number is invented (the real page shows users), so it always carries the demo tag."""
+    bars = ''.join(f'<rect x="{24 + i * 23}" y="{88 - h}" width="15" height="{h}" rx="3" fill="{"#FF9A6B" if i > 8 else "#E76229"}"/>'
+                   for i, h in enumerate([11, 17, 14, 22, 19, 28, 25, 33, 30, 39, 44, 50]))
+    out = ''.join(f'<text x="24" y="{y}" font-weight="700" fill="#fff">{who}</text><rect x="92" y="{y - 10}" width="140" height="10" rx="5" fill="#2A3644"/>'
+                  f'<rect x="92" y="{y - 10}" width="{w}" height="10" rx="5" fill="{c}"/><text x="296" y="{y}" text-anchor="end" font-weight="700" fill="#fff">{n}</text>'
+                  for y, (who, w, c, n) in zip((112, 134), rows))
+    return (f'<svg viewBox="0 0 320 180" role="img" aria-label="{label}" font-size="14" font-family="inherit"><rect width="320" height="180" fill="#131C26"/>'
+            f'<text x="24" y="26" font-size="17" font-weight="700" fill="#fff">{title}</text><text x="296" y="26" text-anchor="end" font-weight="700" fill="#FF9A6B">{count}</text>'
+            f'{bars}<path d="M24 88.5h272" stroke="#2A3644"/>{out}</svg>')
 
 
-_G, _O, _N = ('#E3F3E8', '#1F6B3E'), ('#FFF1EA', '#A3441A'), ('#EEF1F4', '#43505D')
 V_SOFT = {
- 'zh': v_orders('訂單管理系統畫面，列出客戶、商品與處理進度（示意資料）', '訂單管理', '今天 3 筆', [('王小姐', '辦公椅 2 張', '已出貨', *_G), ('陳先生', '會議桌 1 張', '待出貨', *_O), ('林小姐', '書櫃 1 座', '新訂單', *_N)]),
- 'en': v_orders('Order management screen listing customers, items and status (sample data)', 'Orders', '3 today', [('Ms. Wang', '2 office chairs', 'Shipped', *_G), ('Mr. Chen', '1 table', 'To ship', *_O), ('Ms. Lin', '1 bookcase', 'New', *_N)]),
+ 'zh': v_report('會員管理系統報表：新會員成長圖與會員使用次數（示意資料）', '會員成長', '本月新增 120 人', [('王小姐', 126, '#5B9BFF', '36 次'), ('陳先生', 84, '#4FD08A', '24 次')]),
+ 'en': v_report('Member management report: new member growth and usage by member (sample data)', 'Member growth', '120 new', [('Amy', 126, '#5B9BFF', '36 uses'), ('Ben', 84, '#4FD08A', '24 uses')]),
 }
 SVC_VIS = [V_SOFT, ('azw', 640, 400), V_CRM, V_INT, V_AI, ('eng-trend-sm', 630, 240)]
 SVC_WEB = {'zh': ('tiva', 960, 600)}  # website card shot per language; en keeps the English site in SVC_VIS
