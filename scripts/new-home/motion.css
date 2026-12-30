@@ -55,14 +55,26 @@
 .rp-v i{flex:none;height:100%;border-radius:8px;background:#C5CFD8;transform-origin:0 50%}
 .rp-v b{flex:none;font-size:18px;white-space:nowrap}
 .rp-bars .you{color:var(--color-action);font-weight:750}.rp-bars .you i{background:var(--color-brand)}
-.rp-miss{margin-top:16px;padding:10px 14px;border-radius:10px;background:#FFF1EA;font-size:17px;line-height:1.5}
-.rp-miss b{color:var(--color-action)}
+.rp-say{margin-top:16px;padding:10px 14px;border-radius:10px;background:var(--color-muted-surface);font-size:18px;line-height:1.5}
+.rp-say b{font-weight:800}
+.rp-say.no{background:#FFF1EA}.rp-say.no b{color:var(--color-action)}
+.rp-say.yes{background:#E3F3E8}.rp-say.yes b{color:#1F6B3E}
+.rp-say+.rp-s{margin-top:8px}
+.rp-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.rp-tab{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:48px;padding:0 6px;border:1.5px solid var(--color-border);border-radius:12px;background:#fff;color:var(--color-text);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.rp-tab:hover{border-color:var(--color-ink)}
+.rp-tab[aria-pressed=true]{background:var(--color-ink);border-color:var(--color-ink);color:#fff}
+.rp-tab i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--color-action);color:#fff;font-size:12px;font-style:normal;line-height:1}
+.rp-tab.yes i{background:#2C7A4B}
 .rp-fix{padding-top:22px;border-top:1px solid var(--color-border)}
 .rp-fix ol{counter-reset:f}
 .rp-fix li{counter-increment:f;display:flex;align-items:center;gap:12px;font-size:17px;font-weight:600;line-height:1.45}
 .rp-fix li::before{content:counter(f);flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--color-action);color:#fff;font-size:16px;font-weight:750}
 .eng .rp-note{font-size:14px;line-height:1.6;color:var(--color-muted-text)}
-@media (max-width:767px){.rp-body{padding:20px}.rp-top{padding-left:20px}.rp-bars li{grid-template-columns:5em 1fr;font-size:16px}:lang(en) .rp-bars li{grid-template-columns:7em 1fr}}
+@media (min-width:1024px) and (max-width:1199px){.rp-tab{font-size:14px;gap:4px}.rp-tab i{width:18px;height:18px}}
+@media (max-width:767px){.rp-body{padding:20px}.rp-say{font-size:17px}.rp-top{padding-left:20px}.rp-bars li{grid-template-columns:5em 1fr;font-size:16px}:lang(en) .rp-bars li{grid-template-columns:7em 1fr}}
+@media (max-width:559px){.rp-tabs{grid-template-columns:1fr 1fr}}
+@media (max-width:429px){:lang(en) .rp-say{min-height:71px}}
 
 @media (prefers-reduced-motion:no-preference){
   /* hero pictures: a result or message pops in when its turn comes */
@@ -72,11 +84,11 @@
   .js .hx.live:not(.hold) .hx-res:not(.on)+.hx-wait{animation:hx-wait 1s ease-in-out infinite}
   @keyframes hx-wait{50%{opacity:.45}}
 
-  /* report: bars grow, then the gap and the fixes come in */
-  .rp [data-k]:not(.rp-v){transition:opacity .4s var(--ease),transform .5s var(--ease)}
-  .js .rp [data-k]:not(.rp-v):not(.on){opacity:0;transform:translateY(12px);transition:none}
-  .rp-v i{transition:transform .8s var(--ease)}.rp-v b{transition:opacity .3s .5s}
-  .js .rp-v:not(.on) i{transform:scaleX(0);transition:none}.js .rp-v:not(.on) b{opacity:0;transition:none}
+  /* report: each AI gets its mark while the bars move to its numbers, then the fixes come in */
+  .rp [data-k]{transition:opacity .4s var(--ease),transform .5s var(--ease)}
+  .js .rp [data-k]:not(.on){opacity:0;transform:translateY(12px);transition:none}
+  .js .rp-tab [data-k]:not(.on){transform:scale(.5)}
+  .rp-v i{transition:width .7s var(--ease)}
   @keyframes aid-pop{0%{transform:scale(.7)}60%{transform:scale(1.08)}to{transform:none}}
 
   /* hero: slides into place, always visible */
@@ -113,4 +125,4 @@
   .js .steps.in li::before{animation:aid-pop .5s var(--ease) var(--d) both}
   @media (max-width:1023px){.js .steps li::after{transform:scaleY(0)}}
 }
-@media print{.js .rp [data-k],.js .rp-v b{opacity:1!important;transform:none!important}.js .rp-v i{transform:none!important}.js .hx [data-k]{opacity:1!important;transform:none!important}.hx-wait{opacity:0!important}.js .rv,.js .rv .feats li{opacity:1!important;transform:none!important}}
+@media print{.js .rp [data-k]{opacity:1!important;transform:none!important}.js .hx [data-k]{opacity:1!important;transform:none!important}.hx-wait{opacity:0!important}.js .rv,.js .rv .feats li{opacity:1!important;transform:none!important}}
