@@ -74,12 +74,12 @@ T = {
   logos_lab='合作客戶',
   # Company first (Yufan, 2026-12-30: must not read as a one-person company), but never state or imply a team size.
   # The million users and the Fortune 500 clients belong to Yufan's past employer, 21 years = Yufan's own experience: keep the attribution.
-  # CTO only at TalentSmartEQ; full-stack engineer at RealGifts.
+  # CTO only at TalentSmartEQ; full-stack engineer at Rockstarz (RealGifts, gift.me).
   # TalentSmartEQ and RealGifts (and its product gift.me) are past employers, not clients (Yufan, 2026-12-30): keep them out of LOGOS.
   why_h2='<span class="nb">從規劃、開發到維護，</span><span class="nb">一個團隊做到好。</span>', why_cta='認識夏裕科技',
   why_lede='創辦人做過百萬人使用的系統，我們也營運自己的產品。這些經驗，會用在您的專案上。',
   why_nums=[('100', '萬人以上', '用過創辦人開發的 EQ 線上測驗', '創辦人曾任美國 TalentSmartEQ 技術長，該公司的客戶包括美國五百大企業。'),
-            ('21', '年', '創辦人的軟體工程經驗', '之後在美國公司 RealGifts 擔任全端工程師，開發線上送禮平台。'),
+            ('21', '年', '創辦人的軟體工程經驗', '之後在美國公司 Rockstarz 擔任全端工程師，主要開發 RealGifts 線上送禮平台和 gift.me。'),
             ('3', '個', '自家產品，持續營運中', 'AI 曝光引擎、Tally、Tadapop。')],
   why_track=('<span class="nb">從第一次開會到上線後，</span><span class="nb">都有固定窗口</span>', '同一個團隊負責到底，需求不用重講一次。', ['第一次開會', '規劃', '開發', '上線', '維護']),
   whys=[(I_RD, '我們也做自己的產品', 'AI 曝光引擎、Tally、Tadapop，都是我們自己設計、開發和營運的產品。'),
@@ -159,7 +159,7 @@ T = {
   why_h2='Planning, Development and Support From One Team.', why_cta='About Ship to Live',
   why_lede='Our founder has built systems used by a million people, and we run products of our own. Your project gets that experience.',
   why_nums=[('1M', '+', 'people have taken the EQ assessment our founder built', 'Our founder was CTO of TalentSmartEQ in the US, whose clients include Fortune 500 companies.'),
-            ('21', 'years', 'of software engineering experience behind our founder', 'Later a full-stack engineer at RealGifts in the US, building an online gifting platform.'),
+            ('21', 'years', 'of software engineering experience behind our founder', 'Later a full-stack engineer at Rockstarz in the US, mainly building the RealGifts online gifting platform and gift.me.'),
             ('3', 'products', 'of our own, all still running', 'The AI Visibility Engine, Tally and Tadapop.')],
   why_track=('One Point of Contact, From First Meeting to Support', 'The same team stays with your project, so you never have to explain it twice.', ['First meeting', 'Planning', 'Development', 'Launch', 'Support']),
   whys=[(I_RD, 'We Build Our Own Products Too', 'We design, develop and run the AI Visibility Engine, Tally and Tadapop ourselves.'),

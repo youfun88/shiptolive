@@ -115,7 +115,7 @@ https://www.shiptolive.com/en/about/ · 中文: https://www.shiptolive.com/about
 
 ## Founder
 
-Yufan Chen, founder and technical lead. Former Chief Technology Officer of TalentSmartEQ (https://www.talentsmarteq.com/), 2013 to 2021, after joining as a programmer in 2005: architecture, infrastructure and security for online assessments used in 26 countries. Full-stack engineer at RealGifts, LLC, 2022 to 2026. B.S. Computer Science, University of California, San Diego; Certificate Program in Agentic AI, Johns Hopkins University (2026). LinkedIn: https://www.linkedin.com/in/yufanchen8/
+Yufan Chen, founder and technical lead. Former Chief Technology Officer of TalentSmartEQ (https://www.talentsmarteq.com/), 2013 to 2021, after joining as a programmer in 2005: architecture, infrastructure and security for online assessments used in 26 countries. Full-stack engineer at Rockstarz, 2022 to 2026, mainly on the RealGifts gifting platform and gift.me. B.S. Computer Science, University of California, San Diego; Certificate Program in Agentic AI, Johns Hopkins University (2026). LinkedIn: https://www.linkedin.com/in/yufanchen8/
 
 ## Clients and work
 
