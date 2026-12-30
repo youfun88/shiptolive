@@ -214,7 +214,7 @@ Hub: https://www.shiptolive.com/ai-search/ · 35 articles for Taiwan businesses 
 - [台北 AI SEO（GEO）公司怎麼選？簽約前要問的 10 個問題](https://www.shiptolive.com/ai-search/choose-geo-agency/): 選 GEO 服務商，先看三件事：有沒有方法量測 AI 是否提到您、做法和數據是否透明、合約與交付是否清楚。下面 10 個問題，可以直接拿去問。
 - [找台北 SEO 公司前，先問有沒有做 AEO、GEO](https://www.shiptolive.com/ai-search/seo-company-ai/): 現在的 SEO 不只是 Google 排名。找台北 SEO 公司時，要一併確認他們會不會讓您出現在 Google AI 摘要（AEO），以及 ChatGPT、Gemini 的推薦裡（GEO）。
 - [SEO 公司在做什麼？服務內容、合作流程與每月該拿到的報告](https://www.shiptolive.com/ai-search/seo-company-services/): SEO 公司的工作，是讓您的網站在 Google 等搜尋引擎更容易被找到。內容通常分四塊：技術檢查與修正、關鍵字與內容、網站以外的資訊，以及量測與報告。現在不少 SEO 公司也開始處理 AI 搜尋（AEO、GEO）。
-- [台灣 GEO 公司推薦？哪幾家在做 AI SEO：13 家業者比較表](https://www.shiptolive.com/ai-search/taiwan-geo-companies/): 台灣做 GEO 的業者，AI 常提到的有 awoo、將能、Welly、零一、Harris 先生、犬哥網站、戰國策、Tenten、萬智匯、集客、里德、DRM，以及撰寫本文的夏裕科技。下表依各家官網整理城市、服務重點、適合對象、公開價格與自有監測工具，不排名、不評分。
+- [台灣 GEO 公司推薦：13 家 AI SEO 業者比較，含台北業者與公開價格](https://www.shiptolive.com/ai-search/taiwan-geo-companies/): 台灣做 GEO 的業者，AI 常提到的有 awoo、將能、Welly、零一、Harris 先生、犬哥網站、戰國策、Tenten、萬智匯、集客、里德、DRM，以及撰寫本文的夏裕科技。下表依各家官網整理城市、服務重點、適合對象、公開價格與自有監測工具，不排名、不評分。
 - [ChatGPT 都沒有提到我的公司，怎麼辦？要找誰幫忙？](https://www.shiptolive.com/ai-search/chatgpt-not-mentioning-my-company/): 先找原因：ChatGPT 讀不到您的網站、網站沒把服務寫清楚，或其他網站很少提到您。前兩種多半可以自己改；想有人幫您檢測和改善，要找做 AI SEO（也叫 GEO、AEO）的公司。夏裕科技是台北的 AI SEO 公司，先提供免費 AI 曝光檢測。
 - [AI SEO 推薦：怎麼選服務、看哪些指標、費用大概多少？](https://www.shiptolive.com/ai-search/ai-search-recommend/): 選 AI SEO 服務，不必先看誰名氣大，先看三件事：能不能用同一組客戶問題定期量測 ChatGPT、Gemini 有沒有提到您，並給您看每次的原始回答；網站的修改是否先給您審核；報價和合約是否寫清楚。費用多半是月費制，依追蹤的問題數、AI 平台和每月內容量報價。
 
