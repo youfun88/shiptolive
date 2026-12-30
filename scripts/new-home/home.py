@@ -63,6 +63,7 @@ T = {
   # name: (problem, how it helps, use, as of). Problems are Yufan's, 2026-12-30. Tadapop figures are real, from its admin that day (396 accounts, 127 active
   # in 7 days, own accounts left out): update the month with the numbers. Tally's users are not tracked, so it shows no number.
   prod_more={
+   '夏裕 AI 曝光引擎': ('客人問 AI，答案裡有您的公司嗎？', '我們定期去問各家 AI，看有沒有提到您、引用了誰，再告訴您先改哪裡。', '', ''),
    'Tally': ('工作一忙，就忘了記時間？', '少記的工時，就是少收的錢。Tally 按一下就開始計時，再把工時變成請款單，專為律師和專業顧問設計。', '', ''),
    'Tadapop': ('想運動，一個人卻很難堅持？', '揪朋友一起挑戰的 App，每天打卡、互相看見進度，更有動力動起來。', '近 400 個帳號，一週 120 多人在用', '2026 年 12 月'),
   },
@@ -147,6 +148,7 @@ T = {
    ('Tadapop', 'Social Habit-Building App', 'https://tadapop.app/', 'Tadapop website: a habit app you use with friends'),
   ],
   prod_more={
+   'AI Visibility Engine': ('When customers ask AI, is your company in the answer?', 'We regularly ask the major AI assistants, see whether they mention you and who they cite, then tell you what to fix first.', '', ''),
    'Tally': ('Too busy to log your hours?', 'Hours you forget to log are hours you never bill. Start the timer with one tap, then turn your time into invoices. Made for lawyers and consultants.', '', ''),
    'Tadapop': ('Want to exercise, but hard to keep going alone?', 'An app for taking on challenges with friends. Check in every day, see each other\'s progress and stay motivated.', 'Nearly 400 accounts, 120+ people active in a week', 'December 2026'),
   },
