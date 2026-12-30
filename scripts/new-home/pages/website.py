@@ -3,6 +3,7 @@ Copy reused from the live page (scripts/v2/bodies/{zh,en}/website.html) and the 
 Hero and first work card: the Travis Bradberry site (Yufan, 2026-12-25; alt and caption from the live page).
 """
 from common import *
+from keyword_method import CSS as KW_CSS, keyword_section
 
 SLUG = 'website'
 
@@ -41,7 +42,7 @@ C = {
   work_more=('看全部客戶案例', '@case-studies'),
   steps_h2='網站怎麼做：從需求到上線',
   steps=[
-   ('需求與內容', 'Content', '了解您的服務、客戶與想傳達的內容，整理頁面架構與文案方向。'),
+   ('需求與內容', 'Content', '了解您的服務與客戶，用關鍵字選出優化目標，再整理頁面架構與文案方向。'),
    ('設計稿確認', 'Design', '先出設計稿給您確認版面與風格，確認後才開始開發。'),
    ('開發與 SEO 設定', 'Build & SEO', '建置網站，同時設定標題、描述、網站地圖與結構化資料。'),
    ('測試與上線', 'Launch', '手機與電腦都測過，檢查 PageSpeed 速度，提交 sitemap 與 Google Search Console。'),
@@ -52,6 +53,7 @@ C = {
   faq=[
    ('找網站設計公司前，要先準備什麼？', '先想好三件事：網站要讓客人做什麼（詢問、預約或購買）、主要介紹哪些服務，以及需要哪些語言和功能。再找一兩個您喜歡的網站當參考。文案和照片還沒齊也沒關係，第一步我們會一起整理頁面架構與文案方向。'),
    ('台北有推薦的網站設計業者嗎？', '先比較三件事：作品是不是還在線上、網域和網站檔案歸誰、報價有沒有寫清楚頁數與維護。夏裕科技是台北的網站設計公司，適合需要中英文網站、網站後台或 SEO 基本設定的企業，作品可以直接點開看。'),
+   ('網站要放哪些頁面，怎麼決定？', '先用關鍵字選出優化目標。我們列出每個主題下客人會搜尋的關鍵字，比較每月搜尋量，也看和您的生意有沒有關係，選出網站最該回答的問題並請您確認，再照這些目標規劃頁面。'),
    ('公司網站要客製，還是用模板比較好？', '頁數少、內容單純、預算有限，用網站平台的模板自己做就可以。需要多語言、預約、會員、網站後台，或要串接其他系統，比較適合客製。'),
    ('用 AI 做網站設計，跟傳統做法有什麼不同？', 'AI 工具可以加快草稿和程式開發，但頁面要回答客人什麼問題、內容對不對、手機好不好用，還是要有人判斷和測試。我們運用 AI 工具提升效率，設計稿由您確認，並由工程師審查與測試。'),
    ('可以只做網站改版，不重新開發嗎？', '可以。我們改善老舊網站的設計、速度、行動裝置體驗及管理方式，依現況建議要改版的部分。'),
@@ -98,7 +100,7 @@ C = {
   work_more=('View all case studies', '@case-studies'),
   steps_h2='How we build your website',
   steps=[
-   ('Needs and content', '', 'We learn your services, customers and message, and plan the page structure and copy.'),
+   ('Needs and content', '', 'We learn your services and customers, choose targets from keywords, then plan the page structure and copy.'),
    ('Design approval', '', 'You review and approve the design before any development starts.'),
    ('Build and SEO setup', '', 'We build the site and set up titles, descriptions, the sitemap and structured data.'),
    ('Test and launch', '', 'Tested on phone and desktop, checked with PageSpeed, and submitted to Google Search Console.'),
@@ -108,6 +110,7 @@ C = {
   note_links=[('Website page design guide', '@page-design'), ('How to choose a web design company', '@web-design-company'), ('Want AI to recommend you too? See AI SEO & Digital Growth', '@seo-aeo-geo')],
   faq=[
    ('What should I prepare before contacting a web design company?', 'Three things: what visitors should do on the site (inquire, book or buy), which services matter most, and which languages and features you need. One or two sites you like also help. Copy and photos can come later; we plan the page structure and copy direction together in the first step.'),
+   ('How do you decide which pages a website needs?', 'We choose targets from keywords first. We list the keywords customers search for under each topic, compare monthly searches and fit with your business, choose the questions your website most needs to answer, and confirm them with you. Then we plan the pages around those targets.'),
    ('Custom design or a template?', 'A template on a website platform is enough for a few simple pages on a tight budget. Custom makes sense when you need several languages, booking, memberships, an admin panel or connections to other systems.'),
    ('How is AI-assisted web design different?', 'AI tools speed up drafts and code. People still have to decide what each page should answer, check the content and test it on phones. We use AI tools to work faster, you approve the design, and engineers review and test the result.'),
    ('Can you redesign our current site instead of rebuilding it?', 'Yes. We improve the design, speed, mobile experience and editing workflow of an existing site, and recommend which parts are worth redoing.'),
@@ -139,6 +142,7 @@ def render(lang):
     sections = [
         section('items', c['items_h2'], items + after, lede=c['items_lede'], muted=True),
         section('fit', c['fit_h2'], check_list(c['fit'], cols=2)),
+        keyword_section(lang, btn(c['cta1'], '#contact')),
         section('work', c['work_h2'], work, lede=c['work_lede'], muted=True, foot=btn(c['work_more'][0], u(c['work_more'][1]), 'ghost', arrow=True)),
         section('process', c['steps_h2'], steps(c['steps']) + note_html),
         faq_html,
@@ -151,5 +155,6 @@ def render(lang):
     return inner_page(lang, SLUG, title=c['title'], desc=c['desc'], crumbs=[(c['crumbs'][0], None), (c['crumbs'][1], None)],
                       h1=c['h1'], en=c['en'], sub=c['sub'], lede=c['lede'],
                       buttons=[(c['cta1'], '#contact', 'primary')] + ([line_link(lang, c['svc'])] if lang == 'zh' else []) + [(c['cta2'], CAL, 'ghost')],
-                      visual=hero_vis, caption=c['hero_cap'], sections=sections, ld=[svc_ld, faq_ld],
+                      visual=hero_vis, caption=c['hero_cap'], sections=sections, ld=[svc_ld, faq_ld], css=KW_CSS,
+                      foot_js='<script>' + read('motion.js') + '</script>\n',
                       preload=f'<link rel="preload" as="image" href="{W}/tb-desktop.webp" imagesrcset="{W}/tb-card.webp 640w, {W}/tb-desktop.webp 1200w" imagesizes="(max-width: 1023px) 92vw, 600px" fetchpriority="high">\n')
