@@ -28,7 +28,7 @@ Legend for sources: `/x/` = https://www.shiptolive.com/x/ (zh) and `/en/x/` (en)
 |---|---|---|
 | Email | yufan@shiptolive.com | every contact block |
 | LINE | LINE 官方帳號 @shiptolive, https://line.me/R/ti/p/@shiptolive (「加 LINE 好友直接問我們最快」) | home, /about/ FAQ |
-| Facebook Messenger | linked from live home contact block (「用 Facebook Messenger 問我們」) | home body |
+| Facebook Messenger | NOT a contact route for now: button removed 2026-12-30 until Meta app review passes. Do not link it. | Yufan |
 | Phone | NOT published on the site (llms.txt: "phone is not published"). Do not add 02-25773056. | llms.txt |
 | Consult booking | https://calendly.com/yufansapp/20min | every page |
 | Consult length (visible copy) | **10 分鐘** / 10-minute, everywhere on live zh+en. See conflict C1. | all pages |
@@ -98,7 +98,7 @@ Names on the new site: 1 客製化軟體開發 · 2 網站設計與數位平台 
 | Internal: Tadapop 營運後台 | App 的即時營運後台：用戶、挑戰、回報與閃退 | none (internal) | /software/ |
 | LINE AI 客服系統 | built by Yufan (about bio); product page /line-ai/ | /line-ai/ | /about/ |
 
-Do NOT claim user counts, ratings, downloads or App Store rankings for Tally/Tadapop.
+Do NOT claim user counts, ratings, downloads or App Store rankings for Tally/Tadapop. One exception, asked for by Yufan 2026-12-30: Tadapop has 近 400 個帳號 and 一週 120 多人在用 (396 accounts, 127 active in the last 7 days, Yufan's own left out). Always show the month beside it; never write 超過 400.
 
 ## 7. Client work shown publicly on the live site today
 

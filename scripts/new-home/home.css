@@ -202,6 +202,9 @@ h2[tabindex="-1"]:focus{outline:none}
 .prod h3{font-size:21px;font-weight:750;line-height:1.3}
 .prod .flag{font-size:12.5px;font-weight:700;color:#fff;background:var(--color-action);border-radius:var(--r-pill);padding:3px 10px}
 .prod p{color:var(--color-muted-text);margin-top:10px;font-size:16px}
+.prod p.q{font-size:18px;font-weight:700;color:var(--color-text);line-height:1.5;margin-top:14px}
+.prod p.use{color:var(--color-text);line-height:1.5;margin-top:14px;padding-top:14px;border-top:1px dashed var(--color-border)}
+.prod p.use small{display:block;font-size:13.5px;color:var(--color-muted-text)}
 .prod .tlink{margin-top:auto;padding-top:10px}
 .prod.feat{border-color:#F2C4AE}
 .prod .vis .demo-tag{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.92)}

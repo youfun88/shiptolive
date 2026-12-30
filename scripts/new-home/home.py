@@ -52,6 +52,12 @@ T = {
    ('Tally', '專為律師及專業顧問打造的工時與請款系統', 'https://www.tallybillable.com/', 'Tally 官網：給律師與顧問的計時與請款 App'),
    ('Tadapop', '結合社群互動與目標管理的習慣養成 App', 'https://tadapop.app/', 'Tadapop 官網：和朋友一起養成習慣的 App'),
   ],
+  # name: (problem, how it helps, use, as of). Problems are Yufan's, 2026-12-30. Tadapop figures are real, from its admin that day (396 accounts, 127 active
+  # in 7 days, own accounts left out): update the month with the numbers. Tally's users are not tracked, so it shows no number.
+  prod_more={
+   'Tally': ('工作一忙，就忘了記時間？', '少記的工時，就是少收的錢。Tally 按一下就開始計時，再把工時變成請款單，專為律師和專業顧問設計。', '', ''),
+   'Tadapop': ('想運動，一個人卻很難堅持？', '揪朋友一起挑戰的 App，每天打卡、互相看見進度，更有動力動起來。', '近 400 個帳號，一週 120 多人在用', '2026 年 12 月'),
+  },
   w_h2='<span class="nb">用技術解決</span><span class="nb">真實的商業問題。</span>', w_lede='探索我們如何將商業需求轉化為網站、系統與數位產品。', w_cta='查看更多作品', w_go='查看網站', w_go_int='了解軟體開發',
   w_labs=('問題', '做法', '現在'),
   cases=[  # (label, name, (problem, what we did, now), link, image, alt). Only facts visible in the system or on the client's own site; no results.
@@ -83,7 +89,7 @@ T = {
   c_note='想申請免費 AI 曝光檢測？請改用<a class="tlink" href="{check}">免費 AI 曝光檢測表單</a>。',
   c_ph='您的網站或系統現況、想解決的問題、希望的時程',
   c_steps=[('送出需求', '說說網站或系統現況、想解決的問題'), ('1–2 個工作天內回覆', '我們看完需求後主動聯絡您'), ('免費諮詢，確認方案', '確認內容、時程與費用後再開始')],
-  c_line='加 LINE 好友，直接聊', c_msg='用 Facebook Messenger 問我們',
+  c_line='加 LINE 好友，直接聊',
   b_h='想知道 AI 會不會推薦您？', b_p='取得免費 AI 曝光檢測報告，了解品牌目前的曝光狀況及優先改善方向。', b_b='免費 AI 曝光檢測',
  ),
  'en': dict(
@@ -124,6 +130,10 @@ T = {
    ('Tally', 'Time Tracking & Billing for Legal and Professional Services', 'https://www.tallybillable.com/', 'Tally website: a billable time and invoicing app for lawyers and consultants'),
    ('Tadapop', 'Social Habit-Building App', 'https://tadapop.app/', 'Tadapop website: a habit app you use with friends'),
   ],
+  prod_more={
+   'Tally': ('Too busy to log your hours?', 'Hours you forget to log are hours you never bill. Start the timer with one tap, then turn your time into invoices. Made for lawyers and consultants.', '', ''),
+   'Tadapop': ('Want to exercise, but hard to keep going alone?', 'An app for taking on challenges with friends. Check in every day, see each other\'s progress and stay motivated.', 'Nearly 400 accounts, 120+ people active in a week', 'December 2026'),
+  },
   w_h2='Technology That Solves Real Business Problems.', w_lede='Explore how we turn business needs into websites, systems and digital products.', w_cta='View More Work', w_go='Visit website', w_go_int='About custom software',
   w_labs=('Problem', 'What we did', 'Now'),
   cases=[
@@ -154,7 +164,7 @@ T = {
   c_note='Want the free AI visibility check? Please use the <a class="tlink" href="{check}">free AI visibility check form</a>.',
   c_ph='Your current website or system, the problem you want to solve, and your timeline',
   c_steps=[('Send your request', 'Tell us about your site or system and what you want to solve'), ('We reply in 1 to 2 business days', 'We read your request and get back to you'), ('Free call to agree on a plan', 'We confirm scope, timeline and cost before starting')],
-  c_line='Chat with us on LINE', c_msg='Message us on Messenger',
+  c_line='Chat with us on LINE',
   b_h='Curious Whether AI Can Find Your Brand?', b_p='Get a free AI visibility check and understand your current visibility and next steps.', b_b='Free AI Visibility Check',
  ),
 }
@@ -277,7 +287,7 @@ LOGOS = [('jeanify', 299, 132, 54, 'Jeanify (Jean Riley, San Diego Realtor)'), (
          ('stupid', 350, 132, 46, '笨蛋工作室 Stupid Particle')]
 
 
-# Home contact extras: the 3 reply steps and the LINE / Messenger buttons (home only, so kept out of forms.css)
+# Home contact extras: the 3 reply steps and the LINE button (home only, so kept out of forms.css)
 CONTACT_CSS = """
 .reply{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
 .reply li{display:grid;grid-template-columns:32px 1fr;column-gap:12px;align-items:start}
@@ -288,7 +298,6 @@ CONTACT_CSS = """
 .contact-g .aside .ct-links .btn{margin-top:0}
 .ct-links svg{width:22px;height:22px;flex:none}
 .ct-line svg{color:#06A245}
-.ct-msg svg{color:#0866FF}
 """
 
 
@@ -437,7 +446,10 @@ def render(lang):
         flag = f'<span class="flag">{t["p_flag"]}</span>' if i == 0 else ''
         sep = '：' if zh else ': '
         nm = f'{mk}<h3>{n}</h3>' if i == 0 else f'<h3 class="logo-h"><img src="{IMG}/clients/{mk[0]}.webp" width="{mk[1]}" height="132" alt="{n}" loading="lazy" decoding="async"></h3>'
-        prods += (f'<li class="rv"><article class="prod{" feat" if i == 0 else ""}"><div class="vis">{v}</div><div class="body"><div class="nm">{nm}{flag}</div><p>{d}</p>'
+        q, d, use, asof = t['prod_more'].get(n, ('', d, '', ''))
+        q = f'<p class="q">{q}</p>' if q else ''
+        use = f'<p class="use"><b>{use}</b><small>{asof}</small></p>' if use else ''
+        prods += (f'<li class="rv"><article class="prod{" feat" if i == 0 else ""}"><div class="vis">{v}</div><div class="body"><div class="nm">{nm}{flag}</div>{q}<p>{d}</p>{use}'
                   f'<a class="tlink" href="{hr}"{ext(hr)} aria-label="{t["p_cta"]}{sep}{n}">{t["p_cta"]} {ARR}</a></div></article></li>')
     s04 = f'''<section class="sec muted" id="products" aria-labelledby="prod-h">
   <div class="wrap">
@@ -505,10 +517,9 @@ def render(lang):
     s09 = dual_cta(lang)  # common.py; same pair is reused on inner pages
 
     # S10 project form (target of every 聯絡我們 / 預約專案諮詢 link: href(lang, 'contact') -> /new/#contact)
-    # live home: the 3 "what happens next" steps, then LINE and Messenger next to the email
+    # live home: the 3 "what happens next" steps, then LINE next to the email (Messenger removed until Meta app review passes)
     steps_html = ''.join(f'<li><i aria-hidden="true">{i}</i><b>{h}</b><span>{p}</span></li>' for i, (h, p) in enumerate(t['c_steps'], 1))
-    links = (f'<p class="ct-links"><a class="btn btn-ghost ct-line" href="{LINE_URL}" target="_blank" rel="noopener">{LINE_ICON}{t["c_line"]}</a>'
-             f'<a class="btn btn-ghost ct-msg" href="{MSG_URL}" target="_blank" rel="noopener">{MSG_ICON}{t["c_msg"]}</a></p>')
+    links = (f'<p class="ct-links"><a class="btn btn-ghost ct-line" href="{LINE_URL}" target="_blank" rel="noopener">{LINE_ICON}{t["c_line"]}</a></p>')
     s10 = project_form(lang, t['c_h2'], t['c_intro'], None, t['c_ph'], links=links,
                        note=f'<ol class="reply">{steps_html}</ol><p class="note-s">{t["c_note"].format(check=check)}</p>')
 
