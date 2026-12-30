@@ -24,7 +24,7 @@
     }
     btn.addEventListener('click',function(){if(done){done=false;paused=false;n=0;show(0);}else paused=!paused;sync();});
     show(0);box.classList.add('live');btn.hidden=false;
-    new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;sync();},{threshold:.2}).observe(box);
+    new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;sync();},{threshold:.2}).observe(box.querySelector('[data-watch]')||box);
     return function(){n=last;done=true;show(last);sync();};  // jump to the finished state
   }
   play('.hx',[1300,800,800,900,1700,1300,1000,5000],3);
@@ -45,5 +45,6 @@
   play('#svc-ai .sw',[900,1200,1200,2800,4500],3);
   play('#svc-crm .sw',[3200,3200,3000,4500],3);
   play('#svc-seo .sw',[3200,3200,4500],3);
+  play('.kw',[700,1500,1700,1800,6000],3);  // keywords first (keyword_method.py): home and /website/
   play('.db',[500,1300,1300,1900,5000],3);  // LINE AI page
 })();
