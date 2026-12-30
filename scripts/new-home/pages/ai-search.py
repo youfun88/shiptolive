@@ -1,4 +1,4 @@
-"""/new/ai-search/ and /en/new/ai-search/: 技術觀點 / Technology Insights hub (spec 3, 4 S08, 5, 7).
+"""/insights/ and /en/insights/ (route key 'ai-search'; the list lived at /ai-search/ until 2026-12-30): 技術觀點 / Technology Insights hub (spec 3, 4 S08, 5, 7).
 Article cards link to the preview copies of the articles (common.preview: /new/ai-search/<slug>/, /new/line-ai/<slug>/,
 /new/website/<slug>/, built by articles.py); at cutover the same links become the live article URLs.
 The article list, titles, summaries and the short FAQ are read at build time from the live hubs (ai-search/index.html,
@@ -6,12 +6,15 @@ en/ai-search/index.html, written by scripts/v2/articles.py), so no article is mi
 Live groups are mapped to the spec 7 categories; categories with no articles are not shown (spec 7).
 The en hub has no website group, so the two English website guides are read from their own pages.
 No article count is printed (FACTS O4).
+Every article card has a drawing (article_art.py). Card styles change by group so the list is not one wall of text: big picture
+cards (LAYOUT 'pic'), picture + title rows ('row') and industry tiles without a summary ('tile').
 """
 import html as _html
 import re
 
 from common import *
 import home as H
+from article_art import art
 
 SLUG = 'ai-search'
 ROOT = HERE.parent.parent  # repo root (scripts/new-home -> repo)
@@ -117,29 +120,60 @@ def live_hub(lang):
     return groups, start, faqs
 
 
+# Card style per live group name (zh / en); anything else: 'pic' in the smaller categories, 'row' in AI search.
+LAYOUT = {'入門': 'pic', '產業應用': 'tile', 'How does AI search work in my industry?': 'tile'}
+
 CSS = '''
-.sec[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
-.grp-h{font-size:clamp(19px,1.6vw,22px);font-weight:750;margin:clamp(32px,4vw,44px) 0 16px}
-.sec-head + .grp-h,.start + .grp-h{margin-top:8px}
-.alist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.alist a{display:flex;flex-direction:column;height:100%;padding:20px 22px;border-radius:14px;border:1px solid var(--color-border);background:var(--color-surface);text-decoration:none;color:inherit;transition:box-shadow .2s var(--ease),transform .2s var(--ease)}
-.alist a:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px)}
-.alist b{font-size:17px;font-weight:700;line-height:1.5}
+.sec[id],.grp-h[id]{scroll-margin-top:calc(var(--hdr) + 16px)}
+.grp-h{font-size:clamp(21px,1.9vw,26px);font-weight:750;margin:clamp(40px,5vw,60px) 0 18px}
+.sec-head + .grp-h{margin-top:8px}
+.cats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cats a{display:block;height:100%;border-radius:var(--r);overflow:hidden;background:var(--color-ink-2);border:1px solid var(--on-dark-border);color:#fff;text-decoration:none;transition:transform .2s var(--ease),border-color .2s var(--ease)}
+.cats a:hover{transform:translateY(-3px);border-color:#FFB38A}
+.cats svg{display:block;width:100%;aspect-ratio:2/1}
+.cats b{display:flex;justify-content:space-between;gap:8px;padding:12px 16px 14px;font-size:16px;font-weight:700;line-height:1.4}
+.cats li:last-child:nth-child(odd){grid-column:1/-1}
+.cats li:last-child:nth-child(odd) a{display:flex;align-items:center}
+.cats li:last-child:nth-child(odd) svg{width:calc(50% - 8px)}
+.cats li:last-child:nth-child(odd) b{flex:1;padding:12px 16px}
+.alist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.alist a{display:flex;flex-direction:column;height:100%;border-radius:var(--r);overflow:hidden;border:1px solid var(--color-border);background:var(--color-surface);text-decoration:none;color:inherit;transition:box-shadow .2s var(--ease),transform .2s var(--ease)}
+.alist a:hover{box-shadow:var(--shadow-hover);transform:translateY(-3px)}
+.alist svg{display:block;width:100%;aspect-ratio:16/9;flex:none}
+.alist .x{padding:16px 20px 20px;min-width:0}
+.alist b{display:block;font-size:17px;font-weight:700;line-height:1.5}
 .alist a:hover b{color:var(--color-action)}
-.alist span{margin-top:8px;font-size:15px;line-height:1.65;color:var(--color-muted-text);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.sec.muted .alist a{background:var(--color-surface)}
-.start{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
-.start a{display:flex;gap:14px;align-items:flex-start;height:100%;padding:18px 20px;border-radius:14px;background:var(--color-ink);color:#fff;text-decoration:none}
-.start a:hover{background:var(--color-ink-2)}
-.start .n{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--color-brand);font-weight:800}
+.alist .x span{margin-top:6px;font-size:15px;line-height:1.6;color:var(--color-muted-text);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.alist.row{grid-template-columns:repeat(2,1fr)}
+.alist.row a{flex-direction:row;align-items:stretch}
+.alist.row svg{width:136px;aspect-ratio:auto;height:auto;min-height:124px}
+.alist.row .x{align-self:center;padding:14px 20px}
+.alist.tile a{flex-direction:row;align-items:stretch}
+.alist.tile svg{width:112px;aspect-ratio:auto;height:auto;min-height:112px}
+.alist.tile .x{align-self:center;padding:12px 16px}
+.alist.tile b{font-size:16px}
+.start-box{margin:0 0 8px;padding:clamp(20px,2.6vw,32px);border-radius:20px;background:var(--color-ink);color:#fff}
+.start-h{font-size:clamp(19px,1.7vw,24px);font-weight:750;margin:0 0 18px}
+.start{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.start a{display:flex;gap:14px;align-items:flex-start;height:100%;padding:18px 20px;border-radius:14px;background:var(--color-ink-3);color:#fff;text-decoration:none;transition:background .2s var(--ease)}
+.start a:hover{background:#314252}
+.start .n{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--color-action);font-weight:800}
 .start b{display:block;font-size:14px;color:#FFB38A}
 .start em{display:block;font-style:normal;font-weight:650;line-height:1.5;margin-top:2px}
-.start-h{font-size:clamp(19px,1.6vw,22px);font-weight:750;margin:0 0 16px}
 .hub-faq{margin-top:clamp(32px,4vw,48px)}
 .faq .a .tlink{min-height:0;padding-top:6px}
 .cat-btns{display:flex;flex-wrap:wrap;gap:12px}
-@media (max-width:1023px){.start{grid-template-columns:1fr}}
-@media (max-width:767px){.alist{grid-template-columns:1fr}.cat-btns .btn{flex:1 1 auto}}
+@media (max-width:1023px){.start{grid-template-columns:1fr}.alist,.alist.tile{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:767px){
+  .cat-btns .btn{flex:1 1 auto}
+  .cats{gap:12px}.cats b{padding:10px 12px 12px;font-size:14.5px}.cats b .arr{display:none}
+  .alist,.alist.row,.alist.tile{grid-template-columns:1fr;gap:12px}
+  .alist a{flex-direction:row;align-items:stretch}
+  .alist svg,.alist.row svg,.alist.tile svg{width:104px;aspect-ratio:auto;height:auto;min-height:104px}
+  .alist .x,.alist.row .x,.alist.tile .x{align-self:center;padding:12px 14px}
+  .alist b,.alist.tile b{font-size:16px}
+  .alist .x span{display:none}
+}
 '''
 
 
@@ -148,27 +182,33 @@ def render(lang):
     groups, start, faqs = live_hub(lang)
     order = [k for k in ('ai-search', 'web', 'software', 'ai-apps') if any(g[0] == k and g[2] for g in groups)]
 
-    chips = ''.join(f'<li><a href="#{k}">{c["cats"][k][0]}</a></li>' for k in order)
-    filt = f'<nav class="cs-filter" aria-label="{c["filter"]}"><div class="wrap"><ul><li><b>{c["filter"]}</b></li>{chips}</ul></div></nav>'
+    # hero: the categories as picture tiles (they replace the chip row under the hero)
+    cover = {'ai-search': 'what-is-geo', 'web': 'page-design', 'software': 'development-process', 'ai-apps': 'line-ai/guide'}
+    tiles = ''.join(f'<li><a href="#{k}">{art("/" + cover[k] + "/", k)}<b>{c["cats"][k][0]} <span class="arr" aria-hidden="true">↓</span></b></a></li>' for k in order)
+    cats = f'<nav aria-label="{c["filter"]}"><ul class="cats">{tiles}</ul></nav>'
 
     arts = ''.join(f'<li><a class="art" href="{url(lang, hr)}"><img src="{IMG}/ai-search/{k}-sm.webp" srcset="{IMG}/ai-search/{k}-sm.webp 800w, {IMG}/ai-search/{k}.webp 1600w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 400px" width="800" height="420" alt="{alt}" loading="lazy" decoding="async">'
                    f'<div class="body"><p class="meta"><b>{cat}</b><time datetime="{iso}">{dt}</time></p><h3>{tt}</h3></div></a></li>'
                    for cat, tt, hr, k, iso, dt, alt in h['arts'])
     featured = section('featured', c['feat_h2'], f'<ul class="ins-grid rv">{arts}</ul>')
 
-    def alist(items):
-        return '<ul class="alist rv">' + ''.join(f'<li><a href="{preview(u)}"><b>{esc(t)}</b><span>{esc(s)}</span></a></li>' for u, t, s in items) + '</ul>'
+    def alist(items, k, kind):
+        def card(u, t, d):
+            d = '' if kind == 'tile' else f'<span>{esc(d)}</span>'
+            return f'<li><a href="{preview(u)}">{art(u, k)}<div class="x"><b>{esc(t)}</b>{d}</div></a></li>'
+        return f'<ul class="alist {kind} rv">' + ''.join(card(*i) for i in items) + '</ul>'
 
     secs = []
     for i, k in enumerate(order):
         gs = [g for g in groups if g[0] == k]
+        multi = len(gs) > 1
         inner = ''
         if k == 'ai-search' and start and c['start_h']:
-            inner += f'<h3 class="start-h">{c["start_h"]}</h3><ol class="start rv">' + ''.join(
-                f'<li><a href="{preview(u)}"><span class="n">{n + 1}</span><span><b>{_text(b)}</b><em>{_text(s)}</em></span></a></li>' for n, (u, b, s) in enumerate(start)) + '</ol>'
-        multi = len(gs) > 1
-        for _, name, items in gs:
-            inner += (f'<h3 class="grp-h">{esc(name)}</h3>' if multi else '') + alist(items)
+            inner += f'<div class="start-box rv"><h3 class="start-h">{c["start_h"]}</h3><ol class="start">' + ''.join(
+                f'<li><a href="{preview(u)}"><span class="n">{n + 1}</span><span><b>{_text(b)}</b><em>{_text(s)}</em></span></a></li>' for n, (u, b, s) in enumerate(start)) + '</ol></div>'
+        for n, (_, name, items) in enumerate(gs):
+            inner += (f'<h3 class="grp-h" id="{k}-{n + 1}">{esc(name)}</h3>' if multi else '')
+            inner += alist(items, k, LAYOUT.get(name, 'row' if k == 'ai-search' or len(items) < 3 else 'pic'))
         if k == 'ai-search' and faqs:
             shown = [(q, esc(a) + (f' {tlink(l[0], preview(l[1]))}' if l else '')) for q, a, l in faqs]
             body, _ = faq(shown)
@@ -180,7 +220,7 @@ def render(lang):
     all_arts = [a for k in order for g in groups if g[0] == k for a in g[2]]
     coll = {'@type': 'CollectionPage', 'name': c['h1'], 'url': BASE + href(lang, SLUG),
             'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': BASE + preview(u), 'name': t} for i, (u, t, _) in enumerate(all_arts)]}}
-    sections = [filt, featured] + secs + [dual_cta(lang)]
+    sections = [featured] + secs + [dual_cta(lang)]
     return inner_page(lang, SLUG, title=c['title'], desc=c['desc'], crumbs=[(c['crumb'], None)],
-                      h1=c['h1'], en=c['en'], sub=c['sub'], lede=c['lede'],
+                      h1=c['h1'], en=c['en'], sub=c['sub'], lede=c['lede'], visual=cats,
                       sections=sections, ld=[coll] + ([faq_ld] if faqs else []), css=CSS)

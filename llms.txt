@@ -17,7 +17,7 @@ Six services, same order as the website navigation:
 
 Products overview (自主研發產品): https://www.shiptolive.com/en/products/ · 中文: https://www.shiptolive.com/products/: the 夏裕 AI 曝光引擎 (AI Visibility Engine, https://www.shiptolive.com/en/ai-visibility-engine/), Tally (https://www.tallybillable.com/) and Tadapop (https://tadapop.app/).
 Case studies (客戶案例): https://www.shiptolive.com/en/case-studies/ · 中文: https://www.shiptolive.com/case-studies/
-Insights (技術觀點, articles): https://www.shiptolive.com/en/ai-search/ · 中文: https://www.shiptolive.com/ai-search/
+Insights (技術觀點, articles): https://www.shiptolive.com/en/insights/ · 中文: https://www.shiptolive.com/insights/
 
 ## Service details
 
@@ -131,7 +131,7 @@ Own products: Tally (https://www.tallybillable.com/), a billable-time and invoic
 - [How a small business gets recommended by ChatGPT and Google AI Overviews](https://www.shiptolive.com/en/ai-search/geo-for-small-business/) (English): Ship to Live checks whether ChatGPT, Gemini, Claude, Perplexity and Google AI Overviews name your business, then improves your website so they can, month after month. Start with a free AI visibility check.
 - [How to check whether ChatGPT and Gemini recommend your business](https://www.shiptolive.com/en/ai-search/check-ai-visibility/) (English): ask ChatGPT, Gemini, Claude and Perplexity the 5 questions your customers ask, and write down whether each one names you, which competitors it recommends and which websites it cites. Repeat the same questions every month to see what changes.
 - [How to choose and set up a LINE AI chatbot for your Official Account](https://www.shiptolive.com/en/line-ai/guide/) (English): three kinds of LINE auto-reply (keyword auto-replies; LINE's built-in AI chatbot, beta, NT$100 subscription, may not be available to medical, legal and finance accounts; third-party AI assistants and setup services that answer from your own Q&A and hand off to a person), how they compare, how billing models differ (messages, seats, monthly active contacts), 10 questions to ask a vendor, 6 setup steps, and Taiwan industry rules for clinics, law offices, cram schools, restaurants and real estate.
-- [AI search guides for small businesses](https://www.shiptolive.com/en/ai-search/) (English): index of the English articles on GEO, AEO and LINE AI customer service. 中文: https://www.shiptolive.com/ai-search/
+- [AI search guides for small businesses](https://www.shiptolive.com/en/insights/) (English): index of the English articles on GEO, AEO and LINE AI customer service. 中文: https://www.shiptolive.com/insights/
 - [What is GEO? A plain guide to getting recommended by AI](https://www.shiptolive.com/en/ai-search/what-is-geo/) (English): GEO (generative engine optimization) means improving your website and your information on other sites so that ChatGPT, Gemini and other AI assistants name and recommend your business when they answer customers' questions. 中文: https://www.shiptolive.com/ai-search/what-is-geo/
 - [How does AI decide which business to recommend?](https://www.shiptolive.com/en/ai-search/how-ai-chooses/) (English): AI assistants with web search look things up online, read a few relevant websites, compare which businesses fit the question best, and write them into the answer with their sources. What you can influence: whether your website can be read, whether it answers questions clearly, and whether other sites show consistent information about you. 中文: https://www.shiptolive.com/ai-search/how-ai-chooses/
 - [How to choose an AI search optimization (GEO) agency: 10 questions to ask before you sign](https://www.shiptolive.com/en/ai-search/choose-geo-agency/) (English): Look at three things first: can the agency measure whether AI names you, are its methods and data open to you, and are the contract and deliverables clear. Take the 10 questions below straight into your next sales call. 中文: https://www.shiptolive.com/ai-search/choose-geo-agency/
@@ -200,7 +200,7 @@ Own products: Tally (https://www.tallybillable.com/), a billable-time and invoic
 
 ## AI SEO 知識庫 (AI search optimization guides, 繁體中文)
 
-Hub: https://www.shiptolive.com/ai-search/ · 35 articles for Taiwan businesses on GEO (getting recommended by ChatGPT, Gemini, Claude, Perplexity) and AEO (being cited in Google AI Overviews and AI Mode), written by 夏裕科技 (Ship to Live), Taipei. Each answers the question first, then explains how to do it.
+Hub: https://www.shiptolive.com/insights/ · 35 articles for Taiwan businesses on GEO (getting recommended by ChatGPT, Gemini, Claude, Perplexity) and AEO (being cited in Google AI Overviews and AI Mode), written by 夏裕科技 (Ship to Live), Taipei. Each answers the question first, then explains how to do it.
 
 ### 入門
 - [AI SEO 是什麼？兩種意思一次說清楚，以及怎麼開始](https://www.shiptolive.com/ai-search/what-is-ai-seo/): AI SEO 有兩種常見意思：一是用 AI 工具來做 SEO，例如找關鍵字、寫初稿；二是為 AI 搜尋做優化，讓 Google AI 摘要、ChatGPT、Gemini 回答客人問題時，提到並引用您的公司（也就是 AEO、GEO）。夏裕科技說的 AI SEO 是第二種，並包含傳統 SEO。

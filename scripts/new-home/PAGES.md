@@ -32,6 +32,10 @@ python3 -m http.server 8000                       # then open http://localhost:8
 
 Commit the module and the generated `new/<slug>/index.html` + `en/new/<slug>/index.html` together. Never edit the generated HTML.
 
+## The article list (技術觀點), /insights/
+
+Since 2026-12-30 the list lives at `/insights/` and `/en/insights/` (route key and module are still `ai-search`). The articles did not move: they stay under `/ai-search/<slug>/`, `/line-ai/<slug>/` and so on. `ai-search/index.html` and `en/ai-search/index.html` are redirect pages written by `build.py`; the real 301 is a Cloudflare redirect rule for exactly those two addresses, never for the articles under them. Every article card shows a drawing from `article_art.py`: add one there for each new article (without one, the card gets its category's default drawing).
+
 ## Add a page
 
 1. Pick the slug from `NEW` in `common.py` (all page-map routes are already there: software, website, crm, system-integration, ai-solutions, seo-aeo-geo, ai-visibility-engine, products, case-studies, about, ai-search, line-ai). The slug decides the path: `/new/<slug>/` and `/en/new/<slug>/`.
