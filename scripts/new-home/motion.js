@@ -1,4 +1,4 @@
-// Home demos: hero pictures (S01) and sample report (S02). Shows each [data-k] in turn while on screen, then rests on the finished state.
+// Home demos: hero pictures (S01), sample report (S02) and admin screens on the software card (S03). Shows each [data-k] in turn while on screen, then rests on the finished state.
 // Pause / resume / replay button. Styles: motion.css.
 (function(){
   function play(sel,waits,rounds){  // waits[n] = pause before step n+1; the last one is the rest between rounds
@@ -28,4 +28,5 @@
   }
   play('.hx',[1300,800,800,900,1700,1300,1000,5000],3);
   play('.rp',[700,600,600,1100,1100,700,700,6000],3);
+  play('.sw',[3000,3000,3000,4500],3);
 })();
