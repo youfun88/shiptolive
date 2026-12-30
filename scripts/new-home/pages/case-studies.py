@@ -19,7 +19,7 @@ C = {
   crumb='客戶案例', h1='客戶案例', en='Case Studies',
   sub='用技術解決真實的商業問題。', lede='探索我們如何將商業需求轉化為網站、系統與數位產品。',
   b1='預約專案諮詢', b2='預約免費諮詢',
-  hero_alt='Travis Bradberry 個人網站的電腦版與手機版畫面，由夏裕科技設計建置',
+  hero_alt='Travis Bradberry 博士的網站首頁：新書 The New Emotional Intelligence 的介紹與訂閱欄，由夏裕科技設計建置',
   filter='作品分類', chips=[('web', '網站'), ('systems', '軟體系統'), ('apps', 'App')],
   web_h2='網站', web_lede='以下是我們設計建置、目前仍在線上的網站。點開可以直接看。', go_web='查看網站',
   web=[
@@ -57,7 +57,7 @@ C = {
   crumb='Case Studies', h1='Case Studies', en='',
   sub='Technology That Solves Real Business Problems.', lede='Explore how we turn business needs into websites, systems and digital products.',
   b1='Discuss Your Project', b2='Book a free consultation',
-  hero_alt='Desktop and phone views of the Travis Bradberry website, designed and built by Ship to Live',
+  hero_alt='Home page of Dr. Travis Bradberry’s website, with the book The New Emotional Intelligence and a sign-up box, designed and built by Ship to Live',
   filter='Categories', chips=[('web', 'Websites'), ('systems', 'Software systems'), ('apps', 'Apps')],
   web_h2='Websites', web_lede='Live sites we designed and built. Open any of them to look around.', go_web='Visit website',
   web=[

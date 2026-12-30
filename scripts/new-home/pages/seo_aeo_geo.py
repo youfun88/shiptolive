@@ -448,7 +448,7 @@ def render(lang):
     ]
     if c['video']:
         v = c['video']
-        sections.append(section('video', v['h2'], f'<figure class="vid rv"><video controls playsinline preload="none" poster="/assets/v2/video/seo-aeo-geo-explainer.jpg" width="1080" height="1920"><source src="/assets/v2/video/seo-aeo-geo-explainer.mp4" type="video/mp4"></video><figcaption>{v["cap"]}</figcaption></figure>',
+        sections.append(section('video', v['h2'], f'<figure class="vid rv"><video aria-label="{v["h2"]}" controls playsinline preload="none" poster="/assets/v2/video/seo-aeo-geo-explainer.jpg" width="1080" height="1920"><source src="/assets/v2/video/seo-aeo-geo-explainer.mp4" type="video/mp4"></video><figcaption>{v["cap"]}</figcaption></figure>',
                                 lede=v['lede'], muted=True, center=True))
     sections += [
         section('why-us', c['why_h2'], cap_grid(c['why'], cols=2), lede=c['why_lede'], muted=not c['video']),
