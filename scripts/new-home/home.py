@@ -13,8 +13,8 @@ from keyword_method import CSS as KW_CSS, keyword_section
 SLUG = 'home'
 
 
-LOGOS = [('jeanify', 299, 132, 54, 'Jeanify (Jean Riley, San Diego Realtor)'), ('talentsmart', 1112, 132, 26, 'TalentSmartEQ'),
-         ('tiva', 576, 132, 46, '台灣智匯願景協會 TIVA'), ('realgifts', 651, 107, 30, 'RealGifts'), ('leadx', 509, 108, 24, 'LEADx'),
+LOGOS = [('jeanify', 299, 132, 54, 'Jeanify (Jean Riley, San Diego Realtor)'),
+         ('tiva', 576, 132, 46, '台灣智匯願景協會 TIVA'), ('leadx', 509, 108, 24, 'LEADx'),
          ('shx', 353, 132, 44, 'SHX 夏裕企業顧問'), ('giftme', 442, 132, 36, 'gift.me'), ('tb', 952, 132, 38, 'Travis Bradberry'),
          ('stupid', 350, 132, 46, '笨蛋工作室 Stupid Particle')]
 T = {
@@ -74,7 +74,7 @@ T = {
   logos_lab='合作客戶',
   # Company first (Yufan, 2026-12-30: must not read as a one-person company), but never state or imply a team size.
   # The million users and the Fortune 500 clients belong to Yufan's past employer, 21 years = Yufan's own experience: keep the attribution.
-  # No client count: some logos are past employers.
+  # TalentSmartEQ and RealGifts are past employers, not clients (Yufan, 2026-12-30): keep them out of LOGOS.
   why_h2='<span class="nb">從規劃、開發到維護，</span><span class="nb">一個團隊做到好。</span>', why_cta='認識夏裕科技',
   why_lede='技術長做過百萬人使用的系統，我們也營運自己的產品。這些經驗，會用在您的專案上。',
   why_nums=[('100', '萬人以上', '用過技術長開發的 EQ 線上測驗', '任職美國 TalentSmartEQ 期間開發，該公司的客戶包括美國五百大企業。'),
