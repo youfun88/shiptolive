@@ -7,6 +7,8 @@ service list come from common.py; home copy lives in T below. Internal links are
 import json
 import html
 
+import art
+
 from common import *
 from keyword_method import CSS as KW_CSS, keyword_section
 
@@ -417,7 +419,7 @@ def render(lang):
     cases_href = href(lang, 'case-studies')
     products_href = href(lang, 'products')
     ins_hub = href(lang, 'ai-search')
-    css = minify_css(read('home.css') + read('forms.css') + CONTACT_CSS + SW_CSS + WORK_CSS + KW_CSS + read('motion.css'))
+    css = minify_css(read('home.css') + read('forms.css') + CONTACT_CSS + SW_CSS + WORK_CSS + KW_CSS + ".sec .art img{aspect-ratio:16/9}" + read('motion.css'))
 
     # S01
     entries = ''.join(f'<a class="entry" href="{h}"><span class="ic">{i}</span><span>{n}</span><span class="arr" aria-hidden="true">→</span></a>' for n, h, i in t['entries'])
@@ -553,7 +555,7 @@ def render(lang):
 </section>'''
 
     # S08
-    arts = ''.join(f'<li class="rv"><a class="art" href="{url(lang, hr)}"><img src="{IMG}/ai-search/{k}-sm.webp" srcset="{IMG}/ai-search/{k}-sm.webp 800w, {IMG}/ai-search/{k}.webp 1600w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 400px" width="800" height="420" alt="{alt}" loading="lazy" decoding="async">'
+    arts = ''.join(f'<li class="rv"><a class="art" href="{url(lang, hr)}">{art.img(url(lang, hr), "ai-search", lang)}'
                    f'<div class="body"><p class="meta"><b>{cat}</b><time datetime="{iso}">{dt}</time></p><h3>{h}</h3></div></a></li>'
                    for cat, h, hr, k, iso, dt, alt in t['arts'])
     s08 = f'''<section class="sec muted" id="insights" aria-labelledby="ins-h">
