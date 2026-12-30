@@ -3,6 +3,9 @@ Writes /new/index.html (zh) and /en/new/index.html (en) when build.py runs. Head
 service list come from common.py; home copy lives in T below. Internal links are route keys: '@key' or
 '@key#anchor' in T, resolved with href(). Preview only: noindex, nofollow.
 """
+import html
+import json
+
 from common import *
 
 SLUG = 'home'
@@ -22,7 +25,13 @@ T = {
   e_desc='掌握品牌在 ChatGPT、Gemini 等 AI 搜尋平台的能見度，了解競爭對手表現，找出網站優化方向。',
   e_feats=['AI 品牌曝光檢測', '競爭同業分析', '網站優化建議', '持續追蹤與成效報告'],
   e_b1='免費 AI 曝光檢測', e_b2='了解 AI 曝光引擎',
-  e_alt='夏裕 AI 曝光引擎的每月檢測後台：被點名與被引用次數、各次檢測趨勢與各 AI 助理結果（範例公司，示意資料）', e_note='畫面為示意資料，以「範例公司」呈現',
+  # AI answer demo: made-up questions, no real company or AI answer. (question, name shown, reason)
+  d_top='AI 助理示範', d_in='可以先了解這幾間：', d_peers=['同業 A', '同業 B'], d_src='參考來源：您的官網', d_btn=('暫停', '繼續', '重播'),
+  d_scenes=[('台北有推薦的會計師事務所嗎？', '您的事務所', '官網清楚列出服務項目與諮詢方式'),
+            ('大安區哪間牙醫診所適合上班族？', '您的診所', '官網查得到看診時間與預約方式'),
+            ('老屋翻新想找設計公司，推薦誰？', '您的公司', '官網有施工流程與常見問題')],
+  d_sr='示範動畫：有人問 AI 助理「台北有推薦的會計師事務所嗎？」，AI 的回答列出您的事務所，並附上您的官網作為參考來源。',
+  d_note='示範動畫，不是真實的 AI 回答。沒有人能保證 AI 一定推薦。',
   s_h2='專為企業打造的科技解決方案', s_lede='從數位平台到企業營運系統，以技術支援每一階段的商業發展。', s_cta='了解服務',
   v_alts=['Tadapop App 營運後台：用戶、挑戰、回報與閃退狀況', 'Azure Waves Realty 網站首頁，由夏裕科技設計建置', None, None, None, 'AI 曝光引擎的聲量占比趨勢圖，範例公司與匿名同業比較（示意資料）'],
   p_h2='我們不只開發軟體，也打造自己的產品。', p_lede='從產品構想、系統架構、介面設計到正式上線，我們將技術轉化為實際運作的數位產品。',
@@ -76,7 +85,12 @@ T = {
   e_desc="Understand your brand's visibility across AI search platforms, compare competitors and identify opportunities to improve your website.",
   e_feats=['Brand Visibility Analysis', 'Competitor Insights', 'Website Recommendations', 'Ongoing Monitoring & Reports'],
   e_b1='Free AI Visibility Check', e_b2='Explore the AI Visibility Engine',
-  e_alt='AI Visibility Engine monthly check dashboard: how often AI assistants name and cite the business, the trend across checks and per-assistant results (sample company, sample data, Chinese interface)', e_note='Sample data for a sample company (Chinese interface)',
+  d_top='AI assistant demo', d_in='Here are a few to consider:', d_peers=['Competitor A', 'Competitor B'], d_src='Source: your website', d_btn=('Pause', 'Resume', 'Replay'),
+  d_scenes=[('Can you recommend an accounting firm in Taipei?', 'Your firm', 'Website clearly lists services and how to book a consultation'),
+            ('Which dental clinic near me works for office hours?', 'Your clinic', 'Opening hours and booking are easy to find on the website'),
+            ('Who should I hire to renovate an older apartment?', 'Your company', 'Website explains the process and answers common questions')],
+  d_sr='Demo animation: someone asks an AI assistant to recommend an accounting firm in Taipei. The answer lists your firm and cites your website as the source.',
+  d_note='Demo animation, not a real AI answer. No one can guarantee that AI will recommend a business.',
   s_h2='Technology Solutions Built for Your Business.', s_lede='From digital platforms to business operations systems, technology that supports every stage of growth.', s_cta='Explore Service',
   v_alts=['Tadapop Mission Control: the live operations dashboard for the app', 'Azure Waves Realty website, designed and built by Ship to Live', None, None, None, 'AI Visibility Engine share-of-voice trend for a sample company against anonymized competitors (sample data)'],
   p_h2="We don't just build software. We build our own products.", p_lede='From concept and architecture to interface design and launch, we turn technology into working digital products.',
@@ -141,6 +155,20 @@ CONTACT_CSS = """
 """
 
 
+def ai_demo(t):
+    """S02 AI answer demo. Finished first scene in the HTML (no JS, reduced motion); motion.js plays all scenes."""
+    q, you, why = t['d_scenes'][0]
+    pause, play, replay = t['d_btn']
+    peers = ''.join(f'<li>{p}</li>' for p in t['d_peers'])
+    scenes = html.escape(json.dumps(t['d_scenes'], ensure_ascii=False, separators=(',', ':')))
+    return (f'<div class="aid" data-scenes="{scenes}"><p class="sr-only">{t["d_sr"]}</p>'
+            f'<div class="aid-top">{I_AI}<span>{t["d_top"]}</span><button class="aid-btn" type="button" hidden data-pause="{pause}" data-play="{play}" data-replay="{replay}">{pause}</button></div>'
+            f'<div class="aid-body" aria-hidden="true"><div class="aid-q"><span>{q}</span></div>'
+            f'<div class="aid-a"><div class="aid-dots"><i></i><i></i><i></i></div><div class="aid-in">{t["d_in"]}</div>'
+            f'<ul class="aid-list"><li class="you"><span class="aid-tag">{you}</span><span class="aid-why">{why}</span></li>{peers}</ul>'
+            f'<div class="aid-src">{t["d_src"]}</div></div></div></div>')
+
+
 def render(lang):
     t = {**NAV[lang], **T[lang]}
     zh = lang == 'zh'
@@ -153,7 +181,7 @@ def render(lang):
     cases_href = href(lang, 'case-studies')
     products_href = href(lang, 'products')
     ins_hub = href(lang, 'ai-search')
-    css = minify_css(read('home.css') + read('forms.css') + CONTACT_CSS)
+    css = minify_css(read('home.css') + read('forms.css') + CONTACT_CSS + read('motion.css'))
 
     # S01
     entries = ''.join(f'<a class="entry" href="{h}"><span class="ic">{i}</span><span>{n}</span><span class="arr" aria-hidden="true">→</span></a>' for n, h, i in t['entries'])
@@ -189,8 +217,8 @@ def render(lang):
       <div class="btns"><a class="btn btn-primary" href="{check}">{t['e_b1']} {ARR}</a><a class="btn btn-ghost" href="{engine}">{t['e_b2']}</a></div>
     </div>
     <figure class="rv">
-      <div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{ENGINE_BAR[lang]}</span></div>{img(W + '/eng2-desktop.webp', 1200, 750, t['e_alt'], srcset=W + '/eng2-card.webp 640w, ' + W + '/eng2-desktop.webp 1200w', sizes='(max-width: 1023px) 92vw, 680px')}</div>
-      <figcaption class="demo-tag">{t['e_note']}</figcaption>
+      {ai_demo(t)}
+      <figcaption class="aid-note">{t['d_note']}</figcaption>
     </figure>
   </div>
 </section>'''
@@ -206,9 +234,9 @@ def render(lang):
         else:
             v = vis
         en_line = f'<p class="en" lang="en">{en}</p>' if en else ''
-        cards.append(f'<li id="{sid}"><article class="svc"><div class="vis">{v}</div><div class="body"><h3>{name}</h3>{en_line}<p class="d">{d}</p><p class="pts">{pts}</p>'
+        cards.append(f'<li class="rv" id="{sid}"><article class="svc"><div class="vis">{v}</div><div class="body"><h3>{name}</h3>{en_line}<p class="d">{d}</p><p class="pts">{pts}</p>'
                      f'<a class="tlink" href="{hr}" aria-label="{t["s_cta"]}：{name}">{t["s_cta"]} {ARR}</a></div></article></li>' if zh else
-                     f'<li id="{sid}"><article class="svc"><div class="vis">{v}</div><div class="body"><h3>{name}</h3><p class="d">{d}</p><p class="pts">{pts}</p>'
+                     f'<li class="rv" id="{sid}"><article class="svc"><div class="vis">{v}</div><div class="body"><h3>{name}</h3><p class="d">{d}</p><p class="pts">{pts}</p>'
                      f'<a class="tlink" href="{hr}" aria-label="{t["s_cta"]}: {name}">{t["s_cta"]} {ARR}</a></div></article></li>')
     s03 = f'''<section class="sec" id="services" aria-labelledby="services-h">
   <div class="wrap">
@@ -229,7 +257,7 @@ def render(lang):
         flag = f'<span class="flag">{t["p_flag"]}</span>' if i == 0 else ''
         sep = '：' if zh else ': '
         nm = f'{mk}<h3>{n}</h3>' if i == 0 else f'<h3 class="logo-h"><img src="{IMG}/clients/{mk[0]}.webp" width="{mk[1]}" height="132" alt="{n}" loading="lazy" decoding="async"></h3>'
-        prods += (f'<li><article class="prod{" feat" if i == 0 else ""}"><div class="vis">{v}</div><div class="body"><div class="nm">{nm}{flag}</div><p>{d}</p>'
+        prods += (f'<li class="rv"><article class="prod{" feat" if i == 0 else ""}"><div class="vis">{v}</div><div class="body"><div class="nm">{nm}{flag}</div><p>{d}</p>'
                   f'<a class="tlink" href="{hr}"{ext(hr)} aria-label="{t["p_cta"]}{sep}{n}">{t["p_cta"]} {ARR}</a></div></article></li>')
     s04 = f'''<section class="sec muted" id="products" aria-labelledby="prod-h">
   <div class="wrap">
@@ -250,7 +278,7 @@ def render(lang):
         srcset = f"{W}/{key}-card.webp 640w, {W}/{key}-desktop.webp 1200w"
         if key == 'con':  # the hero already shows the full contract screen; the case card uses the close-up crop
             src, wh, srcset = f'{W}/con-mobile.webp', (720, 450), None
-        cs += (f'<li><a class="case" href="{hr}"{ext(hr)}><div class="vis">{img(src, *wh, alt, srcset=srcset, sizes="(max-width: 767px) 92vw, 640px" if srcset else None)}{tag}</div>'
+        cs += (f'<li class="rv"><a class="case" href="{hr}"{ext(hr)}><div class="vis">{img(src, *wh, alt, srcset=srcset, sizes="(max-width: 767px) 92vw, 640px" if srcset else None)}{tag}</div>'
                f'<div class="body"><span class="cat">{cat}</span><h3>{n}</h3><p>{d}</p><span class="go">{go} {ARR}</span></div></a></li>')
     logos = ''.join(f'<li><img src="{IMG}/clients/{k}.webp" width="{w}" height="{h}" style="--h:{hh}px" alt="{a}" loading="lazy" decoding="async"></li>' for k, w, h, hh, a in LOGOS)
     # Second copy for the seamless left-scrolling loop (2026-12-23, Yufan): hidden from screen readers.
@@ -283,7 +311,7 @@ def render(lang):
 </section>'''
 
     # S08
-    arts = ''.join(f'<li><a class="art" href="{url(lang, hr)}"><img src="{IMG}/ai-search/{k}-sm.webp" srcset="{IMG}/ai-search/{k}-sm.webp 800w, {IMG}/ai-search/{k}.webp 1600w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 400px" width="800" height="420" alt="{alt}" loading="lazy" decoding="async">'
+    arts = ''.join(f'<li class="rv"><a class="art" href="{url(lang, hr)}"><img src="{IMG}/ai-search/{k}-sm.webp" srcset="{IMG}/ai-search/{k}-sm.webp 800w, {IMG}/ai-search/{k}.webp 1600w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 400px" width="800" height="420" alt="{alt}" loading="lazy" decoding="async">'
                    f'<div class="body"><p class="meta"><b>{cat}</b><time datetime="{iso}">{dt}</time></p><h3>{h}</h3></div></a></li>'
                    for cat, h, hr, k, iso, dt, alt in t['arts'])
     s08 = f'''<section class="sec muted" id="insights" aria-labelledby="ins-h">
@@ -308,6 +336,6 @@ def render(lang):
     preload = f'<link rel="preload" as="image" href="{W}/hero-eng-{lang}-desktop.webp" imagesrcset="{W}/hero-eng-{lang}-card.webp 640w, {W}/hero-eng-{lang}-desktop.webp 1200w" imagesizes="(max-width: 1023px) 88vw, 620px" fetchpriority="high">\n'
     body = '\n'.join([s01, s02, s03, s04, s05, s06, s07, s08, s09, s10])
     return document(lang, path=path, other_path=other_path, title=t['title'], desc=t['desc'], css=css, body=body,
-                    js=read('home.js') + '\n' + read('forms.js'), preload=preload,
+                    js=read('home.js') + '\n' + read('motion.js') + '\n' + read('forms.js'), preload=preload,
                     ld={'@context': 'https://schema.org', '@graph': [org_ld(lang)] + site_ld(lang, path, t['title'], t['desc'])})
     # No FAQPage here: the old home's FAQ is not shown on /new/ (it moves to /new/about/, which carries its own FAQPage).
