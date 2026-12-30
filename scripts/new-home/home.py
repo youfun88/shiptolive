@@ -532,7 +532,7 @@ def render(lang):
 </section>'''
 
     # S06
-    whys = ''.join(f'<li class="rv"><span class="ic">{i}</span><h3>{h}</h3><p>{p}</p></li>' for i, h, p in t['whys'])
+    whys = ''.join(f'<li class="rv">{i}<h3>{h}</h3><p>{p}</p></li>' for i, (_, h, p) in zip(why_pics(lang), t['whys']))
     nums = ''.join(f'<li><span><b>{n}</b>{u}</span><h3>{a}</h3><p>{b}</p></li>' for n, u, a, b in t['why_nums'])
     th, tp, tl = t['why_track']
     track = ''.join(f'<li>{x}</li>' for x in tl)
