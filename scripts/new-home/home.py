@@ -19,7 +19,10 @@ T = {
   h1='<span class="nb">以 AI 驅動</span><span class="nb">企業成長。</span>',
   sub='從 AI SEO（GEO／AEO）、客製化軟體、網站建置、企業系統整合，到 AI 應用與數位成長，打造符合企業需求的完整科技解決方案。',
   b_proj='討論您的專案', b_svc='探索服務',
-  hv_alt='夏裕 AI 曝光引擎後台（電腦版）：AI 點名比例、各 AI 助理結果、從 AI 來的客人；手機版是 AI 客服幫客人完成預約（範例公司，示意資料）', hv_note='畫面為示意資料',
+  hx_rec=dict(h='AI 有沒有推薦您？', ask='客人問 AI：', q='「附近推薦哪家餐廳？」', wait='檢查中', yes='有推薦您', no='還沒提到',
+              sum='3 個 AI，<b>2 個推薦您</b>', next='沒提到的，我們幫您改善'),
+  hx_chat=dict(h='AI 客服自動回客人', top='LINE AI 客服', on='24 小時在線', m1='週六下午還有 4&nbsp;人的位子嗎？', m2='有！幫您保留 14:00 好嗎？', m3='好，謝謝！', ok='已幫客人訂位', okd='週六 14:00，4 人'),
+  hx_sr='示範動畫。左邊：檢查 ChatGPT、Gemini、Claude 有沒有推薦您的公司，範例結果是 3 個 AI 中有 2 個推薦。右邊：客人在 LINE 問週六的位子，AI 客服自動回覆並完成訂位。', hv_note='示範動畫，畫面為示意資料',
   entries=[('軟體與系統開發', '#svc-software', I_CODE), ('網站與數位平台', '#svc-web', I_WEB), ('系統整合與自動化', '#svc-integration', I_LINK), ('AI 應用與 AI SEO', '#svc-ai', I_AI)],
   e_tag='自主研發旗艦產品', e_h2='夏裕 AI 曝光引擎', e_q='當客戶開始問 AI，您的品牌會被推薦嗎？',
   e_desc='掌握品牌在 ChatGPT、Gemini 等 AI 搜尋平台的能見度，了解競爭對手表現，找出網站優化方向。',
@@ -42,17 +45,20 @@ T = {
    ('Tadapop', '結合社群互動與目標管理的習慣養成 App', 'https://tadapop.app/', 'Tadapop 官網：和朋友一起養成習慣的 App'),
   ],
   w_h2='<span class="nb">用技術解決</span><span class="nb">真實的商業問題。</span>', w_lede='探索我們如何將商業需求轉化為網站、系統與數位產品。', w_cta='查看更多作品', w_go='查看網站', w_go_int='了解軟體開發',
-  cases=[
-   ('客戶專案・網站', 'Jeanify（Jean Riley）', '聖地牙哥房地產經紀人網站，房源、社區介紹與聯絡入口集中在一個品牌網站。', 'https://www.soldbyjean.com/', 'jean', 'Jeanify：聖地牙哥房地產經紀人 Jean Riley 的網站首頁'),
-   ('網站作品', 'SHX 夏裕企業顧問', 'ESG 企業訓練網站，課程與顧問服務清楚分類。', 'https://www.shxtraining.com/', 'shx', 'SHX 夏裕企業顧問：ESG 企業訓練網站首頁'),
-   ('內部系統・軟體', '線上合約簽署系統', '線上簽名、用印與簽署紀錄，雙方簽完自動寄出完整合約。', '@software#work', 'con', '線上合約簽署系統：甲乙雙方簽名與用印畫面（示意資料）'),
+  w_labs=('問題', '做法', '現在'),
+  cases=[  # (label, name, (problem, what we did, now), link, image, alt). Only facts visible in the system or on the client's own site; no results.
+   ('內部系統・軟體', '線上合約簽署系統', ('簽一份合約，要印出來、蓋章，再寄來寄去。', '做成線上簽署：打開連結就能簽名、用印，簽署時間自動記錄。', '合約不用再印出來寄。雙方簽完，完整合約自動寄到信箱。'), '@software#work', 'con', '線上合約簽署系統：甲乙雙方簽名與用印畫面（示意資料）'),
+   ('客戶專案・網站', 'Jeanify（Jean Riley）', ('聖地牙哥房地產經紀人，約四成客戶習慣用中文談。', '做成中英文網站，成交紀錄、社區影片和常見問題放在一起。', '客人用習慣的語言看完，就能預約諮詢，或直接加 LINE、WeChat。'), 'https://www.soldbyjean.com/', 'jean', 'Jeanify：聖地牙哥房地產經紀人 Jean Riley 的網站首頁'),
+   ('客戶專案・網站', 'Travis Bradberry', ('暢銷書《Emotional Intelligence 2.0》共同作者出新書，需要讓讀者認識這本書。', '做了新書官網，書籍介紹、作者文章和常見問題都在裡面。', '讀者看完可以直接前往購書，也能訂閱每週電子報。'), 'https://www.travisbradberry.com/', 'tb', 'Travis Bradberry 博士新書官網首頁'),
   ],
   logos_lab='合作客戶',
-  why_h2='<span class="nb">不只是技術供應商，</span><span class="nb">更是企業的長期</span><span class="nb">科技合作夥伴。</span>', why_cta='認識夏裕科技',
-  whys=[(I_RD, '自主研發能力', '從系統架構、軟體開發到產品上線，具備自主研發及維護能力。'),
-        (I_FULL, '完整技術服務', '從需求分析、介面設計、開發部署到後續維護，提供完整技術支援。'),
-        (I_TEAM, '跨領域專業團隊', '結合軟體工程、AI 技術、系統架構、視覺設計及數位行銷。'),
-        (I_GLOBE, '國際化服務經驗', '以台北為基地，提供中英文服務，支援台灣及歐美市場的客戶。')],
+  # 20 years = Yufan's own experience as an employed engineer (not the company's age, not 20 years of AI or of serving clients).
+  why_h2='<span class="nb">從規劃、開發到維護，</span><span class="nb">一個團隊做到好。</span>', why_cta='認識夏裕科技',
+  why_lede='創辦人有 20 年軟體工程師經驗，親自負責每個專案的技術架構。',
+  whys=[(I_RD, '我們也做自己的產品', 'AI 曝光引擎、Tally、Tadapop，都是我們自己設計、開發和營運的產品。'),
+        (I_FULL, '上線後繼續維護', '網站和系統上線後，依您的需求繼續維護、修改和增加功能。'),
+        (I_TEAM, '設計、軟體、AI 一次找齊', '介面設計、軟體開發和系統串接，不用分頭找人。近兩年也投入 AI 應用。'),
+        (I_GLOBE, '中英文都能溝通', '總部在台北，服務台灣和美國客戶，中文、英文都能直接談。')],
   pr_h2='<span class="nb">從想法到上線，</span><span class="nb">讓每一步更清楚。</span>',
   steps=[('需求分析與專案規劃', 'Discovery & Planning', '了解目標及現有系統，確認專案範圍。'),
          ('系統架構與介面設計', 'Architecture & Design', '規劃功能、資料及使用體驗。'),
@@ -79,7 +85,10 @@ T = {
   h1='AI That Drives Business Forward.',
   sub='From custom software, websites and business system integration to AI solutions and digital growth, we build technology around your business needs.',
   b_proj='Discuss Your Project', b_svc='Explore Our Services',
-  hv_alt='Ship to Live AI Visibility Engine on desktop: how often AI names you, results by assistant and customers from AI; on the phone, an AI assistant completing a booking (sample company, sample data)', hv_note='Sample data shown',
+  hx_rec=dict(h='Does AI recommend you?', ask='A customer asks AI:', q='“Which restaurant nearby?”', wait='Checking', yes='Yes', no='Not yet',
+              sum='<b>2 of 3</b> AIs recommend you', next='We help you improve the rest'),
+  hx_chat=dict(h='AI replies for you', top='AI customer service', on='Online 24 hours', m1='Table for 4 on Saturday afternoon?', m2='Yes! Shall I hold 2:00 pm?', m3='Yes, thanks!', ok='Table booked', okd='Saturday 2:00 pm, 4 people'),
+  hx_sr='Demo animation. Left: checking whether ChatGPT, Gemini and Claude recommend your company; in this sample, 2 of 3 do. Right: a customer asks for a table on Saturday, and the AI replies and completes the booking.', hv_note='Demo animation, sample data',
   entries=[('Software & Systems', '#svc-software', I_CODE), ('Web & Digital Platforms', '#svc-web', I_WEB), ('Integration & Automation', '#svc-integration', I_LINK), ('AI Solutions & AI SEO', '#svc-ai', I_AI)],
   e_tag='In-house Flagship Product', e_h2='Ship to Live AI Visibility Engine', e_q='When customers ask AI, will they discover your brand?',
   e_desc="Understand your brand's visibility across AI search platforms, compare competitors and identify opportunities to improve your website.",
@@ -101,17 +110,19 @@ T = {
    ('Tadapop', 'Social Habit-Building App', 'https://tadapop.app/', 'Tadapop website: a habit app you use with friends'),
   ],
   w_h2='Technology That Solves Real Business Problems.', w_lede='Explore how we turn business needs into websites, systems and digital products.', w_cta='View More Work', w_go='Visit website', w_go_int='About custom software',
+  w_labs=('Problem', 'What we did', 'Now'),
   cases=[
-   ('Client project · Website', 'Jeanify (Jean Riley)', 'A San Diego real estate website that brings listings, neighborhood guides and contact into one brand site.', 'https://www.soldbyjean.com/', 'jean', 'Jeanify: home page of San Diego Realtor Jean Riley'),
-   ('Website', 'SHX Corporate Consulting', 'An ESG corporate training website with courses and consulting services clearly organized.', 'https://www.shxtraining.com/', 'shx', 'SHX Corporate Consulting: ESG corporate training website home page'),
-   ('Internal system · Software', 'Online contract signing', 'Online signatures, company seals and a signing record; the full contract is emailed once both sides sign.', '@software#work', 'con', 'Online contract signing system: both parties sign and apply seals (sample data)'),
+   ('Internal system · Software', 'Online contract signing', ('Every contract had to be printed, stamped and mailed back and forth.', 'We moved signing online: open a link, sign and apply the company seal, and the time is recorded automatically.', 'No more printing and mailing. Once both sides sign, the full contract is emailed automatically.'), '@software#work', 'con', 'Online contract signing system: both parties sign and apply seals (sample data)'),
+   ('Client project · Website', 'Jeanify (Jean Riley)', ('A San Diego Realtor whose clients include about 40% who prefer to do business in Mandarin.', 'We built the site in English and Chinese, with past sales, neighborhood videos and FAQs in one place.', 'Clients read in the language they prefer, then book a consultation or add Jean on LINE or WeChat.'), 'https://www.soldbyjean.com/', 'jean', 'Jeanify: home page of San Diego Realtor Jean Riley'),
+   ('Client project · Website', 'Travis Bradberry', ('The coauthor of the bestseller Emotional Intelligence 2.0 had a new book to introduce to readers.', 'We built the book site, with the book overview, his articles and FAQs.', 'Readers can go straight to buying the book or subscribe to the weekly newsletter.'), 'https://www.travisbradberry.com/', 'tb', "Home page of Dr. Travis Bradberry's book site"),
   ],
   logos_lab='Clients',
-  why_h2='More Than a Technology Provider. Your Long-Term Technology Partner.', why_cta='About Ship to Live',
-  whys=[(I_RD, 'In-house Product Development', 'From system architecture and software development to product launch, we develop and maintain our own products.'),
-        (I_FULL, 'End-to-End Technology Services', 'From requirements analysis and interface design to development, deployment and ongoing maintenance, we provide complete technical support.'),
-        (I_TEAM, 'Cross-disciplinary Expertise', 'We combine software engineering, AI technology, system architecture, visual design and digital marketing.'),
-        (I_GLOBE, 'International Service Experience', 'Based in Taipei, we work in Chinese and English and support clients in Taiwan, Europe and North America.')],
+  why_h2='Planning, Development and Support From One Team.', why_cta='About Ship to Live',
+  why_lede='Our founder has 20 years of experience as a software engineer and leads the technical architecture of every project.',
+  whys=[(I_RD, 'We Build Our Own Products Too', 'We design, develop and run the AI Visibility Engine, Tally and Tadapop ourselves.'),
+        (I_FULL, 'Support After Launch', 'Once your website or system is live, we keep maintaining, changing and extending it as you need.'),
+        (I_TEAM, 'Design, Software and AI in One Place', 'Interface design, software development and integrations without hiring separate vendors. For the past two years, we have also worked on AI solutions.'),
+        (I_GLOBE, 'We Work in Chinese and English', 'Based in Taipei, we serve clients in Taiwan and the United States, and speak with you directly in either language.')],
   pr_h2='From Idea to Launch, a Clear Process.',
   steps=[('Discovery & Planning', '', 'Understand your goals and current systems, and confirm the project scope.'),
          ('Architecture & Design', '', 'Plan the features, data and user experience.'),
@@ -170,6 +181,35 @@ def ai_demo(t):
             f'<div class="aid-src">{t["d_src"]}</div></div></div></div>')
 
 
+# S05 cards: problem / what we did / now
+WORK_CSS = '''
+.case dl{margin:12px 0 0;display:grid;gap:10px}
+.case dl div{display:grid;grid-template-columns:auto 1fr;gap:12px;font-size:16px;line-height:1.65}
+.case dt{font-weight:700;color:var(--color-text);white-space:nowrap}
+.case dd{margin:0;color:var(--color-muted-text)}
+html[lang="en"] .case dl div{grid-template-columns:1fr;gap:0}
+@media (min-width:768px){.work-grid li:first-child .case .vis{aspect-ratio:auto;min-height:420px}.work-grid li:first-child .case .vis img{position:absolute;inset:0}}
+.work-grid li:not(:first-child) .case{display:flex;flex-direction:column}
+.work-grid li:not(:first-child) .body{flex:1;justify-content:flex-start}
+.work-grid li:not(:first-child) .go{margin-top:auto;padding-top:14px}
+'''
+
+
+def hero_demo(t):
+    """S01 pictures: is AI recommending you / AI answers your customer. Finished state in the HTML; motion.js replays [data-k] in order."""
+    r, c = t['hx_rec'], t['hx_chat']
+    pause, play, replay = t['d_btn']
+    rows = ''.join(f'<li><span class="hx-ai">{n}</span><span class="hx-st"><span class="hx-res {k}" data-k="{i}"><i>{m}</i>{r[k]}</span><span class="hx-wait">{r["wait"]}…</span></span></li>'
+                   for i, (n, k, m) in enumerate([('ChatGPT', 'yes', '✓'), ('Gemini', 'yes', '✓'), ('Claude', 'no', '✕')], 1))
+    return (f'<p class="sr-only">{t["hx_sr"]}</p><div class="hx-g" aria-hidden="true">'
+            f'<div class="hx-c"><p class="hx-h">{r["h"]}</p><p class="hx-q">{r["ask"]}<b>{r["q"]}</b></p><ul>{rows}</ul>'
+            f'<div class="hx-sum" data-k="4"><p>{r["sum"]}</p><p>{r["next"]}</p></div></div>'
+            f'<div class="hx-c hx-p"><p class="hx-h">{c["h"]}</p><div class="hx-chat"><p class="hx-top"><span>{c["top"]}</span><small>{c["on"]}</small></p>'
+            f'<p class="hx-m me">{c["m1"]}</p><p class="hx-m ai" data-k="5">{c["m2"]}</p><p class="hx-m me" data-k="6">{c["m3"]}</p>'
+            f'<p class="hx-ok" data-k="7"><b>✓ {c["ok"]}</b>{c["okd"]}</p></div></div></div>'
+            f'<figcaption><span class="demo-tag">{t["hv_note"]}</span><button class="hx-btn" type="button" hidden data-pause="{pause}" data-play="{play}" data-replay="{replay}">{pause}</button></figcaption>')
+
+
 def render(lang):
     t = {**NAV[lang], **T[lang]}
     zh = lang == 'zh'
@@ -182,7 +222,7 @@ def render(lang):
     cases_href = href(lang, 'case-studies')
     products_href = href(lang, 'products')
     ins_hub = href(lang, 'ai-search')
-    css = minify_css(read('home.css') + read('forms.css') + CONTACT_CSS + read('motion.css'))
+    css = minify_css(read('home.css') + read('forms.css') + CONTACT_CSS + WORK_CSS + read('motion.css'))
 
     # S01
     entries = ''.join(f'<a class="entry" href="{h}"><span class="ic">{i}</span><span>{n}</span><span class="arr" aria-hidden="true">→</span></a>' for n, h, i in t['entries'])
@@ -195,10 +235,8 @@ def render(lang):
         <p class="sub">{t['sub']}</p>
         <div class="btns">{btn(*QUICK_CHECK) + line_link(lang, label='免費檢測 AI 推薦') if zh else ''}<a class="btn {'btn-ghost' if zh else 'btn-primary'}" href="{contact}">{t['b_proj']} {ARR}</a><a class="btn btn-ghost" href="#services" data-focus="services-h">{t['b_svc']}</a></div>
       </div>
-      <figure class="hv" style="margin:0">
-        <div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{ENGINE_BAR[lang]}</span></div>{img(W + f'/hero-eng-{lang}-desktop.webp', 1200, 750, t['hv_alt'], lazy=False, high=True, srcset=W + f'/hero-eng-{lang}-card.webp 640w, ' + W + f'/hero-eng-{lang}-desktop.webp 1200w', sizes='(max-width: 1023px) 88vw, 620px')}</div>
-        <div class="phone">{img(W + f'/hero-chat-{lang}-phone.webp', 480, 1069, '', lazy=False, sizes='(max-width: 767px) 27vw, 180px')}</div>
-        <figcaption class="demo-tag">{t['hv_note']}</figcaption>
+      <figure class="hx">
+        {hero_demo(t)}
       </figure>
     </div>
     <nav class="entries" aria-label="{t['n_svc']}">{entries}</nav>
@@ -277,10 +315,9 @@ def render(lang):
         src = f'{W}/{key}-desktop.webp' if i == 0 else f'{W}/{key}-card.webp'
         wh = (1200, 750) if i == 0 else (640, 400)
         srcset = f"{W}/{key}-card.webp 640w, {W}/{key}-desktop.webp 1200w"
-        if key == 'con':  # the hero already shows the full contract screen; the case card uses the close-up crop
-            src, wh, srcset = f'{W}/con-mobile.webp', (720, 450), None
+        story = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in zip(t['w_labs'], d))
         cs += (f'<li class="rv"><a class="case" href="{hr}"{ext(hr)}><div class="vis">{img(src, *wh, alt, srcset=srcset, sizes="(max-width: 767px) 92vw, 640px" if srcset else None)}{tag}</div>'
-               f'<div class="body"><span class="cat">{cat}</span><h3>{n}</h3><p>{d}</p><span class="go">{go} {ARR}</span></div></a></li>')
+               f'<div class="body"><span class="cat">{cat}</span><h3>{n}</h3><dl>{story}</dl><span class="go">{go} {ARR}</span></div></a></li>')
     logos = ''.join(f'<li><img src="{IMG}/clients/{k}.webp" width="{w}" height="{h}" style="--h:{hh}px" alt="{a}" loading="lazy" decoding="async"></li>' for k, w, h, hh, a in LOGOS)
     # Second copy for the seamless left-scrolling loop (2026-12-23, Yufan): hidden from screen readers.
     logos_dup = ''.join(f'<li aria-hidden="true"><img src="{IMG}/clients/{k}.webp" width="{w}" height="{h}" style="--h:{hh}px" alt="" loading="lazy" decoding="async"></li>' for k, w, h, hh, a in LOGOS)
@@ -297,7 +334,7 @@ def render(lang):
     whys = ''.join(f'<li class="rv"><span class="ic">{i}</span><h3>{h}</h3><p>{p}</p></li>' for i, h, p in t['whys'])
     s06 = f'''<section class="sec muted" id="why-us" aria-labelledby="why-h">
   <div class="wrap why">
-    <div class="rv"><h2 class="h2" id="why-h">{t['why_h2']}</h2><div class="btns"><a class="btn btn-ghost" href="{about}">{t['why_cta']} {ARR}</a></div></div>
+    <div class="rv"><h2 class="h2" id="why-h">{t['why_h2']}</h2><p class="lede">{t['why_lede']}</p><div class="btns"><a class="btn btn-ghost" href="{about}">{t['why_cta']} {ARR}</a></div></div>
     <ul class="why-list">{whys}</ul>
   </div>
 </section>'''
@@ -334,9 +371,8 @@ def render(lang):
     s10 = project_form(lang, t['c_h2'], t['c_intro'], None, t['c_ph'], links=links,
                        note=f'<ol class="reply">{steps_html}</ol><p class="note-s">{t["c_note"].format(check=check)}</p>')
 
-    preload = f'<link rel="preload" as="image" href="{W}/hero-eng-{lang}-desktop.webp" imagesrcset="{W}/hero-eng-{lang}-card.webp 640w, {W}/hero-eng-{lang}-desktop.webp 1200w" imagesizes="(max-width: 1023px) 88vw, 620px" fetchpriority="high">\n'
     body = '\n'.join([s01, s02, s03, s04, s05, s06, s07, s08, s09, s10])
     return document(lang, path=path, other_path=other_path, title=t['title'], desc=t['desc'], css=css, body=body,
-                    js=read('home.js') + '\n' + read('motion.js') + '\n' + read('forms.js'), preload=preload,
+                    js=read('home.js') + '\n' + read('motion.js') + '\n' + read('forms.js'),
                     ld={'@context': 'https://schema.org', '@graph': [org_ld(lang)] + site_ld(lang, path, t['title'], t['desc'])})
     # No FAQPage here: the old home's FAQ is not shown on /new/ (it moves to /new/about/, which carries its own FAQPage).
