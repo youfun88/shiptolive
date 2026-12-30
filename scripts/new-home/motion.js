@@ -1,3 +1,29 @@
+// Home hero pictures (S01): shows each [data-k] in turn, three rounds, then rests on the finished state. Pause / replay button.
+(function(){
+  var box=document.querySelector('.hx');
+  if(!box)return;
+  var els=[].slice.call(box.querySelectorAll('[data-k]')),btn=box.querySelector('.hx-btn'),L=btn.dataset;
+  function show(n){els.forEach(function(e){e.classList.toggle('on',+e.getAttribute('data-k')<=n);});}
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){show(9);return;}
+  var waits=[1300,800,800,900,1700,1300,1000,5000],ROUNDS=3,n=0,round=1,timer=0,seen=false,paused=false,done=false;
+  function next(){
+    timer=0;
+    if(n<7)show(++n);
+    else if(round<ROUNDS){round++;n=0;show(0);}
+    else{done=true;sync();return;}
+    timer=setTimeout(next,waits[n]);
+  }
+  function sync(){
+    var run=seen&&!paused&&!done;
+    box.classList.toggle('hold',!run);
+    if(run&&!timer)timer=setTimeout(next,waits[n]);
+    if(!run&&timer){clearTimeout(timer);timer=0;}
+    btn.textContent=done?L.replay:paused?L.play:L.pause;
+  }
+  btn.addEventListener('click',function(){if(done){done=false;paused=false;n=0;round=ROUNDS;show(0);}else paused=!paused;sync();});
+  box.classList.add('live');btn.hidden=false;
+  new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;sync();},{threshold:.2}).observe(box);
+})();
 // Home AI answer demo (S02): plays its three questions once while on screen, with pause / replay. Styles: motion.css.
 (function(){
   var box=document.querySelector('.aid');
