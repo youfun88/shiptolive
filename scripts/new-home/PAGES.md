@@ -14,7 +14,7 @@ scripts/new-home/
   home.css      tokens, buttons, header, footer, home sections, service/product/case cards (shared by every page)
   pages.css     inner-page components (hero, breadcrumb, capability cards, FAQ, form, tables, hub...)
   home.js       header menus, phone menu, reveal-on-scroll (every page)
-  motion.css, motion.js   home page only: hero entrance, card reveals, process line, AI answer demo (copy: d_* in home.py)
+  motion.css, motion.js   home page only: hero entrance, card reveals, process line, hero cards and sample report (copy: hx_*, rp in home.py)
   forms.js      project / free-check form submit, same endpoint and messages as assets/v2/site.js (inlined only when a page has a form)
   forms.css     form styles (inlined with forms.js when the body has data-form=, home included)
   content/      copy decks from the content team (read them, don't edit them here)
