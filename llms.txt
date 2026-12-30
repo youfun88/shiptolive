@@ -198,7 +198,7 @@ Own products: Tally (https://www.tallybillable.com/), a billable-time and invoic
 - LINE Official Account (夏裕科技): https://line.me/R/ti/p/@shiptolive
 - Phone: not published.
 
-## AI SEO 知識庫 (AI search optimization guides, 繁體中文)
+## 技術觀點 (Insights: AI search optimization guides, 繁體中文)
 
 Hub: https://www.shiptolive.com/insights/ · 35 articles for Taiwan businesses on GEO (getting recommended by ChatGPT, Gemini, Claude, Perplexity) and AEO (being cited in Google AI Overviews and AI Mode), written by 夏裕科技 (Ship to Live), Taipei. Each answers the question first, then explains how to do it.
 

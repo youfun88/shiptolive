@@ -2,6 +2,8 @@
 Copy reused from the live page (scripts/v2/bodies/{zh,en}/software.html). Links: '@key' = route in common.NEW/LIVE.
 """
 from common import *
+from home import tada_wide
+from pics import pics
 
 SLUG = 'software'
 
@@ -32,7 +34,7 @@ C = {
    dict(key='eng', cat='自有產品', name='夏裕 AI 曝光引擎', desc='AI 搜尋分析與成效後台，客戶登入就能看到檢測結果。', alt='夏裕 AI 曝光引擎：AI 搜尋分析與成效後台（示意資料）', url='@ai-visibility-engine', go='了解產品', demo=True),
    dict(key='con', cat='內部系統', name='線上合約簽署系統', desc='線上簽名、用印與簽署紀錄，雙方簽完自動寄出完整合約。', alt='線上合約簽署系統：線上簽名、用印與簽署紀錄（示意資料）', demo=True),
    dict(key='tally', cat='自有產品', name='Tally', desc='給律師與顧問的工時記錄與請款 App（iPhone、Mac 與網頁版）。', alt='Tally：給律師與顧問的工時記錄與請款 App', url=TALLY_URL, go='前往網站'),
-   dict(key='tadapop', cat='自有產品', name='Tadapop', desc='和朋友一起養成習慣的 App（iPhone、iPad 與 Android）。', alt='Tadapop：和朋友一起養成習慣的 App', url=TADAPOP_URL, go='前往網站'),
+   dict(key='tadapop', cat='自有產品', name='Tadapop', desc='和朋友一起養成習慣的 App（iPhone、iPad 與 Android）。', alt='Tadapop：和朋友一起養成習慣的 App', url=TADAPOP_URL, go='前往網站', demo=True),
    dict(key='tadapop-admin', cat='內部系統', name='Tadapop 營運後台', desc='App 的營運後台：每天多少人在用、新用戶有沒有留下來、系統有沒有出錯，打開就知道。', demo=True),
   ],
   work_more=('查看所有客戶案例', '@case-studies'), work_prod=('自主研發產品總覽', '@products'),
@@ -93,7 +95,7 @@ C = {
    dict(key='eng', cat='Our product', name='AI Visibility Engine', desc='AI search analysis and a results dashboard clients sign in to.', alt='AI Visibility Engine: AI search analysis and results dashboard (sample data, Chinese interface)', url='@ai-visibility-engine', go='Explore the product', demo=True),
    dict(key='con', cat='Internal system', name='Online contract signing', desc='Online signatures, company seals and a signing record; the full contract is emailed once both sides sign.', alt='Online contract signing system: signatures, seals and a signing record (sample data)', demo=True),
    dict(key='tally', cat='Our product', name='Tally', desc='A billable-time and invoicing app for lawyers and consultants (iPhone, Mac and web).', alt='Tally: a billable-time and invoicing app for lawyers and consultants', url=TALLY_URL, go='Visit website'),
-   dict(key='tadapop', cat='Our product', name='Tadapop', desc='A habit app you use with friends (iPhone, iPad and Android).', alt='Tadapop: a habit app you use with friends', url=TADAPOP_URL, go='Visit website'),
+   dict(key='tadapop', cat='Our product', name='Tadapop', desc='A habit app you use with friends (iPhone, iPad and Android).', alt='Tadapop: a habit app you use with friends', url=TADAPOP_URL, go='Visit website', demo=True),
    dict(key='tadapop-admin', cat='Internal system', name='Tadapop Admin', desc='The admin behind the app: daily users, whether new users stay, and any errors, all in one place.', demo=True),
   ],
   work_more=('View all case studies', '@case-studies'), work_prod=('All products', '@products'),
@@ -135,6 +137,8 @@ CON_PIC = f'{W}/con-mobile.webp'
 def work_vis(lang, w, big=False):
     if w['key'] == 'tadapop-admin':
         return tada_admin(lang)
+    if w['key'] == 'tadapop':
+        return tada_wide(lang)
     if w['key'] == 'eng':
         return ENG_PIC.replace('{alt}', w['alt'])
     if w['key'] == 'con':  # close-up crop; the hero already shows the full screen
@@ -147,7 +151,7 @@ def render(lang):
     u = lambda v: url(lang, v)
     hero_vis = (frame(img(f'{W}/con-desktop.webp', 1200, 750, c['hero_alt'], lazy=False, high=True, srcset=f'{W}/con-card.webp 640w, {W}/con-desktop.webp 1200w', sizes='(max-width: 1023px) 86vw, 560px'), cls='w90', bar=('線上合約簽署系統' if lang == 'zh' else 'Contract signing system'))
                 + phone(f'{W}/tally-phone.webp', 480, 1069, 'Tally App 計時畫面（示意資料）' if lang == 'zh' else 'Tally app timer screen (sample data)'))
-    items = cap_grid([dict(it, link=(it['link'][0], u(it['link'][1]))) if it.get('link') else it for it in c['items']])
+    items = cap_grid(pics(lang, [dict(it, link=(it['link'][0], u(it['link'][1]))) if it.get('link') else it for it in c['items']], ['flow', 'app', 'book', 'link', 'live', 'sort']))
     work = case_grid([case_card(w['cat'], w['name'], w['desc'], work_vis(lang, w, i == 0), u(w['url']) if w.get('url') else None, w.get('go', ''), t['demo'] if w.get('demo') else '')
                       for i, w in enumerate(c['work'])], cols=2, feature_first=True)
     how = cap_grid(c['how'], cols=4)

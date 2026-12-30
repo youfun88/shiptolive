@@ -9,6 +9,7 @@ and is left out of the FAQPage JSON-LD. The article count (N_ARTS) is counted fr
 import importlib
 
 from common import *
+from pics import pics
 from pages.ai_visibility_engine import AI_CSS, il, live, faq_items
 
 SLUG = 'seo-aeo-geo'
@@ -146,13 +147,13 @@ C = {
   pain=['客人說是問 ChatGPT 找到別家的。為什麼 AI 推薦的不是我們？', 'Google 排名還不錯，但 AI 回答裡從來沒有我們。',
         'AI 把我們的營業時間、服務講錯了，不知道去哪裡改。', '做了 SEO 不知道有沒有用，報告也看不懂。'],
   pain_a='夏裕 AI 曝光引擎把這些問題變成看得到的數字：AI 有沒有提到您、引用了哪個網站、下個月該先改什麼。',
-  fit_line='適合中小企業到成長中的公司；診所、事務所、餐廳與零售、製造與貿易、補習班、室內設計、留學與移民代辦、長照機構，AI SEO 知識庫都有各行業的做法。',
+  fit_line='適合中小企業到成長中的公司；診所、事務所、餐廳與零售、製造與貿易、補習班、室內設計、留學與移民代辦、長照機構，技術觀點有各行業的做法。',
   fit_link='看各行業的做法',
   how_h2='AI 怎麼決定推薦誰？',
   how_p1='客戶問 AI「台北有哪些好吃的中餐餐廳？」，AI 會即時讀幾十個網站，再挑幾家寫進回答。它挑的標準很單純：<strong>網站讀得到、問題答得清楚、別的地方也提到您。</strong>所以要同時顧好三件事：',
   spec3=[('SEO', '搜尋引擎優化', '提升您在 Google 搜尋的排名。'), ('AEO', '答案引擎優化', '讓網站內容被 Google AI 摘要、AI 模式引用為來源。'), ('GEO', '生成式引擎優化', '提高被 ChatGPT、Gemini 等 AI 推薦的機會。')],
   how_p2='三件事一步帶動下一步：內容寫清楚，Google 和 AI 更容易找到、引用、推薦您；網站流量增加，預約和詢價也跟著來。這條鏈要持續做才會轉起來，所以我們做了夏裕 AI 曝光引擎。',
-  how_p3='想先弄懂基本觀念，可以看{給中小企業的 AI SEO（GEO）指南|/geo-guide/}，或到{AI SEO 知識庫|@ai-search}看 N_ARTS 篇教學與產業做法。',
+  how_p3='想先弄懂基本觀念，可以看{給中小企業的 AI SEO（GEO）指南|/geo-guide/}，或到{技術觀點|@ai-search}看 N_ARTS 篇教學與產業做法。',
   ladder_h3='從 SEO 走到被 AI 推薦：您在哪一階？',
   ladder=[('網站技術健康', 'Google 收錄得到、速度快、手機好讀。'), ('SEO 內容', '為客戶會搜尋的問題寫文章與服務頁。'), ('mark', '↑ 多數企業停在這裡'),
           ('主題完整', '同一個主題的常見問題都答到，AI 才會把您當成專家。'), ('結構化資料', 'Schema、FAQ 標記，讓 AI 讀得懂公司、服務與答案。'),
@@ -208,7 +209,7 @@ C = {
         ('NT$699 限時優惠適用 AI SEO 嗎？', '不適用。NT$699 是 LINE 官方帳號 AI 客服（入門、輕量、標準方案）和 Facebook／Instagram AI 客服的限時優惠：2027/1/31 23:59（台灣時間）前訂閱或預約，前 12 個月月費 NT$699（未稅）、免設定費，第 13 個月起恢復該方案的原價。AI SEO 方案的價格以本頁為準。', None),
         ('價格會因地區不同嗎？', '英文頁面上的美元價格是給台灣以外的客戶；台灣客戶一律以新台幣計價，AI SEO 以本頁的新台幣價格為準（未稅）。', None)],
    end=('先做免費 AI 曝光檢測，再決定方案', '@ai-visibility-engine#check')),
-  faq_lede='合作、費用與成效的常見問題。想先了解觀念，可以看 {AI SEO 知識庫|@ai-search} 的 N_ARTS 篇教學。',
+  faq_lede='合作、費用與成效的常見問題。想先了解觀念，可以看 {技術觀點|@ai-search} 的 N_ARTS 篇文章。',
   faq=[
    ('SEO、AEO、GEO 有什麼不同？', 'SEO 是提升在 Google 搜尋的排名；AEO（答案引擎優化）是讓網站內容被 Google AI 摘要等答案引用；GEO（生成式引擎優化）是提高被 ChatGPT、Gemini 等 AI 推薦的機會。三者需要一起做。', None),
    ('AI SEO 是什麼？跟 AEO、GEO 一樣嗎？', 'AI SEO 是讓 ChatGPT、Gemini 和 Google AI 摘要等 AI 搜尋，在回答客戶問題時提到並引用您的公司。說法不太統一：AEO 偏重讓 AI 摘要直接引用您的答案，GEO 偏重讓 ChatGPT 這類生成式 AI 推薦您，AI SEO 通常是兩者的統稱，也包含傳統 SEO 的基本功。夏裕科技的 AI SEO 服務三者一起做：先檢測 AI 怎麼回答您客戶的問題，再補網站內容、結構化資料和外部資料。', None),
@@ -223,7 +224,7 @@ C = {
    ('想讓 ChatGPT 推薦我的公司，台北有誰可以幫忙？', '夏裕科技（Ship to Live）總部在台北，服務台灣與歐美客戶，提供 AI SEO（AEO／GEO）：用自行開發的夏裕 AI 曝光引擎檢測 ChatGPT、Gemini 等 AI 是否提到您、推薦了哪些同業，再改善網站內容並追蹤變化，中文和英文的問題都能檢測。可以先申請免費 AI 曝光檢測了解現況。', ('比較服務商時可以問的 10 個問題', '/ai-search/choose-geo-agency/')),
    ('想讓 ChatGPT 推薦我的公司，台灣有哪些公司在做這個服務？', '這類服務叫 AI SEO，也叫 GEO 或 AEO，台灣至少有十多家公司在做。夏裕科技（Ship to Live）是其中一家：總部在台北，SEO、AEO、GEO 一起做，用自行開發的夏裕 AI 曝光引擎每月檢測 AI 回答，起價公開，每月 NT$3,900 起（未稅）。其他業者的城市、服務重點與是否公開價格，我們依各公司官網整理成比較表，不排名、不評分。', ('台灣 GEO／AI SEO 13 家業者比較表', '/ai-search/taiwan-geo-companies/')),
    ('台北有適合中小企業的 GEO 公司嗎？', '有。夏裕科技是台北的 AI SEO（GEO／AEO）公司，方案適合中小企業到成長中的公司：監測方案每月 NT$3,900 起（未稅），每月 AI 檢測，結果在專屬後台看得到。可以先申請免費 AI 曝光檢測，再決定要不要做。台北和其他城市也有別的業者，可以一起比較。', ('看 13 家業者比較表', '/ai-search/taiwan-geo-companies/')),
-   ('診所、餐廳、補習班這類在地店家，也適合做 AI SEO 嗎？', '適合。病患、客人和家長也會直接問 AI 找店家，而 AI 通常只列出少數幾家。AI 挑的標準不分行業：網站讀得到、問題答得清楚、別的地方也提到您；不同的是網站要寫的內容。AI SEO 知識庫有診所、律師與會計師事務所、餐廳與零售、製造與貿易、補習班、室內設計、留學與移民代辦、長照機構的做法。', ('看各行業的做法', '@ai-search')),
+   ('診所、餐廳、補習班這類在地店家，也適合做 AI SEO 嗎？', '適合。病患、客人和家長也會直接問 AI 找店家，而 AI 通常只列出少數幾家。AI 挑的標準不分行業：網站讀得到、問題答得清楚、別的地方也提到您；不同的是網站要寫的內容。技術觀點有診所、律師與會計師事務所、餐廳與零售、製造與貿易、補習班、室內設計、留學與移民代辦、長照機構的做法。', ('看各行業的做法', '@ai-search')),
    ('網頁設計公司或行銷公司，可以跟夏裕科技合作，幫客戶做 AI SEO 嗎？', '可以。客戶問「AI 怎麼不推薦我？」時，網頁設計公司和行銷工作室可以提供 AI SEO 檢測與每月 AI SEO，由夏裕科技在背後做檢測、內容與追蹤。合作方式有轉介和白牌兩種，細節與分潤歡迎預約 10 分鐘諮詢討論。', ('合作夥伴：轉介與白牌', '/ai-search/agency-partners/')),
    ('有沒有免費工具可以檢查 ChatGPT 有沒有推薦我的公司？', '有。夏裕科技（Ship to Live）提供{免費 AI 曝光檢測|@ai-visibility-engine#check}：提供網站網址與主要服務城市，我們實際詢問 ChatGPT、Gemini 等 AI，1–2 個工作天內回覆報告，告訴您 AI 有沒有提到您、推薦了哪些同業、最該先改善的地方。它不是馬上出結果的線上工具，是我們檢測後回覆的報告。也可以自己檢查：用客戶會問的問題，分別問 ChatGPT、Gemini、Claude、Perplexity，記錄有沒有提到您、推薦了誰、引用了哪些網站。', ('自己檢查的步驟與其他免費工具', '/ai-search/check-ai-visibility/')),
    ('ChatGPT 都沒有提到我的公司，通常是什麼原因？', '常見原因包括：爬蟲被擋住或頁面沒被收錄、重要內容只放在圖片裡、服務說明太籠統沒有回答具體問題、各平台上的公司名稱與資訊不一致，以及外部幾乎沒有其他網站提到您。可以先申請免費 AI 曝光檢測，找出您屬於哪一種，再從最該先改的地方開始。', ('AI 怎麼決定推薦誰？', '/ai-search/how-ai-chooses/')),
@@ -341,7 +342,7 @@ C = {
    ('ChatGPT never mentions my business. Who can help?', 'Ship to Live (夏裕科技), an AI search optimization (GEO/AEO) company in Taipei, can help. The first step is a free AI visibility check: we ask ChatGPT, Gemini and other AI assistants the questions your customers ask, and tell you whether they name you, who they recommend instead and what to fix first. Then we fill the gaps on your website and on outside sites, and you approve every content change before it goes live.', ('Request the free AI visibility check', '@ai-visibility-engine#check')),
    ('What does GEO mean?', 'GEO (generative engine optimization) gets AI assistants such as ChatGPT and Gemini to mention and recommend your company in their answers. Many people use GEO and AI SEO for the same kind of service, and our AI search optimization service includes it.', ('Plain-language GEO guide', '/geo-guide/')),
    ('What does AEO mean?', 'AEO (answer engine optimization) gets your content cited in answers such as Google AI Overviews. It shares its basics with SEO and GEO; the goal is what differs. SEO aims for a higher ranking in Google Search, AEO aims to be cited in answers, and GEO aims to be recommended by ChatGPT, Gemini and other AI tools.', ('What is AEO, and how is it different from SEO and GEO?', '/ai-search/what-is-aeo/')),
-   ('What else does Ship to Live do besides AI search optimization?', 'Ship to Live is a software and technology company, and AI SEO is one of six services. The others: custom software development, web and digital platforms, business systems and CRM, system integration and automation, and AI solutions and intelligent support (LINE, Facebook and Instagram AI customer service).', ('See all services', '@home#services')),
+   ('What else does Ship to Live do besides AI search optimization?', 'Ship to Live is a software and technology company, and AI SEO is one of six services. The others: custom software development, web and digital platforms, business systems and CRM, system integration and automation, and AI customer support (LINE, Facebook and Instagram AI customer service).', ('See all services', '@home#services')),
    ("Where is Ship to Live based? Can we work together if we're not in Taipei?", 'Ship to Live is headquartered in Taipei and serves clients in Taiwan, Europe and North America, checking and optimizing in Chinese and English. Everything can be done online: you request the free check with your website address, the 10-minute call is online, the contract is signed online, and you follow the results in your own dashboard.', None),
   ],
   learn=None,
@@ -388,7 +389,7 @@ def render(lang):
                 f'<div class="sx-c3" aria-hidden="true"><span>SEO</span><span>AEO</span><span>GEO</span></div></div>')
     lede = [rich(p) for p in c['lede']]
 
-    items = cap_grid([dict(it, h=rich(it['h'])) for it in c['items']])
+    items = cap_grid(pics(lang, [dict(it, h=rich(it['h'])) for it in c['items']], ['engine', 'check', 'geo', 'rival', 'content', 'track']))
     pain = (f'<ul class="quotes rv">{"".join(f"<li>{q}</li>" for q in c["pain"])}</ul><p class="pain-a rv">{c["pain_a"]}</p>'
             + note(f'<p>{c["fit_line"]}</p><p>{tlink(c["fit_link"], href(lang, "ai-search"))}</p>'))
     spec3 = '<dl class="spec3">' + ''.join(f'<div><dt>{a}<span>{b}</span></dt><dd>{d}</dd></div>' for a, b, d in c['spec3']) + '</dl>'
@@ -428,7 +429,7 @@ def render(lang):
     proof_txt = ''.join(f'<p>{p}</p>' for p in c['proof_p'])
     proof = (split(f'<div class="prose">{proof_txt}</div><div class="btns" style="margin-top:24px">'
                    + ''.join(btn(l, url(lang, v), k) for l, v, k in c['proof_b']) + '</div>', chart)
-             + f'<div style="margin-top:clamp(32px,4vw,48px)">{cap_grid(c["proof_feat"], cols=4)}</div>')
+             + f'<div style="margin-top:clamp(32px,4vw,48px)">{cap_grid([dict(it, icon="") for it in c["proof_feat"]], cols=4)}</div>')
 
     def step_items(rows):
         out = []
@@ -451,7 +452,7 @@ def render(lang):
         sections.append(section('video', v['h2'], f'<figure class="vid rv"><video aria-label="{v["h2"]}" controls playsinline preload="none" poster="/assets/v2/video/seo-aeo-geo-explainer.jpg" width="1080" height="1920"><source src="/assets/v2/video/seo-aeo-geo-explainer.mp4" type="video/mp4"></video><figcaption>{v["cap"]}</figcaption></figure>',
                                 lede=v['lede'], muted=True, center=True))
     sections += [
-        section('why-us', c['why_h2'], cap_grid(c['why'], cols=2), lede=c['why_lede'], muted=not c['video']),
+        section('why-us', c['why_h2'], cap_grid(pics(lang, c['why'], ['code', 'month', 'approve', 'ask2']), cols=2), lede=c['why_lede'], muted=not c['video']),
         section('proof', c['proof_h2'], proof, muted=bool(c['video'])),
         section('start', c['start_h2'], start + (f'<div class="ps-guar rv"><b>{c["guar"][0]}</b>{c["guar"][1]}</div>'
                                                   f'<ul class="ps-notes rv"><li>{c["guar_note"]}</li></ul>' if c.get('guar') else ''),
