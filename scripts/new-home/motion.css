@@ -112,13 +112,10 @@
   .js .rv.in .feats li{opacity:1;transform:none;transition-delay:.15s}
   .js .rv.in .feats li:nth-child(2){transition-delay:.25s}.js .rv.in .feats li:nth-child(3){transition-delay:.35s}.js .rv.in .feats li:nth-child(4){transition-delay:.45s}
 
-  /* service drawings: data runs along the lines, CRM rows fill in; again on hover */
+  /* service drawings: data runs along the lines; again on hover */
   #svc-integration.in svg g:first-of-type path{animation:m-flow .9s linear .3s 9}
   #svc-integration:hover svg g:first-of-type path{animation:m-flow .9s linear infinite}
-  #svc-crm.in svg g:last-of-type rect{animation:m-row .5s var(--ease) both}
-  #svc-crm svg g:last-of-type rect:nth-child(1){animation-delay:.4s}#svc-crm svg g:last-of-type rect:nth-child(2){animation-delay:.65s}#svc-crm svg g:last-of-type rect:nth-child(3){animation-delay:.9s}#svc-crm svg g:last-of-type rect:nth-child(4){animation-delay:1.15s}
   @keyframes m-flow{from{stroke:#E76229;stroke-dasharray:7 5;stroke-dashoffset:24}to{stroke:#E76229;stroke-dasharray:7 5;stroke-dashoffset:0}}
-  @keyframes m-row{from{opacity:0;transform:translateX(24px)}}
 
   /* process: the line draws from step to step */
   .js .steps li{--d:0s}
