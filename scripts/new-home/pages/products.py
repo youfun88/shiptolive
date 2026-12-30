@@ -29,7 +29,7 @@ C = {
   int_h2='我們每天使用的內部系統', int_lede='以下是我們自己開發、目前正在使用的系統。',
   internal=[
    ('內部系統', '線上合約簽署系統', '線上簽名、用印與簽署紀錄，雙方簽完自動寄出完整合約。', 'con', '線上合約簽署系統：甲乙雙方簽名與用印畫面（示意資料）', True),
-   ('內部系統', 'Tadapop 營運後台', 'App 的即時營運後台：用戶、挑戰、回報與閃退，一個畫面看完。', 'tadapop-admin', 'Tadapop 營運後台：用戶、挑戰、回報與閃退', False),
+   ('內部系統', 'Tadapop 營運後台', 'App 的營運後台：每天多少人在用、新用戶有沒有留下來、系統有沒有出錯，打開就知道。', 'tadapop-admin', '', True),
   ],
   how_h2='自己設計、自己開發、自己維護',
   how=['<b>自己設計</b>：系統架構、資料庫與介面都由我們規劃', '<b>自己開發</b>：從程式、資料整合到雲端部署', '<b>自己維護</b>：每天實際運作，持續改善'],
@@ -62,7 +62,7 @@ C = {
   int_h2='Internal systems we use every day', int_lede='Systems we built ourselves and use today.',
   internal=[
    ('Internal system', 'Online contract signing', 'Online signatures, company seals and a signing record; the full contract is emailed once both sides sign.', 'con', 'Online contract signing system: both parties sign and apply seals (sample data)', True),
-   ('Internal system', 'Tadapop Mission Control', 'Live operations dashboard for the app: users, challenges, reports and crashes on one screen.', 'tadapop-admin', 'Tadapop Mission Control: users, challenges, reports and crashes', False),
+   ('Internal system', 'Tadapop Admin', 'The admin behind the app: daily users, whether new users stay, and any errors, all in one place.', 'tadapop-admin', '', True),
   ],
   how_h2='How we build products',
   how=['<b>Designed in-house</b>: architecture, database and interface', '<b>Built in-house</b>: from code and data integration to cloud deployment', '<b>Run every day</b>: and improved as we use it'],
@@ -114,7 +114,7 @@ def render(lang):
     dl, dr = product(c['tada_one'], c['tada_p'], TADAPOP_URL, tada_vis)
 
     internal = case_grid([case_card(cat, n, d, (img(f'{W}/con-mobile.webp', 720, 450, alt, sizes='(max-width: 767px) 92vw, 600px') if k == 'con'
-                                                else shot(k, alt, sizes='(max-width: 767px) 92vw, 600px')), demo=t['demo'] if demo else '')
+                                                else tada_admin(lang) if k == 'tadapop-admin' else shot(k, alt, sizes='(max-width: 767px) 92vw, 600px')), demo=t['demo'] if demo else '')
                           for cat, n, d, k, alt, demo in c['internal']], cols=2)
     how = check_list(c['how'], cols=3) + f'<p class="how-p rv">{c["how_p"]} {tlink(c["how_link"][0], u(c["how_link"][1]))}</p>'
     faq_html, faq_ld = faq_section(lang, c['faq'])

@@ -34,7 +34,7 @@ C = {
   systems=[
    ('自有產品・軟體系統', '夏裕 AI 曝光引擎', 'AI 搜尋分析與成效後台，客戶登入就能看到檢測結果。', '@ai-visibility-engine', 'eng2', '夏裕 AI 曝光引擎後台：每月檢測趨勢與各 AI 助理結果（範例公司，示意資料）', True),
    ('內部系統・軟體', '線上合約簽署系統', '線上簽名、用印與簽署紀錄，雙方簽完自動寄出完整合約。', '@software#work', 'con', '線上合約簽署系統：甲乙雙方簽名與用印畫面（示意資料）', True),
-   ('內部系統・軟體', 'Tadapop 營運後台', 'App 的即時營運後台：用戶、挑戰、回報與閃退，一個畫面看完。', '@software#work', 'tadapop-admin', 'Tadapop 營運後台：用戶、挑戰、回報與閃退', False),
+   ('內部系統・軟體', 'Tadapop 營運後台', 'App 的營運後台：每天多少人在用、新用戶有沒有留下來、系統有沒有出錯，打開就知道。', '@software#work', 'tadapop-admin', '', True),
   ],
   apps_h2='App', go_app='前往網站',
   apps=[
@@ -70,7 +70,7 @@ C = {
   systems=[
    ('Our product · Software', 'AI Visibility Engine', 'AI search analysis and a results dashboard clients sign in to.', '@ai-visibility-engine', 'eng2', 'AI Visibility Engine dashboard: monthly check trend and per-assistant results (sample company, sample data, Chinese interface)', True),
    ('Internal system · Software', 'Online contract signing', 'Online signatures, company seals and a signing record; the full contract is emailed once both sides sign.', '@software#work', 'con', 'Online contract signing system: both parties sign and apply seals (sample data)', True),
-   ('Internal system · Software', 'Tadapop Mission Control', 'Live operations dashboard for the app: users, challenges, reports and crashes on one screen.', '@software#work', 'tadapop-admin', 'Tadapop Mission Control: users, challenges, reports and crashes', False),
+   ('Internal system · Software', 'Tadapop Admin', 'The admin behind the app: daily users, whether new users stay, and any errors, all in one place.', '@software#work', 'tadapop-admin', '', True),
   ],
   apps_h2='Apps', go_app='Visit website',
   apps=[
@@ -106,6 +106,8 @@ def render(lang):
     def sys_vis(k, alt):
         if k == 'con':
             return img(f'{W}/con-mobile.webp', 720, 450, alt, sizes=sz)
+        if k == 'tadapop-admin':
+            return tada_admin(lang, still=True)  # the card is a link
         return shot(k, alt, sizes=sz)
     systems = case_grid([case_card(cat, n, d, sys_vis(k, alt), u(hr), c['go_sys'] if k == 'eng2' else c['go_sw'], t['demo'] if demo else '')
                          for cat, n, d, hr, k, alt, demo in c['systems']], cols=3)
