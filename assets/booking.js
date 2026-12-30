@@ -1,4 +1,4 @@
-// Booking clicks and finished Calendly bookings, reported to admin.shiptolive.com.
+// Booking clicks, LINE clicks and finished Calendly bookings, reported to admin.shiptolive.com.
 // Anonymous: no name, email or IP is sent (city-level location is added server-side).
 // "Calendly 預約追蹤" in the admin decides whether the link opens Calendly in a popup
 // on this page (so a finished booking can be recorded) or opens calendly.com as before.
@@ -71,6 +71,12 @@
       if (C && C.initPopupWidget) C.initPopupWidget({ url: url });
       else window.open(url, '_blank', 'noopener');
     }).catch(function () { window.open(url, '_blank', 'noopener'); });
+  }, true);
+
+  // LINE buttons. The admin counts a booking click labelled exactly "LINE" as the LINE channel in 客戶詢問
+  // (channelOf in lib/inquiries.ts), so the button's own text is not sent.
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a[href*="line.me/"], a[href*="lin.ee/"]')) log('book_consultation_click', 'LINE');
   }, true);
 
   // Calendly tells the page when the visitor finishes booking in the popup.
