@@ -45,7 +45,7 @@ PROMO_JS = ("(function(){var n=Date.now();document.querySelectorAll('[data-promo
 NEW = {
     'home': '', 'software': 'software/', 'website': 'website/', 'crm': 'crm/', 'system-integration': 'system-integration/',
     'ai-solutions': 'ai-solutions/', 'seo-aeo-geo': 'seo-aeo-geo/', 'ai-visibility-engine': 'ai-visibility-engine/',
-    'products': 'products/', 'case-studies': 'case-studies/', 'about': 'about/', 'ai-search': 'ai-search/',
+    'products': 'products/', 'case-studies': 'case-studies/', 'about': 'about/', 'ai-search': 'insights/',
     'seo': 'seo/',  # SEO service page (pages/seo.py); /seo-aeo-geo/ stays the AI SEO page
     'line-ai': 'line-ai/',  # LINE AI product page (pages/line_ai.py); its articles (/line-ai/guide/ ...) stay article copies
     # Ported from the old layouts on 2026-12-25 (after the cutover): full new-design pages ...
@@ -86,9 +86,10 @@ LIVE_HUBS = {'/ai-search/': 'ai-search', '/en/ai-search/': 'ai-search'}  # live 
 def preview(u):
     """Live internal URL -> its preview copy (/new/... or /en/new/...) when the preview has that page, else unchanged.
     '/ai-search/geo-cost/#price' -> '/new/ai-search/geo-cost/#price'; '/line-ai/' and '/privacy/' stay live.
-    In live mode (cutover) this is the identity: the same links point at the real paths."""
+    In live mode (cutover) this is the identity: the same links point at the real paths. One exception: the article list
+    itself moved from /ai-search/ to /insights/ (2026-12-30); the articles under /ai-search/ kept their addresses."""
     if LIVE_MODE:
-        return u
+        return re.sub(r'^(/en)?/ai-search/(?=$|[#?])', r'\1/insights/', u)
     if not u.startswith('/') or u.startswith('//') or re.match(r'/(en/)?new/', u) or u.startswith('/assets/'):
         return u
     m = re.match(r'([^#?]*)(.*)', u)

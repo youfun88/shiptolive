@@ -41,6 +41,20 @@ ROOT = REPO
 ONLY = set(ARGS)
 
 
+MOVED = '''<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<title>{text} {url}</title>
+<link rel="canonical" href="{url}">
+<meta http-equiv="refresh" content="0; url={new}">
+<script>location.replace("{new}" + location.search + location.hash);</script>
+</head>
+<body><p>{text} <a href="{new}">{url}</a></p></body>
+</html>
+'''
+
+
 def modules():
     yield importlib.import_module('home')
     for f in sorted((HERE / 'pages').glob('*.py')):
@@ -68,6 +82,14 @@ def main():
                 doc = m.render(lang, slug) if hasattr(m, 'SLUGS') else m.render(lang)
                 out.write_text(doc.replace(common.BAR_TOKEN, common.ENGINE_BAR[lang]))
                 print('wrote', out)
+    # The article list moved from /ai-search/ to /insights/ (2026-12-30). GitHub Pages can't send a 301, so the old address keeps a
+    # redirect page (for the case that the Cloudflare 301 rule is missing). No noindex: Google should pass the old page's signals on.
+    if common.LIVE_MODE and (not ONLY or 'ai-search' in ONLY):
+        for lang, old in (('zh', 'ai-search'), ('en', 'en/ai-search')):
+            new = common.href(lang, 'ai-search')
+            (ROOT / old / 'index.html').write_text(MOVED.format(lang='zh-Hant' if lang == 'zh' else 'en', new=new, url=common.BASE + new,
+                                                               text='這一頁已搬到' if lang == 'zh' else 'This page has moved to'))
+            print('wrote redirect', ROOT / old / 'index.html')
     # articles (articles.py): all of them, or only the slugs named; 'articles' = all articles, no pages
     if not ONLY or 'articles' in ONLY or ONLY & ART_SLUGS:
         import articles
