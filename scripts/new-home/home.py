@@ -258,6 +258,34 @@ V_FOUND = {
 }
 
 
+def v_tada(label, title, day, today, board, unit, names, you, turn):
+    """Tadapop card: a group challenge drawn in the app's own dark look (its App Store screens show a real name and photo, and are too small to read on a card):
+    today's check-ins, then the ranking. Invented names and numbers, so it carries the demo tag. Checks pop in one by one (motion.css); complete without it."""
+    rows = ''
+    for k, (n, d, c, done) in enumerate(zip(names + [you], (6, 5, 5, 4), ('#5BE39B', '#7EA6FF', '#FF9B7D', '#FFB454'), (1, 1, 1, 0)), 1):
+        y = 128 + 43 * (k - 1)
+        mark = (f'<g class="tp-ok" style="--k:{k}"><circle cx="271" cy="{y + 18}" r="11" fill="#5BE39B"/><path d="M265.5 {y + 18.5}l4 4 7-8" fill="none" stroke="#10151F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>'
+                if done else f'<circle cx="271" cy="{y + 18}" r="10" fill="none" stroke="#FFB454" stroke-width="2.2" stroke-dasharray="4 3.5"/>')
+        rows += (f'<rect x="32" y="{y}" width="258" height="37" rx="10" fill="{"#222B40" if done else "#3A3024"}"/><text x="48" y="{y + 24.5}" text-anchor="middle" font-size="16" font-weight="750" fill="#FFB454">{k}</text>'
+                 f'<circle cx="76" cy="{y + 18.5}" r="13" fill="{c}"/><circle cx="76" cy="{y + 15}" r="4.6" fill="#10151F"/><path d="M67.5 {y + 27}a8.5 7 0 0 1 17 0" fill="#10151F"/>'
+                 f'<text x="98" y="{y + 24.5}" font-size="17" font-weight="650" fill="#fff">{n}</text><text x="250" y="{y + 24.5}" text-anchor="end" font-size="16" font-weight="600" fill="#C9D2E3">{d} {unit}</text>{mark}')
+    dots = ''.join(f'<circle cx="{x}" cy="{y}" r="{q}" fill="{c}"/>' for x, y, q, c in ((318, 38, 5, '#5BE39B'), (386, 44, 4, '#FF8A66'), (390, 104, 5, '#7EA6FF'), (322, 116, 4, '#FF8A66'), (352, 22, 4, '#E8902B')))
+    return (f'<svg class="tp" viewBox="0 0 400 300" role="img" aria-label="{label}" font-family="inherit"><defs><linearGradient id="tp-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF3E0"/><stop offset="1" stop-color="#FFD08E"/></linearGradient>'
+            f'<linearGradient id="tp-c" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFC670"/><stop offset="1" stop-color="#E8902B"/></linearGradient></defs><rect width="400" height="300" fill="url(#tp-bg)"/>'
+            f'<rect x="14" y="16" width="294" height="320" rx="30" fill="#0B0F17"/><rect x="20" y="22" width="282" height="320" rx="25" fill="#161C2A"/>'
+            f'<text x="36" y="55" font-size="20" font-weight="750" fill="#fff">{title}</text><text x="286" y="55" text-anchor="end" font-size="16" font-weight="700" fill="#FFB454">{day}</text>'
+            f'<text x="36" y="82" font-size="16" font-weight="600" fill="#5BE39B">{today}</text><rect x="36" y="92" width="250" height="7" rx="3.5" fill="#2C364D"/><rect x="36" y="92" width="187.5" height="7" rx="3.5" fill="#5BE39B"/>'
+            f'<text x="36" y="120" font-size="14" font-weight="600" fill="#A9B4C8">{board}</text>{rows}'
+            f'<g transform="translate(0 44)">{dots}<g class="tp-coin"><circle cx="354" cy="76" r="33" fill="url(#tp-c)"/><path d="M339 77l11 11 20-23" fill="none" stroke="#10151F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g></g>'
+            f'<g class="tp-turn"><path d="M328 254l-16 20 32-12z" fill="#B23A1E"/><rect x="313" y="218" width="80" height="42" rx="13" fill="#B23A1E"/><text x="353" y="245" text-anchor="middle" font-size="{17 if len(turn) < 6 else 15.5}" font-weight="750" fill="#fff">{turn}</text></g></svg>')
+
+
+V_TADA = {
+ 'zh': v_tada('Tadapop App 示意畫面：四個朋友一起運動挑戰，今天三個人已經打卡，排行榜上換你了', '一起運動挑戰', '第 6 天', '今天 3 / 4 人打卡了', '排行榜', '天', ['小安', '阿德', 'Mia'], '你', '換你了！'),
+ 'en': v_tada('Illustration of the Tadapop app: four friends on a workout challenge, three have checked in today, and on the ranking it is your turn', 'Workout challenge', 'Day 6', '3 of 4 checked in today', 'Ranking', 'days', ['Amy', 'Ben', 'Mia'], 'You', 'Your turn'),
+}
+
+
 def v_cms(label, excel, check, edit, site, btn):
     """Business systems card: a content management system (CMS). Excel export and import (Yufan wants both clear), a list of changes
     to confirm, editing a product, and the updated website. Redrawn at Yufan's request from a client's admin, with invented stores and numbers; always carries the demo tag."""
@@ -460,7 +488,7 @@ def render(lang):
     # S04
     pv = [f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="{W}/eng2-card.webp"><img src="{W}/eng-anim.webp" width="960" height="600" alt="{t["prods"][0][3]}" loading="lazy" decoding="async"></picture><span class="demo-tag">{t["demo"]}</span>',
           img(W + '/tally-card.webp', 640, 400, t['prods'][1][3], sizes='(max-width: 767px) 92vw, 400px'),
-          img(W + '/tadapop-card.webp', 640, 400, t['prods'][2][3], sizes='(max-width: 767px) 92vw, 400px')]
+          V_TADA[lang] + f'<span class="demo-tag">{t["demo"]}</span>']
     # Tally and Tadapop logos are wordmarks that already spell the name, so the logo is the heading (alt = name).
     pmark = [f'<span class="mk">{MARK}</span>', ('tally', 338), ('tadapop', 576)]
     prods = ''
