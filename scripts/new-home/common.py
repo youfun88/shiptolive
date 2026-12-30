@@ -622,6 +622,7 @@ def document(lang, *, path, other_path, title, desc, css, body, js, preload='', 
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{og_img}">
+<meta name="twitter:card" content="summary_large_image">
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-5W92T6J80C');
 addEventListener('load',function(){{setTimeout(function(){{var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-5W92T6J80C';document.head.appendChild(s);}},1500);}});</script>
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -692,13 +693,15 @@ def tlink(label, u):
 
 
 def cap_grid(items, cols=3):
-    """Capability cards. items: dicts {icon: ICONS key or '', h: title, p: text, link: (label, url) optional}."""
+    """Capability cards. items: dicts {icon: ICONS key or '', h: title, p: text, link: (label, url) optional}.
+    Cards that went through pics.pics() carry a moving picture (`pic`) in place of the icon."""
+    withpic = any(it.get('pic') for it in items)
     out = []
     for it in items:
-        ic = f'<span class="ic">{ICONS[it["icon"]]}</span>' if it.get('icon') else ''
+        ic = it.get('pic') or (f'<span class="ic">{ICONS[it["icon"]]}</span>' if it.get('icon') else '')
         lk = tlink(*it['link']) if it.get('link') else ''
-        out.append(f'<li>{ic}<h3>{it["h"]}</h3><p>{it["p"]}</p>{lk}</li>')
-    return f'<ul class="caps c{cols} rv">{"".join(out)}</ul>'
+        out.append(f'<li class="rv">{ic}<div><h3>{it["h"]}</h3><p>{it["p"]}</p>{lk}</div></li>' if withpic else f'<li>{ic}<h3>{it["h"]}</h3><p>{it["p"]}</p>{lk}</li>')
+    return f'<ul class="caps pics c{cols}">{"".join(out)}</ul><p class="pics-n rv">{items[0]["pic_note"]}</p>' if withpic else f'<ul class="caps c{cols} rv">{"".join(out)}</ul>'
 
 
 def check_list(items, cols=2):

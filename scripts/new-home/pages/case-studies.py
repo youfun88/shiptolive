@@ -43,7 +43,7 @@ C = {
   apps_h2='App', go_app='前往網站',
   apps=[
    ('自有產品・App', 'Tally', '給律師與顧問的工時記錄與請款 App（iPhone、Mac 與網頁版）。', TALLY_URL, 'phone', 'Tally App 計時畫面（示意資料）', True),
-   ('自有產品・App', 'Tadapop', '和朋友一起養成習慣的 App（iPhone、iPad 與 Android）。', TADAPOP_URL, 'tadapop', 'Tadapop 官網：和朋友一起養成習慣的 App', False),
+   ('自有產品・App', 'Tadapop', '和朋友一起養成習慣的 App（iPhone、iPad 與 Android）。', TADAPOP_URL, 'tadapop', 'Tadapop 官網：和朋友一起養成習慣的 App', True),
   ],
   logos_h2='合作客戶',
   faq=[
@@ -81,7 +81,7 @@ C = {
   apps_h2='Apps', go_app='Visit website',
   apps=[
    ('Our product · App', 'Tally', 'A billable-time and invoicing app for lawyers and consultants (iPhone, Mac and web).', TALLY_URL, 'phone', 'Tally app timer screen (sample data)', True),
-   ('Our product · App', 'Tadapop', 'A habit app you use with friends (iPhone, iPad and Android).', TADAPOP_URL, 'tadapop', 'Tadapop website: a habit app you use with friends', False),
+   ('Our product · App', 'Tadapop', 'A habit app you use with friends (iPhone, iPad and Android).', TADAPOP_URL, 'tadapop', 'Tadapop website: a habit app you use with friends', True),
   ],
   logos_h2='Clients',
   faq=[
@@ -123,6 +123,8 @@ def render(lang):
     def app_vis(k, alt):
         if k == 'phone':
             return f'<div class="phv">{img(W + "/tally-phone.webp", 480, 1069, alt, sizes="200px")}</div>'
+        if k == 'tadapop':
+            return H.tada_wide(lang)
         return shot(k, alt, sizes=sz)
     apps = case_grid([case_card(cat, n, d, app_vis(k, alt), hr, c['go_app'], t['demo'] if demo else '') for cat, n, d, hr, k, alt, demo in c['apps']], cols=2)
 

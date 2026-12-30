@@ -4,6 +4,7 @@ Facts: /website/ (SEO 搜尋優化), /ai-search/seo-company-services/ (the four 
 Price wording: one-off work is quoted per project; AI SEO only as 每月 NT$3,900 起（未稅）.
 """
 from common import *
+from pics import pics
 
 SLUG = 'seo'
 
@@ -90,7 +91,7 @@ C = {
   price=[
    dict(icon='tool', h='One-off SEO work', p='Quoted per project. Suits sites with technical problems or service pages that need rewriting. Cost depends on pages, languages, how much content changes and how easy the site is to edit.'),
    dict(icon='web', h='With a new site or redesign', p='Basic SEO is part of the build: titles, descriptions, the sitemap and structured data, so nothing has to be added later.', link=('Website design and redesign', '@website')),
-   dict(icon='refresh', h='Monthly AI SEO', p='To keep tracking how Google and AI present you, see the AI SEO plans, from NT$3,900 a month (before tax).', link=('See plans and pricing', '@seo-aeo-geo#pricing')),
+   dict(icon='refresh', h='Monthly AI SEO', p='To keep tracking how Google and AI present you, see the AI SEO plans, from NT$3,900 a month (before tax).', link=('See the AI SEO service', '@seo-aeo-geo')),
   ],
   steps_h2='How we work',
   steps=[
@@ -124,7 +125,7 @@ def render(lang):
     reads = f'<p><b>{c["read_h"]}</b> ' + ' &nbsp; '.join(tlink(l, u(h)) for l, h in c['reads']) + '</p>'
     faq_html, faq_ld = faq_section(lang, c['faq'])
     sections = [
-        section('items', c['items_h2'], cap_grid(c['items'], cols=4), lede=c['items_lede'], muted=True),
+        section('items', c['items_h2'], cap_grid(pics(lang, c['items'], ['fix', 'kw', 'title', 'gsc']), cols=2), lede=c['items_lede'], muted=True),
         section('fit', c['fit_h2'], check_list(c['fit'], cols=2)),
         section('price', c['price_h2'], cap_grid(linked(c['price'])), lede=c['price_lede'], muted=True),
         section('compare', c['cmp_h2'], table(c['cmp_head'], c['cmp'], c['cmp_h2']), lede=c['cmp_lede'], foot=tlink(c['cmp_link'][0], u(c['cmp_link'][1]))),

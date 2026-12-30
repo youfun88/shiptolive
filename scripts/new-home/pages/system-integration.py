@@ -4,6 +4,7 @@ REVIEW fix: the work section shows OUR OWN systems and says so in the heading (n
 says what is connected. Tadapop Mission Control left out (no stated integration). LINE AI card removed (spec v1.2 5.3). No ERP vendor names, no Zapier/n8n.
 """
 from common import *
+from pics import pics
 
 SLUG = 'system-integration'
 
@@ -111,7 +112,7 @@ def render(lang):
     c, t = C[lang], NAV[lang]
     u = lambda v: url(lang, v)
     hero_vis = frame(f'<div class="si-vis" role="img" aria-label="{c["dia_label"]}">{V_INT}</div>', bar='admin / API')
-    items = cap_grid([dict(it, link=(it['link'][0], u(it['link'][1]))) if it.get('link') else it for it in c['items']])
+    items = cap_grid(pics(lang, [dict(it, link=(it['link'][0], u(it['link'][1]))) if it.get('link') else it for it in c['items']], ['link', 'move', 'sync', 'stock', 'sort']))
     dia = hub(c['dia_core'], c['dia_core_sub'], c['dia_left'], c['dia_right'], c['dia_label']) + note(f'<p>{c["dia_note"]}</p>')
 
     def wvis(k, alt):
