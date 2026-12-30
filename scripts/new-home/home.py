@@ -164,7 +164,7 @@ def render(lang):
         <p class="kicker">{t['kicker']}</p>
         <h1 id="h1">{t['h1']}</h1>
         <p class="sub">{t['sub']}</p>
-        <div class="btns"><a class="btn btn-primary" href="{contact}">{t['b_proj']} {ARR}</a>{line_link(lang, label='免費檢測 AI 推薦') if zh else ''}<a class="btn btn-ghost" href="#services" data-focus="services-h">{t['b_svc']}</a></div>
+        <div class="btns">{btn(*QUICK_CHECK) + line_link(lang, label='免費檢測 AI 推薦') if zh else ''}<a class="btn {'btn-ghost' if zh else 'btn-primary'}" href="{contact}">{t['b_proj']} {ARR}</a><a class="btn btn-ghost" href="#services" data-focus="services-h">{t['b_svc']}</a></div>
       </div>
       <figure class="hv" style="margin:0">
         <div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{ENGINE_BAR[lang]}</span></div>{img(W + f'/hero-eng-{lang}-desktop.webp', 1200, 750, t['hv_alt'], lazy=False, high=True, srcset=W + f'/hero-eng-{lang}-card.webp 640w, ' + W + f'/hero-eng-{lang}-desktop.webp 1200w', sizes='(max-width: 1023px) 88vw, 620px')}</div>
