@@ -41,7 +41,7 @@ T = {
    ('ai-solutions', ('晚上和假日的客人訊息，來不及回？', 'AI 先回答常見問題；要報價或找真人時，通知您親自處理。')),
    ('seo-aeo-geo', ('客人問 ChatGPT，答案裡沒有您的公司？', '先查 AI 和 Google 上怎麼介紹您，再改網站內容，增加被找到的機會。')),
   ]),
-  v_web='台灣智匯願景協會 TIVA 網站首頁，由夏裕科技設計建置',
+  v_alts=[None, '台灣智匯願景協會 TIVA 網站首頁，由夏裕科技設計建置', None, None, None, 'AI 曝光引擎的聲量占比趨勢圖，範例公司與匿名同業比較（示意資料）'],
   p_h2='我們不只開發軟體，也打造自己的產品。', p_lede='從產品構想、系統架構、介面設計到正式上線，我們將技術轉化為實際運作的數位產品。',
   p_flag='旗艦產品', p_cta='探索產品', p_all_cta='查看所有產品',
   prods=[
@@ -113,7 +113,7 @@ T = {
    ('ai-solutions', ("Can't keep up with messages at night and on weekends?", 'AI answers common questions first, and notifies you when someone wants a quote or a person.')),
    ('seo-aeo-geo', ("Customers ask ChatGPT, and your company isn't in the answer?", 'We check how AI and Google describe you, then improve your website content to raise your chances of being found.')),
   ]),
-  v_web='Azure Waves Realty website, designed and built by Ship to Live',
+  v_alts=[None, 'Azure Waves Realty website, designed and built by Ship to Live', None, None, None, 'AI Visibility Engine share-of-voice trend for a sample company against anonymized competitors (sample data)'],
   p_h2="We don't just build software. We build our own products.", p_lede='From concept and architecture to interface design and launch, we turn technology into working digital products.',
   p_flag='Flagship', p_cta='Explore Product', p_all_cta='View All Products',
   prods=[
@@ -219,40 +219,7 @@ V_CHAT = {
                [('Any table Saturday?', 'AI replied', *_A), ('When do you close?', 'AI replied', *_A), ('Can I get a quote?', 'To a person', *_H)],
                ('This month', [('320', '', 'AI replies'), ('60', '%', 'after hours'), ('9', 's', 'avg. reply')]), T['en']['d_btn']),
 }
-
-
-def v_found(label, now, work, goal, q, rows, btn):
-    """AI SEO card: a customer asks AI for a company. Now (you are not mentioned), what we do, the goal (you are mentioned too). Invented, always with the
-    demo tag. The last screen says it is a goal and keeps you off first place, so it does not read as a promised result."""
-    def scr(k, title, inner):
-        on = f' data-k="{k}"' if k else ''
-        return (f'<svg viewBox="0 0 320 180" aria-hidden="true"{on} font-size="14" font-family="inherit"><rect width="320" height="180" fill="#F4F6F8"/>'
-                f'<text x="24" y="32" font-size="18" font-weight="700" fill="#192630">{title}</text>{inner}</svg>')
-
-    def ask(you, bg, fg, line):
-        out = f'<text x="24" y="55" font-weight="600" fill="#536273">{q}</text>'
-        for y, (name, pill, b, f, st) in zip((65, 93, 121), [(*r, '#EEF1F4', '#536273', '#E1E6EB') for r in rows[:2]] + [(rows[2], you, bg, fg, line)]):
-            out += (f'<rect x="24" y="{y}" width="272" height="25" rx="7" fill="#fff" stroke="{st}" stroke-width="{1 if st == "#E1E6EB" else 2}"/><text x="36" y="{y + 18}" font-weight="{600 if st == "#E1E6EB" else 750}" fill="#192630">{name}</text>'
-                    f'<rect x="206" y="{y + 3}" width="84" height="19" rx="9.5" fill="{b}"/><text x="248" y="{y + 17}" text-anchor="middle" font-size="12.5" font-weight="700" fill="{f}">{pill}</text>')
-        return out
-    steps = ''.join(f'<rect x="24" y="{y}" width="272" height="27" rx="7" fill="#fff" stroke="#E1E6EB"/><circle cx="41" cy="{y + 13.5}" r="9" fill="#BC4A17"/>'
-                    f'<text x="41" y="{y + 18}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">{i}</text><text x="58" y="{y + 19}" font-weight="600" fill="#192630">{x}</text>'
-                    for i, (y, x) in enumerate(zip((48, 80, 112), work[1]), 1))
-    pause, play, replay = btn
-    return (f'<div class="sw lt" role="group" aria-label="{label}">{scr(0, now[0], ask(now[1], "#FFE7DB", "#A3441A", "#E9A98A"))}{scr(1, work[0], steps)}{scr(2, goal[0], ask(goal[1], "#E3F3E8", "#1F6B3E", "#2C7A4B"))}'
-            f'<button class="sw-btn" type="button" hidden data-pause="{pause}" data-play="{play}" data-replay="{replay}">{pause}</button></div>')
-
-
-V_FOUND = {
- 'zh': v_found('AI SEO 示意，三個畫面：現在客人問 AI，答案裡沒有您的公司；我們檢查、改網站內容、每月再查；目標是 AI 也會提到您', ('現在：AI 沒提到您', '沒提到'),
-               ('我們怎麼做', ['查 AI 怎麼介紹您的公司', '把網站內容寫清楚', '每月再查一次，繼續調整']), ('目標：AI 也會提到您', '有提到'),
-               '客人問 AI：「推薦哪家裝潢公司？」', [('同業 A', '有提到'), ('同業 B', '有提到'), '您的公司'], T['zh']['d_btn']),
- 'en': v_found('Sample AI SEO, three screens: now a customer asks AI and your company is missing; we check, improve your website and check again monthly; the goal is that AI mentions you too',
-               ('Now: AI leaves you out', 'Missing'), ('What we do', ['Check what AI says about you', 'Make your website clearer', 'Check monthly and adjust']), ('Goal: AI mentions you too', 'Mentioned'),
-               'A customer asks AI: “Which renovator?”', [('Competitor A', 'Mentioned'), ('Competitor B', 'Mentioned'), 'Your company'], T['en']['d_btn']),
-}
-# by service key, so the cards can be reordered in common.SERVICES
-SVC_VIS = {'software': V_SOFT, 'website': ('azw', 640, 400), 'crm': V_CRM, 'system-integration': V_INT, 'ai-solutions': V_CHAT, 'seo-aeo-geo': V_FOUND}
+SVC_VIS = [V_SOFT, ('azw', 640, 400), V_CRM, V_INT, V_CHAT, ('eng-trend-sm', 630, 240)]
 SVC_WEB = {'zh': ('tiva', 960, 600)}  # website card shot per language; en keeps the English site in SVC_VIS
 LOGOS = [('jeanify', 299, 132, 54, 'Jeanify (Jean Riley, San Diego Realtor)'), ('talentsmart', 1112, 132, 26, 'TalentSmartEQ'),
          ('tiva', 576, 132, 46, '台灣智匯願景協會 TIVA'), ('realgifts', 651, 107, 30, 'RealGifts'), ('leadx', 509, 108, 24, 'LEADx'),
@@ -388,13 +355,13 @@ def render(lang):
 
     # S03
     cards = []
-    for key, sid, name, en, d, pts in SERVICES[lang]:
-        vis = SVC_VIS[key]
+    for (key, sid, name, en, d, pts), vis, alt in zip(SERVICES[lang], SVC_VIS, t['v_alts']):
         q, d = t['s_qa'][key]
         hr = href(lang, key)
         if isinstance(vis, tuple):
             f, w, h = SVC_WEB.get(lang, vis) if key == 'website' else vis
-            v = img(f'{W}/{f}-card.webp', w, h, t['v_web'], sizes='(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 400px')
+            tag = f'<span class="demo-tag">{t["demo"]}</span>' if f.startswith('eng') else ''
+            v = img(f'{W}/{f}' + ('-card.webp' if not f.endswith('-sm') else '.webp'), w, h, alt, sizes='(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 400px') + tag
         elif isinstance(vis, dict):
             v = vis[lang] + f'<span class="demo-tag">{t["demo"]}</span>'
         else:
