@@ -25,7 +25,7 @@ label.opt input{width:22px;height:22px;flex:none;margin:0;accent-color:#d7612a}l
 .res .sub{color:#6b665d;font-size:14px;margin:0 0 16px}.qs{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}.qs li{background:#f7f5f2;border-radius:14px;padding:12px 14px;font-size:15px}
 .chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;margin-top:6px}.chip.y{background:#e3f1e6;color:#1f5a2e}.chip.n{background:#fbe6e3;color:#9a2318}
 .res h3{font-size:16px;margin:16px 0 6px}.res p{font-size:15px;margin:0 0 10px}.res a.btn{display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:14px;padding:14px;margin-top:10px}
-.wait{display:none;text-align:center;color:#4a463f;font-size:15px;margin:0}.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.qbox{display:grid;gap:8px;background:#fff8f2;border:1px solid #f1d2bd;border-radius:14px;padding:14px}.qbox[hidden]{display:none}.qbox p{margin:0;font-size:14px;color:#4a463f}.qbox input{font-weight:400}.wait{display:none;text-align:center;color:#4a463f;font-size:15px;margin:0}.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 </style></head><body><div class="w">
 <a class="top" href="/"><img src="/assets/img/apple-touch-icon.png" alt="">夏裕科技 Ship to Live</a>
 
@@ -36,17 +36,18 @@ label.opt input{width:22px;height:22px;flex:none;margin:0;accent-color:#d7612a}l
 </div>
 <form id="f" novalidate>
 <label>官網網址<input name="url" placeholder="例如 www.example.com.tw" autocomplete="url" inputmode="url" required></label>
-<label>公司名稱 <small>（選填，AI 回答裡會找這個名字）</small><input name="name" autocomplete="organization" maxlength="80"></label>
+<label>公司名稱 <small>（選填，AI 回答裡會找這個名字；有兩個名字用 / 分開，例如 夏裕科技 / Ship to Live）</small><input name="name" autocomplete="organization" maxlength="80"></label>
 <label>Email <small>（結果也會寄到這裡；每個 Email 一天可以測一次）</small><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
 <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="qbox" id="qbox" hidden><p><b>會用這 3 個問題問 AI。</b>不像客人會問的，可以直接改，改好再按「開始檢測」。</p><input name="q1" maxlength="100" aria-label="問題 1"><input name="q2" maxlength="100" aria-label="問題 2"><input name="q3" maxlength="100" aria-label="問題 3"></div>
 <p class="err" id="err"></p>
-<button type="submit" id="go">開始檢測</button>
+<button type="submit" id="go">下一步：看要問的問題</button>
 <p class="wait" id="wait">正在讀你的官網、詢問 AI，大約需要 1 分鐘，有時會久一點，請不要關閉這一頁。</p>
 <p class="fine">點「開始檢測」即表示同意夏裕科技用這些資料聯絡你、說明檢測結果，資料不會轉給別人。詳見<a href="/privacy/">隱私權政策</a>。</p>
 </form>
 <div class="res" id="res" aria-live="polite"></div>
 <footer>夏裕科技 Ship to Live・台北・<a href="/privacy/">隱私權政策</a></footer></div><script>(function(){
-var f=document.getElementById('f'),e=document.getElementById('err'),go=document.getElementById('go'),wait=document.getElementById('wait'),res=document.getElementById('res'),hero=document.getElementById('hero');
+var qbox=document.getElementById('qbox'),qs=null,f=document.getElementById('f'),e=document.getElementById('err'),go=document.getElementById('go'),wait=document.getElementById('wait'),res=document.getElementById('res'),hero=document.getElementById('hero');
 var MSG={missing:'請填官網網址和 Email。',ticket:'請稍等幾秒，再按一次「開始檢測」。',email:'這個 Email 看起來不對，請再確認一次。',url:'這個網址看起來不對，請輸入公司官網，例如 www.example.com.tw。',rate_email:'這個 Email 今天已經測過了，明天可以再測一次。想看完整報告，請申請免費完整檢測。',rate_ip:'今天測的次數已達上限，明天可以再試。',rate_day:'今天的快測名額已滿，請明天再試，或直接申請免費完整檢測。',check:'這次檢測沒有成功，可能是讀不到這個網站。請確認網址，或直接申請免費完整檢測。',unavailable:'系統忙碌中，請稍後再試。'};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function err(m){e.innerHTML=esc(m)+' <a href="/start/ai-seo/">申請完整檢測</a>';e.style.display='block'}
@@ -55,7 +56,11 @@ var API='https://admin.shiptolive.com/api/instant-check',tk='',tkAt=0;
 function ticket(){return fetch(API).then(function(r){return r.json()}).then(function(j){tk=j.ticket||'';tkAt=Date.now()}).catch(function(){})}
 function pause(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function ready(){var fresh=tk&&Date.now()-tkAt<6e6;return (fresh?Promise.resolve():ticket()).then(function(){return pause(Math.max(0,3500-(Date.now()-tkAt)))})}
-function send(){return ready().then(function(){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({url:val('url'),name:val('name'),email:val('email'),lang:'zh',ticket:tk,_honey:val('_honey')})})}).then(function(r){return r.json().catch(function(){return {ok:false,error:'unavailable'}})})}
+function post(b){return ready().then(function(){b.ticket=tk;b._honey=val('_honey');return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(b)})}).then(function(r){return r.json().catch(function(){return {ok:false,error:'unavailable'}})})}
+function asked(){if(!qs)return undefined;var a=['q1','q2','q3'].map(val).filter(function(q){return q.length>=4});return a.length?a:undefined}
+function send(){return post({url:val('url'),name:val('name'),email:val('email'),lang:'zh',questions:asked()})}
+function preview(){return post({mode:'preview',url:val('url'),name:val('name')})}
+f.url.addEventListener('input',function(){if(qs){qs=null;qbox.hidden=true;go.textContent='下一步：看要問的問題'}});
 ticket();
 function show(r,mailed){var n=r.answers||r.questions.length,k=r.named,who=esc(r.assistant).split('、').join(' 和 ');
 function chips(q){return '<span class="chip '+(q.named?'y':'n')+'">'+(q.assistant?esc(q.assistant)+'：':'')+(q.named?'有提到你':'沒有提到你')+'</span>'+(q.cited?' <span class="chip y">引用了你的官網</span>':'')}
@@ -68,9 +73,16 @@ h+='<a class="btn p" href="/start/ai-seo/">申請免費完整檢測</a><a class=
 res.innerHTML=h;res.style.display='block';f.style.display='none';hero.hidden=true;res.scrollIntoView({block:'start'})}
 f.addEventListener('submit',function(ev){ev.preventDefault();e.style.display='none';
 if(!val('url')||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')))return err(MSG.missing);
-go.disabled=true;go.textContent='檢測中…';wait.style.display='block';try{gtag('event','instant_check_start')}catch(x){}
+var label=qs?'開始檢測':'下一步：看要問的問題';
+if(!qs){go.disabled=true;go.textContent='讀官網、寫問題中…';
+// Step 1: the 3 questions, to check or change. If the preview can't run, go straight to the check with questions written there.
+preview().then(function(j){if(j.ok||j.error!=='ticket')return j;tk='';return preview()}).then(function(j){
+if(j.ok&&j.questions&&j.questions.length){qs=j.questions;['q1','q2','q3'].forEach(function(n,i){f[n].value=qs[i]||''});qbox.hidden=false;go.disabled=false;go.textContent='開始檢測';f.q1.focus();return}
+if(j.error==='url')throw 'url';qs=[];run()}).catch(function(c){err(MSG[c]||MSG.unavailable);go.disabled=false;go.textContent=label});return}
+run()});
+function run(){go.disabled=true;go.textContent='檢測中…';wait.style.display='block';try{gtag('event','instant_check_start')}catch(x){}
 send().then(function(j){if(j.ok||j.error!=='ticket')return j;tk='';return send()})
 .then(function(j){if(!j.ok)throw j.error||'unavailable';show(j.result,j.mailed);try{gtag('event','generate_lead',{form:'AI 曝光快測'})}catch(x){}})
 .catch(function(c){err(MSG[c]||MSG.unavailable)})
-.then(function(){go.disabled=false;go.textContent='開始檢測';wait.style.display='none'})});
+.then(function(){go.disabled=false;go.textContent='開始檢測';wait.style.display='none'})}
 })();</script></body></html>
