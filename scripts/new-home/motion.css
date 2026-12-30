@@ -114,6 +114,7 @@
   .js .why-track.in li:nth-child(3),.js .why-track.in li:nth-child(3)::after{animation-delay:0.90s}
   .js .why-track.in li:nth-child(4),.js .why-track.in li:nth-child(4)::after{animation-delay:1.25s}
   .js .why-track.in li:nth-child(5),.js .why-track.in li:nth-child(5)::after{animation-delay:1.60s}
+  .js .why-track.in li:nth-child(6),.js .why-track.in li:nth-child(6)::after{animation-delay:1.95s}
   @keyframes why-step{from{opacity:.25}}
   @keyframes why-line{from{transform:scale(0)}}
   .js .why-list .in .ic{animation:aid-pop .6s var(--ease) .2s both}
