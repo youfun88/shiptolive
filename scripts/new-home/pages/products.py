@@ -4,7 +4,7 @@ Only our own products and internal systems; no Hatchy, no skills shop (REVIEW de
 FAQ 3 avoids 「試用」 wording (REVIEW must-fix).
 """
 from common import *
-from home import tada_wide
+from home import tada_wide, tally_wide
 
 SLUG = 'products'
 
@@ -108,8 +108,7 @@ def render(lang):
                f'<div class="btns">{btn(c["go"], go_url)}</div></div>')
         return txt, vis
 
-    tally_vis = (f'<figure class="pr-vis">{frame(shot("tally", c["tally_alt"], sizes=sizes, big=True), bar="tallybillable.com")}'
-                 '</figure>')
+    tally_vis = (f'<figure class="pr-vis">{frame(tally_wide(lang), bar="Tally")}<figcaption class="demo-tag">{t["demo"]}</figcaption></figure>')
     tada_vis = f'<figure class="pr-vis">{frame(tada_wide(lang), bar="Tadapop")}<figcaption class="demo-tag">{t["demo"]}</figcaption></figure>'
     tl, tr = product(c['tally_one'], c['tally_p'], TALLY_URL, tally_vis)
     dl, dr = product(c['tada_one'], c['tada_p'], TADAPOP_URL, tada_vis)

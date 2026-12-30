@@ -3,6 +3,7 @@ Copy reused from the live page (scripts/v2/bodies/{zh,en}/website.html) and the 
 Hero and first work card: the Travis Bradberry site (Yufan, 2026-12-25; alt and caption from the live page).
 """
 from common import *
+from home import site_pic
 from pics import pics
 from keyword_method import CSS as KW_CSS, keyword_section
 
@@ -38,8 +39,8 @@ C = {
    dict(key='jean', cat='客戶專案・網站', name='Jeanify（Jean Riley）', desc='聖地牙哥房地產經紀人網站。', alt='Jeanify：聖地牙哥房地產經紀人 Jean Riley 的網站', url='https://www.soldbyjean.com/', go='查看網站'),
    dict(key='azw', cat='網站作品', name='Azure Waves Realty', desc='聖地牙哥物業管理公司網站。', alt='Azure Waves Realty：聖地牙哥物業管理公司網站', url='https://www.azwrealty.com/', go='查看網站'),
    dict(key='shx', cat='網站作品', name='SHX 夏裕企業顧問', desc='ESG 企業訓練網站。', alt='SHX 夏裕企業顧問：ESG 企業訓練網站', url='https://www.shxtraining.com/', go='查看網站'),
-   dict(key='tadapop', cat='自有產品・官網', name='Tadapop', desc='習慣挑戰 App 官網（英文）。', alt='Tadapop：和朋友一起養成習慣的 App 官網', url=TADAPOP_URL, go='查看網站'),
-   dict(key='tally', cat='自有產品・官網', name='Tally', desc='計時與請款 App 官網（英文）。', alt='Tally：律師與顧問的計時與請款 App 官網', url=TALLY_URL, go='查看網站'),
+   dict(key='tadapop', cat='自有產品・官網', name='Tadapop', desc='習慣挑戰 App 官網（中英文）。', alt='Tadapop：和朋友一起養成習慣的 App 官網', url=TADAPOP_URL, go='查看網站'),
+   dict(key='tally', cat='自有產品・官網', name='Tally', desc='計時與請款 App 官網（中英文）。', alt='Tally：律師與顧問的計時與請款 App 官網', url=TALLY_URL, go='查看網站'),
   ],
   work_more=('看全部客戶案例', '@case-studies'),
   steps_h2='網站怎麼做：從需求到上線',
@@ -137,8 +138,8 @@ def render(lang):
                          srcset=f'{W}/tb-card.webp 640w, {W}/tb-desktop.webp 1200w', sizes='(max-width: 1023px) 92vw, 600px'), bar='travisbradberry.com')
     items = cap_grid(pics(lang, [dict(it, link=(it['link'][0], u(it['link'][1]))) if it.get('link') else it for it in c['items']], ['site', 'redesign', 'multi', 'cms', 'serp', 'live']))
     work = case_grid([case_card(w['cat'], w['name'], w['desc'],
-                                shot(w['key'], w['alt'], big=(i == 0), sizes='(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 720px'),
-                                w['url'], w['go']) for i, w in enumerate(c['work'])], cols=2, feature_first=True)
+                                site_pic(w['key'], lang) if w['key'] in ('tally', 'tadapop') else shot(w['key'], w['alt'], big=(i == 0), sizes='(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 720px'),
+                                w['url'], w['go'], NAV[lang]['demo'] if w['key'] in ('tally', 'tadapop') else '') for i, w in enumerate(c['work'])], cols=2, feature_first=True)
     note_html = note(f'<p>{c["note_txt"]}</p><p>' + ' &nbsp; '.join(tlink(l, u(h)) for l, h in c['note_links']) + '</p>')
     after = note(f'<p>{tlink(c["items_after"][0], u(c["items_after"][1]))}</p>')
     faq_html, faq_ld = faq_section(lang, c['faq'], muted=True)

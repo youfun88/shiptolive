@@ -30,8 +30,8 @@ C = {
    ('客戶專案・網站', 'Jeanify（Jean Riley）', '聖地牙哥房地產經紀人網站。', 'https://www.soldbyjean.com/', 'jean', 'Jeanify：聖地牙哥房地產經紀人 Jean Riley 的網站首頁'),
    ('網站作品', 'Azure Waves Realty', '聖地牙哥物業管理公司網站。', 'https://www.azwrealty.com/', 'azw', 'Azure Waves Realty 網站首頁'),
    ('網站作品', 'SHX 夏裕企業顧問', 'ESG 企業訓練網站。', 'https://www.shxtraining.com/', 'shx', 'SHX 夏裕企業顧問：ESG 企業訓練網站首頁'),
-   ('自有產品・網站', 'Tally 官網', '計時與請款 App 官網（英文）。', TALLY_URL, 'tally', 'Tally 官網首頁'),
-   ('自有產品・網站', 'Tadapop 官網', '習慣挑戰 App 官網（英文）。', TADAPOP_URL, 'tadapop', 'Tadapop 官網首頁'),
+   ('自有產品・網站', 'Tally 官網', '計時與請款 App 官網（中英文）。', TALLY_URL, 'tally', 'Tally 官網首頁'),
+   ('自有產品・網站', 'Tadapop 官網', '習慣挑戰 App 官網（中英文）。', TADAPOP_URL, 'tadapop', 'Tadapop 官網首頁'),
   ],
   web_more=('了解網站設計與數位平台', '@website'),
   sys_h2='軟體系統', go_sys='了解產品', go_sw='了解軟體開發',
@@ -107,7 +107,7 @@ def render(lang):
     chips = ''.join(f'<li><a href="#{k}">{n}</a></li>' for k, n in c['chips'])
     filt = f'<nav class="cs-filter" aria-label="{c["filter"]}"><div class="wrap"><ul><li><b>{c["filter"]}</b></li>{chips}</ul></div></nav>'
 
-    web = case_grid([case_card(cat, n, d, shot(k, alt, sizes=sz, big=(i == 0)), lk, c['go_web']) for i, (cat, n, d, lk, k, alt) in enumerate(c['web'])], cols=2, feature_first=True)
+    web = case_grid([case_card(cat, n, d, H.site_pic(k, lang) if k in ('tally', 'tadapop') else shot(k, alt, sizes=sz, big=(i == 0)), lk, c['go_web'], t['demo'] if k in ('tally', 'tadapop') else '') for i, (cat, n, d, lk, k, alt) in enumerate(c['web'])], cols=2, feature_first=True)
 
     def sys_vis(k, alt):
         if k == 'con':
