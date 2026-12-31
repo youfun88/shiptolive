@@ -53,6 +53,16 @@ C = {
   ],
   note_txt='每一頁該放什麼、照什麼順序？請看網站頁面設計指南。正在比較廠商？請看網站設計公司怎麼選。',
   note_links=[('網站頁面設計指南', '@page-design'), ('網站設計公司怎麼選', '@web-design-company'), ('想讓 AI 也推薦您？看 AI SEO 與數位成長', '@seo-aeo-geo')],
+  choose_h2='台北網站設計公司怎麼挑？先問這 5 個問題',
+  choose_lede='比較台北的網站設計公司，先問清楚：報價怎麼算、改版和多語言做不做、SEO 和 AI 搜尋有沒有包含、後台能不能自己改、上線後誰維護。下面是夏裕科技的回答。',
+  choose=[
+   dict(icon='coin', h='報價怎麼算？', p='依專案報價。我們先了解網站規模、頁數、語言與功能需求，確認範圍後再提供報價與時程；設計稿經您確認後才開始開發。'),
+   dict(icon='lang', h='只做改版、或要中英文網站，可以嗎？', p='可以。現有網站可以只改版設計、速度、手機體驗和管理方式；也可以建置中英文及其他語言版本。'),
+   dict(icon='search', h='SEO 和 AI 搜尋有包含嗎？', p='基本 SEO 包含在建置裡：頁面架構、標題與描述、網站地圖和結構化資料，加上 llms.txt 與 AI 爬蟲設定。想讓 ChatGPT、Gemini 主動推薦您，是另外的 AI SEO 服務。', link=('了解 AI SEO', '@seo-aeo-geo')),
+   dict(icon='edit', h='網站後台能自己修改嗎？', p='可以。需要時我們建置網站後台（CMS），Banner、最新消息、商品、門市據點和 SEO 設定，員工登入就能更新。', link=('了解企業系統與 CRM', '@crm')),
+   dict(icon='eye', h='作品看得到嗎？上線後誰維護？', p='上面的網站作品都還在線上，點開就能看。上線後我們提供內容更新、功能調整與技術維護。'),
+  ],
+  choose_more=('完整的比較清單：網站設計公司怎麼選', '@web-design-company'),
   faq=[
    ('找網站設計公司前，要先準備什麼？', '先想好三件事：網站要讓客人做什麼（詢問、預約或購買）、主要介紹哪些服務，以及需要哪些語言和功能。再找一兩個您喜歡的網站當參考。文案和照片還沒齊也沒關係，第一步我們會一起整理頁面架構與文案方向。'),
    ('台北有推薦的網站設計業者嗎？', '先比較三件事：作品是不是還在線上、網域和網站檔案歸誰、報價有沒有寫清楚頁數與維護。夏裕科技是台北的網站設計公司，適合需要中英文網站、網站後台或 SEO 基本設定的企業，作品可以直接點開看。'),
@@ -64,6 +74,7 @@ C = {
    ('做好的網站，Google 和 AI 找得到嗎？', '我們建置時就加入基本 SEO：清楚的頁面架構、標題與描述、網站地圖與結構化資料，讓 Google 與 AI 更容易讀懂網站內容。'),
    ('有做中英文或多語言網站嗎？', '有。我們建置中英文及其他語言版本，協助企業服務不同市場。'),
    ('網站上線後可以協助維護嗎？', '可以。我們提供網站更新、功能調整與技術維護服務。'),
+   ('網站做好後，可以自己修改內容嗎？', '可以。需要時我們建置網站後台（CMS），Banner、最新消息、商品、門市據點和 SEO 設定，員工登入就能更新，不用每次找工程師。'),
   ],
   form_h2='想建立新網站，或改版現有網站？',
   form_intro='告訴我們網站現況、想改善的地方與希望的時程，我們將於 1–2 個工作天內回覆。',
@@ -112,6 +123,16 @@ C = {
   ],
   note_txt='What should each page include, and in what order? Read our website page design guide. Comparing companies? Read how to choose a web design company.',
   note_links=[('Website page design guide', '@page-design'), ('How to choose a web design company', '@web-design-company'), ('Want AI to recommend you too? See AI SEO & Digital Growth', '@seo-aeo-geo')],
+  choose_h2='Choosing a web design company in Taipei? Ask these 5 questions',
+  choose_lede='When you compare web design companies in Taipei, ask how they price, whether they do redesigns and multilingual sites, whether SEO and AI search are included, whether your team can edit the site, and who looks after it after launch. Here are our answers.',
+  choose=[
+   dict(icon='coin', h='How is the price worked out?', p='We quote per project. We first look at the size of the site, the number of pages, languages and features, then send a quote and timeline once the scope is agreed. Development starts only after you approve the design.'),
+   dict(icon='lang', h='Can you just redesign our site, or build it in Chinese and English?', p='Yes. We can redesign an existing site (design, speed, mobile experience and editing), and we build Chinese, English and other language versions.'),
+   dict(icon='search', h='Are SEO and AI search included?', p='Basic SEO is part of every build: page structure, titles and descriptions, a sitemap and structured data, plus llms.txt and AI crawler access. Getting ChatGPT and Gemini to recommend you is a separate AI SEO service.', link=('About AI SEO', '@seo-aeo-geo')),
+   dict(icon='edit', h='Can we edit the site ourselves?', p='Yes. When you need it, we build an admin (CMS) where your team logs in and updates banners, news, products, store locations and SEO settings.', link=('About Business Systems & CRM', '@crm')),
+   dict(icon='eye', h='Can we see your work, and who maintains the site after launch?', p='The sites above are all live; open any of them. After launch we handle content updates, feature changes and technical maintenance.'),
+  ],
+  choose_more=('The full checklist: how to choose a web design company', '@web-design-company'),
   faq=[
    ('What should I prepare before contacting a web design company?', 'Three things: what visitors should do on the site (inquire, book or buy), which services matter most, and which languages and features you need. One or two sites you like also help. Copy and photos can come later; we plan the page structure and copy direction together in the first step.'),
    ('How do you decide which pages a website needs?', 'We choose targets from keywords first. We list the keywords customers search for under each topic, compare monthly searches and fit with your business, choose the questions your website most needs to answer, and confirm them with you. Then we plan the pages around those targets.'),
@@ -122,6 +143,7 @@ C = {
    ('Will Google and AI be able to find the new site?', 'We build basic SEO in from the start: a clear page structure, titles and descriptions, a sitemap and structured data, so Google and AI tools can read the site easily.'),
    ('Do you build bilingual or multilingual sites?', 'Yes. We build Chinese, English and other language versions so you can serve different markets.'),
    ('Can you maintain the site after launch?', 'Yes. We handle content updates, feature changes and technical maintenance.'),
+   ('Can we edit the website ourselves after launch?', 'Yes. When you need it, we build an admin (CMS) where your team logs in and updates banners, news, products, store locations and SEO settings, with no developer ticket needed.'),
   ],
   form_h2='Building a new site, or redoing the one you have?',
   form_intro='Share where your website is today, what you want to improve and your timeline. We reply within 1–2 business days.',
@@ -142,15 +164,18 @@ def render(lang):
                                 w['url'], w['go'], NAV[lang]['demo'] if w['key'] in ('tally', 'tadapop') else '') for i, w in enumerate(c['work'])], cols=2, feature_first=True)
     note_html = note(f'<p>{c["note_txt"]}</p><p>' + ' &nbsp; '.join(tlink(l, u(h)) for l, h in c['note_links']) + '</p>')
     after = note(f'<p>{tlink(c["items_after"][0], u(c["items_after"][1]))}</p>')
-    faq_html, faq_ld = faq_section(lang, c['faq'], muted=True)
+    choose = cap_grid([dict(it, link=(it['link'][0], u(it['link'][1]))) if it.get('link') else it for it in c['choose']])
+    choose += note(f'<p>{tlink(c["choose_more"][0], u(c["choose_more"][1]))}</p>')
+    faq_html, faq_ld = faq_section(lang, c['faq'])
     sections = [
         section('items', c['items_h2'], items + after, lede=c['items_lede'], muted=True),
         section('fit', c['fit_h2'], check_list(c['fit'], cols=2)),
         keyword_section(lang, btn(c['cta1'], '#contact')),
         section('work', c['work_h2'], work, lede=c['work_lede'], muted=True, foot=btn(c['work_more'][0], u(c['work_more'][1]), 'ghost', arrow=True)),
         section('process', c['steps_h2'], steps(c['steps']) + note_html),
+        section('choose', c['choose_h2'], choose, lede=c['choose_lede'], muted=True),
         faq_html,
-        line_band(lang),
+        line_band(lang, muted=True),
         project_form(lang, c['form_h2'], c['form_intro'], 'website', c['form_ph'],
                      extra=related(lang, ['crm', 'software', 'seo-aeo-geo']), muted=False),
     ]
